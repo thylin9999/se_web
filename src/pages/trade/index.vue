@@ -27,25 +27,25 @@ async function getTotalRooms() {
       bg: '#CDDDFF',
       text: '#323232',
       icon: vip5,
-      label: '普通艙',
+      label: '普通仓',
     },
     4: {
       bg: '#EEDBBB',
       text: '#927950',
       icon: vip4,
-      label: '貴賓艙',
+      label: '贵宾仓',
     },
     3: {
       bg: '#BABAEC',
       text: '#373580',
       icon: vip3,
-      label: 'VIP艙',
+      label: 'VIP仓',
     },
     2: {
       bg: '#DCBAED',
       text: '#63367B',
       icon: vip2,
-      label: '鑽石艙',
+      label: '钻石仓',
     },
   }
   const { code, data } = await getRooms()
@@ -88,8 +88,8 @@ onMounted(() => {
 
 <template>
   <div class="body h-full">
-    <div class="w-full">
-      <span class="display-block w-full text-center text-[24px] line-height-[54px] text-white">交易</span>
+    <div class="h-full w-full">
+      <span class="display-block w-full text-center text-[22px] font-500 line-height-[44px] text-[#222]">产品</span>
       <div
         class="w-full" :style="{
           backgroundImage: `url(${tradeBg})`,
@@ -101,7 +101,7 @@ onMounted(() => {
         <TotalBalance />
         <div class="mt-[50px] w-full">
           <div class="title w-full p-[10px] text-center">
-            <span class="text-[16px] color-[#269E89]">交易倉選擇</span>
+            <span class="text-[16px] color-[#996500]">交易仓选择</span>
           </div>
           <div class="list flex-col-center">
             <div
@@ -145,8 +145,8 @@ onMounted(() => {
 
 <style lang="scss" scoped>
 .body {
-  min-height: calc(100vh - 55px);
-  background: linear-gradient(180deg, #00B880 0%, #CAF8ED 100%);
+  height: calc(100vh - 55px);
+  background: #FAFAFA;
 
   .row {
     box-shadow: 0px 2px 10px 0px #B1B1B13F;

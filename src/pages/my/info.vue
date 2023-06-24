@@ -22,14 +22,13 @@ async function afterRead(file: any) {
 </script>
 
 <template>
-  <div class="h-[285px] w-full bg-center-cover p-[20px]" style="background-image: linear-gradient(0, #b5e0d6 0%, #ffffff 100%);">
+  <div
+    class="h-[285px] w-full bg-center-cover p-[20px]"
+    style="background-image: linear-gradient(0, #b5e0d6 0%, #ffffff 100%);"
+  >
     <div class="flex-between-center">
       <div class="flex-center">
-        <UserAvatar
-          round
-          class="h-[34px] w-[34px]"
-          :src="user.userInfo.url_img"
-        />
+        <UserAvatar round class="h-[34px] w-[34px]" :src="user.userInfo.url_img" />
 
         <span class="mx-[6px] max-w-[120px] text-nowrap-ellipsis text-lg text-assist3">{{ user.userInfo.username }}</span>
         <img :src="edit" alt="" class="w-[16px]" @click="toPage('/my/userCenter')" />
@@ -38,14 +37,10 @@ async function afterRead(file: any) {
     </div>
     <div class="mt-[10px] w-full flex-col-center">
       <van-uploader :after-read="afterRead">
-        <UserAvatar
-          round
-          class="h-[60px] w-[60px]"
-          :src="user.userInfo.url_img"
-        />
+        <UserAvatar round class="h-[60px] w-[60px]" :src="user.userInfo.url_img" />
       </van-uploader>
       <h2 class="mt-[10px] text-[24px] font-500 text-assist3">
-        眾安基金 &nbsp; 您贏未來
+        广银理财 &nbsp; 您贏未來
       </h2>
       <div class="mt-[25px] w-full flex-between-center">
         <div class="w-[50%] flex-col-center">
@@ -61,6 +56,4 @@ async function afterRead(file: any) {
   </div>
 </template>
 
-<style scoped>
-
-</style>
+<style scoped></style>

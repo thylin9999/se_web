@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import userBalance from '~/assets/images/user/user_balance.png'
 
-const totalBalance = ref('')
+const totalBalance = ref(0)
 async function fetchData() {
   const { code, data } = await getUserBalance()
   if (code === 200)
@@ -15,12 +15,12 @@ onMounted(() => {
 <template>
   <div>
     <div
-      class="m-auto h-[98px] w-[258px] bg-cover"
-      :style="{ backgroundImage: `url(${userBalance})`, backgroundPosition: 'center' }"
+      class="m-auto h-[70px] w-[300px] bg-contain bg-no-repeat"
+      :style="{ backgroundImage: `url(${userBalance})`, backgroundPosition: 'center right' }"
     >
-      <div class="flex flex-col pl-[20px] pt-[25px]">
-        <span class="text-[18px] font-medium line-height-[15px]">資產總額</span>
-        <span class="mt-[20px] text-[22px]">{{ totalBalance }}</span>
+      <div class="flex flex-col pl-[30px] pt-[10px]">
+        <span class="text-[16px] font-500 lh-[16px] text-[#333]">资产总额(￥)</span>
+        <span class="mt-[10px] text-[22px] font-600 lh-[22px] text-[#222]">{{ totalBalance.toFixed(2) }}</span>
       </div>
     </div>
   </div>

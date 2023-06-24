@@ -12,6 +12,4 @@ import news from './news/index.vue'
   <news />
 </template>
 
-<style scoped>
-
-</style>
+<style scoped></style>
