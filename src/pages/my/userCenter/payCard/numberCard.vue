@@ -61,13 +61,7 @@ onMounted(() => {
 
       <div class="mt-[40px] w-full flex-center">
         <div class="w-[300px]">
-          <van-button
-            round
-            block
-            type="primary"
-            native-type="submit"
-            @click="toPage('/my/userCenter/payCard/number')"
-          >
+          <van-button round block type="primary" native-type="submit" @click="toPage('/my/userCenter/payCard/number')">
             <div class="flex-center">
               <div i-carbon:add class="mr-[2px] text-lg"></div>
               <span>暫無虛擬卡</span>
@@ -78,13 +72,17 @@ onMounted(() => {
       <div class="mt-[20px] flex-center p-[10px]">
         <img :src="warn" class="mr-[6px] w-[20px]" alt="" />
         <p class="text-sm lh-[16px]">
-          為了您的資金安全，成功贖回的銀行卡會自動鎖定，無法刪除和修改，如果需要修改或者刪除，請聯繫
+          為了您的資金安全，成功贖回會自動鎖定，無法刪除和修改，如果需要修改或者刪除，請聯繫
           <a href="http://" target="_blank" rel="noopener noreferrer" class="text-primary">在線客服</a>
         </p>
       </div>
     </div>
     <div v-else class="w-full p-[20px]">
-      <div v-for="(item, index) in cardList" :key="index" class="min-h-[147px] w-full flex-start-center rounded-[8px] bg-center-cover p-[20px]" :style="{ backgroundImage: `url(${number_card_bg})` }">
+      <div
+        v-for="(item, index) in cardList" :key="index"
+        class="min-h-[147px] w-full flex-start-center rounded-[8px] bg-center-cover p-[20px]"
+        :style="{ backgroundImage: `url(${number_card_bg})` }"
+      >
         <div class="h-[42px] w-[42px] flex-center rounded-[50%] bg-white">
           <img :src="icon_number_card" class="w-[32px]" alt="" />
         </div>
@@ -104,9 +102,7 @@ onMounted(() => {
   </div>
 </template>
 
-<style scoped>
-
-</style>
+<style scoped></style>
 
 <route lang="yaml">
 meta:

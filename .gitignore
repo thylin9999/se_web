@@ -11,3 +11,4 @@ cypress/downloads
 .vscode
 .rar
 .zip
+*.lock

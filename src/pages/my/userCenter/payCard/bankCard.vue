@@ -50,13 +50,7 @@ onMounted(() => {
 
       <div class="mt-[40px] w-full flex-center">
         <div class="w-[300px]">
-          <van-button
-            round
-            block
-            type="primary"
-            native-type="submit"
-            @click="toPage('/my/userCenter/payCard/bank')"
-          >
+          <van-button round block type="primary" native-type="submit" @click="toPage('/my/userCenter/payCard/bank')">
             <div class="flex-center">
               <div i-carbon:add class="mr-[2px] text-lg"></div>
               <span>添加银行卡</span>
@@ -67,13 +61,17 @@ onMounted(() => {
       <div class="mt-[20px] flex-center p-[10px]">
         <img :src="warn" class="mr-[6px] w-[20px]" alt="" />
         <p class="text-sm lh-[16px]">
-          为了您的资金安全，成功贖回的银行卡会自动锁定，无法删除和修改，如果需要修改或者删除，请联系
+          为了您的资金安全，成功贖回会自动锁定，无法删除和修改，如果需要修改或者删除，请联系
           <a href="http://" target="_blank" rel="noopener noreferrer" class="text-primary">在线客服</a>
         </p>
       </div>
     </div>
     <div v-else class="w-full pt-[20px]">
-      <div v-for="(item, index) in cardList" :key="index" class="h-[147px] w-full flex-start-center bg-center-cover p-[20px]" :style="{ backgroundImage: `url(${bank_card_bg})` }">
+      <div
+        v-for="(item, index) in cardList" :key="index"
+        class="h-[147px] w-full flex-start-center bg-center-cover p-[20px]"
+        :style="{ backgroundImage: `url(${bank_card_bg})` }"
+      >
         <div class="h-[42px] w-[42px] flex-center rounded-[50%] bg-white">
           <img :src="icon_bank_card" class="w-[32px]" alt="" />
         </div>
@@ -93,9 +91,7 @@ onMounted(() => {
   </div>
 </template>
 
-<style scoped>
-
-</style>
+<style scoped></style>
 
 <route lang="yaml">
 meta:
