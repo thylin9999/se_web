@@ -386,3 +386,13 @@ export function randomName(randomLength = 6) {
   const replaced = name.replace(regex, '*'.repeat(len - 2))
   return replaced
 }
+
+// 动态导入图片
+export function getImageUrl(name: String | undefined) {
+  if (!name)
+    return
+
+  const path = new URL(`../assets/images/${name}.png`, import.meta.url)
+  console.log(name, 'asdf', path, name, import.meta, 'asdf')
+  return new URL(`../../assets/images/${name}.png`, import.meta.url).href
+}

@@ -51,22 +51,22 @@ async function onSubmit() {
 
 function toNext() {
   if (!state.money) {
-    showFailToast('請填寫充值金額')
+    showFailToast('请输入充值金额')
     return
   }
 
   if (!isPositiveInteger.test(state.money)) {
-    showFailToast('請填寫正整數')
+    showFailToast('请输入正整数')
   }
   else if (
     !(
       +common.config.depost_min <= +state.money
-            && +state.money <= +common.config.depost_max
-            && +state.money > 0
+      && +state.money <= +common.config.depost_max
+      && +state.money > 0
     )
   ) {
     showFailToast(
-            `單筆存入範圍：${common.config.depost_min} - ${common.config.depost_max}`,
+      `单笔存入范围：${common.config.depost_min} - ${common.config.depost_max}`,
     )
   }
   else {
@@ -75,25 +75,23 @@ function toNext() {
 }
 function handleCopy(val: string) {
   copy(val)
-  showSuccessToast('複製成功')
+  showSuccessToast('复制成功')
 }
 </script>
 
 <template>
   <div class="h-full w-full bg-white">
-    <NavBar title="數字貨幣存入" />
+    <NavBar title="数字货币存入" />
     <van-form @submit="onSubmit">
       <div v-if="!state.isNext" class="w-full p-[20px]">
         <h2 class="mb-[15px] text-md">
-          存入類型
+          虚拟币协议
         </h2>
 
         <div class="flex-between-center border-b-solid border-light pb-[20px]">
           <div
-            v-for="(item, index) in usdtList"
-            :key="index"
-            class="relative h-[78px] w-[162px] flex-center border-[1px] border-[#8f8f8f] rounded-[8px] border-solid"
-            :class="state.currentUsdt === item && 'border-primary'"
+            v-for="(item, index) in usdtList" :key="index"
+            class="relative h-[78px] w-[162px] flex-center border-[1px] border-[#333] rounded-[8px] border-solid"
             @click="handleUstd(item)"
           >
             <img :src="icon_number_card" class="w-[56px]" alt="" />
@@ -103,25 +101,16 @@ function handleCopy(val: string) {
               </p>
               <p>{{ item }}</p>
             </div>
-            <img
-              v-if="state.currentUsdt === item"
-              :src="card_active"
-              class="absolute bottom-0 right-0 w-[24px]"
-              alt=""
-            />
+            <img v-if="state.currentUsdt === item" :src="card_active" class="absolute bottom-0 right-0 w-[24px]" alt="" />
           </div>
         </div>
         <div class="flex-start-center-warp py-[20px]">
           <div
-            v-for="(item, index) in amountList"
-            :key="index"
-            class="mb-[14px] w-[25%] flex-center"
+            v-for="(item, index) in amountList" :key="index" class="mb-[14px] w-[25%] flex-center"
             @click="handleAmount(item)"
           >
             <div
-              class="h-[30px] w-[72px] flex-center rounded-[8px] shadow-base"
-              :class="
-                state.currentAmount === item && 'bg-primary text-white'
+              class="h-[30px] w-[72px] flex-center rounded-[8px] shadow-base" :class="state.currentAmount === item && 'bg-primary text-white'
               "
             >
               {{ item }}
@@ -129,13 +118,9 @@ function handleCopy(val: string) {
           </div>
         </div>
         <van-field
-          v-model="state.money"
-          name="money"
-          label="存入金額"
-          placeholder="請填寫存入金額"
-          :rules="[
-            { required: true, message: '請填寫存入金額' },
-            { pattern: isPositiveInteger, message: '請填寫正整數' },
+          v-model="state.money" name="money" label="存入金额" placeholder="请输入存入金额" :rules="[
+            { required: true, message: '请输入存入金额' },
+            { pattern: isPositiveInteger, message: '请输入正整数' },
             {
               validator: (val) => {
                 return (
@@ -144,10 +129,9 @@ function handleCopy(val: string) {
                   && +val > 0
                 );
               },
-              message: `單筆存入範圍：${common.config.depost_min} - ${common.config.depost_max}`,
+              message: `单笔存入范围：${common.config.depost_min} - ${common.config.depost_max}`,
             },
-          ]"
-          @update:model-value="(value:any) => {
+          ]" @update:model-value="(value: any) => {
             state.money = value.replace(/\D/g, '')
           }"
         />
@@ -155,7 +139,7 @@ function handleCopy(val: string) {
           <p class="mb-[4px]">
             存入金额：
             <span>{{ state.money }}USDT ≈ </span>
-            <span class="text-primary">{{
+            <span class="text-[#333]">{{
               `${(
                 Number(state.money) * Number(common.config.usdt_rate)
               ).toFixed(4)}`
@@ -165,80 +149,77 @@ function handleCopy(val: string) {
         </div>
         <div class="mt-[30px] w-full flex-center">
           <div class="w-[300px]">
-            <van-button round block type="primary" @click="toNext">
+            <van-button round block color="#FF5500" @click="toNext">
               下一步
             </van-button>
           </div>
         </div>
 
         <div class="mt-[30px] flex-center text-sm">
-          <span>點擊下一步獲取地址錢包，存入遇到問題，請聯繫</span>
-          <a :href="common.config.kefu_link" class="text-primary">在線客服</a>。
+          <span>点击下一步获取地址钱包，存入遇到问题，请联系</span>
+          <a :href="common.config.kefu_link" class="font-600 text-[#333] decoration-underline">在线客服</a>。
         </div>
       </div>
-      <div v-else class="w-full p-[20px]">
-        <p class="mb-[4px] text-md">
-          USDT錢包地址
+      <div v-else class="w-full px-[15px] py-[20px]">
+        <p class="mb-[4px] text-[15px]">
+          USDT钱包地址
         </p>
-        <p>下方產生錢包地址掃描QR碼或者<span class="text-primary">複製</span></p>
+        <p class="mt-[5px] text-[12px]">
+          下方产生钱包地址扫描QR码或者<span class="] text-[#FF5500]">"复制"</span>
+        </p>
         <div class="mt-[40px] flex-between-center">
-          <QrcodeVue
-            :value="state.ustd_link"
-            level="H"
-            class="!h-[130px] !w-[130px]"
-          />
+          <QrcodeVue :value="state.ustd_link" level="H" class="!h-[130px] !w-[130px]" />
           <div class="w-[180px] flex-col-center">
             <div class="break-all bg-assist9 p-[10px]">
               {{ state.ustd_link }}
             </div>
             <div
-              class="mt-[20px] rounded-[4px] bg-primary px-[12px] py-[6px] text-white"
+              class="mt-[20px] rounded-[4px] bg-[#FFE6E6] px-[18px] py-[7px] text-[14px] text-[#333]"
               @click="handleCopy(state.ustd_link)"
             >
-              複製
+              复制
             </div>
           </div>
         </div>
         <div class="mb-[20px] mt-[60px] w-full flex-center">
           <div class="w-[300px]">
-            <van-button round block type="primary" native-type="submit">
-              請完成支付後，提交訂單
+            <van-button round block class="!text-[15px]" color="#FF5500" native-type="submit">
+              请完成支付后，提交订单
             </van-button>
           </div>
         </div>
-        <div class="w-full p-[20px]">
+        <div class="w-full lh-[19px]">
           <div class="w-full rounded-[8px] bg-white p-[20px] shadow-base">
             <div class="mb-[14px] flex-start-center">
-              <p>存入金額：</p>
+              <p>存入金额：</p>
               <span>{{ state.money }}USDT</span>
               <span class="mx-[4px]">≈</span>
-              <span class="text-primary">{{
+              <span class="text-[#FF5500]">{{
                 `${(
                   Number(state.money) * Number(common.config.usdt_rate)
                 ).toFixed(2)}`
               }}</span>
             </div>
             <div class="mb-[14px] flex-start-center">
-              <p>實際金額：</p>
-              <span class="text-primary">{{
+              <p>实际金额：</p>
+              <span class="text-[#FF5500]">{{
                 `${(
                   Number(state.money) * Number(common.config.usdt_rate)
                 ).toFixed(2)}`
               }}</span>
             </div>
-            <p class="text-primary">
-              交易所可能會收取手續費，交易所可能會收取手續費，交易所可能會收取手續費
+            <p class="text-[#FF5500]">
+              交易所可能会收取手续费，交易所可能会收取手续费，交易所可能会收取手续费。
+              <span class="text-[#333]">1USDT ≈ {{ `${common.config.usdt_rate}` }}CNY</span>
             </p>
           </div>
         </div>
         <div class="mt-[20px] flex-center text-sm">
-          存入遇到問題？請聯繫
+          存入遇到问题？请联系
           <a
-            :href="common.config.kefu_link"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-primary"
-          >在線客服</a>
+            :href="common.config.kefu_link" target="_blank" rel="noopener noreferrer"
+            class="font-600 text-[#333] decoration-underline"
+          >在线客服</a>
         </div>
       </div>
     </van-form>
@@ -247,16 +228,18 @@ function handleCopy(val: string) {
 
 <style scoped lang="scss">
 :deep() {
-    .van-cell {
-        padding: 16px 0px;
-        border-bottom: 1px solid #ebedf0;
-    }
-    .van-cell:after {
-        border: none;
-    }
-    .van-field__label {
-        width: auto;
-    }
+  .van-cell {
+    padding: 16px 0px;
+    border-bottom: 1px solid #ebedf0;
+  }
+
+  .van-cell:after {
+    border: none;
+  }
+
+  .van-field__label {
+    width: auto;
+  }
 }
 </style>
 

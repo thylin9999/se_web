@@ -1,21 +1,21 @@
 <script setup lang="ts">
-// import bankCard from '~/assets/images/icons/icon_bank_card.png'
 import { showConfirmDialog } from 'vant'
+import bankCard from '~/assets/images/icons/icon_bank_card.png'
 import numberCard from '~/assets/images/icons/icon_number_card.png'
 
 const router = useRouter()
 const common = useCommonStore()
 const cardNavList = [
-  // {
-  //   icon: bankCard,
-  //   cardName: '银联存入',
-  //   des: `单笔 ${common.config.depost_min}  -  ${common.config.depost_max}`,
-  //   path: '/my/deposit/bankCard',
-  // },
+  {
+    icon: bankCard,
+    cardName: '银联存入',
+    des: `单笔 ${common.config.depost_min}  -  ${common.config.depost_max}`,
+    path: '/my/deposit/bankCard',
+  },
   {
     icon: numberCard,
-    cardName: '數字貨幣存入',
-    des: `單筆 ${common.config.depost_min}  -  ${common.config.depost_max}`,
+    cardName: '数字货币存入',
+    des: `单笔 ${common.config.depost_min}  -  ${common.config.depost_max}`,
     path: '/my/deposit/numberCard',
   },
 ]
@@ -25,9 +25,9 @@ function toPage(path: string) {
   if (!user.userInfo.real_name) {
     showConfirmDialog({
       title: '溫馨提示',
-      message: '您還未完善個人資料',
+      message: '您还未完善个人資料',
       className: 'app-dialog',
-      confirmButtonText: '確定',
+      confirmButtonText: '确定',
     }).then((result) => {
       router.push('/my/userCenter/baseInfo')
     })
@@ -40,11 +40,10 @@ function toPage(path: string) {
 
 <template>
   <div class="w-full">
-    <NavBar title="存入方式" />
+    <NavBar title="存入方式" right-icon="icons/icon_jilu_cr" />
     <div class="w-full flex-col-center p-[20px]">
       <div
-        v-for="(item, index) in cardNavList"
-        :key="index"
+        v-for="(item, index) in cardNavList" :key="index"
         class="mb-[20px] h-[84px] w-full flex-between-center rounded-[8px] bg-white p-[10px] shadow-base"
         @click="toPage(item.path)"
       >
