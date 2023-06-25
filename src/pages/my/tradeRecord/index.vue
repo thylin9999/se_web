@@ -30,11 +30,11 @@ const state = reactive({
 const router = useRouter()
 const recordTypeList = [
   {
-    label: '交易倉位',
+    label: '交易仓位',
     value: 1,
   },
   {
-    label: '時間選擇',
+    label: '时间选择',
     value: 2,
   },
 ]
@@ -82,7 +82,7 @@ function toPage(path: string) {
 }
 
 function initState() {
-  state.page = 1
+  state.page = 0
   state.recordList = []
   state.loading = false
   state.finished = false
@@ -135,64 +135,62 @@ watch(() => [state.binValue, state.timeValue], (newValue, oldValue) => {
 
 <template>
   <div class="w-full">
-    <NavBar title="交易記錄" />
+    <NavBar title="交易记录" />
 
     <div class="w-full bg-white p-[20px]">
       <div class="flex-start-center border-b-solid border-light pb-[20px]">
         <div
-          v-for="(item, index) in recordTypeList"
-          :key="index"
+          v-for="(item, index) in recordTypeList" :key="index"
           class="mr-[15px] h-[30px] flex-center rounded-[15px] bg-assist9 px-[18px]"
-          :class="state.recordValue === item.value ? 'text-primary' : ''"
-          @click="changeRecordType(item.value)"
+          :class="state.recordValue === item.value ? 'text-[#FF5500]' : ''" @click="changeRecordType(item.value)"
         >
           {{ item.label }}
         </div>
       </div>
       <p class="my-[14px] text-sm">
-        當前系統支持查詢最近7天的交易記錄
+        当前系统支持查询最近7天的交易记录
       </p>
 
       <div v-if="state.recordValue === 1" class="w-full flex-start-center-warp">
         <div
-          v-for="(item, index) in state.binTypeList"
-          :key="index"
+          v-for="(item, index) in state.binTypeList" :key="index"
           class="mb-[10px] mr-[10px] h-[28px] flex-center rounded-[14px] bg-assist9 px-[18px]"
-          :class="state.binValue === item.value ? 'text-primary' : ''"
-          @click="changeBinType(item.value)"
+          :class="state.binValue === item.value ? 'text-[#FF5500]' : ''" @click="changeBinType(item.value)"
         >
           {{ item.label }}
         </div>
       </div>
       <div v-else class="w-full flex-start-center-warp">
         <div
-          v-for="(item, index) in timeTypeList"
-          :key="index"
+          v-for="(item, index) in timeTypeList" :key="index"
           class="mb-[10px] mr-[10px] h-[28px] flex-center rounded-[14px] bg-assist9 px-[18px]"
-          :class="state.timeValue === item.value ? 'text-primary' : ''"
-          @click="changeTimeType(item.value)"
+          :class="state.timeValue === item.value ? 'text-[#FF5500]' : ''" @click="changeTimeType(item.value)"
         >
           {{ item.label }}
         </div>
       </div>
     </div>
-    <van-list
-      v-model:loading=" state.loading"
-      :finished="state.finished"
-
-      @load="handleLoadPage"
-    >
-      <div v-for="(item, index) in state.recordList" :key="index" class="mt-[8px] w-full border-b-solid border-light bg-white p-[20px]" @click="toPage(`/my/tradeRecord/detail?order_id=${item.id}`)">
+    <van-list v-model:loading="state.loading" :finished="state.finished" @load="handleLoadPage">
+      <div
+        v-for="(item, index) in state.recordList" :key="index"
+        class="mt-[8px] w-full border-b-solid border-light bg-white py-[10px] pl-[15px] pr-[20px]"
+        @click="toPage(`/my/tradeRecord/detail?order_id=${item.id}`)"
+      >
         <div class="flex-between-center">
-          <div class="mr-[6px]">
+          <div class="mr-[5px]">
             <img :src="roomImageType[item.room_id]" class="w-[36px]" alt="" />
           </div>
           <div class="flex-col-center-start flex-auto">
-            <span class="mb-[6px]">{{ roomType[item.room_id] }}</span>
+            <span class="mb-[5px]">{{ roomType[item.room_id] }}</span>
             <span class="text-sm text-assist8">{{ item.created_at }}</span>
           </div>
           <div class="mr-[10px] flex-col-center-end">
-            <span class="mb-[6px] text-primary">{{ item.status === 3 ? '匹配中' : item.change_money }}</span>
+            <span
+              class="mb-[5px]" :class="{
+                'text-primary': item.status === 3,
+                'text-[#333]': item.status !== 3,
+              }"
+            >{{ item.status === 3 ? '匹配中' : `${item.change_money}￥` }}</span>
             <span class="text-sm text-assist8">{{ item.issue }}</span>
           </div>
           <div i-carbon:chevron-right class="text-lg text-assist8"></div>

@@ -51,14 +51,14 @@ const showList = ref<any[]>([])
 const tabs = [
   {
     id: 1,
-    tab: '動態',
+    tab: '动态',
   },
   {
     id: 2,
-    tab: '極值',
+    tab: '极值',
   },
 ]
-function changeTab(tab) {
+function changeTab(tab: any) {
   activeTab.value = tab.id
   showList.value = activeTab.value === 1 ? dynaicWays.value.play_ways : edgeWays.value.play_ways
 }
@@ -80,7 +80,7 @@ function toBuy() {
   }, 0)
   show.value = !!buyList.value.length
   if (!show.value)
-    showFailToast('請輸入金額')
+    showFailToast('请输入金额')
 }
 
 // 取消
@@ -120,13 +120,13 @@ async function submit() {
 const isClosing = ref(false)
 function changeStatus(value: boolean) {
   if (!isClosing.value && value)
-    showFailToast('封單中')
+    showFailToast('封单中')
 
   isClosing.value = value
 }
 
 // 过滤输入框
-function formatter(value) {
+function formatter(value: string) {
   const _value = Number(value.replace(/\D/g, '')).toString()
   return _value === '0' ? '' : _value
 }
@@ -160,25 +160,25 @@ onBeforeMount(() => {
         >
           <div class="text-center">
             <div class="text-center">
-              <ul class="tabs flex flex-center bg-[#C6EAE1]">
+              <ul class="tabs flex flex-center text-[16px] font-400 text-[#222]">
                 <li
                   v-for="tab in tabs" :key="tab.id" :class="{
-                    'is-active': tab.id === activeTab,
+                    'is-active font-500': tab.id === activeTab,
 
                   }" class="flex-1 text-center lh-[40px] tab" @click="changeTab(tab)"
                 >
                   {{ tab.tab }}
                 </li>
               </ul>
-              <ul v-if="showList" class="tables flex flex-wrap pb-[15px] pl-[10px] pr-[10px]">
+              <ul v-if="showList" class="tables room flex flex-wrap pb-[15px] pl-[10px] pr-[10px]">
                 <li
-                  v-for="(item, index) in showList" :key="item.id" class="mt-[10px] w-[155px]" :class="{
+                  v-for="(item, index) in showList" :key="item.id" class="mt-[10px] w-[155px] bg-[#F5F5F5]" :class="{
                     'mr-[10px]': index % 2 === 0,
                   }"
                 >
-                  <div class="flex flex-center">
+                  <div class="flex flex-center font-500 text-[#222]">
                     <div
-                      class="label h-[40px] w-[80px] flex-between-center flex-shrink-0 bg-[#E0F1EC] pl-[5px] pr-[5px] lh-[44px]"
+                      class="label h-[36px] w-[80px] flex-between-center flex-shrink-0 bg-[#FBC8AF] pl-[5px] pr-[5px] lh-[44px]"
                     >
                       <span>{{ item.name }}</span>
                       <span>1:{{ item.rate }}</span>
@@ -195,14 +195,14 @@ onBeforeMount(() => {
               </ul>
             </div>
           </div>
-          <div class="btns mt-[20px] flex flex-between-center">
-            <span class="flex-1 text-center lh-[40px]" @click="reset">撤銷</span>
-            <span class="ml-[30px] flex-1 text-center lh-[40px]" @click="toBuy">認購</span>
+          <div class="btns mt-[20px] flex flex-between-center text-[16px]">
+            <span class="flex-1 text-center lh-[40px]" @click="reset">撤销</span>
+            <span class="ml-[30px] flex-1 text-center lh-[40px]" @click="toBuy">认购</span>
           </div>
         </div>
       </div>
       <div>
-        <span class="dot ml-[10px] display-block pl-[15px] line-height-[40px]">市場動態</span>
+        <span class="dot ml-[10px] display-block pl-[15px] line-height-[40px]">市场动态</span>
         <lineChart />
       </div>
     </div>
@@ -212,9 +212,9 @@ onBeforeMount(() => {
     >
       <div class="w-full table pl-[15px] pr-[15px] text-center text-[14px] lh-[40px]">
         <div class="header row flex flex-center">
-          <span class="flex-1">選項</span>
-          <span class="flex-1">槓桿倍率</span>
-          <span class="flex-1">金額</span>
+          <span class="flex-1">选项</span>
+          <span class="flex-1">杠杆倍率</span>
+          <span class="flex-1">金额</span>
         </div>
         <div class="body w-full">
           <div v-for="item in buyList" :key="item.id" class="row flex flex-center">
@@ -223,13 +223,13 @@ onBeforeMount(() => {
             <span class="flex-1">{{ (item.value * 1).toFixed(2) }}</span>
           </div>
           <div class="text-right text-[12px]">
-            <span>總金額：</span>
+            <span>总金额：</span>
             <span class="text-[#f93]">{{ total.toFixed(2) }}</span>
           </div>
         </div>
         <div class="btns mb-[15px] mt-[15px] w-full flex flex-center lh-[40px]">
           <span class="flex-1" @click="cancel">取消</span>
-          <span class="ml-[10px] flex-1 bg-[#269e89] text-white" @click="submit">確定</span>
+          <span class="ml-[10px] flex-1 bg-[#FF5500] text-white" @click="submit">确定</span>
         </div>
       </div>
     </van-dialog>
@@ -260,7 +260,7 @@ onBeforeMount(() => {
     background-color: #f5f5f5;
 
     &.is-active {
-      background-color: rgba(224, 241, 236, 0.8);
+      background-color: rgba(250, 200, 175, 0.6);
 
     }
   }
@@ -274,11 +274,12 @@ onBeforeMount(() => {
 .btns {
   span {
     border-radius: 20px;
-    box-shadow: inset 0 0 4px 2.5px #269e89;
+    border: 1px solid #FF5500;
 
     &:hover {
-      background: #269e89;
+      background: #FF5500;
       color: #fff;
+
     }
   }
 }
@@ -301,5 +302,10 @@ onBeforeMount(() => {
 
 .tabs {
   border-radius: 10px 10px 0 0;
+  background-image: linear-gradient(#fbc8af 0%, #ffbb9a 100%);
+}
+
+::deep(.van-cell) {
+  padding: 5px 10px;
 }
 </style>

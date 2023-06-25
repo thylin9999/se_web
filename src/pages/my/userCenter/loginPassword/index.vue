@@ -31,55 +31,39 @@ async function onSubmit(values: any) {
 
 <template>
   <div class="h-full w-full">
-    <NavBar title="登錄密碼管理" />
+    <NavBar title="登录密码管理" />
     <div class="w-full">
       <van-form @submit="onSubmit">
         <van-cell-group>
           <van-field
-            v-model="state.password"
-            :right-icon="!state.passwordStatus ? 'closed-eye' : 'eye-o'"
-            :type="!state.passwordStatus ? 'password' : 'text'"
-            name="password"
-            label="舊登錄密碼"
-            required
-            placeholder="請填寫舊登錄密碼"
-            :rules="[{ required: true, message: '請填寫舊登錄密碼' }]"
+            v-model="state.password" :right-icon="!state.passwordStatus ? 'closed-eye' : 'eye-o'"
+            :type="!state.passwordStatus ? 'password' : 'text'" name="password" label="旧登录密码" required
+            placeholder="请输入旧登录密码" :rules="[{ required: true, message: '请输入旧登录密码' }]"
             @click-right-icon="state.passwordStatus = !state.passwordStatus"
           />
           <van-field
-            v-model="state.new_password"
-            :right-icon="!state.newPasswordStatus ? 'closed-eye' : 'eye-o'"
-            :type="!state.newPasswordStatus ? 'password' : 'text'"
-            name="new_password"
-            label="新登錄密碼"
-            required
-            placeholder="請填寫新登錄密碼"
-            :rules="[{ required: true, message: '請填寫新登錄密碼' }]"
+            v-model="state.new_password" :right-icon="!state.newPasswordStatus ? 'closed-eye' : 'eye-o'"
+            :type="!state.newPasswordStatus ? 'password' : 'text'" name="new_password" label="新登录密码" required
+            placeholder="请输入新登录密码" :rules="[{ required: true, message: '请输入新登录密码' }]"
             @click-right-icon="state.newPasswordStatus = !state.newPasswordStatus"
           />
           <van-field
-            v-model="state.confirm_password"
-            :right-icon="!state.confirmPasswordStatus ? 'closed-eye' : 'eye-o'"
-            :type="!state.confirmPasswordStatus ? 'password' : 'text'"
-            name="confirm_password"
-            label="確認密碼"
-            required
-            placeholder="請填寫確認密碼"
-            :rules="[
-              { required: true, message: '請填寫確認密碼' },
+            v-model="state.confirm_password" :right-icon="!state.confirmPasswordStatus ? 'closed-eye' : 'eye-o'"
+            :type="!state.confirmPasswordStatus ? 'password' : 'text'" name="confirm_password" label="确认密码" required
+            placeholder="请填写确认密码" :rules="[
+              { required: true, message: '请填写确认密码' },
               {
                 validator: (val) => {
                   return val === state.new_password;
                 },
-                message: '兩次密碼輸入不一致',
+                message: '两次密码输入不一致',
               },
-            ]"
-            @click-right-icon="state.confirmPasswordStatus = !state.confirmPasswordStatus"
+            ]" @click-right-icon="state.confirmPasswordStatus = !state.confirmPasswordStatus"
           />
         </van-cell-group>
         <div class="mt-[40px] w-full flex-center">
           <div class="w-[300px]">
-            <van-button round block type="primary" native-type="submit">
+            <van-button round block class="font-500 text-white !text-[15px]" color="#FF5500" native-type="submit">
               提交
             </van-button>
           </div>
@@ -91,11 +75,11 @@ async function onSubmit(values: any) {
 
 <style scoped lang="scss">
 :deep() {
-    .van-field__right-icon {
-        i {
-            font-size: 20px;
-        }
+  .van-field__right-icon {
+    i {
+      font-size: 20px;
     }
+  }
 }
 </style>
 

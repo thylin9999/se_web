@@ -1,4 +1,6 @@
 <script lang="ts" setup>
+import IClock from '~/assets/images/trade/clock.png'
+
 const props = defineProps({
   id: {
     type: String,
@@ -72,41 +74,43 @@ onMounted(() => {
 <template>
   <div>
     <div class="box">
-      <div class="header flex flex-between-center bg-[#C6EAE1] pb-[10px] pl-[10px] pr-[10px] pt-[10px]">
-        <span class="text-[#269E89]">當前輪數：<span class="text-[16px] font-semibold">{{ firtRow.number }}</span>
+      <div class="header flex flex-between-center bg-[rgba(255,85,0,0.3)] pb-[10px] pl-[10px] pr-[10px] pt-[10px]">
+        <span class="font-semibold text-[#990F0F]">当前轮数：<span class="text-[16px] font-semibold">{{ firtRow.number
+        }}</span>
         </span>
-        <div class="">
-          <van-icon name="clock-o" />
-          <span class="ml-[5px] text-[16px] font-semibold text-[#269E89]">{{ leftTime }}s</span>
+        <div class="flex-start-center">
+          <img class="h-[20px] w-[20px]" :src="IClock" alt="" />
+          <!-- <van-icon class="text-[#990F0F]" name="clock-o" /> -->
+          <span class="ml-[5px] text-[16px] font-semibold text-[#990F0F]">{{ leftTime }}s</span>
         </div>
       </div>
       <div
-        class="rows position-relative bg-white" :class="{
+        class="rows position-relative bg-white text-[rgba(0,0,0,0.7)]" :class="{
           'is-expand': isExpand,
         }"
       >
         <div v-for="item in list" :key="item.id" class="flex flex-between-center pl-[10px] pr-[15px]">
           <div class="">
-            <span>輪數：{{ item.number }}</span>
+            <span>轮数：{{ item.number }}</span>
           </div>
           <div class="flex flex-center pl-[10px] pr-[10px]">
             <div class="result flex flex-start-center">
               <div
                 v-for="(num, index) in item.nums" :key="index"
-                class="flex flex-center pb-[10px] pt-[10px] text-center lh-[20px] text-white"
+                class="flex flex-center pb-[10px] pt-[10px] text-center lh-[20px] text-[#333]"
               >
-                <span class="circle display-block bg-[#333]">{{ num }}</span>
+                <span class="circle display-block bg-[#E6E6E6]">{{ num }}</span>
                 <span v-if="index !== item.nums.length - 1" class="pl-[5px] pr-[5px] text-[#444]">+</span>
               </div>
               <div class="ml-[5px] flex flex-center text-center">
                 <span>=</span>
                 <span
-                  class="circle sum font-seimbold ml-[5px] display-block w-[30px] bg-[orange] text-[14px] lh-[20px] text-white"
+                  class="circle sum font-seimbold ml-[5px] display-block w-[30px] bg-[#FF3333] text-[14px] lh-[20px] text-white"
                 >{{
                   item.sum }}</span>
               </div>
             </div>
-            <span class="ml-[10px] text-[orange]">{{ item.play_way.substr(-2) }}</span>
+            <span class="ml-[10px] text-[14px] font-400 text-[#FF3333]">{{ item.play_way.substr(-2) }}</span>
           </div>
         </div>
         <span class="position-absolute right-[5px] top-[12px]" @click="toggle">

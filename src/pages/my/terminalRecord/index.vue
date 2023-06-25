@@ -39,25 +39,24 @@ onMounted(() => {
 
 <template>
   <div class="w-full">
-    <NavBar title="定期記錄" />
-    <div>
-      <van-list
-        v-model:loading=" state.loading"
-        :finished="state.finished"
-
-        @load="handleLoadPage"
-      >
-        <div v-for="(item, index) in state.recordList" :key="index" class="mt-[8px] w-full border-b-solid border-light bg-white p-[20px]" @click="toPage(`/my/terminalRecord/detail?order_id=${item.id}`)">
+    <NavBar title="定期记录" />
+    <div class="px-[15px] pt-[10px]">
+      <van-list v-model:loading="state.loading" :finished="state.finished" @load="handleLoadPage">
+        <div
+          v-for="(item, index) in state.recordList" :key="index"
+          class="card mb-[10px] w-full border-b-solid border-light bg-white px-[20px] py-[10px]"
+          @click="toPage(`/my/terminalRecord/detail?order_id=${item.id}`)"
+        >
           <div class="flex-between-center">
             <div class="mr-[6px]">
               <img :src="icon_record_dq" class="w-[36px]" alt="" />
             </div>
             <div class="flex-col-center-start flex-auto">
-              <span class="mb-[6px]">转入</span>
+              <span class="mb-[6px] text-[14px] text-[#333]">转入</span>
               <span class="text-sm text-assist8">{{ item.created_at }}</span>
             </div>
             <div class="mr-[10px] flex-col-center-end">
-              <span class="mb-[6px] text-primary">{{ item.balance }}</span>
+              <span class="mb-[6px] text-[14px] text-[#333]">{{ item.balance }}</span>
               <span class="text-sm text-assist8">{{ terminalStatusType[item.type] }}</span>
             </div>
             <div i-carbon:chevron-right class="text-lg text-assist8"></div>
@@ -69,8 +68,12 @@ onMounted(() => {
   </div>
 </template>
 
-<style scoped>
-
+<style lang="scss" scoped>
+.card {
+  background: #FFFFFF;
+  box-shadow: 0 0 6px 0 rgba(0, 0, 0, 0.10);
+  border-radius: 8px;
+}
 </style>
 
 <route lang="yaml">

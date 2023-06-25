@@ -72,3 +72,10 @@ body,
 .van-toast{
   background-color:  var(--van-toast-background) !important;
 }
+
+.room {
+  .van-cell {
+    height: 36px;
+    padding: 6px 10px!important;
+  }
+}

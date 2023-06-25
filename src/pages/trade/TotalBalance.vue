@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import userBalance from '~/assets/images/user/user_balance.png'
+import userBalance from '~/assets/images/user/balance_produce.png'
 
 const totalBalance = ref(0)
 async function fetchData() {
@@ -15,7 +15,7 @@ onMounted(() => {
 <template>
   <div>
     <div
-      class="m-auto h-[70px] w-[300px] bg-contain bg-no-repeat"
+      class="m-auto h-[84px] w-[258px] bg-white bg-contain bg-no-repeat"
       :style="{ backgroundImage: `url(${userBalance})`, backgroundPosition: 'center right' }"
     >
       <div class="flex flex-col pl-[30px] pt-[10px]">

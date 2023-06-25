@@ -1,9 +1,6 @@
 <script setup lang="ts">
-import { useRouter } from 'vue-router'
-import { showToast } from 'vant'
 import TotalBalance from './TotalBalance.vue'
-import randomTradeCount from './randomTradeCount.vue'
-import { setStorage } from '~/utils/storage'
+import roomCard from './roomCard.vue'
 import tradeBg from '~/assets/images/trade/trade_bg.png'
 import vip2 from '~/assets/images/trade/vip2.png'
 import vip3 from '~/assets/images/trade/vip3.png'
@@ -24,25 +21,25 @@ const rooms = ref<any[]>([])
 async function getTotalRooms() {
   const colorMap: IKeyObject = {
     5: {
-      bg: '#CDDDFF',
+      bg: '#F5F5F5;',
       text: '#323232',
       icon: vip5,
       label: '普通仓',
     },
     4: {
-      bg: '#EEDBBB',
+      bg: '#FFF7F0',
       text: '#927950',
       icon: vip4,
       label: '贵宾仓',
     },
     3: {
-      bg: '#BABAEC',
+      bg: '#F0F2FF',
       text: '#373580',
       icon: vip3,
       label: 'VIP仓',
     },
     2: {
-      bg: '#DCBAED',
+      bg: '#F7F0FF',
       text: '#63367B',
       icon: vip2,
       label: '钻石仓',
@@ -62,80 +59,43 @@ async function getTotalRooms() {
     console.log(rooms.value, 'res')
   }
 }
-// 进入详情页
-const router = useRouter()
-function toPage(room: any) {
-  setStorage('room', room)
-  const userStore = useUserStore()
-  console.log(userStore.balance, 'asdf')
-  if (room.min_enter - userStore.balance > 0) {
-    showToast(`進入房間最小點數${room.min_enter}`)
-    return
-  }
 
-  router.push({
-    path: '/trade/roomDetail',
-    query: {
-      id: room.id,
-      label: room.title,
-    },
-  })
-}
 onMounted(() => {
   getTotalRooms()
 })
 </script>
 
 <template>
-  <div class="body h-full">
-    <div class="h-full w-full">
+  <div class="body h-full bg-[#FAFAFA]">
+    <div class="h-full w-full px-[18px]">
       <span class="display-block w-full text-center text-[22px] font-500 line-height-[44px] text-[#222]">产品</span>
       <div
         class="w-full" :style="{
           backgroundImage: `url(${tradeBg})`,
           backgroundRepeat: 'no-repeat',
-          backgroundSize: '90% 100%',
-          backgroundPosition: 'center 60px',
+          backgroundSize: '100% 100%',
+          backgroundPosition: 'center 45px',
         }"
       >
         <TotalBalance />
         <div class="mt-[50px] w-full">
-          <div class="title w-full p-[10px] text-center">
+          <div class="title w-full flex-center p-[10px] text-center">
+            <span
+              class="display-inline-block h-[2px] w-[60px]" :style="{
+                backgroundImage: `linear-gradient(270deg, #FB7633 0%, rgba(244,91,61,0.00) 100%)`,
+              }"
+            ></span>
             <span class="text-[16px] color-[#996500]">交易仓选择</span>
+            <span
+              class="display-inline-block h-[2px] w-[60px]" :style="{
+                backgroundImage: `linear-gradient(270deg, rgba(244,91,61,0.00) 0%, #FB7633 100%)`,
+              }"
+            ></span>
           </div>
           <div class="list flex-col-center">
-            <div
-              v-for="room in rooms" :key="room.id"
-              class="row flex-between position-relative mb-[10px] h-[105px] w-[260px] flex overflow-hidden bg-white pl-[7px] pt-[10px]"
-              @click="toPage(room)"
-            >
-              <div class="level flex-col-center">
-                <span
-                  class="icon display-block h-[60px] w-[60px] bg-cover"
-                  :style="{ backgroundImage: `url(${room.icon})`, backgroundPosition: 'center' }"
-                ></span>
-                <span class="text-[14px] font-medium">{{ room.title }}</span>
-              </div>
-              <div class="right ml-[12px] flex-1 text-[14px]">
-                <div class="">
-                  <span class="">入倉貨幣</span>
-                  <span class="ml-[10px] font-semibold">{{ room.min_enter.toFixed(2) }}</span>
-                </div>
-                <div class="mt-[20px]">
-                  <span>單筆認購</span>
-                  <span class="ml-[10px] font-semibold">{{ room.min_bet.toFixed(2) }}</span>
-                </div>
-              </div>
-              <div
-                class="trade-count position-absolute bottom-0 right-0 pb-[5px] pl-[10px] pr-[10px] pt-[5px]" :style="{
-                  backgroundColor: room.bg,
-                  color: room.text,
-                }"
-              >
-                <!-- <span>交易人數：2323</span> -->
-                <randomTradeCount :room="room" />
-              </div>
-            </div>
+            <template v-for="room in rooms" :key="room.id">
+              <room-card :room="room" />
+            </template>
           </div>
         </div>
       </div>

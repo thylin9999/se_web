@@ -62,6 +62,7 @@ declare global {
   const getCurrentScope: typeof import('vue')['getCurrentScope']
   const getDocumentTop: typeof import('./utils/tools')['getDocumentTop']
   const getExplorerInfo: typeof import('./utils/tools')['getExplorerInfo']
+  const getImageUrl: typeof import('./utils/tools')['getImageUrl']
   const getInvestMents: typeof import('./api/trade')['getInvestMents']
   const getIssues: typeof import('./api/trade')['getIssues']
   const getMoveRecord: typeof import('./api/trade')['getMoveRecord']
@@ -468,6 +469,7 @@ declare module 'vue' {
     readonly getCurrentScope: UnwrapRef<typeof import('vue')['getCurrentScope']>
     readonly getDocumentTop: UnwrapRef<typeof import('./utils/tools')['getDocumentTop']>
     readonly getExplorerInfo: UnwrapRef<typeof import('./utils/tools')['getExplorerInfo']>
+    readonly getImageUrl: UnwrapRef<typeof import('./utils/tools')['getImageUrl']>
     readonly getInvestMents: UnwrapRef<typeof import('./api/trade')['getInvestMents']>
     readonly getIssues: UnwrapRef<typeof import('./api/trade')['getIssues']>
     readonly getMoveRecord: UnwrapRef<typeof import('./api/trade')['getMoveRecord']>
@@ -868,6 +870,7 @@ declare module '@vue/runtime-core' {
     readonly getCurrentScope: UnwrapRef<typeof import('vue')['getCurrentScope']>
     readonly getDocumentTop: UnwrapRef<typeof import('./utils/tools')['getDocumentTop']>
     readonly getExplorerInfo: UnwrapRef<typeof import('./utils/tools')['getExplorerInfo']>
+    readonly getImageUrl: UnwrapRef<typeof import('./utils/tools')['getImageUrl']>
     readonly getInvestMents: UnwrapRef<typeof import('./api/trade')['getInvestMents']>
     readonly getIssues: UnwrapRef<typeof import('./api/trade')['getIssues']>
     readonly getMoveRecord: UnwrapRef<typeof import('./api/trade')['getMoveRecord']>
