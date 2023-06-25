@@ -6,7 +6,7 @@ function toPage(path: string) {
 </script>
 
 <template>
-  <div class="mt-[50px] w-full flex-center">
+  <div class="mt-[60px] w-full flex-center">
     <div class="detail-btn" @click="toPage('/trade')">
       <!-- 查看詳情 -->
     </div>
@@ -16,7 +16,7 @@ function toPage(path: string) {
 <style scoped>
 .detail-btn {
   border-radius: 18px;
-  width: 140px;
+  width: 135px;
   height: 36px;
   text-align: center;
   line-height: 36px;

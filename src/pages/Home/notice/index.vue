@@ -16,18 +16,17 @@ onMounted(() => {
 <template>
   <div>
     <van-notice-bar
-      :text="notice"
-      :left-icon="noticeTitle"
-      class="!bg-[#E0F1EC] !text-assist1"
+      :text="notice" :left-icon="noticeTitle"
+      class="!bg-[#FFF2F2] !text-[15px] !text-[#333] !text-assist1"
     />
   </div>
 </template>
 
 <style scoped lang="scss">
 :deep(.van-icon__image) {
-    width: 38px;
-    height: 18px;
-    margin-right: 6px;
+  width: 38px;
+  height: 18px;
+  margin-right: 6px;
 
 }
 </style>

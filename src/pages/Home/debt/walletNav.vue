@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// import yhk from '~/assets/images/icons/icon_yhk.png'
+import yhk from '~/assets/images/icons/icon_yhk.png'
 import icon_dq from '~/assets/images/icons/icon_dq.png'
 import icon_yhk from '~/assets/images/icons/icon_yhk.png'
 import icon_appxz from '~/assets/images/icons/icon_appxz.png'
@@ -9,13 +9,12 @@ const { toNewWindow } = useNewWindow()
 const common = useCommonStore()
 const router = useRouter()
 const navList = [
-  // {
-  //   name: '银行卡',
-  //   path: '/my/userCenter/payCard',
-  //   icon: yhk,
-  //   type: 'route',
-
-  // },
+  {
+    name: '银行卡',
+    path: '/my/userCenter/payCard',
+    icon: yhk,
+    type: 'route',
+  },
   {
     name: '定期',
     path: '/deposit',
@@ -24,7 +23,7 @@ const navList = [
   },
 
   {
-    name: '钱包管理',
+    name: '消息管理',
     path: '/my/userCenter/payCard',
     icon: icon_yhk,
     type: 'route',

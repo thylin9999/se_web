@@ -26,7 +26,7 @@ const navList = [
 
   },
   {
-    name: '我的转账',
+    name: '我的账变',
     path: '/my/ledgerRecord',
     icon: wyzb,
 
@@ -41,7 +41,7 @@ function toPage(path: string) {
 <template>
   <div class="mt-[30px] flex-between-center px-[20px]">
     <div v-for="(item, index) in navList" :key="index" class="flex-col-center" @click="toPage(item.path)">
-      <img :src="item.icon" alt="" class="mb-[8px] w-[42px]" />
+      <img :src="item.icon" alt="" class="mb-[16px] w-[36px]" />
       <span class="text-base font-600 text-white">{{ item.name }}</span>
     </div>
   </div>

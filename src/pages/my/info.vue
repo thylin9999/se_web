@@ -24,7 +24,7 @@ async function afterRead(file: any) {
 <template>
   <div
     class="h-[285px] w-full bg-center-cover p-[20px]"
-    style="background-image: linear-gradient(0, #b5e0d6 0%, #ffffff 100%);"
+    style="background-image: linear-gradient(180deg, #FFFFFF 9%, #FFCCCC 43%, #FFCCCC 100%);"
   >
     <div class="flex-between-center">
       <div class="flex-center">
@@ -40,16 +40,16 @@ async function afterRead(file: any) {
         <UserAvatar round class="h-[60px] w-[60px]" :src="user.userInfo.url_img" />
       </van-uploader>
       <h2 class="mt-[10px] text-[24px] font-500 text-assist3">
-        广银理财 &nbsp; 您贏未來
+        广银理财 &nbsp; 幸福相伴
       </h2>
       <div class="mt-[25px] w-full flex-between-center">
         <div class="w-[50%] flex-col-center">
-          <span class="mb-[4px] text-xl font-500">{{ user.balance.toFixed(2) }}</span>
-          <span class="text-assist5">持倉賬戶</span>
+          <span class="mb-[6px] text-xl font-500">{{ user.balance.toFixed(2) }}</span>
+          <span class="text-assist5">持仓账户</span>
         </div>
         <div class="w-[50%] flex-col-center">
-          <span class="mb-[4px] text-xl font-500">{{ user.userInfo.profit.toFixed(2) }}</span>
-          <span class="text-assist5">今日盈虧</span>
+          <span class="mb-[6px] text-xl font-500">{{ user.userInfo.profit.toFixed(2) }}</span>
+          <span class="text-assist5">今日盈亏</span>
         </div>
       </div>
     </div>

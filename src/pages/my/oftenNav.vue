@@ -10,45 +10,45 @@ import dqjl from '~/assets/images/icons/icon_user_dqjl.png'
 const router = useRouter()
 const navList = [
   {
-    name: '登錄密碼',
+    name: '登录密码',
     path: '/my/userCenter/loginPassword',
     icon: dlmm,
 
   },
   {
-    name: '支付密碼',
+    name: '支付密码',
     path: '/my/userCenter/tradePassword',
     icon: zfmm,
 
   },
 
   {
-    name: '錢包管理',
+    name: '钱包管理',
     path: '/my/userCenter/payCard',
     icon: kpgl,
 
   },
   {
-    name: '交易記錄',
+    name: '交易记录',
     path: '/my/tradeRecord',
     icon: jyjl,
 
   },
   {
-    name: '存入記錄',
+    name: '存入记录',
     path: '/my/rechargeRecord',
     icon: crjl,
 
   },
 
   {
-    name: '賬變記錄',
+    name: '账变记录',
     path: '/my/ledgerRecord',
     icon: zbjl,
 
   },
   {
-    name: '定期記錄',
+    name: '定期记录',
     path: '/my/terminalRecord',
     icon: dqjl,
 
@@ -63,11 +63,14 @@ function toPage(path: string) {
 <template>
   <div class="mt-[65px] w-full rounded-[16px] bg-white shadow-base">
     <div class="w-full flex-start-center p-[20px]">
-      <div class="mr-[4px] h-[16px] w-[5px] rounded-[5px] bg-primary"></div>
+      <div class="mr-[4px] h-[16px] w-[5px] rounded-[5px] bg-[#FF3333]"></div>
       <span class="text-lg font-500 text-assist6">常用功能</span>
     </div>
     <div class="mt-[8px] w-full flex-start-center-warp">
-      <div v-for="(item, index) in navList" :key="index" class="mb-[18px] w-[25%] flex-col-center" @click="toPage(item.path)">
+      <div
+        v-for="(item, index) in navList" :key="index" class="mb-[18px] w-[25%] flex-col-center"
+        @click="toPage(item.path)"
+      >
         <img :src="item.icon" alt="" class="mb-[8px] w-[48px]" />
         <span class="text-sm font-600 text-assist3">{{ item.name }}</span>
       </div>
@@ -75,6 +78,4 @@ function toPage(path: string) {
   </div>
 </template>
 
-<style scoped>
-
-</style>
+<style scoped></style>

@@ -12,15 +12,10 @@ function goBack() {
 <template>
   <div class="w-full">
     <van-nav-bar
-      :title="props.title"
-      left-arrow
-      fixed
-      :right-text="rightText"
+      :title="props.title" left-arrow fixed class="!text-[22px]" :right-text="rightText"
       @click-left="goBack"
     />
   </div>
 </template>
 
-<style scoped>
-
-</style>
+<style scoped></style>
