@@ -13,7 +13,7 @@ const navList = [
 
   },
   {
-    name: '我要贖回',
+    name: '我要赎回',
     path: '/my/withdraw',
     icon: wysh,
 
@@ -26,7 +26,7 @@ const navList = [
 
   },
   {
-    name: '我的賬變',
+    name: '我的转账',
     path: '/my/ledgerRecord',
     icon: wyzb,
 
@@ -47,6 +47,4 @@ function toPage(path: string) {
   </div>
 </template>
 
-<style scoped>
-
-</style>
+<style scoped></style>

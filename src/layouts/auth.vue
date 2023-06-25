@@ -12,7 +12,7 @@ function goHome() {
 
 <template>
   <div class="h-full w-full text-base text-assist1">
-    <div class="min-h-full w-full overflow-auto bg-primary">
+    <div class="page min-h-full w-full overflow-auto">
       <div class="w-full pl-[15px] pt-[50px]">
         <div class="fixed left-0 right-0 top-0 z-[9] h-[50px] w-full flex-between-center pl-[6px] pr-[10px] text-white">
           <div class="flex-center" @click="goHome">
@@ -26,13 +26,13 @@ function goHome() {
             <a
               :href="common.config.kefu_link" target="_blank" rel="noopener noreferrer"
               class="text-sm text-white"
-            >聯繫客服</a>
+            >联系客服</a>
           </div>
         </div>
         <div class="mt-[25px] w-full">
           <img :src="logoAuth" class="w-[144px]" alt="" />
           <p class="mt-[20px] text-lg text-white">
-            广银理财，您贏未來
+            广银理财，幸福相伴
           </p>
         </div>
         <div class="pl-[10px]">
@@ -43,4 +43,8 @@ function goHome() {
   </div>
 </template>
 
-<style scoped></style>
+<style lang="scss" scoped>
+.page {
+  background-image: linear-gradient(90deg, #991F1F 4%, #E62E2E 96%);
+}
+</style>
