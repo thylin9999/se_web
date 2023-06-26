@@ -208,10 +208,10 @@ onBeforeMount(() => {
     </div>
     <van-dialog
       v-model:show="show" :width="320" :show-cancel-button="false" :show-confirm-button="false"
-      title="訂購明細(請確認認購單)"
+      title="订购明细(请确认订购单)"
     >
       <div class="w-full table pl-[15px] pr-[15px] text-center text-[14px] lh-[40px]">
-        <div class="header row flex flex-center">
+        <div class="row header flex flex-center">
           <span class="flex-1">选项</span>
           <span class="flex-1">杠杆倍率</span>
           <span class="flex-1">金额</span>

@@ -36,10 +36,10 @@ async function onSubmit(values: any) {
     fetchGlobalUserInfo()
     if (!user.userInfo.trade_password) {
       showConfirmDialog({
-        title: '溫馨提示',
-        message: '您還未設置交易密碼',
+        title: '温馨提示',
+        message: '您还未设置交易密码',
         className: 'app-dialog',
-        confirmButtonText: '確定',
+        confirmButtonText: '确定',
       }).then((result) => {
         router.push('/my/userCenter/tradePassword')
       })
@@ -53,49 +53,34 @@ async function onSubmit(values: any) {
 
 <template>
   <div class="h-full w-full">
-    <NavBar title="基本資料" />
+    <NavBar title="基本资料" />
     <div class="w-full bg-white pb-[40px]">
       <div class="w-full flex-col-center pt-[20px]">
         <van-uploader :after-read="afterRead">
-          <UserAvatar
-            round
-            class="h-[64px] w-[64px]"
-            :src="user.userInfo.url_img"
-          />
+          <UserAvatar round class="h-[64px] w-[64px]" :src="user.userInfo.url_img" />
         </van-uploader>
 
-        <span class="mb-[16px] mt-[8px] font-500">完善基本資料</span>
+        <span class="mb-[16px] mt-[8px] font-500">完善基本资料</span>
       </div>
 
       <van-form class="mt-[20px]" @submit="onSubmit">
         <van-cell-group>
           <van-field
-            v-model="userInfo.real_name"
-            label="真實姓名"
-            placeholder="請填寫真實姓名"
-            required
-            name="real_name"
-            :rules="[{ required: true, message: '請填寫真實姓名' }]"
-            :disabled="user.userInfo.real_name"
+            v-model="userInfo.real_name" label="真实姓名" placeholder="请输入真实姓名" required name="real_name"
+            :rules="[{ required: true, message: '请输入真实姓名' }]" :disabled="user.userInfo.real_name"
           />
           <van-field
-            v-model="userInfo.nickname"
-            name="nickname"
-            label="用戶暱稱"
-            placeholder="請填寫用戶暱稱"
-            :rules="[{ required: true, message: '請填寫用戶暱稱' }]"
+            v-model="userInfo.nickname" name="nickname" label="用户昵称" placeholder="请输入用户昵称"
+            :rules="[{ required: true, message: '请输入用户昵称' }]"
           />
           <van-field
-            v-model="userInfo.mobile"
-            name="mobile"
-            label="手機號碼"
-            placeholder="請填寫手機號碼"
-            :rules="[{ pattern: /^\d*$/, message: '請填寫數字' }, { required: true, message: '請填寫手機號碼' }]"
+            v-model="userInfo.mobile" name="mobile" label="手机号码" placeholder="请输入手机号码"
+            :rules="[{ pattern: /^\d*$/, message: '请输入数字' }, { required: true, message: '请输入手机号码' }]"
           />
         </van-cell-group>
         <div class="mt-[20px] w-full flex-center">
           <div class="w-[300px]">
-            <van-button round block type="primary" native-type="submit">
+            <van-button round block color="#FF5500" class="!text-[15px]" native-type="submit">
               提交
             </van-button>
           </div>

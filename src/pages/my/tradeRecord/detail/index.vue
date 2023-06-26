@@ -33,7 +33,11 @@ onMounted(() => {
 
       <div class="mt-[8px] w-full bg-white">
         <van-cell-group>
-          <van-cell title="交易大厅" :value="roomType[state.detail.room_id]" />
+          <van-cell title="交易大厅">
+            <template #value>
+              <span class="text-[#ff5500]">{{ roomType[state.detail.room_id] }}</span>
+            </template>
+          </van-cell>
           <van-cell title="盈亏" :value="state.detail.change_money" />
           <van-cell title="论述" :value="state.detail.issue" />
           <van-cell title="內容" :value="state.detail.bet" />

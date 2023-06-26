@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import dayjs from 'dayjs'
-import icon_record_cr from '~/assets/images/icons/icon_record_cr.png'
+import icon_record_cr from '~/assets/images/icons/icon_user_cr.png'
 
 const state = reactive({
   depositValue: 1,
@@ -20,15 +20,15 @@ const state = reactive({
 const router = useRouter()
 const depositTypeList = [
   {
-    label: '訂單狀態',
+    label: '订单状态',
     value: 1,
   },
   {
-    label: '訂單日期',
+    label: '订单日期',
     value: 2,
   },
   {
-    label: '訂單號',
+    label: '订单号',
     value: 3,
   },
 ]
@@ -123,7 +123,7 @@ watch(() => [state.start_date, state.statusValue, state.depositValue], (newValue
 
 <template>
   <div class="w-full">
-    <NavBar title="存入記錄" />
+    <NavBar title="存入记录" />
     <div class="w-full bg-white p-[20px]">
       <div class="flex-start-center border-b-solid border-light pb-[20px]">
         <div
@@ -135,7 +135,7 @@ watch(() => [state.start_date, state.statusValue, state.depositValue], (newValue
         </div>
       </div>
       <p class="my-[14px] text-sm">
-        當前系統支持查詢最近7天的交易記錄
+        当前系统支持查询最近7天的交易记录
       </p>
 
       <div v-if="state.depositValue === 1" class="w-full flex-start-center-warp">
@@ -149,12 +149,12 @@ watch(() => [state.start_date, state.statusValue, state.depositValue], (newValue
       </div>
       <div v-else-if="state.depositValue === 2" class="w-full">
         <van-field
-          v-model="state.choose_date" readonly label="時間選擇" placeholder="點擊選擇時間"
+          v-model="state.choose_date" readonly label="时间选择" placeholder="点击选择时间"
           @click="state.showPicker = true"
         />
         <van-popup v-model:show="state.showPicker" position="bottom">
           <van-date-picker
-            v-model="state.picker_date" title="選擇日期" :max-date="new Date()"
+            v-model="state.picker_date" title="选择日期" :max-date="new Date()"
             @cancel="state.showPicker = false" @confirm="handleDateConfirm"
           />
         </van-popup>
@@ -163,7 +163,7 @@ watch(() => [state.start_date, state.statusValue, state.depositValue], (newValue
         <van-cell-group inset>
           <van-field v-model="state.order_id" center clearable placeholder="请输入订单号">
             <template #button>
-              <van-button size="small" type="primary" @click="handleSearch">
+              <van-button size="small" color="#ff5500" @click="handleSearch">
                 搜索
               </van-button>
             </template>
@@ -175,7 +175,7 @@ watch(() => [state.start_date, state.statusValue, state.depositValue], (newValue
     <van-list v-model:loading="state.loading" :finished="state.finished" @load="handleLoadPage">
       <div
         v-for="(item, index) in state.recordList" :key="index"
-        class="mt-[8px] w-full border-b-solid border-light bg-white p-[20px]"
+        class="mt-[8px] w-full border-b-solid border-light bg-white px-[20px] py-[10px]"
         @click="toPage(`/my/rechargeRecord/detail?order_id=${item.order_number}`)"
       >
         <div class="flex-between-center">
@@ -183,11 +183,11 @@ watch(() => [state.start_date, state.statusValue, state.depositValue], (newValue
             <img :src="icon_record_cr" class="w-[36px]" alt="" />
           </div>
           <div class="flex-col-center-start flex-auto">
-            <span class="mb-[6px]">存入</span>
+            <span class="mb-[5px] text-[#333]">存入</span>
             <span class="text-sm text-assist8">{{ item.created_at }}</span>
           </div>
           <div class="mr-[10px] flex-col-center-end">
-            <span class="mb-[6px] text-primary">{{ handleMoneySymbol(item.money) }}</span>
+            <span class="mb-[5px] text-[#222]">{{ handleMoneySymbol(item.money) }}￥</span>
             <span class="text-sm text-assist8">{{ rechargeStatusType[item.status] }}</span>
           </div>
           <div i-carbon:chevron-right class="text-lg text-assist8"></div>

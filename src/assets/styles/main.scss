@@ -37,15 +37,24 @@ body,
 
 .app-dialog {
   width: 260px !important;
+  .van-dialog__header {
+    font-size: 17px;
+    color: #333;
+    line-height: 24px;
+    padding: 10px;
+  }
   .van-button {
     height: 40px;
+    font-size: 15px;
     &.van-dialog__confirm {
-      background: $primary-color;
+      background: #ff5500;
       color: #fff;
       border: none;
     }
     &.van-dialog__cancel {
       border: none;
+      background-color: #F6F6F6;
+      color: #AFAFAF;
     }
   }
 }
