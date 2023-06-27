@@ -33,20 +33,16 @@ async function onSubmit(values: any) {
 
 <template>
   <div class="h-full w-full">
-    <NavBar title="添加數字錢包" />
+    <NavBar title="添加数字钱包" />
     <div class="w-full">
       <van-form @submit="onSubmit">
         <van-cell-group>
           <van-field
-            v-model="state.remark"
-            name="remark"
-            label="別名名稱"
-            required
-            placeholder="請輸入別名名稱"
-            :rules="[{ required: true, message: '請輸入別名名稱' }]"
+            v-model="state.remark" name="remark" label="別名名称" required placeholder="请输入别名名称"
+            :rules="[{ required: true, message: '请输入别名名称' }]"
           />
 
-          <van-field label="虛擬幣協議" required name="style" :rules="[{ required: true, message: '請選擇虛擬幣協議' }]">
+          <van-field label="虚拟币协议" required name="style" :rules="[{ required: true, message: '请选择虚拟币协议' }]">
             <template #input>
               <van-radio-group v-model="state.style" direction="horizontal">
                 <van-radio name="TRC20">
@@ -59,31 +55,22 @@ async function onSubmit(values: any) {
             </template>
           </van-field>
           <van-field
-            v-model="state.wallet"
-            name="wallet"
-            label="虛擬幣地址"
-            required
-            placeholder="請輸入虛擬幣地址"
-            :rules="[{ required: true, message: '請輸入虛擬幣地址' }]"
+            v-model="state.wallet" name="wallet" label="虚拟币地址" required placeholder="请输入虚拟币地址"
+            :rules="[{ required: true, message: '请输入虚拟币地址' }]"
           />
 
           <van-field
-            v-model="state.trade_password"
-            :right-icon="!state.passwordStatus ? 'closed-eye' : 'eye-o'"
-            :type="!state.passwordStatus ? 'password' : 'text'"
-            name="trade_password"
-            label="交易密碼"
-            required
-            placeholder="請填寫交易密碼"
-            maxlength="6"
-            :rules="[{ required: true, message: '請填寫交易密碼' }, { pattern: /^\d{6}$/, message: '請填寫6位數字交易密碼' }]"
+            v-model="state.trade_password" :right-icon="!state.passwordStatus ? 'closed-eye' : 'eye-o'"
+            :type="!state.passwordStatus ? 'password' : 'text'" name="trade_password" label="交易密码" required
+            placeholder="请输入交易密码" maxlength="6"
+            :rules="[{ required: true, message: '请输入交易密码' }, { pattern: /^\d{6}$/, message: '请输入6位数字交易密码' }]"
             @click-right-icon="state.passwordStatus = !state.passwordStatus"
           />
         </van-cell-group>
         <div class="mt-[20px] w-full flex-center">
           <div class="w-[300px]">
-            <van-button round block type="primary" native-type="submit">
-              提交
+            <van-button round block color="#ff5500" class="!text-[15px]" native-type="submit">
+              确认添加
             </van-button>
           </div>
         </div>
@@ -94,11 +81,11 @@ async function onSubmit(values: any) {
 
 <style scoped lang="scss">
 :deep() {
-    .van-field__right-icon {
-        i {
-            font-size: 20px;
-        }
+  .van-field__right-icon {
+    i {
+      font-size: 20px;
     }
+  }
 }
 </style>
 

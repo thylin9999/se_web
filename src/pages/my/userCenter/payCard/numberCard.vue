@@ -7,6 +7,7 @@ import icon_number_card from '~/assets/images/icons/icon_number_card.png'
 
 const router = useRouter()
 const user = useUserStore()
+const common = useCommonStore()
 const loading = ref(true)
 const cardList = ref<any[]>([])
 function toPage(path: string) {
@@ -55,26 +56,39 @@ onMounted(() => {
       <div class="w-full flex-col-center">
         <img :src="noBankCard" class="w-full" alt="" />
         <p class="mt-[20px] text-assist7">
-          暫無虛擬卡
+          暂无虚拟币地址
         </p>
       </div>
 
       <div class="mt-[40px] w-full flex-center">
         <div class="w-[300px]">
-          <van-button round block type="primary" native-type="submit" @click="toPage('/my/userCenter/payCard/number')">
+          <van-button
+            round block color="#ff5500" class="!text-[15px]" native-type="submit"
+            @click="toPage('/my/userCenter/payCard/number')"
+          >
             <div class="flex-center">
               <div i-carbon:add class="mr-[2px] text-lg"></div>
-              <span>暫無虛擬卡</span>
+              <span>添加虚拟币地址</span>
             </div>
           </van-button>
         </div>
       </div>
-      <div class="mt-[20px] flex-center p-[10px]">
-        <img :src="warn" class="mr-[6px] w-[20px]" alt="" />
-        <p class="text-sm lh-[16px]">
-          為了您的資金安全，成功贖回會自動鎖定，無法刪除和修改，如果需要修改或者刪除，請聯繫
-          <a href="http://" target="_blank" rel="noopener noreferrer" class="text-primary">在線客服</a>
-        </p>
+      <div class="mt-[20px] p-[10px] lh-[18px]">
+        <div class="flex-start-center">
+          <img :src="warn" class="mr-[6px] w-[20px]" alt="" />
+          <span class="text-sm text-assist1">温馨提示：</span>
+        </div>
+        <div>
+          <p>1.虚拟币地址用于虚拟币赎回；</p>
+          <p>2.请认真校对虚拟币地址和虚拟币协议的一致性，因地址和协议错误产生的损失由您自行承担</p>
+          <p>
+            如果需要修改或者删除，请联系
+            <a
+              :href="common.config.kefu_link" target="_blank" rel="noopener noreferrer"
+              class="font-600 text-primary decoration-underline"
+            >在线客服</a>
+          </p>
+        </div>
       </div>
     </div>
     <div v-else class="w-full p-[20px]">

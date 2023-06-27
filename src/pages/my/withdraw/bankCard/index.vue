@@ -17,7 +17,7 @@ const state = reactive({
       </h2>
       <van-form>
         <van-field
-          class="app-money" name="amount" label="$" placeholder="请填写赎回金额" :rules="[{ required: true, message: '请填写赎回金额' }, {
+          class="app-money" name="amount" label="￥" placeholder="请填写赎回金额" :rules="[{ required: true, message: '请填写赎回金额' }, {
             validator: (val) => {
 
               return (

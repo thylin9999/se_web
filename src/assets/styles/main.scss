@@ -92,3 +92,12 @@ body,
 .bottom-shadow {
   box-shadow: 0 2px 4px 0 rgba(0,0,0,0.10);
 }
+
+
+// radio
+.van-checkbox {
+  .van-checkbox__icon--checked .van-icon {
+    background-color: #ff5500;
+    border-color: #ff5500;
+  }
+}

@@ -13,6 +13,7 @@ async function fetchGetUserOrderRecord() {
     limit: 10,
     page: 1,
   })
+  console.log(res, 'res')
   if (res.code === 200)
     state.detail = res.data
 }
@@ -39,7 +40,7 @@ onMounted(() => {
             </template>
           </van-cell>
           <van-cell title="盈亏" :value="state.detail.change_money" />
-          <van-cell title="论述" :value="state.detail.issue" />
+          <van-cell title="轮数" :value="state.detail.issue" />
           <van-cell title="內容" :value="state.detail.bet" />
           <van-cell title="货币" :value="state.detail.money" />
           <van-cell title="状态" :value="tradeStatusType[state.detail.status]" />

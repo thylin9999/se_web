@@ -115,7 +115,7 @@ onUnmounted(() => {
           <a
             :href="common.config.kefu_link" target="_blank" rel="noopener noreferrer"
             class="font-600 text-[#333] decoration-underline"
-          >在線客服</a>
+          >在线客服</a>
         </p>
       </div>
     </div>

@@ -12,6 +12,7 @@ async function fetchGetUserTerminalRecord() {
     limit: 10,
     page: 1,
   })
+  console.log(res, 'asdf')
   if (res.code === 200)
     state.detail = res.data
 }

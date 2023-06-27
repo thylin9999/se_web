@@ -31,7 +31,7 @@ function goHome() {
         </div>
         <div class="mt-[25px] w-full">
           <img :src="logoAuth" class="w-[144px]" alt="" />
-          <p class="mt-[20px] text-lg text-white">
+          <p class="mt-[12px] text-lg text-white">
             广银理财，幸福相伴
           </p>
         </div>
