@@ -14,7 +14,7 @@ async function getBalance() {
 
 onMounted(() => {
   userToken.getToken() && fetchGlobalUserInfo()
-  getBalance()
+  userToken.getToken() && getBalance()
 })
 onUnmounted(() => {
   clearInterval(time.value)
@@ -24,7 +24,7 @@ onUnmounted(() => {
 <template>
   <div>
     <info />
-    <div class="relative w-full p-[20px]">
+    <div class="relative mt-[20px] w-full p-[20px]">
       <walletNav />
       <oftenNav />
     </div>

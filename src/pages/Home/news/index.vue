@@ -54,7 +54,7 @@ onMounted(() => {
             <img :src="bannerList[index]" alt="" class="img-cover rounded-[8px]" />
           </div>
           <div class="w-[188px]">
-            <p class="news-content line-clamp-2 mb-[10px] text-wrap-ellipsis" v-html="item.title">
+            <p class="news-content line-clamp-2 mb-[15px] text-wrap-ellipsis lh-[24px]" v-html="item.title">
             </p>
             <span class="text-sm text-assist4">{{ item.created_at }}</span>
           </div>

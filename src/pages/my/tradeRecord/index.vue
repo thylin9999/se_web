@@ -137,7 +137,7 @@ watch(() => [state.binValue, state.timeValue], (newValue, oldValue) => {
   <div class="w-full">
     <NavBar title="交易记录" />
 
-    <div class="w-full bg-white p-[20px]">
+    <div class="bottom-shadow w-full bg-white p-[20px]">
       <div class="flex-start-center border-b-solid border-light pb-[20px]">
         <div
           v-for="(item, index) in recordTypeList" :key="index"

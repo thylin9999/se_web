@@ -11,7 +11,7 @@ const amountList = [500, 5000, 10000, 20000, 50000, 100000, 200000, 500000]
       </h2>
       <van-form>
         <van-field
-          class="app-money" name="amount" label="$" placeholder="请输入存款金额"
+          class="app-money" name="amount" label="￥" placeholder="请输入存款金额"
           :rules="[{ required: true, message: '请输入存款金额' }]"
         />
         <div class="mt-[10px] w-full flex-start-center py-[10px] text-sm">
