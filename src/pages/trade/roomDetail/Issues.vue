@@ -7,7 +7,7 @@ const props = defineProps({
   },
 })
 
-const emit = defineEmits(['changeStatus'])
+const emit = defineEmits(['changeStatus', 'changeCurrentIssueRow'])
 const apiParams = computed(() => {
   return {
     room_id: props.id,
@@ -57,6 +57,7 @@ async function fetchData() {
     }, [])
     serverTime.value = data.server_time
     leftTime.value = firtRow.value.end_time - serverTime.value
+    emit('changeCurrentIssueRow', firtRow)
     startInterval()
   }
 }

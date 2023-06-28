@@ -39,7 +39,7 @@ function validate(type: string) {
   const value = (type === 'oneday' ? oneday.value : fifteen.value) || 0
   isValidate.value = value - rate.limit >= 0
   if (!isValidate.value)
-    showFailToast(`該套餐最低存入${rate.limit}`)
+    showFailToast(`该套餐最低存入${rate.limit}`)
 }
 // 转出
 const router = useRouter()
@@ -127,8 +127,8 @@ onMounted(() => {
             <div class="mt-[20px] h-[40px] flex flex-between-center">
               <div class="w-[220px] bg-[#F5F5F5]">
                 <van-field
-                  v-model="oneday" placeholder="请输入金額" class="bg-transparent" label-width="40" type="number"
-                  label="金額:"
+                  v-model="oneday" placeholder="请输入金额" class="bg-transparent" label-width="40" type="number"
+                  label="金额:"
                 />
               </div>
               <div class="flex flex-col text-center">

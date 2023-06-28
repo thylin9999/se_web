@@ -54,6 +54,8 @@ declare global {
   const effectScope: typeof import('vue')['effectScope']
   const extendRef: typeof import('@vueuse/core')['extendRef']
   const formatMoney: typeof import('./utils/tools')['formatMoney']
+  const formatMoney1: typeof import('./utils/tools')['formatMoney1']
+  const formatToNumber: typeof import('./utils/tools')['formatToNumber']
   const getCard: typeof import('./api/user')['getCard']
   const getCarousels: typeof import('./api/home')['getCarousels']
   const getConfigs: typeof import('./api/common')['getConfigs']
@@ -460,7 +462,9 @@ declare module 'vue' {
     readonly eagerComputed: UnwrapRef<typeof import('@vueuse/core')['eagerComputed']>
     readonly effectScope: UnwrapRef<typeof import('vue')['effectScope']>
     readonly extendRef: UnwrapRef<typeof import('@vueuse/core')['extendRef']>
+    readonly formatMoney1: UnwrapRef<typeof import('./utils/tools')['formatMoney1']>
     readonly formatMoney: UnwrapRef<typeof import('./utils/tools')['formatMoney']>
+    readonly formatToNumber: UnwrapRef<typeof import('./utils/tools')['formatToNumber']>
     readonly getCard: UnwrapRef<typeof import('./api/user')['getCard']>
     readonly getCarousels: UnwrapRef<typeof import('./api/home')['getCarousels']>
     readonly getConfigs: UnwrapRef<typeof import('./api/common')['getConfigs']>
@@ -861,7 +865,9 @@ declare module '@vue/runtime-core' {
     readonly eagerComputed: UnwrapRef<typeof import('@vueuse/core')['eagerComputed']>
     readonly effectScope: UnwrapRef<typeof import('vue')['effectScope']>
     readonly extendRef: UnwrapRef<typeof import('@vueuse/core')['extendRef']>
+    readonly formatMoney1: UnwrapRef<typeof import('./utils/tools')['formatMoney1']>
     readonly formatMoney: UnwrapRef<typeof import('./utils/tools')['formatMoney']>
+    readonly formatToNumber: UnwrapRef<typeof import('./utils/tools')['formatToNumber']>
     readonly getCard: UnwrapRef<typeof import('./api/user')['getCard']>
     readonly getCarousels: UnwrapRef<typeof import('./api/home')['getCarousels']>
     readonly getConfigs: UnwrapRef<typeof import('./api/common')['getConfigs']>

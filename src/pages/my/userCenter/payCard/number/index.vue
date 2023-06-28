@@ -32,7 +32,7 @@ async function onSubmit(values: any) {
 </script>
 
 <template>
-  <div class="h-full w-full pt-[46px]">
+  <div class="h-full w-full">
     <NavBar title="添加数字钱包" />
     <div class="w-full">
       <van-form @submit="onSubmit">

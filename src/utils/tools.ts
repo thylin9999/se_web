@@ -331,6 +331,14 @@ export function formatMoney(money: string) {
   )
 }
 
+export function formatMoney1(money: string) {
+  const res = money.split(',').map(item => item.trim()).join('')
+  return res.replace(/(\d)(?=(\d{3})+(?!\d))/g, '$1,')
+}
+
+export function formatToNumber(money: string) {
+  return money.split(',').map(item => item.trim()).join('')
+}
 /**
  * @description: 高阶函数 ;
  */

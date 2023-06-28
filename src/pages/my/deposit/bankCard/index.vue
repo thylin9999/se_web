@@ -7,13 +7,15 @@ const user = useUserStore()
 const router = useRouter()
 const state = reactive({
   money: '',
+  formatMoney: '',
   name: '',
   isNext: false,
 })
 function handleAmount(val: string) {
-  state.money = val
+  state.formatMoney = val
 }
 function toNext() {
+  state.money = formatToNumber(state.formatMoney)
   if (!state.name) {
     showFailToast('请输入存款人姓名')
     return
@@ -56,6 +58,10 @@ async function onSubmit() {
     toPage('/my/rechargeRecord')
   }
 }
+
+function formatter(value: string) {
+  return formatMoney1(value)
+}
 </script>
 
 <template>
@@ -68,16 +74,25 @@ async function onSubmit() {
       <van-form @submit="onSubmit">
         <template v-if="!state.isNext">
           <van-field
-            v-model="state.money" class="app-money" name="money" label="￥" placeholder="请输入存款金额" :rules="[
+            v-model="state.formatMoney" :formatter="formatter" format-trigger="onChange" class="app-money"
+            name="money" label="￥" placeholder="请输入存款金额" :rules="[
               { required: true, message: '请输入存款金额' },
-              { pattern: isPositiveInteger, message: '请输入正整数' },
               {
-                validator: (val) => {
+                validator: (value) => {
+                  const val = formatToNumber(value)
+                  console.log(isPositiveNumber.test(val), 'asdf')
+                  return isPositiveNumber.test(val)
+                },
+                message: '请输入正整数',
+              },
+              {
+                validator: (value) => {
+                  const val = formatToNumber(value)
                   return (
                     +common.config.depost_min <= +val
                     && +val <= +common.config.depost_max
                     && +val > 0
-                  );
+                  )
                 },
                 message: `单笔存入范围：${common.config.depost_min} - ${common.config.depost_max}`,
               }]"
@@ -109,29 +124,31 @@ async function onSubmit() {
           <div class="mt-[30px] w-full flex-center">
             <div class="w-[300px]">
               <van-button round block class="!text-[15px]" color="#FF5500" @click="toNext">
-                立即支付
+                立即提交
               </van-button>
             </div>
           </div>
         </template>
         <template v-else>
           <div class="">
-            <van-field
-              name="card_name" label="收款银行" required placeholder="请联系在线客服获取收款银行"
-              :rules="[{ message: '请输入收款银行' }]"
-            />
-            <van-field
-              name="card_name" label="收款户名" required placeholder="请联系在线客服获取收款户名"
-              :rules="[{ message: '请输入收款户名' }]"
-            />
-            <van-field
-              name="card_name" label="收款账号" required placeholder="请联系在线客服获取收款账号"
-              :rules="[{ message: '请输入收款账号' }]"
-            />
-            <van-field
-              name="card_name" label="开户支行" required placeholder="请联系在线客服获取开户支行"
-              :rules="[{ message: '请输入开户支行' }]"
-            />
+            <div @click="toPage('/customer')">
+              <van-field
+                name="card_name" label="收款银行" required placeholder="请联系在线客服获取收款银行"
+                :rules="[{ message: '请输入收款银行' }]"
+              />
+              <van-field
+                name="card_name" label="收款户名" required placeholder="请联系在线客服获取收款户名"
+                :rules="[{ message: '请输入收款户名' }]"
+              />
+              <van-field
+                name="card_name" label="收款账号" required placeholder="请联系在线客服获取收款账号"
+                :rules="[{ message: '请输入收款账号' }]"
+              />
+              <van-field
+                name="card_name" label="开户支行" required placeholder="请联系在线客服获取开户支行"
+                :rules="[{ message: '请输入开户支行' }]"
+              />
+            </div>
             <div class="text-[15px] lh-[50px] text-assist3">
               <p>存款人信息</p>
               <div>

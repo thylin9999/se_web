@@ -87,26 +87,33 @@ function toBuy() {
 function cancel() {
   show.value = false
 }
-const apiParams = computed(() => {
-  return {
-    room_id: id.value,
-    pagesize: 10,
-    page: 1,
-  }
-})
+// const apiParams = computed(() => {
+//   return {
+//     room_id: id.value,
+//     pagesize: 10,
+//     page: 1,
+//   }
+// })
+
+//
+const currentIssueId = ref('')
+function changeCurrentIssueRow(row: any) {
+  console.log(row.value.id, 'asdf')
+  currentIssueId.value = row.value.id
+}
+const loading = ref(false)
 async function submit() {
-  const { code, data: issueData } = await getIssues(apiParams.value)
-  if (code === 200) {
-    const firtRow = issueData.data[0]
-    console.log(firtRow)
-    const bet = buyList.value.reduce((all: any, item: any) => {
-      all[item.name] = item.value
-      return all
-    }, {})
+  const bet = buyList.value.reduce((all: any, item: any) => {
+    all[item.name] = item.value
+    return all
+  }, {})
+  try {
+    loading.value = true
     const { code, msg } = await submitBet({
       bet: JSON.stringify(bet),
-      issue_id: firtRow.id,
+      issue_id: currentIssueId.value,
     })
+
     if (code === 200) {
       cancel()
       showSuccessToast(msg)
@@ -114,6 +121,12 @@ async function submit() {
     else {
       showFailToast(msg)
     }
+  }
+  catch (e) {
+    console.log(e, '出错了')
+  }
+  finally {
+    loading.value = false
   }
 }
 // 封單中
@@ -150,7 +163,7 @@ onBeforeMount(() => {
         <TotalBalance />
       </div>
       <div class="h-[80px] bg-white">
-        <Issues :id="id" @change-status="changeStatus" />
+        <Issues :id="id" @change-status="changeStatus" @change-current-issue-row="changeCurrentIssueRow" />
       </div>
       <div class="bg-white pl-[15px] pr-[15px]">
         <div
@@ -229,7 +242,16 @@ onBeforeMount(() => {
         </div>
         <div class="btns mb-[15px] mt-[15px] w-full flex flex-center lh-[40px]">
           <span class="flex-1" @click="cancel">取消</span>
-          <span class="ml-[10px] flex-1 bg-[#FF5500] text-white" @click="submit">确定</span>
+          <!-- <div class="ml-[10px] flex-1 !w-[130px]">
+            <van-button color="#ff5500" round class="w-100 bg-[#FF5500] text-white" type="primary" :loading="loading"
+              loading-text="确定" @click="submit">
+              确定
+            </van-button>
+          </div> -->
+          <span class="ml-[10px] flex-center flex-1 bg-[#FF5500] text-white" @click="submit">
+            <van-loading v-if="loading" color="#fff" />
+            <span>确定</span>
+          </span>
         </div>
       </div>
     </van-dialog>

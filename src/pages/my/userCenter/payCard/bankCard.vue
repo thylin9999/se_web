@@ -3,7 +3,6 @@ import { showConfirmDialog } from 'vant'
 import noBankCard from '~/assets/images/user/no_bank_card.png'
 import bank_card_bg from '~/assets/images/user/bank_card_bg.png'
 import icon_bank_card from '~/assets/images/icons/icon_bank_card.png'
-import warn from '~/assets/images/icons/icon_user_warn.png'
 
 const loading = ref(true)
 const user = useUserStore()
@@ -61,12 +60,12 @@ onMounted(() => {
           </van-button>
         </div>
       </div>
-      <div class="flex-center p-[10px]">
+      <!-- <div class="flex-center p-[10px]">
         <img :src="warn" class="mr-[6px] w-[20px]" alt="" />
         <p class="text-sm lh-[16px]">
           最多添加 <span class="text-primary">3张</span>银行卡
         </p>
-      </div>
+      </div> -->
     </div>
     <div v-else class="w-full pt-[20px]">
       <div

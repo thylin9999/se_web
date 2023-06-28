@@ -36,10 +36,10 @@ async function onSubmit(values: any) {
 </script>
 
 <template>
-  <div class="h-full w-full pt-[46px]">
+  <div class="h-full w-full">
     <NavBar title="添加银行卡" />
-    <div class="w-full p-[15px]">
-      <van-form label-width="65" @submit="onSubmit">
+    <div class="w-full bg-white p-[15px]">
+      <van-form label-width="70" @submit="onSubmit">
         <van-cell-group>
           <van-field
             v-model="state.card_name" name="card_name" label="姓名" required placeholder="请输入持卡人姓名"
