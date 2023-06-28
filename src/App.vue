@@ -37,7 +37,7 @@ function setInitTime() {
         clearInterval(time)
         state.progress = '0%'
       }
-    }, 5000)
+    }, 1000)
   }
   else {
     common.setInitLoad(false)
