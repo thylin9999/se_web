@@ -80,7 +80,6 @@ function formatter(value: string) {
               {
                 validator: (value) => {
                   const val = formatToNumber(value)
-                  console.log(isPositiveNumber.test(val), 'asdf')
                   return isPositiveNumber.test(val)
                 },
                 message: '请输入正整数',
@@ -99,7 +98,9 @@ function formatter(value: string) {
           />
           <div class="mt-[10px] w-full flex-start-center py-[10px] text-sm">
             <span class="text-assist7">单笔存款限额：</span>
-            <span class="text-[#222]">{{ common.config.depost_min }} - {{ common.config.depost_max }}￥ </span>
+            <span class="text-[#222]">{{ formatMoney1(common.config.depost_min) }} - {{
+              formatMoney1(common.config.depost_max) }}￥
+            </span>
           </div>
           <h2 class="my-[20px] text-md">
             选择金额
@@ -110,7 +111,7 @@ function formatter(value: string) {
               @click="handleAmount(item)"
             >
               <div class="h-[30px] w-[72px] flex-center rounded-[8px] shadow-base">
-                {{ item }}
+                {{ formatMoney1(`${item}`) }}
               </div>
             </div>
           </div>
