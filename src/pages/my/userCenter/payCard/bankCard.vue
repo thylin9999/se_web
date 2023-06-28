@@ -47,6 +47,26 @@ onMounted(() => {
           暂无银行卡
         </p>
       </div>
+
+      <div class="mt-[40px] w-full flex-center">
+        <div class="w-[300px]">
+          <van-button
+            round block color="#ff5500" class="!text-[15px]" native-type="submit"
+            @click="toPage('/my/userCenter/payCard/bank')"
+          >
+            <div class="flex-center">
+              <div i-carbon:add class="mr-[2px] text-lg"></div>
+              <span>添加银行卡</span>
+            </div>
+          </van-button>
+        </div>
+      </div>
+      <div class="flex-center p-[10px]">
+        <img :src="warn" class="mr-[6px] w-[20px]" alt="" />
+        <p class="text-sm lh-[16px]">
+          最多添加 <span class="text-primary">3张</span>银行卡
+        </p>
+      </div>
     </div>
     <div v-else class="w-full pt-[20px]">
       <div
@@ -69,25 +89,6 @@ onMounted(() => {
           </p>
         </div>
       </div>
-    </div>
-    <div class="mt-[40px] w-full flex-center">
-      <div class="w-[300px]">
-        <van-button
-          round block color="#ff5500" class="!text-[15px]" native-type="submit"
-          @click="toPage('/my/userCenter/payCard/bank')"
-        >
-          <div class="flex-center">
-            <div i-carbon:add class="mr-[2px] text-lg"></div>
-            <span>添加银行卡</span>
-          </div>
-        </van-button>
-      </div>
-    </div>
-    <div class="flex-center p-[10px]">
-      <img :src="warn" class="mr-[6px] w-[20px]" alt="" />
-      <p class="text-sm lh-[16px]">
-        最多添加 <span class="text-primary">3张</span>银行卡
-      </p>
     </div>
   </div>
 </template>
