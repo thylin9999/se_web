@@ -37,26 +37,26 @@ async function onSubmit(values: any) {
         <van-cell-group>
           <van-field
             v-model="state.password" :right-icon="!state.passwordStatus ? 'closed-eye' : 'eye-o'"
-            :type="!state.passwordStatus ? 'password' : 'text'" name="password" label="旧登录密码" required
-            placeholder="请输入旧登录密码" :rules="[{ required: true, message: '请输入旧登录密码' }]"
+            :type="!state.passwordStatus ? 'password' : 'text'" name="password" label="舊登錄密碼" required
+            placeholder="請輸入舊登錄密碼" :rules="[{ required: true, message: '请输入旧登录密码' }]"
             @click-right-icon="state.passwordStatus = !state.passwordStatus"
           />
           <van-field
             v-model="state.new_password" :right-icon="!state.newPasswordStatus ? 'closed-eye' : 'eye-o'"
-            :type="!state.newPasswordStatus ? 'password' : 'text'" name="new_password" label="新登录密码" required
-            placeholder="请输入新登录密码" :rules="[{ required: true, message: '请输入新登录密码' }]"
+            :type="!state.newPasswordStatus ? 'password' : 'text'" name="new_password" label="新登錄密碼" required
+            placeholder="請輸入新登錄密碼" :rules="[{ required: true, message: '请输入新登录密码' }]"
             @click-right-icon="state.newPasswordStatus = !state.newPasswordStatus"
           />
           <van-field
             v-model="state.confirm_password" :right-icon="!state.confirmPasswordStatus ? 'closed-eye' : 'eye-o'"
-            :type="!state.confirmPasswordStatus ? 'password' : 'text'" name="confirm_password" label="确认密码" required
-            placeholder="请填写确认密码" :rules="[
-              { required: true, message: '请填写确认密码' },
+            :type="!state.confirmPasswordStatus ? 'password' : 'text'" name="confirm_password" label="確認密碼" required
+            placeholder="請填寫確認密碼" :rules="[
+              { required: true, message: '請填寫確認密碼' },
               {
                 validator: (val) => {
                   return val === state.new_password;
                 },
-                message: '两次密码输入不一致',
+                message: '兩次密碼輸入不一致',
               },
             ]" @click-right-icon="state.confirmPasswordStatus = !state.confirmPasswordStatus"
           />

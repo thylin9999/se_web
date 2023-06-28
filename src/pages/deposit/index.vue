@@ -92,7 +92,7 @@ onMounted(() => {
             :style="{ backgroundImage: `url(${userBalance})`, backgroundPosition: 'center' }"
           >
             <div class="flex flex-col pl-[20px] pt-[25px]">
-              <span class="text-[18px] font-medium line-height-[15px]">资产总额(￥)</span>
+              <span class="text-[18px] font-medium line-height-[15px]">資產總額(￥)</span>
               <span class="mt-[20px] text-[22px]">{{ totalBalance }}</span>
             </div>
           </div>
@@ -101,7 +101,7 @@ onMounted(() => {
               <span class="text-[18px] font-medium text-[#0F9954]">{{ investInfo ? investInfo.total_income.toFixed(2)
                 : '0.00'
               }}</span>
-              <span class="mt-[10px]">总收益</span>
+              <span class="mt-[10px]">總收益</span>
             </div>
             <div class="flex flex-1 flex-col text-center">
               <span class="text-[18px] font-medium text-[#FFA900]">{{ investInfo ? investInfo.yesterday_income.toFixed(2)
@@ -113,7 +113,7 @@ onMounted(() => {
         </div>
       </div>
       <div class="invest-section m-auto mt-[-30px] h-[387px] w-[340px] bg-white pb-[20px] pl-[12px] pr-[12px] pt-[20px]">
-        <span class="m-auto display-block w-full text-center text-[16px] font-bold text-[#333]">货币转入</span>
+        <span class="m-auto display-block w-full text-center text-[16px] font-bold text-[#333]">貨幣轉入</span>
         <div class="form mt-[60px]">
           <div
             class="row" :class="{
@@ -161,10 +161,10 @@ onMounted(() => {
           <div class="mb-[20px] mt-[20px] h-[1px] w-full bg-[#F1F1F1]"></div>
           <div class="btns flex flex-center text-center">
             <div class="box h-[44px] w-[148px]" @click="toDepositRecord">
-              <span class="lh-[40px]">转出</span>
+              <span class="lh-[40px]">轉出</span>
             </div>
             <div class="box ml-[20px] h-[44px] w-[148px]">
-              <span class="is-active lh-[40px]" @click="moveIn">转入</span>
+              <span class="is-active lh-[40px]" @click="moveIn">轉入</span>
             </div>
           </div>
         </div>

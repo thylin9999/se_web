@@ -9,10 +9,10 @@ function toPage(path: string) {
 }
 function clearCache() {
   showConfirmDialog({
-    title: '温馨提示',
-    message: '您确定要清除缓存吗？',
+    title: '溫馨提示',
+    message: '您確定要清除緩存嗎？',
     className: 'app-dialog',
-    confirmButtonText: '确定',
+    confirmButtonText: '確定',
   }).then((result) => {
     common.setInitLoad(true)
   })
@@ -30,12 +30,12 @@ async function fetchUserLoginOut() {
 
 <template>
   <div class="w-full">
-    <NavBar title="设置" />
+    <NavBar title="設置" />
     <div class="“w-full">
       <van-cell-group>
-        <van-cell title="语言设置" value="中文-简体" />
-        <van-cell title="清除缓存" is-link value="清除缓存" @click="clearCache()" />
-        <van-cell title="当前版本" value="v12.06" />
+        <van-cell title="語言設置" value="中文-简体" />
+        <van-cell title="清除緩存" is-link value="清除緩存" @click="clearCache()" />
+        <van-cell title="當前版本" value="v12.06" />
       </van-cell-group>
     </div>
     <div class="mt-[60px] w-full flex-center">
@@ -44,7 +44,7 @@ async function fetchUserLoginOut() {
           round block class="border-[#333] text-[#333] !text-[15px]" native-type="submit"
           @click="fetchUserLoginOut"
         >
-          退出登录
+          退出登錄
         </van-button>
       </div>
     </div>

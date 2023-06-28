@@ -10,11 +10,11 @@ const { fetchGlobalUserInfo } = useGlobalData()
 const router = useRouter()
 const navList = [
   {
-    name: '登录',
+    name: '登錄',
     path: '/auth/login',
   },
   {
-    name: '注册',
+    name: '註冊',
     path: '/auth/register',
   },
 ]
@@ -75,9 +75,9 @@ function handleCaptchaLink() {
             v-model="state.username" name="username" placeholder="请填写用户名" :rules="[
               {
                 pattern: /^[A-Za-z0-9]{6,12}$/,
-                message: '请填写6到12位字母或者数字',
+                message: '請填寫6到12位字母或者數字',
               },
-              { required: true, message: '请填写用户名' },
+              { required: true, message: '請填寫用戶名' },
             ]"
           >
             <template #label>
@@ -85,14 +85,14 @@ function handleCaptchaLink() {
             </template>
           </van-field>
           <van-field
-            v-model="state.password" name="password" placeholder="请填写密码"
+            v-model="state.password" name="password" placeholder="請填寫密碼"
             :right-icon="!state.passwordStatus ? 'closed-eye' : 'eye-o'"
             :type="!state.passwordStatus ? 'password' : 'text'" maxlength="12" :rules="[
               {
                 pattern: /^[A-Za-z0-9]{6,12}$/,
-                message: '请填写6到12位字母或者数字',
+                message: '請填寫6到12位字母或者數字',
               },
-              { required: true, message: '请填写密码' },
+              { required: true, message: '請填寫密碼' },
             ]" @click-right-icon="state.passwordStatus = !state.passwordStatus"
           >
             <template #label>
@@ -100,9 +100,9 @@ function handleCaptchaLink() {
             </template>
           </van-field>
           <van-field
-            v-model="state.captcha" name="captcha" placeholder="请填写验证码" :rules="[
-              { pattern: /^\d{4}$/, message: '请填写4位数字验证码' },
-              { required: true, message: '请填写验证码' },
+            v-model="state.captcha" name="captcha" placeholder="請填寫驗證碼" :rules="[
+              { pattern: /^\d{4}$/, message: '請填寫4位數字驗證碼' },
+              { required: true, message: '請填寫驗證碼' },
             ]"
           >
             <template #label>
@@ -117,7 +117,7 @@ function handleCaptchaLink() {
               <van-field name="rememberAccount">
                 <template #input>
                   <van-checkbox v-model="state.rememberAccount">
-                    记住账号
+                    記住賬號
                   </van-checkbox>
                 </template>
               </van-field>
@@ -127,7 +127,7 @@ function handleCaptchaLink() {
 
         <div class="mb-[20px] mt-[80px]">
           <van-button color="linear-gradient(0deg, #E62E2E 0%, #991F1F 100%)" block native-type="submit">
-            <span class="text-[18px] font-500 lh-[18px]">立即登录</span>
+            <span class="text-[18px] font-500 lh-[18px]">立即登錄</span>
           </van-button>
         </div>
       </van-form>

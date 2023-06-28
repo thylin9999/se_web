@@ -20,15 +20,15 @@ const state = reactive({
 const router = useRouter()
 const depositTypeList = [
   {
-    label: '订单状态',
+    label: '訂單狀態',
     value: 1,
   },
   {
-    label: '订单日期',
+    label: '訂單日期',
     value: 2,
   },
   {
-    label: '订单号',
+    label: '訂單號',
     value: 3,
   },
 ]

@@ -19,11 +19,11 @@ const state = reactive({
 const router = useRouter()
 const orderTypeList = [
   {
-    label: '订单状态',
+    label: '訂單狀態',
     value: 1,
   },
   {
-    label: '订单日期',
+    label: '訂單日期',
     value: 2,
   },
 ]
@@ -34,7 +34,7 @@ const statusList = [
     value: 0,
   },
   {
-    label: '认购',
+    label: '認購',
     value: 1,
   },
   {
@@ -46,40 +46,40 @@ const statusList = [
     value: 3,
   },
   {
-    label: '赎回',
+    label: '贖回',
     value: 4,
   },
   {
-    label: '赎回退回',
+    label: '贖回退回',
     value: 5,
   },
   {
-    label: '跳转添加余额',
+    label: '調整添加餘額',
     value: 6,
   },
   {
-    label: '礼金赠送',
+    label: '禮金贈送',
     value: 7,
   },
 
   {
-    label: '跳转減少余额',
+    label: '调整減少余额',
     value: 8,
   },
   {
-    label: '余额实转入15天',
+    label: '定期轉入15天',
     value: 9,
   },
   {
-    label: '定期转出',
+    label: '定期轉出',
     value: 10,
   },
   {
-    label: '余额实转入30天',
+    label: '定期轉入30天',
     value: 11,
   },
   {
-    label: '数字钱包',
+    label: '數字錢包',
     value: 12,
   },
 ]
@@ -151,7 +151,7 @@ watch(() => [state.start_date, state.statusValue, state.orderValue], (newValue, 
 
 <template>
   <div class="w-full">
-    <NavBar title="账变记录" />
+    <NavBar title="賬變記錄" />
 
     <div class="w-full bg-white p-[20px]">
       <div class="flex-start-center border-b-solid border-light pb-[20px]">
@@ -164,7 +164,7 @@ watch(() => [state.start_date, state.statusValue, state.orderValue], (newValue, 
         </div>
       </div>
       <p class="my-[14px] text-sm">
-        当前系统支持查询最近7天的交易记录
+        當前系統支持查詢最近7天的交易記錄
       </p>
 
       <div v-if="state.orderValue === 1" class="w-full flex-start-center-warp">
@@ -178,12 +178,12 @@ watch(() => [state.start_date, state.statusValue, state.orderValue], (newValue, 
       </div>
       <div v-else>
         <van-field
-          v-model="state.choose_date" readonly label="时间选择" placeholder="点击选择时间"
+          v-model="state.choose_date" readonly label="時間選擇" placeholder="點擊選擇時間"
           @click="state.showPicker = true"
         />
         <van-popup v-model:show="state.showPicker" position="bottom">
           <van-date-picker
-            v-model="state.picker_date" title="选择日期" :max-date="new Date()"
+            v-model="state.picker_date" title="選擇日期" :max-date="new Date()"
             @cancel="state.showPicker = false" @confirm="handleDateConfirm"
           />
         </van-popup>
