@@ -97,7 +97,7 @@ function formatter(value: string) {
               }]"
           />
           <div class="mt-[10px] w-full flex-start-center py-[10px] text-sm">
-            <span class="text-assist7">单笔存款限额：</span>
+            <span class="text-assist7">单笔存款：</span>
             <span class="text-[#222]">{{ formatMoney1(common.config.depost_min) }} - {{
               formatMoney1(common.config.depost_max) }}￥
             </span>
