@@ -14,7 +14,7 @@ function generateData() {
   }
   for (let i = 0; i < 30; i++) {
     const item = dayjs().subtract(i, 'day')
-    const value = Math.random() * 5000 + 5000
+    const value = Math.random() * 1200 + 8800
     data.labels.unshift(`${dayjs(item).date()}日`)
     data.values.unshift(value)
   }
@@ -47,14 +47,8 @@ function initChart() {
       data: chartData.labels,
       axisLabel: {
         color: '#6C7B8A',
-        fontSize: '18px',
       },
-      axisLine: {
-        show: false,
-        interval: (index: number) => {
-          return index % 2 === 1
-        },
-      },
+
       axisTick: {
         show: false,
       },
@@ -63,6 +57,8 @@ function initChart() {
       type: 'value',
       axisLabel: {
         color: '#BDCADB',
+        inside: true,
+        showMaxLabel: true,
       },
       axisLine: {
         lineStyle: {
@@ -92,9 +88,6 @@ function initChart() {
         },
         lineStyle: {
           color: '#bb2525',
-          width: 4,
-          join: 'round',
-          cap: 'round',
         },
       },
     ],
