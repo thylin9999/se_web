@@ -39,7 +39,7 @@ watch(active, (newValue, oldValue) => {
       if (res.code === 200 && res.data?.items?.length === 0) {
         showConfirmDialog({
           title: '温馨提示',
-          message: '您还沒有绑定数字钱包，確定去绑定码？',
+          message: '您还沒有绑定数字钱包，确定去绑定吗？',
           className: 'app-dialog',
         }).then((result) => {
           router.push('/my/userCenter/payCard?id=1')

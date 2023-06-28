@@ -43,7 +43,7 @@ const statusList = [
     value: 1,
   },
   {
-    label: '存入失敗',
+    label: '存入失败',
     value: 2,
   },
   {

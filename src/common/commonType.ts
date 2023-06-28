@@ -48,6 +48,6 @@ export const roomType: Record<number, string> = {
 
 export const tradeStatusType: Record<number, string> = {
   1: '匹配成功',
-  2: '匹配失敗',
+  2: '匹配失败',
   3: '匹配中',
 }

@@ -68,7 +68,7 @@ function reset() {
   showList.value.forEach(x => x.value = null)
 }
 
-// 確認彈框
+// 确認彈框
 const show = ref(false)
 const buyList = ref<any[]>([])
 const total = ref(0)

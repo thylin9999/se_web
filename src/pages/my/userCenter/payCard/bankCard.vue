@@ -15,7 +15,7 @@ function toPage(path: string) {
       title: '溫馨提示',
       message: '您还未完善个人资料',
       className: 'app-dialog',
-      confirmButtonText: '確定',
+      confirmButtonText: '确定',
     }).then((result) => {
       router.push('/my/userCenter/baseInfo')
     })
