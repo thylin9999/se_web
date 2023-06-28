@@ -30,8 +30,18 @@ const rateMap = {
 
 // 定期存入
 const isValidate = ref(true)
-const oneday = ref(null)
-const fifteen = ref(null)
+const oneday = ref<any>()
+const formatOneday = ref('')
+
+function handleOnedayMoney() {
+  oneday.value = formatToNumber(formatOneday.value)
+}
+const fifteen = ref<any>()
+const formatFifteen = ref('')
+
+function handleFifteenMoney() {
+  fifteen.value = formatToNumber(formatFifteen.value)
+}
 const onedayIncome = computed(() => oneday.value ? (oneday.value * rateMap.oneDay.rate / 100).toFixed(2) : '0.00')
 const fifteenIncome = computed(() => fifteen.value ? (fifteen.value * rateMap.fifteen.rate / 100).toFixed(2) : '0.00')
 function validate(type: string) {
@@ -76,6 +86,10 @@ onMounted(() => {
   fetchTotalBalance()
   fetchData()
 })
+
+function formatter(value: string) {
+  return formatMoney1(value)
+}
 </script>
 
 <template>
@@ -98,13 +112,15 @@ onMounted(() => {
           </div>
           <div class="m-auto w-[300px] flex flex-center pt-[20px]">
             <div class="flex flex-1 flex-col text-center">
-              <span class="text-[18px] font-medium text-[#0F9954]">{{ investInfo ? investInfo.total_income.toFixed(2)
+              <span class="text-[18px] font-medium text-[#0F9954]">{{ investInfo
+                ? formatMoney1(investInfo.total_income.toFixed(2))
                 : '0.00'
               }}</span>
               <span class="mt-[10px]">总收益</span>
             </div>
             <div class="flex flex-1 flex-col text-center">
-              <span class="text-[18px] font-medium text-[#FFA900]">{{ investInfo ? investInfo.yesterday_income.toFixed(2)
+              <span class="text-[18px] font-medium text-[#FFA900]">{{ investInfo
+                ? formatMoney1(investInfo.yesterday_income.toFixed(2))
                 : '0.00'
               }}</span>
               <span class="mt-[10px]">昨日收益</span>
@@ -127,8 +143,8 @@ onMounted(() => {
             <div class="mt-[20px] h-[40px] flex flex-between-center">
               <div class="w-[220px] bg-[#F5F5F5]">
                 <van-field
-                  v-model="oneday" placeholder="请输入金额" class="bg-transparent" label-width="40" type="number"
-                  label="金额:"
+                  v-model="formatOneday" :formatter="formatter" format-trigger="onChange" placeholder="请输入金额"
+                  class="bg-transparent" label-width="40" type="number" label="金额:" @change="handleOnedayMoney"
                 />
               </div>
               <div class="flex flex-col text-center">
@@ -150,7 +166,10 @@ onMounted(() => {
 
             <div class="mt-[20px] h-[40px] flex flex-between-center">
               <div class="w-[225px] bg-[#F5F5F5]">
-                <van-field v-model="fifteen" placeholder="请输入金额" label-width="40" type="number" label="金额:" />
+                <van-field
+                  v-model="formatFifteen" :formatter="formatter" format-trigger="onChange" placeholder="请输入金额"
+                  label-width="40" type="number" label="金额:" @change="handleFifteenMoney"
+                />
               </div>
               <div class="flex flex-col text-center">
                 <span class="text-[14px]">收益</span>

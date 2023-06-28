@@ -73,9 +73,9 @@ const show = ref(false)
 const buyList = ref<any[]>([])
 const total = ref(0)
 function toBuy() {
-  buyList.value = showList.value.filter(x => x.value - roomInfo.min_bet >= 0 && x.value - roomInfo.max_bet <= 0)
+  buyList.value = showList.value.filter(x => Number(formatToNumber(`${x.value}`)) - roomInfo.min_bet >= 0 && Number(formatToNumber(`${x.value}`)) - roomInfo.max_bet <= 0)
   total.value = buyList.value.reduce((sum: number, item: any) => {
-    sum += item.value * 1
+    sum += Number(formatToNumber(item.value))
     return sum
   }, 0)
   show.value = !!buyList.value.length
@@ -103,7 +103,7 @@ function changeCurrentIssueRow(row: any) {
 const loading = ref(false)
 async function submit() {
   const bet = buyList.value.reduce((all: any, item: any) => {
-    all[item.name] = item.value
+    all[item.name] = formatToNumber(item.value)
     return all
   }, {})
   try {
@@ -140,7 +140,8 @@ function changeStatus(value: boolean) {
 // 过滤输入框
 function formatter(value: string) {
   const _value = Number(value.replace(/\D/g, '')).toString()
-  return _value === '0' ? '' : _value
+  const res = _value === '0' ? '' : _value
+  return formatMoney1(res)
 }
 onBeforeMount(() => {
   getWays()
@@ -197,7 +198,7 @@ onBeforeMount(() => {
                     </div>
                     <div
                       class="input" :class="{
-                        'is-active': item.value - roomInfo.min_bet >= 0 && item.value - roomInfo.max_bet <= 0,
+                        'is-active': Number(formatToNumber(`${item.value}`)) - roomInfo.min_bet >= 0 && Number(formatToNumber(`${item.value}`)) - roomInfo.max_bet <= 0,
                       }"
                     >
                       <van-field v-model="item.value" :formatter="formatter" class="transparent" type="number" />
@@ -232,7 +233,7 @@ onBeforeMount(() => {
           <div v-for="item in buyList" :key="item.id" class="row flex flex-center">
             <span class="flex-1">{{ item.name }}</span>
             <span class="flex-1 text-[#f93]">1:{{ item.rate }}</span>
-            <span class="flex-1">{{ formatMoney1((item.value * 1).toFixed(2)) }}</span>
+            <span class="flex-1">{{ item.value }}</span>
           </div>
           <div class="text-right text-[12px]">
             <span>总金额：</span>
