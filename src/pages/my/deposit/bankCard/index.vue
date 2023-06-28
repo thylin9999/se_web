@@ -1,5 +1,61 @@
 <script setup lang="ts">
+import { showFailToast, showSuccessToast } from 'vant'
+
 const amountList = [500, 5000, 10000, 20000, 50000, 100000, 200000, 500000]
+const common = useCommonStore()
+const user = useUserStore()
+const router = useRouter()
+const state = reactive({
+  money: '',
+  name: '',
+  isNext: false,
+})
+function handleAmount(val: string) {
+  state.money = val
+}
+function toNext() {
+  if (!state.name) {
+    showFailToast('请输入存款人姓名')
+    return
+  }
+  if (!state.money) {
+    showFailToast('请输入充值金额')
+    return
+  }
+
+  if (!isPositiveInteger.test(state.money)) {
+    showFailToast('请输入正整数')
+  }
+  else if (
+    !(
+      +common.config.depost_min <= +state.money
+      && +state.money <= +common.config.depost_max
+      && +state.money > 0
+    )
+  ) {
+    showFailToast(
+      `单笔存入范围：${common.config.depost_min} - ${common.config.depost_max}`,
+    )
+  }
+  else {
+    state.isNext = true
+  }
+}
+
+function toPage(path: string) {
+  router.push(path)
+}
+async function onSubmit() {
+  const res = await userRecharge({
+    name: state.name,
+    money: state.money,
+    style: 1,
+  })
+  if (res.code === 200) {
+    showSuccessToast(res.msg)
+    toPage('/my/rechargeRecord')
+  }
+}
 </script>
 
 <template>
@@ -9,39 +65,93 @@ const amountList = [500, 5000, 10000, 20000, 50000, 100000, 200000, 500000]
       <h2 class="mb-[10px] text-md">
         存款金额
       </h2>
-      <van-form>
-        <van-field
-          class="app-money" name="amount" label="￥" placeholder="请输入存款金额"
-          :rules="[{ required: true, message: '请输入存款金额' }]"
-        />
-        <div class="mt-[10px] w-full flex-start-center py-[10px] text-sm">
-          <span class="text-assist7">单笔存款限额：</span>
-          <span class="text-[#222]">100 - 1,000,000￥ </span>
-        </div>
-        <h2 class="my-[20px] text-md">
-          选择金额
-        </h2>
-        <div class="flex-start-center-warp">
-          <div v-for="(item, index) in amountList" :key="index" class="mb-[14px] w-[25%] flex-center">
-            <div class="h-[30px] w-[72px] flex-center rounded-[8px] shadow-base">
-              {{ item }}
+      <van-form @submit="onSubmit">
+        <template v-if="!state.isNext">
+          <van-field
+            v-model="state.money" class="app-money" name="money" label="￥" placeholder="请输入存款金额" :rules="[
+              { required: true, message: '请输入存款金额' },
+              { pattern: isPositiveInteger, message: '请输入正整数' },
+              {
+                validator: (val) => {
+                  return (
+                    +common.config.depost_min <= +val
+                    && +val <= +common.config.depost_max
+                    && +val > 0
+                  );
+                },
+                message: `单笔存入范围：${common.config.depost_min} - ${common.config.depost_max}`,
+              }]"
+          />
+          <div class="mt-[10px] w-full flex-start-center py-[10px] text-sm">
+            <span class="text-assist7">单笔存款限额：</span>
+            <span class="text-[#222]">{{ common.config.depost_min }} - {{ common.config.depost_max }}￥ </span>
+          </div>
+          <h2 class="my-[20px] text-md">
+            选择金额
+          </h2>
+          <div class="flex-start-center-warp">
+            <div
+              v-for="(item, index) in amountList" :key="index" class="mb-[14px] w-[25%] flex-center"
+              @click="handleAmount(item)"
+            >
+              <div class="h-[30px] w-[72px] flex-center rounded-[8px] shadow-base">
+                {{ item }}
+              </div>
             </div>
           </div>
-        </div>
-        <div class="mt-[10px] w-full border-b-solid border-light">
-          <van-field
-            name="name" label="存款人姓名" placeholder="请填写存款人姓名"
-            :rules="[{ required: true, message: '请填写存款人姓名' }]"
-          />
-        </div>
-
-        <div class="mt-[30px] w-full flex-center">
-          <div class="w-[300px]">
-            <van-button round block class="!text-[15px]" color="#FF5500" native-type="submit">
-              立即支付
-            </van-button>
+          <div class="mt-[10px] w-full border-b-solid border-light">
+            <van-field
+              v-model="state.name" name="name" label="存款人姓名" placeholder="请填写存款人姓名"
+              :rules="[{ required: true, message: '请填写存款人姓名' }]"
+            />
           </div>
-        </div>
+
+          <div class="mt-[30px] w-full flex-center">
+            <div class="w-[300px]">
+              <van-button round block class="!text-[15px]" color="#FF5500" @click="toNext">
+                立即支付
+              </van-button>
+            </div>
+          </div>
+        </template>
+        <template v-else>
+          <div class="">
+            <van-field
+              name="card_name" label="收款银行" required placeholder="请联系在线客服获取收款银行"
+              :rules="[{ message: '请输入收款银行' }]"
+            />
+            <van-field
+              name="card_name" label="收款户名" required placeholder="请联系在线客服获取收款户名"
+              :rules="[{ message: '请输入收款户名' }]"
+            />
+            <van-field
+              name="card_name" label="收款账号" required placeholder="请联系在线客服获取收款账号"
+              :rules="[{ message: '请输入收款账号' }]"
+            />
+            <van-field
+              name="card_name" label="开户支行" required placeholder="请联系在线客服获取开户支行"
+              :rules="[{ message: '请输入开户支行' }]"
+            />
+            <div class="text-[15px] lh-[50px] text-assist3">
+              <p>存款人信息</p>
+              <div>
+                <span class="mr-[14px] display-inline-block w-[75px]">存款金额</span>
+                <span>{{ state.money }}</span>
+              </div>
+              <div>
+                <span class="mr-[14px] display-inline-block w-[75px]">存款人姓名</span>
+                <span>{{ state.name }}</span>
+              </div>
+            </div>
+            <div class="mt-[30px] w-full flex-center">
+              <div class="w-[300px]">
+                <van-button round block class="!text-[15px]" color="#FF5500" native-type="submit">
+                  请完成支付后 提交订单
+                </van-button>
+              </div>
+            </div>
+          </div>
+        </template>
       </van-form>
       <div class="light-[22px] mt-[40px] w-full lh-[22px] text-assist8">
         <p>温馨提醒</p>

@@ -36,11 +36,15 @@ function toPage(path: string) {
     router.push(path)
   }
 }
+
+function clickRight() {
+  router.push('/my/rechargeRecord')
+}
 </script>
 
 <template>
   <div class="w-full">
-    <NavBar title="存入方式" right-icon="icons/icon_jilu_cr" />
+    <NavBar title="存入方式" right-icon="icons/icon_jilu_cr" @click-right="clickRight" />
     <div class="w-full flex-col-center p-[20px]">
       <div
         v-for="(item, index) in cardNavList" :key="index"
