@@ -14,7 +14,7 @@ function toPage(path: string) {
   if (!user.userInfo.real_name) {
     showConfirmDialog({
       title: '溫馨提示',
-      message: '您還未完善個人資料',
+      message: '您还未完善个人资料',
       className: 'app-dialog',
       confirmButtonText: '確定',
     }).then((result) => {
@@ -24,7 +24,7 @@ function toPage(path: string) {
   else if (!user.userInfo.trade_password) {
     showConfirmDialog({
       title: '溫馨提示',
-      message: '您還未設置交易密碼',
+      message: '您还未设置交易密码',
       className: 'app-dialog',
       confirmButtonText: '確定',
     }).then((result) => {

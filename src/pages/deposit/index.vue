@@ -39,7 +39,7 @@ function validate(type: string) {
   const value = (type === 'oneday' ? oneday.value : fifteen.value) || 0
   isValidate.value = value - rate.limit >= 0
   if (!isValidate.value)
-    showFailToast(`該套餐最低存入${rate.limit}`)
+    showFailToast(`该套餐最低存入${rate.limit}`)
 }
 // 转出
 const router = useRouter()

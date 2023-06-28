@@ -32,7 +32,7 @@ onMounted(() => {
 
 <template>
   <div class="w-full">
-    <NavBar title="贖回記錄詳情" />
+    <NavBar title="赎回记录详情" />
     <div class="w-full">
       <div class="w-full bg-white p-[20px]">
         <div v-if="state.detail?.status === 1" class="w-full flex-col-center">
@@ -51,20 +51,20 @@ onMounted(() => {
 
       <div class="mt-[8px] w-full bg-white">
         <van-cell-group>
-          <van-cell title="類型" value="贖回" />
-          <van-cell title="贖回金額" :value=" handleMoneySymbol(state.detail?.money)" />
-          <van-cell title="訂單號" :value="state.detail?.order_number">
+          <van-cell title="类型" value="赎回" />
+          <van-cell title="赎回金额" :value=" handleMoneySymbol(state.detail?.money)" />
+          <van-cell title="订单号" :value="state.detail?.order_number">
             <template #right-icon>
               <div
                 class="ml-[6px] rounded-[4px] bg-primary px-[8px] text-white"
                 @click="handleCopy(state.detail?.order_number)"
               >
-                複製
+                复制
               </div>
             </template>
           </van-cell>
-          <van-cell title="狀態" :value="withdrawStatusType[state.detail?.status]" />
-          <van-cell title="贖回時間" :value="state.detail?.created_at" />
+          <van-cell title="复制" :value="withdrawStatusType[state.detail?.status]" />
+          <van-cell title="赎回时间" :value="state.detail?.created_at" />
         </van-cell-group>
       </div>
     </div>

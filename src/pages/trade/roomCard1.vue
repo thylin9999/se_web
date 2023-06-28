@@ -15,7 +15,7 @@ function toPage(room: any) {
   const userStore = useUserStore()
   console.log(userStore.balance, 'asdf')
   if (room.min_enter - userStore.balance > 0) {
-    showToast(`進入房間最小點數${room.min_enter}`)
+    showToast(`进入房间最小点数${room.min_enter}`)
     return
   }
 
