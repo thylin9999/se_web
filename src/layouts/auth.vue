@@ -18,7 +18,7 @@ function goHome() {
           <div class="flex-center" @click="goHome">
             <div i-carbon:chevron-left class="text-xl font-500"></div>
             <div class="text-md">
-              返回首頁
+              返回首页
             </div>
           </div>
           <div class="flex-center">

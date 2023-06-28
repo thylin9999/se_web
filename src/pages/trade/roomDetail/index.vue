@@ -30,7 +30,7 @@ async function getWays() {
     }, [])
     changeTab({
       id: 1,
-      tab: '動態',
+      tab: '动态',
     })
   }
 }
