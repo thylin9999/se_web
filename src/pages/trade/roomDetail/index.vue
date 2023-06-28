@@ -98,7 +98,6 @@ function cancel() {
 //
 const currentIssueId = ref('')
 function changeCurrentIssueRow(row: any) {
-  console.log(row.value.id, 'asdf')
   currentIssueId.value = row.value.id
 }
 const loading = ref(false)
