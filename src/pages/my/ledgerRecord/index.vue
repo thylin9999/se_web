@@ -54,7 +54,7 @@ const statusList = [
     value: 5,
   },
   {
-    label: '跳转添加余额',
+    label: '调整添加余额',
     value: 6,
   },
   {
@@ -63,11 +63,11 @@ const statusList = [
   },
 
   {
-    label: '跳转減少余额',
+    label: '调整減少余额',
     value: 8,
   },
   {
-    label: '余额实转入15天',
+    label: '定期转入15天',
     value: 9,
   },
   {
@@ -75,7 +75,7 @@ const statusList = [
     value: 10,
   },
   {
-    label: '余额实转入30天',
+    label: '定期转入30天',
     value: 11,
   },
   {
