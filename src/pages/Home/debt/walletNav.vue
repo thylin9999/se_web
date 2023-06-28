@@ -10,7 +10,7 @@ const common = useCommonStore()
 const router = useRouter()
 const navList = [
   {
-    name: '銀行卡',
+    name: '银行卡',
     path: '/my/userCenter/payCard',
     icon: yhk,
     type: 'route',
@@ -29,7 +29,7 @@ const navList = [
     type: 'route',
   },
   {
-    name: 'APP下載',
+    name: 'APP下载',
     path: isIOS() ? common.config.ios_download_link : common.config.android_download_link,
     icon: icon_appxz,
     type: 'link',

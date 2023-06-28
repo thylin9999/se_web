@@ -13,7 +13,7 @@ const route = useRoute()
 const router = useRouter()
 const navList = [
   {
-    name: '首頁',
+    name: '首页',
     path: '/',
     icon: home,
     activeIcon: homeActive,

@@ -37,7 +37,7 @@ onMounted(() => {
     <div class="h-[44px] w-full flex-center bg-top-cover" :style="{ backgroundImage: `url(${newsTitle})` }">
       <img :src="newspaper" alt="" class="mr-[6px] w-[50px]" />
       <span class="text-[18px] text-lg font-400 lh-[18px] text-[#333]">
-        最新資訊
+        最新资讯
       </span>
     </div>
     <div class="w-full flex-col-top-center bg-white">

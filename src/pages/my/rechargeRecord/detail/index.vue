@@ -32,7 +32,7 @@ onMounted(() => {
 
 <template>
   <div class="w-full">
-    <NavBar title="存入記錄詳情" />
+    <NavBar title="存入记录详情" />
     <div class="w-full">
       <div class="w-full bg-white p-[20px]">
         <div v-if="state.detail?.status === 1" class="w-full flex-col-center">
@@ -51,21 +51,21 @@ onMounted(() => {
 
       <div class="mt-[8px] w-full bg-white">
         <van-cell-group>
-          <van-cell title="類型" value="存入" />
-          <van-cell title="存入金額" :value="handleMoneySymbol(state.detail?.money)" />
+          <van-cell title="类型" value="存入" />
+          <van-cell title="存入金额" :value="handleMoneySymbol(state.detail?.money)" />
           <van-cell title="存入方式" :value="rechargeType[state.detail?.type]" />
-          <van-cell title="訂單號" :value="state.detail?.order_number">
+          <van-cell title="订单号" :value="state.detail?.order_number">
             <template #right-icon>
               <div
                 class="ml-[6px] rounded-[4px] bg-primary px-[8px] text-white"
                 @click="handleCopy(state.detail?.order_number)"
               >
-                複製
+                复制
               </div>
             </template>
           </van-cell>
-          <van-cell title="狀態" :value="rechargeStatusType[state.detail?.status]" />
-          <van-cell title="存入時間" :value="state.detail?.created_at" />
+          <van-cell title="状态" :value="rechargeStatusType[state.detail?.status]" />
+          <van-cell title="存入时间" :value="state.detail?.created_at" />
         </van-cell-group>
       </div>
     </div>

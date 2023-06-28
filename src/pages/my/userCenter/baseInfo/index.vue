@@ -60,22 +60,22 @@ async function onSubmit(values: any) {
           <UserAvatar round class="h-[64px] w-[64px]" :src="user.userInfo.url_img" />
         </van-uploader>
 
-        <span class="mb-[16px] mt-[8px] font-500">完善基本資料</span>
+        <span class="mb-[16px] mt-[8px] font-500">完善基本资料</span>
       </div>
 
       <van-form class="mt-[20px]" @submit="onSubmit">
         <van-cell-group>
           <van-field
-            v-model="userInfo.real_name" label="真實姓名" placeholder="請輸入真實姓名" required name="real_name"
-            :rules="[{ required: true, message: '請輸入真實姓名' }]" :disabled="user.userInfo.real_name"
+            v-model="userInfo.real_name" label="真实姓名" placeholder="请输入真实姓名" required name="real_name"
+            :rules="[{ required: true, message: '请输入真实姓名' }]" :disabled="user.userInfo.real_name"
           />
           <van-field
-            v-model="userInfo.nickname" name="nickname" label="用戶暱稱" placeholder="請輸入用戶暱稱"
-            :rules="[{ required: true, message: '請輸入用戶暱稱' }]"
+            v-model="userInfo.nickname" name="nickname" label="用户昵称" placeholder="请输入用户昵称"
+            :rules="[{ required: true, message: '请输入用户昵称' }]"
           />
           <van-field
-            v-model="userInfo.mobile" name="mobile" label="手機號碼" placeholder="請輸入手機號碼"
-            :rules="[{ pattern: /^\d*$/, message: '請輸入數字' }, { required: true, message: '請輸入手機號碼' }]"
+            v-model="userInfo.mobile" name="mobile" label="手机号码" placeholder="请输入手机号码"
+            :rules="[{ pattern: /^\d*$/, message: '请输入数字' }, { required: true, message: '请输入手机号码' }]"
           />
         </van-cell-group>
         <div class="mt-[20px] w-full flex-center">

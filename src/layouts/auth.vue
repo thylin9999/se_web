@@ -26,13 +26,13 @@ function goHome() {
             <a
               :href="common.config.kefu_link" target="_blank" rel="noopener noreferrer"
               class="text-sm text-white"
-            >聯繫客服</a>
+            >联系客服</a>
           </div>
         </div>
         <div class="mt-[25px] w-full">
           <img :src="logoAuth" class="w-[144px]" alt="" />
           <p class="mt-[12px] text-lg text-white">
-            廣銀理財，幸福相伴
+            广银理财，幸福相伴
           </p>
         </div>
         <div class="pl-[10px]">

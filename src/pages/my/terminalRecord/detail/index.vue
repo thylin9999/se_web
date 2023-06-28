@@ -24,7 +24,7 @@ onMounted(() => {
 
 <template>
   <div class="w-full">
-    <NavBar title="定期記錄詳情" />
+    <NavBar title="定期记录详情" />
     <div class="w-full">
       <div class="w-full bg-white p-[20px]">
         <div class="w-full flex-col-center">
@@ -36,14 +36,14 @@ onMounted(() => {
       <div class="w-full bg-white">
         <van-cell-group>
           <van-cell title="用户名" value="存入" />
-          <van-cell title="轉入狀態" :value="terminalStatusType[state.detail?.type]" />
-          <van-cell title="轉入金額" :value="state.detail?.balance" />
-          <van-cell title="預計收益">
+          <van-cell title="转入状态" :value="terminalStatusType[state.detail?.type]" />
+          <van-cell title="转入金额" :value="state.detail?.balance" />
+          <van-cell title="预计收益">
             <template #value>
               <span class="text-[#ff5500]">{{ state.detail?.estimate }}</span>
             </template>
           </van-cell>
-          <van-cell title="轉入時間" :value="state.detail?.created_at" />
+          <van-cell title="转入时间" :value="state.detail?.created_at" />
           <van-cell title="截止日期" :value="state.detail?.end_date" />
         </van-cell-group>
       </div>

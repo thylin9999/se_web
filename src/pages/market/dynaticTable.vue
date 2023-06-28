@@ -23,8 +23,8 @@ const list = generateItem()
       class="header align-center font-size-[14px] border-radius-[5px] w-full flex justify-between bg-[rgba(255,0,0,0.3)] pl-[10px] pr-[10px] line-height-[45px] text-[#222]"
     >
       <span class="flex-1">交易用户</span>
-      <span class="w-[60px] flex-1 text-center">交易品類</span>
-      <span class="flex-1 text-right">當前收益</span>
+      <span class="w-[60px] flex-1 text-center">交易品类</span>
+      <span class="flex-1 text-right">当前收益</span>
     </div>
     <div class="flex-1 overflow-hidden">
       <Vue3SeamlessScroll :list="list" :hover="true" :single-height="45" direction="down" class="warp">
