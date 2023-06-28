@@ -29,7 +29,8 @@ onMounted(() => {
       <div class="w-full bg-white p-[20px]">
         <div class="w-full flex-col-center">
           <img :src="tradeSuccess" class="w-full" alt="" />
-          <span class="my-[14px] text-xxl font-500 lh-[24px] text-assist3"> {{ state.detail?.balance }}</span>
+          <span class="my-[14px] text-xxl font-500 lh-[24px] text-assist3"> {{ formatMoney1(state.detail?.balance)
+          }}</span>
         </div>
       </div>
 
@@ -37,7 +38,7 @@ onMounted(() => {
         <van-cell-group>
           <van-cell title="用户名" value="存入" />
           <van-cell title="转入状态" :value="terminalStatusType[state.detail?.type]" />
-          <van-cell title="转入金额" :value="state.detail?.balance" />
+          <van-cell title="转入金额" :value="formatMoney1(state.detail?.balance)" />
           <van-cell title="预计收益">
             <template #value>
               <span class="text-[#ff5500]">{{ state.detail?.estimate }}</span>

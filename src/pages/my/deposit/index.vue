@@ -9,13 +9,13 @@ const cardNavList = [
   {
     icon: bankCard,
     cardName: '银联存入',
-    des: `单笔 ${common.config.depost_min}  -  ${common.config.depost_max}`,
+    des: `单笔 ${formatMoney1(common.config.depost_min)}  -  ${formatMoney1(common.config.depost_max)}`,
     path: '/my/deposit/bankCard',
   },
   {
     icon: numberCard,
     cardName: '数字货币存入',
-    des: `单笔 ${common.config.depost_min}  -  ${common.config.depost_max}`,
+    des: `单笔 ${formatMoney1(common.config.depost_min)}  -  ${formatMoney1(common.config.depost_max)}`,
     path: '/my/deposit/numberCard',
   },
 ]

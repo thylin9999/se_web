@@ -15,7 +15,7 @@ const user = useUserStore()
         资产总额
       </p>
       <p class="mt-[12px] w-full text-nowrap-ellipsis text-xl font-500 text-assist3">
-        {{ user.balance.toFixed(2) }}
+        {{ formatMoney1(user.balance.toFixed(2)) }}
       </p>
     </div>
     <img :src="tradeBalanceDown" class="bottom-[5px] z-[9] w-[340px] absolute-row-center" alt="" />

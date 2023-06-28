@@ -68,7 +68,7 @@ const interceptor: AxiosInterceptor = {
       (config as Recordable).headers.token = userToken.getToken()
       if (requestOptions?.specialToken) {
         (config as Recordable).headers.token
-                    = requestOptions?.specialToken
+          = requestOptions?.specialToken
       }
     }
 
@@ -95,7 +95,7 @@ const interceptor: AxiosInterceptor = {
   responseInterceptorsCatch: (error: any) => {
     const { response, config } = error || {}
     const errorMessageMode
-            = config.requestOptions.errorMessageMode || 'none'
+      = config.requestOptions.errorMessageMode || 'none'
     checkStatus(response ? response.status : 404, errorMessageMode)
     if (response?.status === 401) {
       userToken.clearToken()

@@ -190,7 +190,7 @@ watch(() => [state.binValue, state.timeValue], (newValue, oldValue) => {
                 'text-primary': item.status === 3,
                 'text-[#333]': item.status !== 3,
               }"
-            >{{ item.status === 3 ? '匹配中' : `${item.change_money}￥` }}</span>
+            >{{ item.status === 3 ? '匹配中' : `${formatMoney1(item.change_money)}￥` }}</span>
             <span class="text-sm text-assist8">{{ item.issue }}</span>
           </div>
           <div i-carbon:chevron-right class="text-lg text-assist8"></div>

@@ -64,12 +64,12 @@ async function afterRead(file: any) {
       </template>
       <div class="mt-[25px] w-full flex-between-center">
         <div class="w-[50%] flex-col-center">
-          <span v-if="token" class="mb-[6px] text-xl font-500">{{ user.balance.toFixed(2) }}</span>
+          <span v-if="token" class="mb-[6px] text-xl font-500">{{ formatMoney1(user.balance.toFixed(2)) }}</span>
           <span v-else class="mb-[6px] text-xl font-500">0.00</span>
           <span class="text-assist5">持仓账户</span>
         </div>
         <div class="w-[50%] flex-col-center">
-          <span v-if="token" class="mb-[6px] text-xl font-500">{{ user.userInfo.profit.toFixed(2) }}</span>
+          <span v-if="token" class="mb-[6px] text-xl font-500">{{ formatMoney1(user.userInfo.profit.toFixed(2)) }}</span>
           <span v-else class="mb-[6px] text-xl font-500">0,00</span>
           <span class="text-assist5">今日盈亏</span>
         </div>

@@ -29,7 +29,8 @@ onMounted(() => {
     <div class="w-full">
       <div class="w-full flex-col-center bg-white p-[20px]">
         <img :src="state.detail.status === 1 ? tradeSuccess : tradeError" class="w-full" alt="" />
-        <span class="my-[14px] text-xxl font-500 text-assist3">{{ handleMoneySymbol(state.detail.money) }}</span>
+        <span class="my-[14px] text-xxl font-500 text-assist3">{{ formatMoney1(handleMoneySymbol(state.detail.money))
+        }}</span>
       </div>
 
       <div class="mt-[8px] w-full bg-white">
@@ -39,10 +40,10 @@ onMounted(() => {
               <span class="text-[#ff5500]">{{ roomType[state.detail.room_id] }}</span>
             </template>
           </van-cell>
-          <van-cell title="盈亏" :value="state.detail.change_money" />
+          <van-cell title="盈亏" :value="formatMoney1(state.detail.change_money)" />
           <van-cell title="轮数" :value="state.detail.issue" />
           <van-cell title="內容" :value="state.detail.bet" />
-          <van-cell title="货币" :value="state.detail.money" />
+          <van-cell title="货币" :value="formatMoney1(state.detail.money)" />
           <van-cell title="状态" :value="tradeStatusType[state.detail.status]" />
           <van-cell title="日期" :value="state.detail.created_at" />
         </van-cell-group>

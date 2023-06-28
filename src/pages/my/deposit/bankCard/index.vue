@@ -93,7 +93,7 @@ function formatter(value: string) {
                     && +val > 0
                   )
                 },
-                message: `单笔存入范围：${common.config.depost_min} - ${common.config.depost_max}`,
+                message: `单笔存入范围：${formatMoney1(common.config.depost_min)} - ${formatMoney1(common.config.depost_max)}`,
               }]"
           />
           <div class="mt-[10px] w-full flex-start-center py-[10px] text-sm">

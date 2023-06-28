@@ -23,6 +23,7 @@ const state = reactive({
   currentAmount: '',
   currentUsdt: 'TRC20',
   money: '',
+  formatMoney: '',
   isNext: false,
   ustd_link: common.config.usdt_trc20,
 })
@@ -77,6 +78,10 @@ function handleCopy(val: string) {
   copy(val)
   showSuccessToast('复制成功')
 }
+
+function formatter(value: string) {
+  return formatMoney1(value)
+}
 </script>
 
 <template>
@@ -113,23 +118,31 @@ function handleCopy(val: string) {
               class="h-[30px] w-[72px] flex-center rounded-[8px] shadow-base" :class="state.currentAmount === item && 'bg-primary text-white'
               "
             >
-              {{ item }}
+              {{ formatMoney1(`${item}`) }}
             </div>
           </div>
         </div>
         <van-field
-          v-model="state.money" name="money" label="存入金额" placeholder="请输入存入金额" :rules="[
+          v-model="state.formatMoney" :formatter="formatter" format-trigger="onChange" name="money" label="存入金额"
+          placeholder="请输入存入金额" :rules="[
             { required: true, message: '请输入存入金额' },
-            { pattern: isPositiveInteger, message: '请输入正整数' },
             {
-              validator: (val) => {
+              validator: (value) => {
+                const val = formatToNumber(value)
+                return isPositiveNumber.test(val)
+              },
+              message: '请输入正整数',
+            },
+            {
+              validator: (value) => {
+                const val = formatToNumber(value)
                 return (
                   +common.config.depost_min <= +val
                   && +val <= +common.config.depost_max
                   && +val > 0
                 );
               },
-              message: `单笔存入范围：${common.config.depost_min} - ${common.config.depost_max}`,
+              message: `单笔存入范围：${formatMoney1(common.config.depost_min)} - ${formatMoney1(common.config.depost_max)}`,
             },
           ]" @update:model-value="(value: any) => {
             state.money = value.replace(/\D/g, '')
@@ -138,11 +151,11 @@ function handleCopy(val: string) {
         <div v-if="state.money" class="my-[14px] w-full text-assist5">
           <p class="mb-[4px]">
             存入金额：
-            <span>{{ state.money }}USDT ≈ </span>
+            <span>{{ formatMoney1(state.money) }}USDT ≈ </span>
             <span class="text-[#333]">{{
-              `${(
+              formatAmount(`${(
                 Number(state.money) * Number(common.config.usdt_rate)
-              ).toFixed(4)}`
+              ).toFixed(4)}`, 4)
             }}CNY</span>
           </p>
           <p>参考汇率为1USDT ≈ {{ `${common.config.usdt_rate}` }}CNY</p>

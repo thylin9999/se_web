@@ -37,7 +37,7 @@ const list = generateItem()
           >
             <span class="flex-1 text-[#333]">{{ item.label }}</span>
             <span class="w-[60px] flex-1 text-center">{{ item.type }}</span>
-            <span class="flex-1 text-right font-500 text-[#FF3333]">{{ item.value }}</span>
+            <span class="flex-1 text-right font-500 text-[#FF3333]">{{ formatMoney1(item.value) }}</span>
           </li>
         </ul>
       </Vue3SeamlessScroll>

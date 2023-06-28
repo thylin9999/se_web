@@ -187,7 +187,7 @@ watch(() => [state.start_date, state.statusValue, state.depositValue], (newValue
             <span class="text-sm text-assist8">{{ item.created_at }}</span>
           </div>
           <div class="mr-[10px] flex-col-center-end">
-            <span class="mb-[5px] text-[#222]">{{ handleMoneySymbol(item.money) }}￥</span>
+            <span class="mb-[5px] text-[#222]">{{ formatMoney1(handleMoneySymbol(item.money)) }}￥</span>
             <span class="text-sm text-assist8">{{ rechargeStatusType[item.status] }}</span>
           </div>
           <div i-carbon:chevron-right class="text-lg text-assist8"></div>

@@ -37,11 +37,13 @@ onMounted(() => {
       <div class="w-full bg-white p-[20px]">
         <div v-if="state.detail?.status === 1" class="w-full flex-col-center">
           <img :src="trade_success" class="w-full" alt="" />
-          <span class="my-[14px] text-xxl font-500 text-assist3"> {{ handleMoneySymbol(state.detail?.money) }}</span>
+          <span class="my-[14px] text-xxl font-500 text-assist3"> {{ formatMoney1(handleMoneySymbol(state.detail?.money))
+          }}</span>
         </div>
         <div v-if="state.detail?.status === 2" class="w-full flex-col-center">
           <img :src="trade_error" class="w-full" alt="" />
-          <span class="my-[14px] text-xxl font-500 text-assist3"> {{ handleMoneySymbol(state.detail?.money) }}</span>
+          <span class="my-[14px] text-xxl font-500 text-assist3"> {{ formatMoney1(handleMoneySymbol(state.detail?.money))
+          }}</span>
         </div>
         <div v-if="state.detail?.status === 3" class="w-full flex-col-center">
           <img class="w-[75px]" :src="loading_gif" alt="" />
@@ -52,7 +54,7 @@ onMounted(() => {
       <div class="mt-[8px] w-full bg-white">
         <van-cell-group>
           <van-cell title="类型" value="存入" />
-          <van-cell title="存入金额" :value="handleMoneySymbol(state.detail?.money)" />
+          <van-cell title="存入金额" :value="formatMoney1(handleMoneySymbol(state.detail?.money))" />
           <van-cell title="存入方式" :value="rechargeType[state.detail?.type]" />
           <van-cell title="订单号" :value="state.detail?.order_number">
             <template #right-icon>

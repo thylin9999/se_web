@@ -331,9 +331,32 @@ export function formatMoney(money: string) {
   )
 }
 
-export function formatMoney1(money: string) {
+export function formatMoney1(money = '') {
   const res = money.split(',').map(item => item.trim()).join('')
   return res.replace(/(\d)(?=(\d{3})+(?!\d))/g, '$1,')
+}
+
+/**
+* @description 格式化金额
+* @param {String | Number} amount - 金额
+* @param {Number} decimalDigits - 保留的小数位数
+* @return {String}
+*/
+export function formatAmount(amount, decimalDigits = 0) {
+  const amountStr = String(Number(amount).toFixed(decimalDigits))
+  const reg = /\B(?=(?:\d{3})+$)/g
+  // 是否是小数
+  const isDecimal = amountStr.includes('.')
+  if (isDecimal) {
+    // 整数部分
+    const integerPart = amountStr.substring(0, amountStr.indexOf('.'))
+    // 小数部分
+    const decimalPart = amountStr.substring(amountStr.length, amountStr.indexOf('.'))
+    return `${integerPart.replace(reg, ',')}${decimalPart}`
+  }
+  else {
+    return amountStr.replace(reg, ',')
+  }
 }
 
 export function formatToNumber(money: string) {

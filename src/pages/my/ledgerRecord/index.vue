@@ -205,7 +205,7 @@ watch(() => [state.start_date, state.statusValue, state.orderValue], (newValue, 
             <span class="text-sm text-assist8">{{ item.created_at }}</span>
           </div>
           <div class="mr-[10px] flex-col-center-end">
-            <span class="mb-[5px] text-[#222]">{{ handleMoneySymbol(item.balance) }}￥</span>
+            <span class="mb-[5px] text-[#222]">{{ formatMoney1(handleMoneySymbol(item.balance)) }}￥</span>
             <span class="text-sm text-assist8">{{ item.order_number }}</span>
           </div>
           <div i-carbon:chevron-right class="text-lg text-assist8"></div>

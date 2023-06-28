@@ -1,11 +1,39 @@
 <script setup lang="ts">
+import { showFailToast, showSuccessToast } from 'vant'
 import balance from '../balance.vue'
 
+const props = defineProps({
+  card_id: String,
+})
 const common = useCommonStore()
+const user = useUserStore()
+
 const state = reactive({
   money: '',
+  formatMoney: '',
   trade_password: '',
+  passwordStatus: false,
 })
+function formatter(value: string) {
+  return formatMoney1(value)
+}
+
+async function onSubmit(values: any) {
+  state.money = formatToNumber(state.formatMoney)
+  if (!user.userInfo.balance) {
+    showFailToast('余额不足')
+    return
+  }
+
+  const res = await userWithdraw({
+    style: 1,
+    money: state.money,
+    trade_password: values.trade_password,
+    card_id: props.card_id,
+  })
+  if (res.code === 200)
+    showSuccessToast(res.msg)
+}
 </script>
 
 <template>
@@ -15,26 +43,44 @@ const state = reactive({
       <h2 class="mb-[10px] text-md">
         赎回金额
       </h2>
-      <van-form>
+      <van-form @submit="onSubmit">
         <van-field
-          class="app-money" name="amount" label="￥" placeholder="请填写赎回金额" :rules="[{ required: true, message: '请填写赎回金额' }, {
-            validator: (val) => {
-
-              return (
-                +common.config.withdraw_min <= +val && +val <= +common.config.withdraw_max
-              );
+          v-model="state.formatMoney" :formatter="formatter" format-trigger="onChange" class="app-money"
+          name="amount" label="￥" placeholder="请填写赎回金额" :rules="[
+            { required: true, message: '请填写赎回金额' },
+            {
+              validator: (value) => {
+                const val = formatToNumber(value)
+                return isPositiveNumber.test(val)
+              },
+              message: '请输入正整数',
             },
-            message: `单笔赎回范围：${common.config.withdraw_min} - ${common.config.withdraw_max}`,
-          }]"
+            {
+              validator: (value) => {
+                const val = formatToNumber(value)
+                return (
+                  +common.config.withdraw_min <= +val && +val <= +common.config.withdraw_max
+                );
+              },
+              message: `单笔赎回范围：${formatMoney1(common.config.withdraw_min)} - ${formatMoney1(common.config.withdraw_max)}`,
+            }]"
         />
         <div class="w-full flex-start-center py-[10px] text-sm">
           <span class="text-assist7">单笔赎回范围：</span>
-          <span class="text-[#222]">100 - 10,000,000</span>
+          <span class="text-[#222]">{{ formatMoney1(common.config.withdraw_min) }} - {{
+            formatMoney1(common.config.withdraw_max) }}</span>
         </div>
         <div class="mt-[10px] w-full border-b-solid border-light">
+          <!-- <van-field v-model="state.trade_password" name="name" label="交易密码" placeholder="请填写交易密码" maxlength="6"
+            :rules="[{ required: true, message: '请填写交易密码' }, { pattern: /^\d{6}$/, message: '请填写6位数字交易密码' }]" /> -->
+
           <van-field
-            name="name" label="交易密码" placeholder="请填写交易密码" maxlength="6"
-            :rules="[{ required: true, message: '请填写交易密码' }, { pattern: /^\d{6}$/, message: '请填写6位数字交易密码' }]"
+            v-model="state.trade_password" name="trade_password"
+            :right-icon="!state.passwordStatus ? 'closed-eye' : 'eye-o'"
+            :type="!state.passwordStatus ? 'password' : 'text'" label="交易密码" placeholder="请填写交易密码" maxlength="6" :rules="[
+              { required: true, message: '请填写交易密码' },
+              { pattern: /^\d{6}$/, message: '请填写6位数字交易密码' },
+            ]" @click-right-icon="state.passwordStatus = !state.passwordStatus"
           />
         </div>
 

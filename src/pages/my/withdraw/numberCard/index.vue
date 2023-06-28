@@ -12,6 +12,7 @@ const common = useCommonStore()
 const user = useUserStore()
 const state = reactive({
   money: '',
+  formatMoney: '',
   trade_password: '',
   passwordStatus: false,
 })
@@ -21,16 +22,20 @@ async function getBalance() {
     fetchGetUserBalance()
   }, 3000)
 }
+function handleMoney() {
+  state.money = formatToNumber(state.formatMoney)
+}
 
 async function onSubmit(values: any) {
+  state.money = formatToNumber(state.formatMoney)
   if (!user.userInfo.balance) {
-    showFailToast('餘額不足')
+    showFailToast('余额不足')
     return
   }
 
   const res = await userWithdraw({
     style: 2,
-    money: values.money,
+    money: state.money,
     trade_password: values.trade_password,
     wallet_id: props.wallet_id,
   })
@@ -44,6 +49,10 @@ onMounted(() => {
 onUnmounted(() => {
   clearInterval(time.value)
 })
+
+function formatter(value: string) {
+  return formatMoney1(value)
+}
 </script>
 
 <template>
@@ -55,26 +64,32 @@ onUnmounted(() => {
       </h2>
       <van-form @submit="onSubmit">
         <van-field
-          v-model="state.money" class="app-money" name="money" label="￥" placeholder="请输入赎回金额" :rules="[
+          v-model="state.formatMoney" :formatter="formatter" format-trigger="onChange" class="app-money"
+          name="money" label="￥" placeholder="请输入赎回金额" :rules="[
             { required: true, message: '请输入赎回金额' },
-            { pattern: isPositiveInteger, message: '请输入正整数' },
             {
-              validator: (val) => {
+              validator: (value) => {
+                const val = formatToNumber(value)
+                return isPositiveNumber.test(val)
+              },
+              message: '请输入正整数',
+            },
+            {
+              validator: (value) => {
+                const val = formatToNumber(value)
                 return (
                   +common.config.withdraw_min <= +val
                   && +val <= +common.config.withdraw_max
                 );
               },
-              message: `单笔赎回范围：${common.config.withdraw_min} - ${common.config.withdraw_max}`,
+              message: `单笔赎回范围：${formatMoney1(common.config.withdraw_min)} - ${formatMoney1(common.config.withdraw_max)}`,
             },
-          ]" @update:model-value="(value: any) => {
-            state.money = value.replace(/\D/g, '')
-          }"
+          ]" @change="handleMoney"
         />
         <div class="w-full flex-start-center py-[10px] text-sm">
           <span class="text-assist7">单笔赎回范围</span>
-          <span class="text-primary">{{ common.config.withdraw_min }} -
-            {{ common.config.withdraw_max }}</span>
+          <span class="text-primary">{{ formatMoney1(common.config.withdraw_min) }} -
+            {{ formatMoney1(common.config.withdraw_max) }}</span>
         </div>
         <div class="mt-[10px] w-full border-b-solid border-light">
           <van-field
@@ -90,7 +105,7 @@ onUnmounted(() => {
           <p class="mb-[4px]">
             预计到账：
             <span class="text-primary">{{
-              (Number(state.money) / Number(common.config.usdt_rate)).toFixed(4)
+              formatAmount(`${(Number(state.money) / Number(common.config.usdt_rate)).toFixed(4)}`, 4)
             }}</span>
             USDT
           </p>

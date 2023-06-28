@@ -32,11 +32,11 @@ function toPage(room: any) {
   <div class="row position-relative mb-[10px] h-[105px] w-[260px] overflow-hidden bg-white" @click="toPage(props.room)">
     <div class="h-[64px] w-full flex-between-center flex-1 bg-white px-[30px] text-[16px]">
       <div class="flex-col-center">
-        <span class="font-semibold text-[#FF9933]">{{ props.room.min_enter.toFixed(2) }}</span>
+        <span class="font-semibold text-[#FF9933]">{{ formatMoney1(props.room.min_enter.toFixed(2)) }}</span>
         <span class="mt-[10px] text-[14px]">入仓货币(￥)</span>
       </div>
       <div class="flex-col-center">
-        <span class="font-semibold text-[#FF9933]">{{ props.room.min_bet.toFixed(2) }}</span>
+        <span class="font-semibold text-[#FF9933]">{{ formatMoney1(props.room.min_bet.toFixed(2)) }}</span>
         <span class="mt-[10px] text-[14px]">单笔认购(￥)</span>
       </div>
     </div>

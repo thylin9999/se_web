@@ -232,11 +232,11 @@ onBeforeMount(() => {
           <div v-for="item in buyList" :key="item.id" class="row flex flex-center">
             <span class="flex-1">{{ item.name }}</span>
             <span class="flex-1 text-[#f93]">1:{{ item.rate }}</span>
-            <span class="flex-1">{{ (item.value * 1).toFixed(2) }}</span>
+            <span class="flex-1">{{ formatMoney1((item.value * 1).toFixed(2)) }}</span>
           </div>
           <div class="text-right text-[12px]">
             <span>总金额：</span>
-            <span class="text-[#f93]">{{ total.toFixed(2) }}</span>
+            <span class="text-[#f93]">{{ formatMoney1(total.toFixed(2)) }}</span>
           </div>
         </div>
         <div class="btns mb-[15px] mt-[15px] w-full flex flex-center lh-[40px]">
