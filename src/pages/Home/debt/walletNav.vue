@@ -24,7 +24,7 @@ const navList = [
 
   {
     name: '消息管理',
-    path: '/my/userCenter/payCard',
+    path: '/my/msgManage',
     icon: icon_yhk,
     type: 'route',
   },

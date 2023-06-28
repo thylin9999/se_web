@@ -101,3 +101,15 @@ body,
     border-color: #ff5500;
   }
 }
+
+
+// tab
+.small-center-tab.van-tabs {
+  .van-tabs__wrap {
+    background-color: #fff;
+  }
+  .van-tabs__nav {
+    width: 140px!important;
+    margin: 0 auto;
+  }
+}

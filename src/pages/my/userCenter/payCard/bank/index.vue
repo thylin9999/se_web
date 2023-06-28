@@ -36,7 +36,7 @@ async function onSubmit(values: any) {
 </script>
 
 <template>
-  <div class="h-full w-full">
+  <div class="h-full w-full pt-[46px]">
     <NavBar title="添加银行卡" />
     <div class="w-full p-[15px]">
       <van-form label-width="65" @submit="onSubmit">
