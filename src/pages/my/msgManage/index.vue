@@ -1,4 +1,7 @@
 <script lang="ts" setup>
+import systemMsgs from './systemMsgs.vue'
+import announcement from './announcement.vue'
+
 const active = ref<string>('systemMsg')
 </script>
 
@@ -10,10 +13,10 @@ const active = ref<string>('systemMsg')
       line-width="24" line-height="6"
     >
       <van-tab name="systemMsg" title="系统消息">
-        <NotData />
+        <systemMsgs />
       </van-tab>
       <van-tab name="announcement" title="网站公告">
-        <NotData />
+        <announcement />
       </van-tab>
     </van-tabs>
   </div>

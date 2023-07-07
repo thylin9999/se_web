@@ -57,6 +57,7 @@ declare global {
   const formatMoney: typeof import('./utils/tools')['formatMoney']
   const formatMoney1: typeof import('./utils/tools')['formatMoney1']
   const formatToNumber: typeof import('./utils/tools')['formatToNumber']
+  const getAnnouncement: typeof import('./api/common')['getAnnouncement']
   const getCard: typeof import('./api/user')['getCard']
   const getCarousels: typeof import('./api/home')['getCarousels']
   const getConfigs: typeof import('./api/common')['getConfigs']
@@ -75,6 +76,7 @@ declare global {
   const getPlayWays: typeof import('./api/trade')['getPlayWays']
   const getRooms: typeof import('./api/trade')['getRooms']
   const getScrollHeight: typeof import('./utils/tools')['getScrollHeight']
+  const getSystemMsgs: typeof import('./api/common')['getSystemMsgs']
   const getType: typeof import('./utils/tools')['getType']
   const getUserBalance: typeof import('./api/user')['getUserBalance']
   const getUserBillRecord: typeof import('./api/user')['getUserBillRecord']
@@ -467,6 +469,7 @@ declare module 'vue' {
     readonly formatMoney1: UnwrapRef<typeof import('./utils/tools')['formatMoney1']>
     readonly formatMoney: UnwrapRef<typeof import('./utils/tools')['formatMoney']>
     readonly formatToNumber: UnwrapRef<typeof import('./utils/tools')['formatToNumber']>
+    readonly getAnnouncement: UnwrapRef<typeof import('./api/common')['getAnnouncement']>
     readonly getCard: UnwrapRef<typeof import('./api/user')['getCard']>
     readonly getCarousels: UnwrapRef<typeof import('./api/home')['getCarousels']>
     readonly getConfigs: UnwrapRef<typeof import('./api/common')['getConfigs']>
@@ -485,6 +488,7 @@ declare module 'vue' {
     readonly getPlayWays: UnwrapRef<typeof import('./api/trade')['getPlayWays']>
     readonly getRooms: UnwrapRef<typeof import('./api/trade')['getRooms']>
     readonly getScrollHeight: UnwrapRef<typeof import('./utils/tools')['getScrollHeight']>
+    readonly getSystemMsgs: UnwrapRef<typeof import('./api/common')['getSystemMsgs']>
     readonly getType: UnwrapRef<typeof import('./utils/tools')['getType']>
     readonly getUserBalance: UnwrapRef<typeof import('./api/user')['getUserBalance']>
     readonly getUserBillRecord: UnwrapRef<typeof import('./api/user')['getUserBillRecord']>
@@ -871,6 +875,7 @@ declare module '@vue/runtime-core' {
     readonly formatMoney1: UnwrapRef<typeof import('./utils/tools')['formatMoney1']>
     readonly formatMoney: UnwrapRef<typeof import('./utils/tools')['formatMoney']>
     readonly formatToNumber: UnwrapRef<typeof import('./utils/tools')['formatToNumber']>
+    readonly getAnnouncement: UnwrapRef<typeof import('./api/common')['getAnnouncement']>
     readonly getCard: UnwrapRef<typeof import('./api/user')['getCard']>
     readonly getCarousels: UnwrapRef<typeof import('./api/home')['getCarousels']>
     readonly getConfigs: UnwrapRef<typeof import('./api/common')['getConfigs']>
@@ -889,6 +894,7 @@ declare module '@vue/runtime-core' {
     readonly getPlayWays: UnwrapRef<typeof import('./api/trade')['getPlayWays']>
     readonly getRooms: UnwrapRef<typeof import('./api/trade')['getRooms']>
     readonly getScrollHeight: UnwrapRef<typeof import('./utils/tools')['getScrollHeight']>
+    readonly getSystemMsgs: UnwrapRef<typeof import('./api/common')['getSystemMsgs']>
     readonly getType: UnwrapRef<typeof import('./utils/tools')['getType']>
     readonly getUserBalance: UnwrapRef<typeof import('./api/user')['getUserBalance']>
     readonly getUserBillRecord: UnwrapRef<typeof import('./api/user')['getUserBillRecord']>
