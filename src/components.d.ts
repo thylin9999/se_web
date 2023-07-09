@@ -12,6 +12,7 @@ declare module '@vue/runtime-core' {
     NavBar: typeof import('./components/NavBar.vue')['default']
     NavFooter: typeof import('./components/NavFooter.vue')['default']
     NotData: typeof import('./components/NotData.vue')['default']
+    NoticeDialog: typeof import('./components/NoticeDialog.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
     UserAvatar: typeof import('./components/UserAvatar.vue')['default']

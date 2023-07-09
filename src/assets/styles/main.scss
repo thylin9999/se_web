@@ -113,3 +113,9 @@ body,
     margin: 0 auto;
   }
 }
+
+//
+.notice-dialog.van-dialog {
+  border-radius: 0!important;
+  background-color: transparent!important;
+}

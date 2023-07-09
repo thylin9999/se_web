@@ -5,6 +5,7 @@ import authLock from '~/assets/images/icons/icon_auth_lock.png'
 import authSafe from '~/assets/images/icons/icon_auth_safe.png'
 import authUser from '~/assets/images/icons/icon_auth_user.png'
 
+const commonStore = useCommonStore()
 const route = useRoute()
 const { fetchGlobalUserInfo } = useGlobalData()
 const router = useRouter()
@@ -45,6 +46,8 @@ async function onSubmit(values: any) {
       setStorage('password', values.password)
     }
     userToken.setToken(res.data.token)
+    // 登录后需要弹框
+    commonStore.setNoticeDialog(true)
     toPage('/')
     fetchGlobalUserInfo()
   }

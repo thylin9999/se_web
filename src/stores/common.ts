@@ -5,6 +5,7 @@ export const useCommonStore = defineStore('commmon', {
   state: () => ({
     config: getStorage('config') || {},
     initLoad: getStorage('initLoad') ?? true,
+    showAnnounceDialog: false,
   }),
   actions: {
     setConfig(value: any) {
@@ -14,6 +15,9 @@ export const useCommonStore = defineStore('commmon', {
     setInitLoad(value: boolean) {
       this.initLoad = value
       setStorage('initLoad', value)
+    },
+    setNoticeDialog(value: boolean) {
+      this.showAnnounceDialog = value
     },
   },
 })

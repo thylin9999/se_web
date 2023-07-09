@@ -58,6 +58,7 @@ declare global {
   const formatMoney1: typeof import('./utils/tools')['formatMoney1']
   const formatToNumber: typeof import('./utils/tools')['formatToNumber']
   const getAnnouncement: typeof import('./api/common')['getAnnouncement']
+  const getAppAdvertizement: typeof import('./api/home')['getAppAdvertizement']
   const getCard: typeof import('./api/user')['getCard']
   const getCarousels: typeof import('./api/home')['getCarousels']
   const getConfigs: typeof import('./api/common')['getConfigs']

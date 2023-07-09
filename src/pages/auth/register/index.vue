@@ -6,6 +6,7 @@ import authSafe from '~/assets/images/icons/icon_auth_safe.png'
 import authUser from '~/assets/images/icons/icon_auth_user.png'
 import authMobile from '~/assets/images/icons/icon_auth_mobile.png'
 
+const commonStore = useCommonStore()
 const imageModules = import.meta.globEager('~/assets/images/country/*.png')
 const route = useRoute()
 const { fetchGlobalUserInfo } = useGlobalData()
@@ -64,6 +65,8 @@ async function onSubmit(values: any) {
 
     userToken.setToken(res.data.token)
     toPage('/')
+    // 登录后需要弹框
+    commonStore.setNoticeDialog(true)
     fetchGlobalUserInfo()
   }
   else {
