@@ -48,7 +48,7 @@ onBeforeMount(() => {
       >
         <img class="h-[46px] w-[46px]" :src="msgPng" alt="" />
         <div class="ml-[10px] bg-white p-[10px] text-base font-400 lh-[20px] text-assist1">
-          {{ item.msg }}
+          {{ item.content }}
         </div>
       </div>
     </van-list>

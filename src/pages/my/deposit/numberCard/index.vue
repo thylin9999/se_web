@@ -34,6 +34,7 @@ function handleUstd(val: string) {
 function handleAmount(val: string) {
   state.currentAmount = val
   state.money = val
+  state.formatMoney = formatMoney1(val)
 }
 function toPage(path: string) {
   router.push(path)
