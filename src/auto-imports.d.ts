@@ -17,6 +17,7 @@ declare global {
   const addTradePassword: typeof import('./api/user')['addTradePassword']
   const addWallet: typeof import('./api/user')['addWallet']
   const asyncComputed: typeof import('@vueuse/core')['asyncComputed']
+  const autoLogin: typeof import('./api/common')['autoLogin']
   const autoResetRef: typeof import('@vueuse/core')['autoResetRef']
   const billStatusType: typeof import('./common/commonType')['billStatusType']
   const charts: typeof import('./utils/charts')['default']
@@ -430,6 +431,7 @@ declare module 'vue' {
     readonly addTradePassword: UnwrapRef<typeof import('./api/user')['addTradePassword']>
     readonly addWallet: UnwrapRef<typeof import('./api/user')['addWallet']>
     readonly asyncComputed: UnwrapRef<typeof import('@vueuse/core')['asyncComputed']>
+    readonly autoLogin: UnwrapRef<typeof import('./api/common')['autoLogin']>
     readonly autoResetRef: UnwrapRef<typeof import('@vueuse/core')['autoResetRef']>
     readonly billStatusType: UnwrapRef<typeof import('./common/commonType')['billStatusType']>
     readonly charts: UnwrapRef<typeof import('./utils/charts')['default']>
@@ -471,6 +473,7 @@ declare module 'vue' {
     readonly formatMoney: UnwrapRef<typeof import('./utils/tools')['formatMoney']>
     readonly formatToNumber: UnwrapRef<typeof import('./utils/tools')['formatToNumber']>
     readonly getAnnouncement: UnwrapRef<typeof import('./api/common')['getAnnouncement']>
+    readonly getAppAdvertizement: UnwrapRef<typeof import('./api/home')['getAppAdvertizement']>
     readonly getCard: UnwrapRef<typeof import('./api/user')['getCard']>
     readonly getCarousels: UnwrapRef<typeof import('./api/home')['getCarousels']>
     readonly getConfigs: UnwrapRef<typeof import('./api/common')['getConfigs']>
@@ -836,6 +839,7 @@ declare module '@vue/runtime-core' {
     readonly addTradePassword: UnwrapRef<typeof import('./api/user')['addTradePassword']>
     readonly addWallet: UnwrapRef<typeof import('./api/user')['addWallet']>
     readonly asyncComputed: UnwrapRef<typeof import('@vueuse/core')['asyncComputed']>
+    readonly autoLogin: UnwrapRef<typeof import('./api/common')['autoLogin']>
     readonly autoResetRef: UnwrapRef<typeof import('@vueuse/core')['autoResetRef']>
     readonly billStatusType: UnwrapRef<typeof import('./common/commonType')['billStatusType']>
     readonly charts: UnwrapRef<typeof import('./utils/charts')['default']>
@@ -877,6 +881,7 @@ declare module '@vue/runtime-core' {
     readonly formatMoney: UnwrapRef<typeof import('./utils/tools')['formatMoney']>
     readonly formatToNumber: UnwrapRef<typeof import('./utils/tools')['formatToNumber']>
     readonly getAnnouncement: UnwrapRef<typeof import('./api/common')['getAnnouncement']>
+    readonly getAppAdvertizement: UnwrapRef<typeof import('./api/home')['getAppAdvertizement']>
     readonly getCard: UnwrapRef<typeof import('./api/user')['getCard']>
     readonly getCarousels: UnwrapRef<typeof import('./api/home')['getCarousels']>
     readonly getConfigs: UnwrapRef<typeof import('./api/common')['getConfigs']>

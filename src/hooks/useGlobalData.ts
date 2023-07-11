@@ -19,10 +19,14 @@ export function useGlobalData() {
     if (res.code === 200)
       user.setUserBalance(res.data.balance)
   }
-
+  function isDemoAccount() {
+    const userStore = useUserStore()
+    return userStore.userInfo.agent_code === 'demo'
+  }
   return {
     fetchGlobalUserInfo,
     fetchGlobalConfigs,
     fetchGetUserBalance,
+    isDemoAccount,
   }
 }

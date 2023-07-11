@@ -4,11 +4,16 @@ import setting from '~/assets/images/icons/icon_setting.png'
 import edit from '~/assets/images/icons/icon_edit.png'
 import notLogin from '~/assets/images/user/not_login.png'
 
-const { fetchGlobalUserInfo } = useGlobalData()
+const commonStore = useCommonStore()
+const { fetchGlobalUserInfo, isDemoAccount } = useGlobalData()
 const user = useUserStore()
 const router = useRouter()
 const token = userToken.getToken()
-function toPage(path: string) {
+function toPage(path: string, item?: any) {
+  if (item && item.validateDemo) {
+    if (isDemoAccount())
+      return
+  }
   router.push(path)
 }
 function toLogin() {
@@ -20,6 +25,17 @@ async function afterRead(file: any) {
   const res = await uploadAvatar(formData)
   if (res.data.code === 200) {
     showSuccessToast(res.data.msg)
+    fetchGlobalUserInfo()
+  }
+}
+
+async function autoDemo() {
+  const res = await autoLogin()
+  if (res.code === 200) {
+    userToken.setToken(res.data.token)
+    // 登录后需要弹框
+    commonStore.setNoticeDialog(true)
+    toPage('/')
     fetchGlobalUserInfo()
   }
 }
@@ -35,14 +51,17 @@ async function afterRead(file: any) {
         <UserAvatar round class="h-[34px] w-[34px]" :src="user.userInfo.url_img" />
 
         <span class="mx-[6px] max-w-[120px] text-nowrap-ellipsis text-md text-assist3">{{ user.userInfo.username }}</span>
-        <img :src="edit" alt="" class="w-[16px]" @click="toPage('/my/userCenter')" />
+        <img :src="edit" alt="" class="w-[16px]" @click="toPage('/my/userCenter', { validateDemo: true })" />
       </div>
       <!-- 未登录 -->
       <div v-else class="flex-center" @click="toLogin">
         <img :src="notLogin" alt="" class="w-[34px]" />
         <span class="mx-[6px] max-w-[120px] text-nowrap-ellipsis text-lg text-assist3">登录/注册</span>
       </div>
-      <img :src="setting" class="w-[24px]" alt="" @click="toPage('/my/setting')" />
+      <div class="flex-center">
+        <span v-if="!token" class="px-[5px] text-base lh-[20px] text-assist1" @click="autoDemo">auto登录</span>
+        <img :src="setting" class="w-[24px]" alt="" @click="toPage('/my/setting')" />
+      </div>
     </div>
     <div class="mt-[10px] w-full flex-col-center">
       <template v-if="token">

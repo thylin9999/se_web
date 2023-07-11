@@ -5,6 +5,7 @@ import icon_appxz from '~/assets/images/icons/icon_appxz.png'
 import icon_kf from '~/assets/images/icons/icon_kf.png'
 import icon_msg from '~/assets/images/icons/icon_message_home.png'
 
+const { isDemoAccount } = useGlobalData()
 const { toNewWindow } = useNewWindow()
 const common = useCommonStore()
 const router = useRouter()
@@ -14,6 +15,7 @@ const navList = [
     path: '/my/userCenter/payCard',
     icon: yhk,
     type: 'route',
+    validateDemo: true,
   },
   {
     name: '定期',
@@ -42,7 +44,11 @@ const navList = [
   },
 ]
 
-function toPage(type: string, path: string) {
+function toPage(type: string, path: string, item?: any) {
+  if (item && item.validateDemo) {
+    if (isDemoAccount())
+      return
+  }
   if (type === 'route')
     router.push(path)
   else if (type === 'link')
@@ -52,7 +58,7 @@ function toPage(type: string, path: string) {
 
 <template>
   <div class="flex-between-center bg-white p-[20px]">
-    <div v-for="(item, index) in navList" :key="index" class="flex-col-center" @click="toPage(item.type, item.path)">
+    <div v-for="(item, index) in navList" :key="index" class="flex-col-center" @click="toPage(item.type, item.path, item)">
       <img :src="item.icon" alt="" class="mb-[8px] w-[42px]" />
       <span class="text-base font-600 text-assist3">{{ item.name }}</span>
     </div>

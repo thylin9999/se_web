@@ -7,26 +7,27 @@ import crjl from '~/assets/images/icons/icon_user_crjl.png'
 import zbjl from '~/assets/images/icons/icon_user_zbjl.png'
 import dqjl from '~/assets/images/icons/icon_user_dqjl.png'
 
+const { isDemoAccount } = useGlobalData()
 const router = useRouter()
 const navList = [
   {
     name: '登录密码',
     path: '/my/userCenter/loginPassword',
     icon: dlmm,
-
+    validateDemo: true,
   },
   {
     name: '支付密码',
     path: '/my/userCenter/tradePassword',
     icon: zfmm,
-
+    validateDemo: true,
   },
 
   {
     name: '钱包管理',
     path: '/my/userCenter/payCard',
     icon: kpgl,
-
+    validateDemo: true,
   },
   {
     name: '交易记录',
@@ -55,7 +56,11 @@ const navList = [
   },
 ]
 
-function toPage(path: string) {
+function toPage(path: string, item?: any) {
+  if (item && item.validateDemo) {
+    if (isDemoAccount())
+      return
+  }
   router.push(path)
 }
 </script>
@@ -69,7 +74,7 @@ function toPage(path: string) {
     <div class="mt-[8px] w-full flex-start-center-warp">
       <div
         v-for="(item, index) in navList" :key="index" class="mb-[18px] w-[25%] flex-col-center"
-        @click="toPage(item.path)"
+        @click="toPage(item.path, item)"
       >
         <img :src="item.icon" alt="" class="mb-[8px] w-[48px]" />
         <span class="text-sm font-600 text-assist3">{{ item.name }}</span>
