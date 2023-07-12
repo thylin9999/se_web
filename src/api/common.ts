@@ -5,7 +5,7 @@ enum Api {
   APP_CONFIGS = '/api/configs', // 公共配置
   APP_ANNOUNCEMENT = '/api/sysNotice', // 网站公告
   APP_SYSTEMMSG = '/api/messages', // 消息列表
-  APP_AUTODEMO = 'https://api.xo888n.com/api/autoDemo',
+  APP_AUTODEMO = '/api/autoDemo',
 }
 
 export function getConfigs() {
