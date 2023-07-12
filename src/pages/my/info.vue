@@ -59,7 +59,7 @@ async function autoDemo() {
         <span class="mx-[6px] max-w-[120px] text-nowrap-ellipsis text-lg text-assist3">登录/注册</span>
       </div>
       <div class="flex-center">
-        <span v-if="!token" class="px-[5px] text-base lh-[20px] text-assist1" @click="autoDemo">auto登录</span>
+        <span v-if="!token" class="auto-login mr-[10px] px-[5px] text-base lh-[20px] text-assist1" @click="autoDemo">一键登录</span>
         <img :src="setting" class="w-[24px]" alt="" @click="toPage('/my/setting')" />
       </div>
     </div>
@@ -101,5 +101,10 @@ async function autoDemo() {
 .login-btn {
   background-image: linear-gradient(0deg, #991F1F 0%, #E62E2E 100%);
   border-radius: 25px;
+}
+.auto-login{
+  border: 1px solid #eee;
+  border-radius: 15px;
+  line-height: 20px;
 }
 </style>
