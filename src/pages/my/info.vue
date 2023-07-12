@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { showSuccessToast } from 'vant'
+import { showConfirmDialog, showSuccessToast } from 'vant'
 import setting from '~/assets/images/icons/icon_setting.png'
 import edit from '~/assets/images/icons/icon_edit.png'
 import notLogin from '~/assets/images/user/not_login.png'
@@ -29,15 +29,26 @@ async function afterRead(file: any) {
   }
 }
 
-async function autoDemo() {
-  const res = await autoLogin()
-  if (res.code === 200) {
-    userToken.setToken(res.data.token)
-    // 登录后需要弹框
-    commonStore.setNoticeDialog(true)
-    toPage('/')
-    fetchGlobalUserInfo()
-  }
+function autoDemo() {
+  showConfirmDialog({
+    className: 'auto-login-dialog',
+    confirmButtonColor: '#FF5500',
+    message:
+      '确定的登录试玩账号？',
+  })
+    .then(async () => {
+      const res = await autoLogin()
+      if (res.code === 200) {
+        userToken.setToken(res.data.token)
+        // 登录后需要弹框
+        commonStore.setNoticeDialog(true)
+        toPage('/')
+        fetchGlobalUserInfo()
+      }
+    })
+    .catch(() => {
+    // on cancel
+    })
 }
 </script>
 

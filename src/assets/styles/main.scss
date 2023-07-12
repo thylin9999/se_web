@@ -119,3 +119,12 @@ body,
   border-radius: 0!important;
   background-color: transparent!important;
 }
+
+.auto-login-dialog.van-dialog {
+  .van-dialog__header {
+    display: none;
+  }
+  .van-dialog__message {
+    font-size: 18px;
+  }
+}
