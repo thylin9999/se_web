@@ -127,10 +127,10 @@ onMounted(() => {
   fetchGetUserOrderRecord()
   fetchGetRooms()
 })
-watch(() => [state.binValue, state.timeValue], (newValue, oldValue) => {
-  if (newValue !== oldValue)
-    fetchGetUserOrderRecord()
-})
+// watch(() => [state.binValue, state.timeValue], (newValue, oldValue) => {
+//   if (newValue !== oldValue)
+//     fetchGetUserOrderRecord()
+// })
 </script>
 
 <template>
