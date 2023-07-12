@@ -76,7 +76,7 @@ function autoDemo() {
     </div>
     <div class="mt-[10px] w-full flex-col-center">
       <template v-if="token">
-        <van-uploader :after-read="afterRead">
+        <van-uploader :after-read="afterRead" :disabled="isDemoAccount()">
           <UserAvatar round class="h-[60px] w-[60px]" :src="user.userInfo.url_img" />
         </van-uploader>
         <h2 class="mt-[10px] text-[24px] font-500 text-assist3">
