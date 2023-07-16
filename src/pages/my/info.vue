@@ -34,7 +34,7 @@ function autoDemo() {
     className: 'auto-login-dialog',
     confirmButtonColor: '#FF5500',
     message:
-      '确定的登录试玩账号？',
+      '确定登录模拟账户？',
   })
     .then(async () => {
       const res = await autoLogin()

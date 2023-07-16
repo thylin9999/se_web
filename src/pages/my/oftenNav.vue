@@ -52,7 +52,7 @@ const navList = [
     name: '定期记录',
     path: '/my/terminalRecord',
     icon: dqjl,
-
+    validateDemo: true,
   },
 ]
 

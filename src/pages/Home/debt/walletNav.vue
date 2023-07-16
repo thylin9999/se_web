@@ -22,6 +22,7 @@ const navList = [
     path: '/deposit',
     icon: icon_dq,
     type: 'route',
+    validateDemo: true,
   },
 
   {
