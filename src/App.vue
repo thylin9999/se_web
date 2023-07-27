@@ -25,7 +25,7 @@ useHead({
     },
   ],
 })
-
+console.log('test');
 function setInitTime() {
   let countTime = 0
   if (isIOS() && initLoad) {
