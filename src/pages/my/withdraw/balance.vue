@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import tradeBalanceDown from '~/assets/images/user/trade_balance_down.png'
 import tradeBalance from '~/assets/images/user/trade_balance_bg.png'
+import { formatMoney1 } from '~/utils/tools'
 
 const user = useUserStore()
 </script>
@@ -12,7 +13,7 @@ const user = useUserStore()
         資產總額
       </p>
       <p class="mt-[12px] w-full text-nowrap-ellipsis text-xl font-500 text-assist3">
-        {{ user.balance.toFixed(2) }}
+        {{ formatMoney1(user.balance.toFixed(2)) }}
       </p>
     </div>
     <img :src="tradeBalanceDown" class="bottom-[5px] z-[9] w-[340px] absolute-row-center" alt="" />

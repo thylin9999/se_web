@@ -1,17 +1,23 @@
 <script setup lang="ts">
-// import bankCard from '~/assets/images/icons/icon_bank_card.png'
 import { showConfirmDialog } from 'vant'
+import bankCard from '~/assets/images/icons/icon_bank_card.png'
 import numberCard from '~/assets/images/icons/icon_number_card.png'
 
 const router = useRouter()
 const common = useCommonStore()
 const cardNavList = [
-  // {
-  //   icon: bankCard,
-  //   cardName: '银联存入',
-  //   des: `单笔 ${common.config.depost_min}  -  ${common.config.depost_max}`,
-  //   path: '/my/deposit/bankCard',
-  // },
+  {
+    icon: bankCard,
+    cardName: '银联存入',
+    des: `單筆 ${common.config.depost_min}  -  ${common.config.depost_max}`,
+    path: '/my/deposit/bankCard',
+  },
+  {
+    icon: bankCard,
+    cardName: '香港卡存入',
+    des: `單筆 ${common.config.depost_min}  -  ${common.config.depost_max}`,
+    path: '/my/deposit/hkBankCard',
+  },
   {
     icon: numberCard,
     cardName: '數字貨幣存入',

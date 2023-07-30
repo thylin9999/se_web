@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { showConfirmDialog } from 'vant'
 import noBankCard from '~/assets/images/user/no_bank_card.png'
-import warn from '~/assets/images/icons/icon_user_warn.png'
 import bank_card_bg from '~/assets/images/user/bank_card_bg.png'
 import icon_bank_card from '~/assets/images/icons/icon_bank_card.png'
 
@@ -16,7 +15,7 @@ function toPage(path: string) {
       title: '溫馨提示',
       message: '您还未完善个人资料',
       className: 'app-dialog',
-      confirmButtonText: '確定',
+      confirmButtonText: '确定',
     }).then((result) => {
       router.push('/my/userCenter/baseInfo')
     })
@@ -44,27 +43,29 @@ onMounted(() => {
       <div class="w-full flex-col-center">
         <img :src="noBankCard" class="w-full" alt="" />
         <p class="mt-[20px] text-assist7">
-          暂无银行卡
+          暫無銀行卡
         </p>
       </div>
 
       <div class="mt-[40px] w-full flex-center">
         <div class="w-[300px]">
-          <van-button round block type="primary" native-type="submit" @click="toPage('/my/userCenter/payCard/bank')">
+          <van-button
+            round block type="primary" class="!text-[15px]" native-type="submit"
+            @click="toPage('/my/userCenter/payCard/bank')"
+          >
             <div class="flex-center">
               <div i-carbon:add class="mr-[2px] text-lg"></div>
-              <span>添加银行卡</span>
+              <span>添加銀行卡</span>
             </div>
           </van-button>
         </div>
       </div>
-      <div class="mt-[20px] flex-center p-[10px]">
+      <!-- <div class="flex-center p-[10px]">
         <img :src="warn" class="mr-[6px] w-[20px]" alt="" />
         <p class="text-sm lh-[16px]">
-          为了您的资金安全，成功贖回会自动锁定，无法删除和修改，如果需要修改或者删除，请联系
-          <a href="http://" target="_blank" rel="noopener noreferrer" class="text-primary">在线客服</a>
+          最多添加 <span class="text-primary">3张</span>银行卡
         </p>
-      </div>
+      </div> -->
     </div>
     <div v-else class="w-full pt-[20px]">
       <div
