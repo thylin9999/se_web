@@ -114,14 +114,14 @@ function formatter(value: string) {
           <div class="m-auto w-[300px] flex flex-center pt-[20px]">
             <div class="flex flex-1 flex-col text-center">
               <span class="text-[18px] font-medium text-[#0F9954]">{{ investInfo
-                ? formatMoney1(investInfo.total_income.toFixed(2))
+                ? formatAmount(investInfo.total_income)
                 : '0.00'
               }}</span>
               <span class="mt-[10px]">总收益</span>
             </div>
             <div class="flex flex-1 flex-col text-center">
               <span class="text-[18px] font-medium text-[#FFA900]">{{ investInfo
-                ? formatMoney1(investInfo.yesterday_income.toFixed(2))
+                ? formatAmount(investInfo.yesterday_income)
                 : '0.00'
               }}</span>
               <span class="mt-[10px]">昨日收益</span>
