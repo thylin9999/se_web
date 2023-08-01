@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { showFailToast, showSuccessToast } from 'vant'
-import userBalance from '~/assets/images/user/user_balance.png'
+import TotalBalance from '../trade/TotalBalance.vue'
 import depositBg from '~/assets/images/trade/deposit_bg.png'
 
 const investInfo = ref<any>(null)
@@ -87,15 +87,7 @@ onMounted(() => {
           class="m-auto h-[233px] bg-contain bg-no-repeat pt-[20px]"
           :style="{ backgroundImage: `url(${depositBg})`, backgroundPosition: 'center' }"
         >
-          <div
-            class="m-auto h-[98px] w-[258px] bg-cover"
-            :style="{ backgroundImage: `url(${userBalance})`, backgroundPosition: 'center' }"
-          >
-            <div class="flex flex-col pl-[20px] pt-[25px]">
-              <span class="text-[18px] font-medium line-height-[15px]">資產總額</span>
-              <span class="mt-[20px] text-[22px]">{{ totalBalance }}</span>
-            </div>
-          </div>
+          <TotalBalance />
           <div class="m-auto w-[300px] flex flex-center pt-[25px]">
             <div class="flex flex-1 flex-col text-center">
               <span class="text-[18px] font-medium text-[#5292D2]">{{ investInfo ? investInfo.total_income.toFixed(2)

@@ -1,14 +1,21 @@
 <script lang="ts" setup>
 import userBalance from '~/assets/images/user/user_balance.png'
 
-const totalBalance = ref('')
-async function fetchData() {
-  const { code, data } = await getUserBalance()
-  if (code === 200)
-    totalBalance.value = data.balance
+const { fetchGetUserBalance } = useGlobalData()
+const user = useUserStore()
+
+const timer = ref()
+async function getBalance() {
+  timer.value = setInterval(() => {
+    fetchGetUserBalance()
+  }, 3000)
 }
+
 onMounted(() => {
-  fetchData()
+  getBalance()
+})
+onUnmounted(() => {
+  clearInterval(timer.value)
 })
 </script>
 
@@ -20,7 +27,7 @@ onMounted(() => {
     >
       <div class="flex flex-col pl-[20px] pt-[25px]">
         <span class="text-[18px] font-medium line-height-[15px]">資產總額</span>
-        <span class="mt-[20px] text-[22px]">{{ totalBalance }}</span>
+        <span class="mt-[20px] text-[22px]">{{ formatMoney1(user.balance.toFixed(2)) }}</span>
       </div>
     </div>
   </div>
