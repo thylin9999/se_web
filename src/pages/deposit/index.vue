@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { showFailToast, showSuccessToast } from 'vant'
-import userBalance from '~/assets/images/user/user_balance.png'
+import TotalBalance from '../trade/TotalBalance.vue'
 import depositBg from '~/assets/images/trade/deposit_bg.png'
 
 const investInfo = ref<any>(null)
@@ -101,7 +101,7 @@ function formatter(value: string) {
           class="m-auto h-[263px] bg-contain bg-no-repeat pt-[20px]"
           :style="{ backgroundImage: `url(${depositBg})`, backgroundPosition: 'center' }"
         >
-          <div
+          <!-- <div
             class="m-auto h-[98px] w-[258px] bg-cover"
             :style="{ backgroundImage: `url(${userBalance})`, backgroundPosition: 'center' }"
           >
@@ -109,7 +109,8 @@ function formatter(value: string) {
               <span class="text-[18px] font-medium line-height-[15px]">资产总额(￥)</span>
               <span class="mt-[20px] text-[22px]">{{ totalBalance }}</span>
             </div>
-          </div>
+          </div> -->
+          <TotalBalance />
           <div class="m-auto w-[300px] flex flex-center pt-[20px]">
             <div class="flex flex-1 flex-col text-center">
               <span class="text-[18px] font-medium text-[#0F9954]">{{ investInfo
