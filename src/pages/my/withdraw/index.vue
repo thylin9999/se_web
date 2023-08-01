@@ -31,11 +31,14 @@ watch(active, (newValue) => {
           router.push('/my/userCenter/payCard?id=0')
         })
       }
+      else {
+        state.wallet_id = res.data?.data[0]?.id
+      }
     })
   }
   if (newValue === 1) {
     getWallet().then((res) => {
-      if (res.code === 200 && res.data?.items?.length === 0) {
+      if (res.code === 200 && res.data?.data?.length === 0) {
         showConfirmDialog({
           title: '溫馨提示',
           message: '您還沒有綁定數字錢包，確定去綁定嗎？',
@@ -46,7 +49,7 @@ watch(active, (newValue) => {
         })
       }
       else {
-        state.wallet_id = res.data?.items[0]?.id
+        state.wallet_id = res.data?.data[0]?.id
       }
     })
   }
@@ -68,7 +71,7 @@ watch(active, (newValue) => {
     <div class="w-full">
       <van-tabs v-model:active="active">
         <van-tab title="銀聯卡">
-          <bankCard />
+          <bankCard :card_id="state.wallet_id" />
         </van-tab>
         <van-tab title="數字錢包">
           <numberCard :wallet_id="state.wallet_id" />
