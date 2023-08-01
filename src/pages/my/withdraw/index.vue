@@ -2,6 +2,7 @@
 import { showConfirmDialog } from 'vant'
 
 import bankCard from './bankCard/index.vue'
+import hkBankCard from './hkBankCard/index.vue'
 import numberCard from './numberCard/index.vue'
 
 const active = ref(0)
@@ -76,7 +77,9 @@ watch(active, (newValue) => {
         <van-tab title="數字錢包">
           <numberCard :wallet_id="state.wallet_id" />
         </van-tab>
-        <van-tab disabled title="香港卡" />
+        <van-tab title="香港卡">
+          <hkBankCard :card_id="state.wallet_id" />
+        </van-tab>
       </van-tabs>
     </div>
   </div>
