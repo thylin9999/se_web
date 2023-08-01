@@ -67,7 +67,7 @@ watch(active, (newValue, oldValue) => {
     </van-nav-bar>
     <div class="w-full">
       <van-tabs v-model:active="active">
-        <van-tab title="银行卡">
+        <van-tab title="银行卡1">
           <bankCard :card_id="state.card_id" />
         </van-tab>
         <van-tab title="数字钱包">
