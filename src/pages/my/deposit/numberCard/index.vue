@@ -124,7 +124,7 @@ function handleCopy(val: string) {
                 state.currentAmount === item && 'bg-primary text-white'
               "
             >
-              {{ item }}
+              {{ formatAmount(item, 0) }}
             </div>
           </div>
         </div>

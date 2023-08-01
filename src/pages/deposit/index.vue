@@ -90,13 +90,13 @@ onMounted(() => {
           <TotalBalance />
           <div class="m-auto w-[300px] flex flex-center pt-[25px]">
             <div class="flex flex-1 flex-col text-center">
-              <span class="text-[18px] font-medium text-[#5292D2]">{{ investInfo ? investInfo.total_income.toFixed(2)
+              <span class="text-[18px] font-medium text-[#5292D2]">{{ investInfo ? formatAmount(investInfo.total_income)
                 : '0.00'
               }}</span>
               <span class="mt-[10px]">總收益</span>
             </div>
             <div class="flex flex-1 flex-col text-center">
-              <span class="text-[18px] font-medium text-[#269E89]">{{ investInfo ? investInfo.yesterday_income.toFixed(2)
+              <span class="text-[18px] font-medium text-[#269E89]">{{ investInfo ? formatAmount(investInfo.yesterday_income)
                 : '0.00'
               }}</span>
               <span class="mt-[10px]">昨日收益</span>

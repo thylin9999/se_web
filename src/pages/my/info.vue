@@ -49,11 +49,11 @@ async function afterRead(file: any) {
       </h2>
       <div class="mt-[25px] w-full flex-between-center">
         <div class="w-[50%] flex-col-center">
-          <span class="mb-[4px] text-xl font-500">{{ user.balance.toFixed(2) }}</span>
+          <span class="mb-[4px] text-xl font-500">{{ formatAmount(user.balance, 2) }}</span>
           <span class="text-assist5">持倉賬戶</span>
         </div>
         <div class="w-[50%] flex-col-center">
-          <span class="mb-[4px] text-xl font-500">{{ user.userInfo.profit.toFixed(2) }}</span>
+          <span class="mb-[4px] text-xl font-500">{{ formatAmount(user.userInfo.profit, 2) }}</span>
           <span class="text-assist5">今日盈虧</span>
         </div>
       </div>

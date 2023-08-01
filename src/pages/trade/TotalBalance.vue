@@ -27,7 +27,7 @@ onUnmounted(() => {
     >
       <div class="flex flex-col pl-[20px] pt-[25px]">
         <span class="text-[18px] font-medium line-height-[15px]">資產總額</span>
-        <span class="mt-[20px] text-[22px]">{{ formatMoney1(user.balance.toFixed(2)) }}</span>
+        <span class="mt-[20px] text-[22px]">{{ formatAmount(user.balance, 2) }}</span>
       </div>
     </div>
   </div>
