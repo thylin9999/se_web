@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { showConfirmDialog } from 'vant'
 import bankCard from '~/assets/images/icons/icon_bank_card.png'
+import hkCard from '~/assets/images/icons/icon_hk_card.png'
 import numberCard from '~/assets/images/icons/icon_number_card.png'
 
 const router = useRouter()
@@ -13,7 +14,7 @@ const cardNavList = [
     path: '/my/deposit/bankCard',
   },
   {
-    icon: bankCard,
+    icon: hkCard,
     cardName: '香港卡存入',
     des: `單筆 ${common.config.depost_min}  -  ${common.config.depost_max}`,
     path: '/my/deposit/hkBankCard',
