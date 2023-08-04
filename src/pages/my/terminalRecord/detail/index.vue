@@ -17,6 +17,11 @@ async function fetchGetUserTerminalRecord() {
     state.detail = res.data
 }
 
+// 赎回
+async function withdrawBack() {
+  const res = await getTerminalRecord({ invest_id: state.detail.id })
+  console.log(res, 'asdf')
+}
 onMounted(() => {
   fetchGetUserTerminalRecord()
 })
@@ -47,6 +52,11 @@ onMounted(() => {
           <van-cell title="转入时间" :value="state.detail?.created_at" />
           <van-cell title="截止日期" :value="state.detail?.end_date" />
         </van-cell-group>
+      </div>
+      <div class="mt-[30px] w-full bg-white px-[20px]">
+        <van-button round block class="!text-[15px]" color="#FF5500" @click="withdrawBack">
+          赎回
+        </van-button>
       </div>
     </div>
   </div>

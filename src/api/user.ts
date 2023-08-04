@@ -18,10 +18,11 @@ enum Api {
   APP_GET_CARD = '/api/cards', // 获取银行卡
   APP_WITHDRAW = '/api/withdraw', // 用户提现
   APP_RECHARGE = '/api/recharge', // 用户充值
-  APP_GET_RECHARGES = '/api/recharges', // 用户充值记录
+  APP_GET_RECHARGES = '/api/recharges', // 用户充值记录·
   APP_GET_ORDERS = '/api/orders', // 用户交易记录
   APP_GET_BILLS = '/api/bills', // 用户账变记录
   APP_GET_TERMINALS = '/api/moveRecords', // 用户定期记录
+  API_MOVE_OUT = '/api/moveOut', // 用户定期记录 赎回
   APP_GET_WITHDRAWS = '/api/withdraws', // 用户提现记录
   APP_UPLOAD_AVATAR = '/api/uploadAvatar', // 用户上传头像
 }
@@ -177,4 +178,12 @@ export function uploadAvatar(params: any) {
     },
     data: params,
   })
+}
+
+// 定期赎回
+export function getTerminalRecord(params: any) {
+  return deffHttp.post(
+    { url: Api.API_MOVE_OUT, data: params },
+    { errorMessageMode: 'message', withToken: true },
+  )
 }
