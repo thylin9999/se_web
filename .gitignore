@@ -10,5 +10,5 @@ node_modules
 cypress/downloads
 .vscode
 *.rar
-.zip
+*.zip
 *.lock
