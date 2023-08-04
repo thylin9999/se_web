@@ -11,11 +11,16 @@ import AutoImport from 'unplugin-auto-import/vite'
 import pxToVw from 'postcss-px-to-viewport'
 import Unocss from 'unocss/vite'
 import { VantResolver } from 'unplugin-vue-components/resolvers'
+import dayjs from 'dayjs'
 
 // @ts-expect-error failed to resolve types
 import VueMacros from 'unplugin-vue-macros/vite'
 import WebfontDownload from 'vite-plugin-webfont-dl'
 
+// 打包时间
+const __APP_INFO__ = {
+  buildTime: dayjs().format('YYYY-MM-DD HH:mm:ss'),
+}
 export default defineConfig({
   resolve: {
     alias: {
@@ -119,5 +124,8 @@ export default defineConfig({
         additionalData: '@import "~/assets/styles/setting.scss";',
       },
     },
+  },
+  define: {
+    __APP_INFO__: JSON.stringify(__APP_INFO__),
   },
 })

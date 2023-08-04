@@ -44,6 +44,23 @@ function setInitTime() {
   }
 }
 
+// 打印时间
+function logTime() {
+  // 1. 将css样式内容放入数
+  const styles = [
+    'color: white',
+    'background: green',
+    'font-size: 19px',
+    'border: 1px solid #fff',
+    'text-shadow: 2px 2px black',
+    'padding: 5px',
+  ].join(';')
+  console.log(
+      `%c打包时间: ${__APP_INFO__.buildTime}`,
+      styles,
+  )
+}
+logTime()
 onMounted(() => {
   setInitTime()
   userToken.getToken() && fetchGlobalUserInfo()
