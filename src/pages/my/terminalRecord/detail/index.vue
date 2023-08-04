@@ -1,6 +1,8 @@
 <script setup lang="ts">
+import { showSuccessToast } from 'vant'
 import trade_success from '~/assets/images/user/trade_success.png'
 
+const router = useRouter()
 const route = useRoute()
 const state = reactive({
   detail: {} as any,
@@ -18,10 +20,16 @@ async function fetchGetUserTerminalRecord() {
 
 // 赎回
 async function withdrawBack() {
-  const res = await getTerminalRecord({ invest_id: state.detail.id })
-  console.log(res, 'asdf')
+  const { code, msg } = await getTerminalRecord({ invest_id: state.detail.id })
+  if (code === 200) {
+    showSuccessToast(msg)
+    router.push({
+      path: '/my/terminalRecord',
+    })
+  }
 }
 
+const isFinished = computed(() => state.detail?.type === 2)
 onMounted(() => {
   fetchGetUserTerminalRecord()
 })
@@ -48,7 +56,7 @@ onMounted(() => {
           <van-cell title="截止日期" :value="state.detail?.end_date" />
         </van-cell-group>
       </div>
-      <div class="mt-[30px] w-full bg-white px-[20px]">
+      <div v-if="isFinished" class="mt-[30px] w-full bg-white px-[20px]">
         <van-button round block type="primary" @click="withdrawBack">
           赎回
         </van-button>
