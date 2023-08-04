@@ -75,6 +75,7 @@ declare global {
   const getPlayWays: typeof import('./api/trade')['getPlayWays']
   const getRooms: typeof import('./api/trade')['getRooms']
   const getScrollHeight: typeof import('./utils/tools')['getScrollHeight']
+  const getTerminalRecord: typeof import('./api/user')['getTerminalRecord']
   const getType: typeof import('./utils/tools')['getType']
   const getUserBalance: typeof import('./api/user')['getUserBalance']
   const getUserBillRecord: typeof import('./api/user')['getUserBillRecord']
@@ -484,6 +485,7 @@ declare module 'vue' {
     readonly getPlayWays: UnwrapRef<typeof import('./api/trade')['getPlayWays']>
     readonly getRooms: UnwrapRef<typeof import('./api/trade')['getRooms']>
     readonly getScrollHeight: UnwrapRef<typeof import('./utils/tools')['getScrollHeight']>
+    readonly getTerminalRecord: UnwrapRef<typeof import('./api/user')['getTerminalRecord']>
     readonly getType: UnwrapRef<typeof import('./utils/tools')['getType']>
     readonly getUserBalance: UnwrapRef<typeof import('./api/user')['getUserBalance']>
     readonly getUserBillRecord: UnwrapRef<typeof import('./api/user')['getUserBillRecord']>
@@ -887,6 +889,7 @@ declare module '@vue/runtime-core' {
     readonly getPlayWays: UnwrapRef<typeof import('./api/trade')['getPlayWays']>
     readonly getRooms: UnwrapRef<typeof import('./api/trade')['getRooms']>
     readonly getScrollHeight: UnwrapRef<typeof import('./utils/tools')['getScrollHeight']>
+    readonly getTerminalRecord: UnwrapRef<typeof import('./api/user')['getTerminalRecord']>
     readonly getType: UnwrapRef<typeof import('./utils/tools')['getType']>
     readonly getUserBalance: UnwrapRef<typeof import('./api/user')['getUserBalance']>
     readonly getUserBillRecord: UnwrapRef<typeof import('./api/user')['getUserBillRecord']>
