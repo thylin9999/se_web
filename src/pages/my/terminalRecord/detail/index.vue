@@ -58,7 +58,7 @@ onMounted(() => {
       </div>
       <div v-if="isFinished" class="mt-[30px] w-full bg-white px-[20px]">
         <van-button round block type="primary" @click="withdrawBack">
-          赎回
+          贖回
         </van-button>
       </div>
     </div>
