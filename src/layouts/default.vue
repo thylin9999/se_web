@@ -1,7 +1,6 @@
 <script setup lang="ts">
 const route = useRoute()
 const fullHeight = ['/customer']
-
 const isFull = ref(false)
 watch(route, (newValue, oldValue) => {
   isFull.value = fullHeight.includes(newValue.path)
