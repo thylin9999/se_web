@@ -13,7 +13,8 @@
         "math": "always"
       }
     ],
-    "no-console":"off"
+    "no-console": "off",
+    "@typescript-eslint/ban-types": "off"
   }
 }
 //后面补,去掉

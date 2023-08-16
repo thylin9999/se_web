@@ -12,17 +12,17 @@ function switchChat(show: boolean) {
 
 <template>
   <div class="h-full w-full">
-    <NavBar
+    <!-- <NavBar
       title="客服"
-    />
+    /> -->
 
-    <div class="relative w-full" :style="{ height: `calc(100% - ${pxToVw(110)})` }">
+    <div class="relative w-full">
       <div v-if="showChat" class="h-full w-full">
-        <div text-3xl class="absolute right-[7px] top-[10px] z-[9px]" @click="switchChat(false)">
+        <!-- <div text-3xl class="absolute right-[7px] top-[10px] z-[9px]" @click="switchChat(false)">
           <div i-carbon:close inline-block></div>
-        </div>
+        </div> -->
 
-        <iframe :src="config.kefu_link" frameborder="0" class="mt-[50px] h-full w-full"></iframe>
+        <iframe src="./test.html" frameborder="0" class="h-full w-full"></iframe>
       </div>
       <div v-else class="absolute bottom-[20px] right-[20px]" @click="switchChat(true)">
         <img :src="kefu" class="w-[75px]" alt="" />
@@ -31,6 +31,8 @@ function switchChat(show: boolean) {
   </div>
 </template>
 
-<style scoped>
-
+<style lang="scss" scoped>
+.relative {
+  height: calc(100vh - 130px);
+}
 </style>

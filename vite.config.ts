@@ -6,6 +6,7 @@ import generateSitemap from 'vite-ssg-sitemap'
 import Layouts from 'vite-plugin-vue-layouts'
 import Components from 'unplugin-vue-components/vite'
 import AutoImport from 'unplugin-auto-import/vite'
+import dayjs from 'dayjs'
 
 // import VueDevTools from 'vite-plugin-vue-devtools' // 后面补，放开
 import pxToVw from 'postcss-px-to-viewport'
@@ -16,6 +17,10 @@ import { VantResolver } from 'unplugin-vue-components/resolvers'
 import VueMacros from 'unplugin-vue-macros/vite'
 import WebfontDownload from 'vite-plugin-webfont-dl'
 
+// 打包时间
+const __APP_INFO__ = {
+  buildTime: dayjs().format('YYYY-MM-DD HH:mm:ss'),
+}
 export default defineConfig({
   resolve: {
     alias: {
@@ -119,5 +124,8 @@ export default defineConfig({
         additionalData: '@import "~/assets/styles/setting.scss";',
       },
     },
+  },
+  define: {
+    __APP_INFO__: JSON.stringify(__APP_INFO__),
   },
 })

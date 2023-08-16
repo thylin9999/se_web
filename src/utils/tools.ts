@@ -342,7 +342,9 @@ export function formatMoney1(money = '') {
 * @param {Number} decimalDigits - 保留的小数位数
 * @return {String}
 */
-export function formatAmount(amount, decimalDigits = 0) {
+export function formatAmount(amount: number | string, decimalDigits = 2) {
+  if (!amount)
+    return '0.00'
   const amountStr = String(Number(amount).toFixed(decimalDigits))
   const reg = /\B(?=(?:\d{3})+$)/g
   // 是否是小数
