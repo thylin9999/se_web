@@ -33,6 +33,6 @@ function switchChat(show: boolean) {
 
 <style lang="scss" scoped>
 .relative {
-  height: calc(100vh - 80px);
+  height: calc(100vh - 130px);
 }
 </style>
