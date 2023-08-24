@@ -17,7 +17,7 @@ function switchChat(show: boolean) {
     /> -->
 
     <div class="relative w-full">
-      <div v-if="showChat" class="h-full w-full">
+      <div v-if="showChat" class="h-full w-full" style="height: 80%">
         <!-- <div text-3xl class="absolute right-[7px] top-[10px] z-[9px]" @click="switchChat(false)">
           <div i-carbon:close inline-block></div>
         </div> -->
