@@ -1,10 +1,13 @@
 <script setup lang="ts">
 import kefu from '~/assets/images/icons/icon_chat_kf.png'
+import gradientStyle from '~/assets/images/app/init_page_bg.png'
 
 const common = useCommonStore()
 const config = computed(() => common.config)
 const showChat = ref(true)
-const gradientStyle = ''
+const gradientStyleItem = {
+  url: gradientStyle,
+}
 
 function switchChat(show: boolean) {
   showChat.value = show
@@ -12,13 +15,13 @@ function switchChat(show: boolean) {
 </script>
 
 <template>
-  <div class="h-full w-full" :style="gradientStyle">
+  <div class="h-full w-full test">
     <!-- <NavBar
       title="客服"
     /> -->
 
-    <div class="relative h-full w-full" >
-      <div v-if="showChat" class="h-full w-full" style="height: 75%">
+    <div class="relative h-full w-full">
+      <div v-if="showChat" class="h-full w-full" style="height: 80%">
         <!-- <div text-3xl class="absolute right-[7px] top-[10px] z-[9px]" @click="switchChat(false)">
           <div i-carbon:close inline-block></div>
         </div> -->
@@ -35,5 +38,11 @@ function switchChat(show: boolean) {
 <style lang="scss" scoped>
 .relative {
   height: calc(100vh - 130px);
+}
+
+.test{
+  //background: url('../../assets/images/app/init_page_bg.png') no-repeat;
+  //background-size: cover;
+  //background-position: center;
 }
 </style>
