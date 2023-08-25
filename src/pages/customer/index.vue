@@ -40,6 +40,6 @@ function switchChat(show: boolean) {
   height: calc(100vh - 60px);
 }
 .relative {
-  height: calc(100vh - 130px);
+  height: calc(100vh - 100px);
 }
 </style>
