@@ -11,7 +11,7 @@ function switchChat(show: boolean) {
 </script>
 
 <template>
-  <div class="h-full w-full">
+  <div class="page h-full w-full">
     <!-- <NavBar
       title="客服"
     /> -->
@@ -32,7 +32,14 @@ function switchChat(show: boolean) {
 </template>
 
 <style lang="scss" scoped>
+.page{
+  background-image: url('../../assets//images/user/img_bg_custom.png');
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  height: calc(100vh - 60px);
+}
 .relative {
-  height: calc(100vh - 130px);
+  height: calc(100vh - 100px);
 }
 </style>
