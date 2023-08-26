@@ -36,11 +36,11 @@ function switchChat(show: boolean) {
   background-image: url('../../assets//images/user/img_bg_custom.png');
   background-position: center;
   background-repeat: no-repeat;
-  background-size: 100% 100%;
+  background-size: cover;
   height: calc(100vh - 60px);
 }
 .relative {
-  height: calc(100vh - 100px);
+  height: 100%;
   background: radial-gradient(rgba(255, 0, 0, .2), rgba(255, 0, 0, 0));
 }
 </style>
