@@ -41,5 +41,6 @@ function switchChat(show: boolean) {
 }
 .relative {
   height: calc(100vh - 100px);
+  background: radial-gradient(rgba(255, 0, 0, .2), rgba(255, 0, 0, 0));
 }
 </style>
