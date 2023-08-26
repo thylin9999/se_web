@@ -40,7 +40,7 @@ function switchChat(show: boolean) {
   height: calc(100vh - 60px);
 }
 .relative {
-  height: calc(100vh - 100px);
+  height: 100%;
   background: radial-gradient(rgba(0, 255, 0, 0), rgba(41, 197, 151, .2), rgba(0, 255, 0, 0));
 }
 </style>
