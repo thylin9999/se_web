@@ -9,6 +9,8 @@ import customerActive from '~/assets/images/icons/icon_customer_active.png'
 import my from '~/assets/images/icons/icon_my.png'
 import myActive from '~/assets/images/icons/icon_my_active.png'
 
+const { toNewWindow } = useNewWindow()
+const common = useCommonStore()
 const route = useRoute()
 const router = useRouter()
 const navList = [
@@ -32,8 +34,10 @@ const navList = [
   },
   {
     name: '客服',
-    path: '/customer',
+    // path: '/customer',
+    path: common.config.kefu_link,
     icon: customer,
+    type: 'link',
     activeIcon: customerActive,
   },
   {
@@ -44,7 +48,9 @@ const navList = [
   },
 ]
 function toPage(path: string, type?: string) {
-  router.push(path)
+  if (type && type === 'link')
+    toNewWindow(path)
+  else router.push(path)
 }
 </script>
 
@@ -55,7 +61,7 @@ function toPage(path: string, type?: string) {
         v-for="(item, index) in navList"
         :key="index"
         class="flex-col-center"
-        @click="toPage(item.path)"
+        @click="toPage(item.path, item.type)"
       >
         <div
           v-if="item.path !== '/trade'"
