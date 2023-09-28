@@ -31,7 +31,9 @@ const navList = [
   },
   {
     name: 'APP下載',
-    path: isIOS() ? common.config.ios_download_link : common.config.android_download_link,
+    path: isIOS()
+      ? common.config.ios_download_link
+      : common.config.android_download_link,
     icon: icon_appxz,
     type: 'link',
   },
@@ -53,7 +55,12 @@ function toPage(type: string, path: string) {
 
 <template>
   <div class="flex-between-center bg-white p-[20px]">
-    <div v-for="(item, index) in navList" :key="index" class="flex-col-center" @click="toPage(item.type, item.path)">
+    <div
+      v-for="(item, index) in navList"
+      :key="index"
+      class="flex-col-center"
+      @click="toPage(item.type, item.path)"
+    >
       <img :src="item.icon" alt="" class="mb-[8px] w-[42px]" />
       <span class="text-base font-600 text-assist3">{{ item.name }}</span>
     </div>
