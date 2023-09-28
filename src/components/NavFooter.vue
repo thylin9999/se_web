@@ -35,9 +35,7 @@ const navList = [
   {
     name: '客服',
     // path: '/customer',
-    path: isIOS()
-      ? common.config.ios_download_link
-      : common.config.android_download_link,
+    path: common.config.kefu_link,
     icon: customer,
     type: 'link',
     activeIcon: customerActive,
@@ -52,8 +50,7 @@ const navList = [
 function toPage(path: string, type?: string) {
   if (type && type === 'link')
     toNewWindow(path)
-  else
-    router.push(path)
+  else router.push(path)
 }
 </script>
 
