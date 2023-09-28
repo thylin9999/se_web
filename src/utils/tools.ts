@@ -5,8 +5,10 @@ import * as cryptoJS from 'crypto-js'
  */
 
 export function isObject(value: unknown): value is Record<any, any> {
-  return value !== null
+  return (
+    value !== null
     && Object.prototype.toString.call(value) === '[object Object]'
+  )
 }
 
 export function isFunction(value: unknown): value is Function {
@@ -30,8 +32,9 @@ export function isUndef(value: unknown): value is undefined {
 }
 
 export function isArray(value: unknown): value is Array<any> {
-  return value !== null
-    && Object.prototype.toString.call(value) === '[object Array]'
+  return (
+    value !== null && Object.prototype.toString.call(value) === '[object Array]'
+  )
 }
 
 export function isDate(val: unknown): val is Date {
@@ -54,7 +57,7 @@ export function getExplorerInfo() {
   const t = navigator.userAgent.toLowerCase()
   return t.includes('msie')
     ? {
-      // ie < 11
+        // ie < 11
         type: 'IE',
         version: Number(t.match(/msie ([\d]+)/)?.[1]),
       }
@@ -117,9 +120,7 @@ export function getWindowHeight() {
 
   if (document.compatMode === 'CSS1Compat')
     windowHeight = document.documentElement.clientHeight
-
-  else
-    windowHeight = document.body.clientHeight
+  else windowHeight = document.body.clientHeight
 
   return windowHeight
 }
@@ -323,25 +324,25 @@ export function decimal(num: number, count = 0) {
 
 export function formatMoney(money: string) {
   return money.replace(
-    new RegExp(
-      `(?!^)(?=(\\d{3})+${money.includes('.') ? '\\.' : '$'})`,
-      'g',
-    ),
+    new RegExp(`(?!^)(?=(\\d{3})+${money.includes('.') ? '\\.' : '$'})`, 'g'),
     ',',
   )
 }
 
 export function formatMoney1(money = '') {
-  const res = money.split(',').map(item => item.trim()).join('')
+  const res = money
+    .split(',')
+    .map(item => item.trim())
+    .join('')
   return res.replace(/(\d)(?=(\d{3})+(?!\d))/g, '$1,')
 }
 
 /**
-* @description 格式化金额
-* @param {String | Number} amount - 金额
-* @param {Number} decimalDigits - 保留的小数位数
-* @return {String}
-*/
+ * @description 格式化金额
+ * @param {String | Number} amount - 金额
+ * @param {Number} decimalDigits - 保留的小数位数
+ * @return {String}
+ */
 export function formatAmount(amount: number | string, decimalDigits = 2) {
   if (!amount)
     return '0.00'
@@ -353,7 +354,10 @@ export function formatAmount(amount: number | string, decimalDigits = 2) {
     // 整数部分
     const integerPart = amountStr.substring(0, amountStr.indexOf('.'))
     // 小数部分
-    const decimalPart = amountStr.substring(amountStr.length, amountStr.indexOf('.'))
+    const decimalPart = amountStr.substring(
+      amountStr.length,
+      amountStr.indexOf('.'),
+    )
     return `${integerPart.replace(reg, ',')}${decimalPart}`
   }
   else {
@@ -362,14 +366,16 @@ export function formatAmount(amount: number | string, decimalDigits = 2) {
 }
 
 export function formatToNumber(money: string) {
-  return money.split(',').map(item => item.trim()).join('')
+  return money
+    .split(',')
+    .map(item => item.trim())
+    .join('')
 }
 /**
  * @description: 高阶函数 ;
  */
 export function compose(...fns: any[]): any {
-  return (initial: any) =>
-    fns.reduceRight((arg, fn) => fn(arg), initial)
+  return (initial: any) => fns.reduceRight((arg, fn) => fn(arg), initial)
 }
 
 /**
@@ -400,7 +406,34 @@ export function randomName(randomLength = 6) {
   // 用户名随机词典数组
   const nameArr = [
     [1, 2, 3, 4, 5, 6, 7, 8, 9, 0],
-    ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'g', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z'],
+    [
+      'a',
+      'b',
+      'c',
+      'd',
+      'e',
+      'f',
+      'g',
+      'h',
+      'i',
+      'g',
+      'k',
+      'l',
+      'm',
+      'n',
+      'o',
+      'p',
+      'q',
+      'r',
+      's',
+      't',
+      'u',
+      'v',
+      'w',
+      'x',
+      'y',
+      'z',
+    ],
   ]
   // 随机名字字符串
   let name = ''
@@ -408,7 +441,8 @@ export function randomName(randomLength = 6) {
   for (let i = 0; i < randomLength; i++) {
     // 随机生成index
     const index = Math.floor(Math.random() * 2)
-    const zm = nameArr[index][Math.floor(Math.random() * nameArr[index].length)]
+    const zm
+      = nameArr[index][Math.floor(Math.random() * nameArr[index].length)]
     name += zm
   }
   // 将随机生成的名字返回
