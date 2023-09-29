@@ -2,6 +2,7 @@
 import { showFailToast, showSuccessToast } from 'vant'
 
 const amountList = [500, 5000, 10000, 20000, 50000, 100000, 200000, 500000]
+const { toNewWindow } = useNewWindow()
 const common = useCommonStore()
 const user = useUserStore()
 const router = useRouter()
@@ -45,7 +46,8 @@ function toNext() {
 }
 
 function toPage(path: string) {
-  router.push(path)
+    //router.push(path)  内嵌客服页面暂停使用
+    toNewWindow(common.config.kefu_link)    // 改为外链
 }
 async function onSubmit() {
   const res = await userRecharge({
