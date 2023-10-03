@@ -57,7 +57,8 @@ async function onSubmit() {
   })
   if (res.code === 200) {
     showSuccessToast(res.msg)
-    toPage('/my/rechargeRecord')
+    // toPage('/my/rechargeRecord')
+    await router.push({path:"/my/rechargeRecord"})
   }
 }
 
@@ -70,7 +71,7 @@ function formatter(value: string) {
   <div class="h-full w-full bg-white">
     <NavBar title="银联存入" />
     <div class="w-full p-[20px]">
-      <h2 class="mb-[10px] text-md">
+      <h2 v-if="!state.isNext" class="mb-[10px] text-md">
         存款金额
       </h2>
       <van-form @submit="onSubmit">
