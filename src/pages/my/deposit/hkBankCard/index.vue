@@ -71,7 +71,7 @@ function formatter(value: string) {
   <div class="h-full w-full bg-white">
     <NavBar title="香港卡存入" />
     <div class="w-full p-[20px]">
-      <h2 class="mb-[10px] text-md">
+      <h2  v-if="!state.isNext"  class="mb-[10px] text-md">
         存款金額
       </h2>
       <van-form @submit="onSubmit">
@@ -148,10 +148,10 @@ function formatter(value: string) {
                 name="card_name" label="收款賬號" required placeholder="請聯繫在線客服獲取收款賬號"
                 :rules="[{ message: '請輸入收款賬號' }]"
               />
-              <van-field
-                name="card_name" label="開戶支行" required placeholder="請聯繫在線客服獲取開戶支行"
-                :rules="[{ message: '請輸入開戶支行' }]"
-              />
+<!--              <van-field-->
+<!--                name="card_name" label="開戶支行" required placeholder="請聯繫在線客服獲取開戶支行"-->
+<!--                :rules="[{ message: '請輸入開戶支行' }]"-->
+<!--              />-->
             </div>
             <div class="text-[15px] lh-[50px] text-assist3">
               <p>存款人信息</p>
@@ -166,7 +166,7 @@ function formatter(value: string) {
             </div>
             <div class="mt-[30px] w-full flex-center">
               <div class="w-[300px]">
-                <van-button round block class="!text-[15px]" color="#FF5500" native-type="submit">
+                <van-button round block class="!text-[15px]" color="#07c160" native-type="submit">
                   請完成支付後 提交訂單
                 </van-button>
               </div>
