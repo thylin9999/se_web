@@ -40,6 +40,9 @@ async function onSubmit(values: any) {
     wallet_id: props.wallet_id,
   })
   if (res.code === 200)
+    state.money = '',
+    state.formatMoney = '',
+    state.trade_password = '',
     showSuccessToast(res.msg)
 }
 

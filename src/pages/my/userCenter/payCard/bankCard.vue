@@ -28,7 +28,11 @@ async function fetchGetCard() {
   loading.value = true
   const res = await getCard()
   if (res.code === 200)
-    cardList.value = res.data.data
+    res.data.data.forEach(item =>{
+        if(item.type == 1){
+            cardList.value.push(item)
+        }
+    })
   loading.value = false
 }
 onMounted(() => {

@@ -20,20 +20,27 @@ function toPage(path: string) {
 }
 
 watch(active, (newValue) => {
-  if (newValue === 0) {
+  if (newValue === 0  || newValue === 2) {
     getCard().then((res) => {
-      if (res.code === 200 && res.data?.data?.length === 0) {
-        showConfirmDialog({
-          title: '溫馨提示',
-          message: '您還沒有綁定銀行卡，確定去綁定嗎？',
-          className: 'app-dialog',
-          confirmButtonText: '確定',
-        }).then((_) => {
-          router.push('/my/userCenter/payCard?id=0')
+      let bolCard =  false  //普通卡
+      let bolHKB =  false  //香港卡
+      if (res.code === 200) {
+        res.data?.data.forEach(item => {
+          if(item.type == 1) bolCard = true
+          if(item.type == 2) bolHKB = true
         })
-      }
-      else {
-        state.wallet_id = res.data?.data[0]?.id
+        if((newValue === 0 && !bolCard) || (newValue === 2 && !bolHKB)){
+          showConfirmDialog({
+            title: '溫馨提示',
+            message: '您還沒有綁定銀行卡，確定去綁定嗎？',
+            className: 'app-dialog',
+            confirmButtonText: '確定',
+          }).then((_) => {
+            router.push(`/my/userCenter/payCard?id=${newValue}`)
+          })
+        }else{
+          state.wallet_id = res.data?.data[0]?.id
+        }
       }
     })
   }

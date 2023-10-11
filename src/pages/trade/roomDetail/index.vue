@@ -109,6 +109,7 @@ async function submit() {
     })
     if (code === 200) {
       cancel()
+      showList.value.forEach(x => x.value = null)
       showSuccessToast(msg)
     }
     else {

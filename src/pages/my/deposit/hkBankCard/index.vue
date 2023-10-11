@@ -4,19 +4,19 @@ import { formatMoney1, formatToNumber } from '~/utils/tools'
 
 const amountList = [500, 5000, 10000, 20000, 50000, 100000, 200000, 500000]
 const common = useCommonStore()
+const { toNewWindow } = useNewWindow()
 
 const router = useRouter()
 const state = reactive({
   money: '',
-  formatMoney: '',
   name: '',
   isNext: false,
 })
 function handleAmount(val: string) {
-  state.formatMoney = val
+  state.money = formatToNumber(val)
 }
 function toNext() {
-  state.money = formatToNumber(state.formatMoney)
+    state.money = formatToNumber(state.money)
   if (!state.name) {
     showFailToast('請輸入存款人姓名')
     return
@@ -46,17 +46,19 @@ function toNext() {
 }
 
 function toPage(path: string) {
-  router.push(path)
+  //router.push(path)  内嵌客服页面暂停使用
+  toNewWindow(common.config.kefu_link)    // 改为外链
 }
 async function onSubmit() {
   const res = await userRecharge({
     name: state.name,
     money: state.money,
-    style: 1,
+    style: 3,
   })
   if (res.code === 200) {
     showSuccessToast(res.msg)
-    toPage('/my/rechargeRecord')
+    // toPage('/my/rechargeRecord')
+    await router.push({path: "/my/rechargeRecord"})
   }
 }
 
@@ -75,8 +77,8 @@ function formatter(value: string) {
       <van-form @submit="onSubmit">
         <template v-if="!state.isNext">
           <van-field
-            v-model="state.formatMoney" :formatter="formatter" format-trigger="onChange" class="app-money"
-            name="money" label="￥" placeholder="請輸入存款金額" :rules="[
+            v-model="state.money" :formatter="formatter" format-trigger="onChange" class="app-money"
+            name="money" label="" placeholder="請輸入存款金額" :rules="[
               { required: true, message: '請輸入存款金額' },
               {
                 validator: (value) => {
@@ -125,7 +127,7 @@ function formatter(value: string) {
 
           <div class="mt-[30px] w-full flex-center">
             <div class="w-[300px]">
-              <van-button type="primary" native-type="submit" round disabled block @click="toNext">
+              <van-button type="primary" native-type="submit" round  block @click="toNext">
                 提交
               </van-button>
             </div>
@@ -172,6 +174,18 @@ function formatter(value: string) {
           </div>
         </template>
       </van-form>
+      <div v-if="state.money" class="my-[14px] w-full text-assist5">
+        <p class="mb-[4px]">
+          存入金额：
+          <span>{{ state.money }}HKD ≈ </span>
+          <span class="text-primary">{{
+              `${(
+                Number(formatToNumber(state.money)) * Number(common.config.xgcard_rate)
+              ).toFixed(4)}`
+            }}CNY</span>
+        </p>
+        <p>参考汇率为1HKD ≈ {{ `${common.config.xgcard_rate}` }}CNY</p>
+      </div>
       <div class="light-[16px] mt-[40px] w-full lh-[18px] text-assist8">
         <p>溫馨提醒</p>
         <p class="mt-[8px]">

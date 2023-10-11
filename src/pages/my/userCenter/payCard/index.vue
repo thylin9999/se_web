@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import bankCard from './bankCard.vue'
 import numberCard from './numberCard.vue'
+import hkCard from './hkCard.vue'
 
 const route = useRoute()
 const { id } = route.query as any
@@ -17,7 +18,9 @@ const { id } = route.query as any
         <van-tab title="數字錢包">
           <numberCard />
         </van-tab>
-        <van-tab disabled title="香港卡" />
+        <van-tab title="香港卡" >
+            <hkCard/>
+        </van-tab>
       </van-tabs>
     </div>
   </div>

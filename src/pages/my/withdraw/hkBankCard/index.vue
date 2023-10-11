@@ -18,6 +18,10 @@ function formatter(value: string) {
   return formatMoney1(value)
 }
 
+function handleMoney() {
+  state.money = formatToNumber(state.formatMoney)
+}
+
 async function onSubmit(values: any) {
   state.money = formatToNumber(state.formatMoney)
   if (!user.userInfo.balance) {
@@ -26,12 +30,15 @@ async function onSubmit(values: any) {
   }
 
   const res = await userWithdraw({
-    style: 1,
+    style: 3,
     money: state.money,
     trade_password: values.trade_password,
     card_id: props.card_id,
   })
   if (res.code === 200)
+    state.money = ''
+    state.formatMoney = ''
+    state.trade_password = ''
     showSuccessToast(res.msg)
 }
 </script>
@@ -63,7 +70,7 @@ async function onSubmit(values: any) {
                 );
               },
               message: `單筆贖回範圍：${formatMoney1(common.config.withdraw_min)} - ${formatMoney1(common.config.withdraw_max)}`,
-            }]"
+            }]" @change="handleMoney"
         />
         <div class="w-full flex-start-center py-[10px] text-sm">
           <span class="text-assist7">單筆贖回範圍 </span>
@@ -80,10 +87,19 @@ async function onSubmit(values: any) {
             ]" @click-right-icon="state.passwordStatus = !state.passwordStatus"
           />
         </div>
-
+        <div v-if="state.money" class="my-[14px] w-full text-assist5">
+          <p class="mb-[4px]">
+            預計到賬：
+            <span class="text-primary">{{
+                formatAmount(`${(Number(state.money) / Number(common.config.xgcard_rate)).toFixed(4)}`, 4)
+              }}</span>
+            HKD
+          </p>
+          <p>參考匯率為1HKD ≈ {{ `${common.config.xgcard_rate}` }}CNY</p>
+        </div>
         <div class="mt-[30px] w-full flex-center">
           <div class="w-[300px]">
-            <van-button round disabled block type="primary" class="!text-[15px]" native-type="submit">
+            <van-button round block type="primary" class="!text-[15px]" native-type="submit">
               提交
             </van-button>
           </div>

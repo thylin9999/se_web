@@ -27,6 +27,7 @@ async function onSubmit(values: any) {
     city: values.city,
     branch_name: values.branch_name,
     trade_password: values.trade_password,
+    type:1
   })
   if (res.code === 200) {
     showSuccessToast(res.msg)
