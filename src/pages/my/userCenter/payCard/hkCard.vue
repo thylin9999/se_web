@@ -2,7 +2,7 @@
 import { showConfirmDialog } from 'vant'
 import noBankCard from '~/assets/images/user/no_bank_card.png'
 import bank_card_bg from '~/assets/images/user/bank_card_bg.png'
-import icon_bank_card from '~/assets/images/icons/icon_bank_card.png'
+import icon_bank_card from '~/assets/images/icons/icon_hk_card.png'
 
 const loading = ref(true)
 const user = useUserStore()
