@@ -32,6 +32,9 @@ async function onSubmit(values: any) {
     card_id: props.card_id,
   })
   if (res.code === 200)
+    state.money = ''
+    state.formatMoney = ''
+    state.trade_password = ''
     showSuccessToast(res.msg)
 }
 </script>
