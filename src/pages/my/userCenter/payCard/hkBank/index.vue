@@ -7,6 +7,7 @@ const state = reactive({
   card_name: user.userInfo.real_name,
   card_number: '',
   start_bank: '',
+  email: '',
   // province: '',
   // city: '',
   // branch_name: '',
@@ -23,6 +24,7 @@ async function onSubmit(values: any) {
     card_name: values.card_name,
     card_number: values.card_number,
     start_bank: values.start_bank,
+    email: values.email,
     // province: values.province,
     // city: values.city,
     // branch_name: values.branch_name,
@@ -40,19 +42,23 @@ async function onSubmit(values: any) {
   <div class="h-full w-full">
     <NavBar title="添加銀行卡" />
     <div class="w-full bg-white p-[15px]">
-      <van-form label-width="70" @submit="onSubmit">
+      <van-form label-width="100" @submit="onSubmit">
         <van-cell-group>
           <van-field
-            v-model="state.card_name" name="card_name" label="姓名" required placeholder="請輸入持卡人姓名"
-            :rules="[{ required: true, message: '請輸入持卡人姓名' }]"
+            v-model="state.card_name" name="card_name" label="賬戶姓名" required placeholder="請輸入賬戶姓名"
+            :rules="[{ required: true, message: '請輸入賬戶姓名' }]"
           />
           <van-field
-            v-model="state.card_number" name="card_number" label="卡號" required placeholder="請輸入銀行卡號"
-            :rules="[{ required: true, message: '請輸入銀行卡號' }]"
+            v-model="state.card_number" name="card_number" label="賬戶號碼" required placeholder="請輸入賬戶號碼"
+            :rules="[{ required: true, message: '請輸入賬戶號碼' }]"
           />
           <van-field
-            v-model="state.start_bank" name="start_bank" label="開戶行" required placeholder="請輸入開戶銀行"
-            :rules="[{ required: true, message: '請輸入開戶銀行' }]"
+            v-model="state.start_bank" name="start_bank" label="銀行名稱" required placeholder="請輸入銀行名稱"
+            :rules="[{ required: true, message: '請輸入銀行名稱' }]"
+          />
+          <van-field
+            v-model="state.email" name="email" label="轉數快" required placeholder="請輸入轉數快"
+            :rules="[{ required: true, message: '請輸入轉數快' }]"
           />
 <!--          <van-field v-model="state.province" name="province" label="開戶省份" placeholder="請輸入開戶省份" />-->
 <!--          <van-field v-model="state.city" name="city" label="開戶城市" placeholder="請輸入開戶城市" />-->
