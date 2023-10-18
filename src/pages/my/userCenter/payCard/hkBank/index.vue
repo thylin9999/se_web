@@ -57,8 +57,8 @@ async function onSubmit(values: any) {
             :rules="[{ required: true, message: '請輸入銀行名稱' }]"
           />
           <van-field
-            v-model="state.email" name="email" label="轉數快" required placeholder="請輸入轉數快"
-            :rules="[{ required: true, message: '請輸入轉數快' }]"
+            v-model="state.email" name="email" label="轉數快" placeholder="請輸入轉數快"
+            :rules="[{ required: false, message: '請輸入轉數快' }]"
           />
 <!--          <van-field v-model="state.province" name="province" label="開戶省份" placeholder="請輸入開戶省份" />-->
 <!--          <van-field v-model="state.city" name="city" label="開戶城市" placeholder="請輸入開戶城市" />-->
