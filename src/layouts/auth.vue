@@ -18,7 +18,7 @@ function goHome() {
           <div class="flex-center" @click="goHome">
             <div i-carbon:chevron-left class="text-xl font-500"></div>
             <div class="text-md">
-              返回首页
+                ホームに戻る
             </div>
           </div>
           <div class="flex-center">
@@ -26,13 +26,13 @@ function goHome() {
             <a
               :href="common.config.kefu_link" target="_blank" rel="noopener noreferrer"
               class="text-sm text-white"
-            >联系客服</a>
+            >カスタマーサービスに連絡</a>
           </div>
         </div>
         <div class="mt-[25px] w-full">
           <img :src="logoAuth" class="w-[144px]" alt="" />
           <p class="mt-[12px] text-lg text-white">
-            广银理财，幸福相伴
+              広東銀行の資産運用、幸せと共に
           </p>
         </div>
         <div class="pl-[10px]">

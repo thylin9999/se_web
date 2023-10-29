@@ -57,7 +57,7 @@ function close() {
       <img class="position-absolute right-[15px] top-[20px] h-[19px] w-[19px]" :src="closeIcon" alt="" />
       <div class="flex-center">
         <img class="h-[65px] w-[45px]" :src="noticeIcon" alt="" />
-        <span class="ml-[10px] text-xxl font-500 text-[#FF5533]">重要通知</span>
+        <span class="ml-[10px] text-xxl font-500 text-[#FF5533]">重要なお知らせ</span>
       </div>
       <div v-if="showDialog" class="text-base font-400 lh-[20px] text-assist1" v-html="showInfo.content"></div>
     </div>

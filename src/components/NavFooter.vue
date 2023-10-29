@@ -14,39 +14,39 @@ const common = useCommonStore()
 const route = useRoute()
 const router = useRouter()
 const navList = [
-  {
-    name: '首页',
-    path: '/',
-    icon: home,
-    activeIcon: homeActive,
-  },
-  {
-    name: '行情',
-    path: '/market',
-    icon: market,
-    activeIcon: marketActive,
-  },
-  {
-    name: '',
-    path: '/trade',
-    icon: '',
-    activeIcon: trade,
-  },
-  {
-    name: '客服',
-    // path: "/customer",
-    // path: '/customer',
-    path: common.config.kefu_link,
-    icon: customer,
-    type: 'link',
-    activeIcon: customerActive,
-  },
-  {
-    name: '我的',
-    path: '/my',
-    icon: my,
-    activeIcon: myActive,
-  },
+    {
+        name: 'ホーム', // 首页
+        path: '/',
+        icon: home,
+        activeIcon: homeActive,
+    },
+    {
+        name: 'マーケット', // 行情
+        path: '/market',
+        icon: market,
+        activeIcon: marketActive,
+    },
+    {
+        name: '',
+        path: '/trade',
+        icon: '',
+        activeIcon: trade,
+    },
+    {
+        name: 'カスタマーサービス', // 客服
+        // path: "/customer",
+        // path: '/customer',
+        path: common.config.kefu_link,
+        icon: customer,
+        type: 'link',
+        activeIcon: customerActive,
+    },
+    {
+        name: '私の', // 我的
+        path: '/my',
+        icon: my,
+        activeIcon: myActive,
+    },
 ]
 function toPage(path: string, type?: string) {
   if (type && type === 'link')

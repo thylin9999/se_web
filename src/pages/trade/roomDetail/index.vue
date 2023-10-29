@@ -80,7 +80,7 @@ function toBuy() {
   }, 0)
   show.value = !!buyList.value.length
   if (!show.value)
-    showFailToast('请输入金额')
+    showFailToast('金額を入力してください')
 }
 
 // 取消

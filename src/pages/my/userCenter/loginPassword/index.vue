@@ -50,8 +50,8 @@ async function onSubmit(values: any) {
           <van-field
             v-model="state.confirm_password" :right-icon="!state.confirmPasswordStatus ? 'closed-eye' : 'eye-o'"
             :type="!state.confirmPasswordStatus ? 'password' : 'text'" name="confirm_password" label="确认密码" required
-            placeholder="请填写确认密码" :rules="[
-              { required: true, message: '请填写确认密码' },
+            placeholder="パスワードを確認してください" :rules="[
+              { required: true, message: 'パスワードを確認してください' },
               {
                 validator: (val) => {
                   return val === state.new_password;

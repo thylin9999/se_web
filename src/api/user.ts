@@ -3,8 +3,8 @@ import { deffHttp } from '~/utils/axios'
 
 // 后面补类型
 enum Api {
-  APP_REGISTER = '/api/register', // 注册
-  APP_LOGIN = '/api/login', // 登录
+  APP_REGISTER = '/api/register', // 登録
+  APP_LOGIN = '/api/login', // ログイン
   APP_LOGIN_OUT = '/api/logout', // 登出
   APP_GET_USERINFO = '/api/userInfo', // 获取用户信息
   APP_GET_BALANCE = '/api/balance', // 获取用户余额

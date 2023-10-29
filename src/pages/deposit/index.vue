@@ -49,7 +49,7 @@ function validate(type: string) {
   const value = (type === 'oneday' ? oneday.value : fifteen.value) || 0
   isValidate.value = value - rate.limit >= 0
   if (!isValidate.value)
-    showFailToast(`该套餐最低存入${rate.limit}`)
+    showFailToast(`このプランの最低入金額${rate.limit}`)
 }
 // 转出
 const router = useRouter()
@@ -64,7 +64,7 @@ const depositType = ref(1)
 async function moveIn() {
   const money = depositType.value === 1 ? oneday.value : fifteen.value
   if (!money) {
-    showFailToast('请输入金额')
+    showFailToast('金額を入力してください')
     return
   }
   validate(depositType.value === 1 ? 'oneday' : 'fifteen')
@@ -117,20 +117,20 @@ function formatter(value: string) {
                 ? formatAmount(investInfo.total_income)
                 : '0.00'
               }}</span>
-              <span class="mt-[10px]">总收益</span>
+              <span class="mt-[10px]">総収益</span>
             </div>
             <div class="flex flex-1 flex-col text-center">
               <span class="text-[18px] font-medium text-[#FFA900]">{{ investInfo
                 ? formatAmount(investInfo.yesterday_income)
                 : '0.00'
               }}</span>
-              <span class="mt-[10px]">昨日收益</span>
+              <span class="mt-[10px]">昨日の収益</span>
             </div>
           </div>
         </div>
       </div>
       <div class="invest-section m-auto mt-[-30px] h-[387px] w-[340px] bg-white pb-[20px] pl-[12px] pr-[12px] pt-[20px]">
-        <span class="m-auto display-block w-full text-center text-[16px] font-bold text-[#333]">货币转入</span>
+        <span class="m-auto display-block w-full text-center text-[16px] font-bold text-[#333]">通貨移入</span>
         <div class="form mt-[60px]">
           <div
             class="row" :class="{
@@ -138,18 +138,18 @@ function formatter(value: string) {
             }" @click="depositType = 1"
           >
             <div class="title">
-              <span class="text-[16px] font-bold">定{{ investInfo && investInfo.one_day }}天</span>
+              <span class="text-[16px] font-bold">定期{{ investInfo && investInfo.one_day }}日</span>
               <span class="ml-[20px] text-[14px] text-[#269E89]">+{{ rateMap.oneDay.rate }}%</span>
             </div>
             <div class="mt-[20px] h-[40px] flex flex-between-center">
               <div class="w-[220px] bg-[#F5F5F5]">
                 <van-field
-                  v-model="formatOneday" :formatter="formatter" format-trigger="onChange" placeholder="请输入金额"
-                  class="bg-transparent" label-width="40" type="number" label="金额:" @change="handleOnedayMoney"
+                  v-model="formatOneday" :formatter="formatter" format-trigger="onChange" placeholder="金額を入力してください"
+                  class="bg-transparent" label-width="40" type="number" label="金額:" @change="handleOnedayMoney"
                 />
               </div>
               <div class="flex flex-col text-center">
-                <span class="text-[14px]">收益</span>
+                <span class="text-[14px]">収益</span>
                 <span class="mt-[10px] text-[18px] font-semibold lh-[18px] text-[#0F9954]">{{ onedayIncome }}</span>
               </div>
             </div>
@@ -161,19 +161,19 @@ function formatter(value: string) {
             }" @click="depositType = 2"
           >
             <div class="title">
-              <span class="text-[16px] font-bold">定{{ investInfo && investInfo.fifteen_day }}天</span>
+              <span class="text-[16px] font-bold">定期{{ investInfo && investInfo.fifteen_day }}日</span>
               <span class="ml-[20px] text-[14px] text-[#0F9954]">+{{ rateMap.fifteen.rate }}%</span>
             </div>
 
             <div class="mt-[20px] h-[40px] flex flex-between-center">
               <div class="w-[225px] bg-[#F5F5F5]">
                 <van-field
-                  v-model="formatFifteen" :formatter="formatter" format-trigger="onChange" placeholder="请输入金额"
-                  label-width="40" type="number" label="金额:" @change="handleFifteenMoney"
+                  v-model="formatFifteen" :formatter="formatter" format-trigger="onChange" placeholder="金額を入力してください"
+                  label-width="40" type="number" label="金額:" @change="handleFifteenMoney"
                 />
               </div>
               <div class="flex flex-col text-center">
-                <span class="text-[14px]">收益</span>
+                <span class="text-[14px]">収益</span>
                 <span class="mt-[10px] text-[18px] font-semibold text-[#269E89]">{{ fifteenIncome }}</span>
               </div>
             </div>
@@ -181,10 +181,10 @@ function formatter(value: string) {
           <div class="mb-[20px] mt-[20px] h-[1px] w-full bg-[#F1F1F1]"></div>
           <div class="btns flex flex-center text-center">
             <div class="box h-[44px] w-[148px]" @click="toDepositRecord">
-              <span class="lh-[40px]">转出</span>
+              <span class="lh-[40px]">出金</span>
             </div>
             <div class="box ml-[20px] h-[44px] w-[148px]">
-              <span class="is-active lh-[40px]" @click="moveIn">转入</span>
+              <span class="is-active lh-[40px]" @click="moveIn">入金</span>
             </div>
           </div>
         </div>

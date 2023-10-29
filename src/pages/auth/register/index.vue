@@ -13,11 +13,11 @@ const { fetchGlobalUserInfo } = useGlobalData()
 const router = useRouter()
 const navList = [
   {
-    name: '登录',
+    name: 'ログイン',
     path: '/auth/login',
   },
   {
-    name: '注册',
+    name: '登録',
     path: '/auth/register',
   },
 ]
@@ -92,12 +92,12 @@ function handleCaptchaLink() {
       <van-form @submit="onSubmit">
         <van-cell-group>
           <van-field
-            v-model="state.params.username" name="username" placeholder="请填写用户名" :rules="[
+            v-model="state.params.username" name="username" placeholder="ユーザー名を入力してください" :rules="[
               {
                 pattern: /^[A-Za-z0-9]{6,12}$/,
-                message: '请填写6到12位字母或者数字',
+                message: '6から12文字の英字または数字を入力してください',
               },
-              { required: true, message: '请填写用户名' },
+              { required: true, message: 'ユーザー名を入力してください' },
             ]"
           >
             <template #label>
@@ -105,9 +105,9 @@ function handleCaptchaLink() {
             </template>
           </van-field>
           <van-field
-            v-model="state.params.mobile" name="mobile" placeholder="请填写手机号" :rules="[
-              { pattern: /^\d*$/, message: '请填写数字' },
-              { required: true, message: '请填写手机号' },
+            v-model="state.params.mobile" name="mobile" placeholder="電話番号を入力してください" :rules="[
+              { pattern: /^\d*$/, message: '数字を入力してください' },
+              { required: true, message: '電話番号を入力してください' },
             ]"
           >
             <template #label>
@@ -141,12 +141,12 @@ function handleCaptchaLink() {
           </van-field>
           <van-field
             v-model="state.params.password" :right-icon="!state.passwordStatus ? 'closed-eye' : 'eye-o'"
-            :type="!state.passwordStatus ? 'password' : 'text'" name="password" placeholder="请填写密码" maxlength="12" :rules="[
+            :type="!state.passwordStatus ? 'password' : 'text'" name="password" placeholder="パスワードを入力してください" maxlength="12" :rules="[
               {
                 pattern: /^[A-Za-z0-9]{6,12}$/,
-                message: '请填写6到12位字母或者数字',
+                message: '6から12文字の英字または数字を入力してください',
               },
-              { required: true, message: '请填写密码' },
+              { required: true, message: 'パスワードを入力してください' },
             ]" @click-right-icon="state.passwordStatus = !state.passwordStatus"
           >
             <template #label>
@@ -156,18 +156,18 @@ function handleCaptchaLink() {
           <van-field
             v-model="state.params.confirm_password"
             :right-icon="!state.confirmPasswordStatus ? 'closed-eye' : 'eye-o'"
-            :type="!state.confirmPasswordStatus ? 'password' : 'text'" name="confirm_password" placeholder="请填写确认密码"
+            :type="!state.confirmPasswordStatus ? 'password' : 'text'" name="confirm_password" placeholder="パスワードを確認してください"
             maxlength="12" :rules="[
               {
                 pattern: /^[A-Za-z0-9]{6,12}$/,
-                message: '请填写6到12位字母或者数字',
+                message: '6から12文字の英字または数字を入力してください',
               },
-              { required: true, message: '请填写确认密码' },
+              { required: true, message: 'パスワードを確認してください' },
               {
                 validator: (val) => {
                   return val === state.params.password;
                 },
-                message: '兩次密码输入不一致',
+                message: 'パスワードが一致しません',
               },
             ]" @click-right-icon="state.confirmPasswordStatus = !state.confirmPasswordStatus"
           >
@@ -176,9 +176,9 @@ function handleCaptchaLink() {
             </template>
           </van-field>
           <van-field
-            v-model="state.params.captcha" name="captcha" placeholder="请填写验证码" maxlength="4" :rules="[
-              { pattern: /^\d{4}$/, message: '请填写4位数字验证码' },
-              { required: true, message: '请填写验证码' },
+            v-model="state.params.captcha" name="captcha" placeholder="認証コードを入力してください" maxlength="4" :rules="[
+              { pattern: /^\d{4}$/, message: '4桁の数字の認証コードを入力してください' },
+              { required: true, message: '認証コードを入力してください' },
             ]"
           >
             <template #label>
@@ -193,7 +193,7 @@ function handleCaptchaLink() {
               <van-field name="rememberAccount">
                 <template #input>
                   <van-checkbox v-model="state.rememberAccount">
-                    记住账号
+                    アカウントを記憶
                   </van-checkbox>
                 </template>
               </van-field>
@@ -203,7 +203,7 @@ function handleCaptchaLink() {
 
         <div class="mb-[20px] mt-[80px]">
           <van-button color="linear-gradient(0deg, #E62E2E 0%, #991F1F 100%)" block native-type="submit">
-            <span class="text-[18px] font-500 lh-[18px]">立即注册</span>
+            <span class="text-[18px] font-500 lh-[18px]">今すぐ登録</span>
           </van-button>
         </div>
       </van-form>
