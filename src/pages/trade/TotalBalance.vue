@@ -26,7 +26,7 @@ onUnmounted(() => {
       :style="{ backgroundImage: `url(${userBalance})`, backgroundPosition: 'center right' }"
     >
       <div class="flex flex-col pl-[30px] pt-[10px]">
-        <span class="text-[16px] font-500 lh-[16px] text-[#333]">资产总额(￥)</span>
+        <span class="text-[16px] font-500 lh-[16px] text-[#333]">総資産(￥)</span>
         <span class="mt-[10px] text-[22px] font-600 lh-[22px] text-[#222]">{{ formatAmount(user.balance)
         }}</span>
       </div>

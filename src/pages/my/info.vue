@@ -80,28 +80,28 @@ function autoDemo() {
           <UserAvatar round class="h-[60px] w-[60px]" :src="user.userInfo.url_img" />
         </van-uploader>
         <h2 class="mt-[10px] text-[24px] font-500 text-assist3">
-          广银理财 &nbsp; 幸福相伴
+          広銀財務　幸せと共に
         </h2>
       </template>
       <template v-else>
         <p class="mt-[34px] text-lg text-assist3">
-          登录广银，拥抱财富
+          広銀にログインして、富を抱きしめる
         </p>
         <span
           class="login-btn mt-[15px] h-[36px] w-[120px] text-center text-base lh-[36px] text-white"
           @click="toLogin"
-        >立即登录</span>
+        >すぐにログインしてください</span>
       </template>
       <div class="mt-[25px] w-full flex-between-center">
         <div class="w-[50%] flex-col-center">
           <span v-if="token" class="mb-[6px] text-xl font-500">{{ formatAmount(user.balance) }}</span>
           <span v-else class="mb-[6px] text-xl font-500">0.00</span>
-          <span class="text-assist5">持仓账户</span>
+          <span class="text-assist5">ポジション口座</span>
         </div>
         <div class="w-[50%] flex-col-center">
           <span v-if="token" class="mb-[6px] text-xl font-500">{{ formatAmount(user.userInfo.profit) }}</span>
           <span v-else class="mb-[6px] text-xl font-500">0,00</span>
-          <span class="text-assist5">今日盈亏</span>
+          <span class="text-assist5">今日の損益</span>
         </div>
       </div>
     </div>

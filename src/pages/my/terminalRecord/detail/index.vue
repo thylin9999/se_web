@@ -48,21 +48,21 @@ onMounted(() => {
 
       <div class="w-full bg-white">
         <van-cell-group>
-          <van-cell title="用户名" value="存入" />
-          <van-cell title="转入状态" :value="terminalStatusType[state.detail?.type]" />
-          <van-cell title="转入金额" :value="formatMoney1(state.detail?.balance)" />
-          <van-cell title="预计收益">
+          <van-cell title="ユーザー名" value="デポジット" />
+          <van-cell title="転送ステータス" :value="terminalStatusType[state.detail?.type]" />
+          <van-cell title="転送金額" :value="formatMoney1(state.detail?.balance)" />
+          <van-cell title="予想収益">
             <template #value>
               <span class="text-[#ff5500]">{{ state.detail?.estimate }}</span>
             </template>
           </van-cell>
-          <van-cell title="转入时间" :value="state.detail?.created_at" />
-          <van-cell title="截止日期" :value="state.detail?.end_date" />
+          <van-cell title="転送日時" :value="state.detail?.created_at" />
+          <van-cell title="期日" :value="state.detail?.end_date" />
         </van-cell-group>
       </div>
       <div v-if="isFinished" class="mt-[30px] w-full bg-white px-[20px]">
         <van-button round block class="!text-[15px]" color="#FF5500" @click="withdrawBack">
-          赎回
+          償還
         </van-button>
       </div>
     </div>

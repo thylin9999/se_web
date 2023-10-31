@@ -13,26 +13,24 @@ const cardList = ref<any[]>([])
 function toPage(path: string) {
   if (!user.userInfo.real_name) {
     showConfirmDialog({
-      title: '溫馨提示',
-      message: '您还未完善个人资料',
+      title: '重要なお知らせ',
+      message: '個人情報がまだ完全でありません',
       className: 'app-dialog',
-      confirmButtonText: '确定',
+      confirmButtonText: '確認',
     }).then((result) => {
-      router.push('/my/userCenter/baseInfo')
-    })
-  }
-  else if (!user.userInfo.trade_password) {
+      router.push('/my/userCenter/baseInfo');
+    });
+  } else if (!user.userInfo.trade_password) {
     showConfirmDialog({
-      title: '溫馨提示',
-      message: '您还未设置交易密码',
+      title: '重要なお知らせ',
+      message: '取引パスワードがまだ設定されていません',
       className: 'app-dialog',
-      confirmButtonText: '确定',
+      confirmButtonText: '確認',
     }).then((result) => {
-      router.push('/my/userCenter/tradePassword')
-    })
-  }
-  else {
-    router.push(path)
+      router.push('/my/userCenter/tradePassword');
+    });
+  } else {
+    router.push(path);
   }
 }
 
@@ -56,7 +54,7 @@ onMounted(() => {
       <div class="w-full flex-col-center">
         <img :src="noBankCard" class="w-full" alt="" />
         <p class="mt-[20px] text-assist7">
-          暂无虚拟币地址
+          仮想通貨アドレスはまだありません
         </p>
       </div>
 
@@ -68,7 +66,7 @@ onMounted(() => {
           >
             <div class="flex-center">
               <div i-carbon:add class="mr-[2px] text-lg"></div>
-              <span>添加虚拟币地址</span>
+              <span>仮想通貨アドレスを追加</span>
             </div>
           </van-button>
         </div>
@@ -76,17 +74,17 @@ onMounted(() => {
       <div class="mt-[20px] p-[10px] lh-[18px]">
         <div class="flex-start-center">
           <img :src="warn" class="mr-[6px] w-[20px]" alt="" />
-          <span class="text-sm text-assist1">温馨提示：</span>
+          <span class="text-sm text-assist1">お知らせ：</span>
         </div>
         <div>
-          <p>1.虚拟币地址用于虚拟币赎回；</p>
-          <p>2.请认真校对虚拟币地址和虚拟币协议的一致性，因地址和协议错误产生的损失由您自行承担</p>
+          <p>1. 仮想通貨アドレスは仮想通貨の引き出しに使用されます。</p>
+          <p>2. 仮想通貨アドレスと仮想通貨プロトコルが一致することを確認してください。アドレスおよびプロトコルの誤りによる損失は貴重なお客様が負担いたします。</p>
           <p>
-            如果需要修改或者删除，请联系
+            変更または削除が必要な場合は、
             <a
               :href="common.config.kefu_link" target="_blank" rel="noopener noreferrer"
               class="font-600 text-primary decoration-underline"
-            >在线客服</a>
+            >オンラインサポート</a>
           </p>
         </div>
       </div>

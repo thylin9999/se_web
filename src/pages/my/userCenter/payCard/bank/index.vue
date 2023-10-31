@@ -37,37 +37,37 @@ async function onSubmit(values: any) {
 
 <template>
   <div class="h-full w-full">
-    <NavBar title="添加银行卡" />
+    <NavBar title="銀行カードを追加する" />
     <div class="w-full bg-white p-[15px]">
       <van-form label-width="70" @submit="onSubmit">
         <van-cell-group>
           <van-field
-            v-model="state.card_name" name="card_name" label="姓名" required placeholder="请输入持卡人姓名"
-            :rules="[{ required: true, message: '请输入持卡人姓名' }]"
+            v-model="state.card_name" name="card_name" label="姓名" required placeholder="カードの名前を入力してください"
+            :rules="[{ required: true, message: '名前を入力してください' }]"
           />
           <van-field
-            v-model="state.card_number" name="card_number" label="卡号" required placeholder="请输入银行卡号"
-            :rules="[{ required: true, message: '请输入银行卡号' }]"
+            v-model="state.card_number" name="card_number" label="卡号" required placeholder="銀行カード番号を入力してください"
+            :rules="[{ required: true, message: 'カード番号を入力してください' }]"
           />
           <van-field
-            v-model="state.start_bank" name="start_bank" label="开户行" required placeholder="请输入开户银行"
-            :rules="[{ required: true, message: '请输入开户银行' }]"
+            v-model="state.start_bank" name="start_bank" label="口座開設銀行" required placeholder="銀行名を入力してください"
+            :rules="[{ required: true, message: '銀行名を入力してください' }]"
           />
-          <van-field v-model="state.province" name="province" label="开户省份" placeholder="请输入开户省份" />
-          <van-field v-model="state.city" name="city" label="开户城市" placeholder="请输入开户城市" />
-          <van-field v-model="state.branch_name" name="branch_name" label="支行名称" placeholder="如:湖北武汉市工商银行某某支行" />
+          <van-field v-model="state.province" name="province" label="口座開設都道府県" placeholder="都道府県を入力してください" />
+          <van-field v-model="state.city" name="city" label="口座開設市町村" placeholder="市町村を入力してください" />
+          <van-field v-model="state.branch_name" name="branch_name" label="支店名" placeholder="例: 湖北省武漢市工商銀行支店" />
           <van-field
             v-model="state.trade_password" :right-icon="!state.passwordStatus ? 'closed-eye' : 'eye-o'"
-            :type="!state.passwordStatus ? 'password' : 'text'" name="trade_password" label="交易密码" required
-            placeholder="请填写交易密码" maxlength="6"
-            :rules="[{ required: true, message: '请填写交易密码' }, { pattern: /^\d{6}$/, message: '请填写6位数字交易密码' }]"
+            :type="!state.passwordStatus ? 'password' : 'text'" name="trade_password" label="取引パスワード" required
+            placeholder="取引パスワードを入力してください" maxlength="6"
+            :rules="[{ required: true, message: '取引パスワードを入力してください' }, { pattern: /^\d{6}$/, message: '6桁の数字の取引パスワードを入力してください' }]"
             @click-right-icon="state.passwordStatus = !state.passwordStatus"
           />
         </van-cell-group>
         <div class="mt-[20px] w-full flex-center">
           <div class="w-[300px]">
             <van-button round block color="#ff5500" class="!text-[15px]" native-type="submit">
-              提交
+              提出する
             </van-button>
           </div>
         </div>

@@ -135,7 +135,7 @@ onMounted(() => {
 
 <template>
   <div class="w-full">
-    <NavBar title="交易记录" />
+    <NavBar title="取引記録" />
 
     <div class="bottom-shadow w-full bg-white p-[20px]">
       <div class="flex-start-center border-b-solid border-light pb-[20px]">
@@ -148,7 +148,7 @@ onMounted(() => {
         </div>
       </div>
       <p class="my-[14px] text-sm">
-        当前系统支持查询最近7天的交易记录
+        現在のシステムは、過去 7 日間の取引記録のクエリをサポートしています。
       </p>
 
       <div v-if="state.recordValue === 1" class="w-full flex-start-center-warp">
@@ -190,7 +190,7 @@ onMounted(() => {
                 'text-primary': item.status === 3,
                 'text-[#333]': item.status !== 3,
               }"
-            >{{ item.status === 3 ? '匹配中' : `${formatMoney1(item.change_money)}￥` }}</span>
+            >{{ item.status === 3 ? 'マッチング' : `${formatMoney1(item.change_money)}￥` }}</span>
             <span class="text-sm text-assist8">{{ item.issue }}</span>
           </div>
           <div i-carbon:chevron-right class="text-lg text-assist8"></div>

@@ -3,7 +3,7 @@
 
 <template>
   <div>
-    <van-empty image="error" description="页面不存在" />
+    <van-empty image="error" description="ページが存在しません" />
   </div>
 </template>
 

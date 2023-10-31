@@ -12,12 +12,12 @@ const router = useRouter()
 function toPage(path: string) {
   if (!user.userInfo.real_name) {
     showConfirmDialog({
-      title: '溫馨提示',
-      message: '您还未完善个人资料',
+      title: '重要なお知らせ',
+      message: '個人情報がまだ完全でありません',
       className: 'app-dialog',
-      confirmButtonText: '确定',
+      confirmButtonText: '確認',
     }).then((result) => {
-      router.push('/my/userCenter/baseInfo')
+      router.push('/my/userCenter/baseInfo');
     })
   }
   else {
@@ -43,7 +43,7 @@ onMounted(() => {
       <div class="w-full flex-col-center">
         <img :src="noBankCard" class="w-full" alt="" />
         <p class="mt-[20px] text-assist7">
-          暂无银行卡
+          銀行カードはまだありません
         </p>
       </div>
 
@@ -55,7 +55,7 @@ onMounted(() => {
           >
             <div class="flex-center">
               <div i-carbon:add class="mr-[2px] text-lg"></div>
-              <span>添加银行卡</span>
+              <span>銀行カードを追加する</span>
             </div>
           </van-button>
         </div>
@@ -84,7 +84,7 @@ onMounted(() => {
             {{ item.card_number }}
           </p>
           <p>
-            持卡人： {{ item.card_name }}
+            カード所有者： {{ item.card_name }}
           </p>
         </div>
       </div>

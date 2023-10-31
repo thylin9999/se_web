@@ -3,7 +3,7 @@ import { Vue3SeamlessScroll } from 'vue3-seamless-scroll'
 import { randomName } from '~/utils/tools'
 
 function generateItem(num = 19) {
-  const types = ['高空', '高', '低', '空', '高多', '低空', '低多', '多']
+  const types = ['高所', '高', '低', '所', '高度', '低所', '低度', '多']
   const data = []
   for (let i = 0; i < num; i++) {
     data.push({
@@ -22,9 +22,9 @@ const list = generateItem()
     <div
       class="header align-center font-size-[14px] border-radius-[5px] w-full flex justify-between bg-[rgba(255,0,0,0.3)] pl-[10px] pr-[10px] line-height-[45px] text-[#222]"
     >
-      <span class="flex-1">交易用户</span>
-      <span class="w-[60px] flex-1 text-center">交易品类</span>
-      <span class="flex-1 text-right">当前收益</span>
+      <span class="flex-1">取引ユーザー</span>
+      <span class="w-[60px] flex-1 text-center">取引カテゴリ</span>
+      <span class="flex-1 text-right">現在の収益</span>
     </div>
     <div class="flex-1 overflow-hidden">
       <Vue3SeamlessScroll :list="list" :hover="true" :single-height="45" direction="down" class="warp">

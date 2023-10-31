@@ -53,35 +53,35 @@ async function onSubmit(values: any) {
 
 <template>
   <div class="h-full w-full">
-    <NavBar title="基本资料" />
+    <NavBar title="基本情報" />
     <div class="w-full bg-white pb-[40px]">
       <div class="w-full flex-col-center pt-[20px]">
         <van-uploader :after-read="afterRead">
           <UserAvatar round class="h-[64px] w-[64px]" :src="user.userInfo.url_img" />
         </van-uploader>
 
-        <span class="mb-[16px] mt-[8px] font-500">完善基本资料</span>
+        <span class="mb-[16px] mt-[8px] font-500">完全な基本情報</span>
       </div>
 
       <van-form class="mt-[20px]" @submit="onSubmit">
         <van-cell-group>
           <van-field
-            v-model="userInfo.real_name" label="真实姓名" placeholder="请输入真实姓名" required name="real_name"
-            :rules="[{ required: true, message: '请输入真实姓名' }]" :disabled="user.userInfo.real_name"
+            v-model="userInfo.real_name" label="本名" placeholder="本名を入力してください" required name="real_name"
+            :rules="[{ required: true, message: '本名を入力してください' }]" :disabled="user.userInfo.real_name"
           />
           <van-field
-            v-model="userInfo.nickname" name="nickname" label="用户昵称" placeholder="请输入用户昵称"
-            :rules="[{ required: true, message: '请输入用户昵称' }]"
+            v-model="userInfo.nickname" name="nickname" label="ユーザー名" placeholder="ユーザー名を入力してください"
+            :rules="[{ required: true, message: 'ユーザー名を入力してください' }]"
           />
           <van-field
-            v-model="userInfo.mobile" name="mobile" label="手机号码" placeholder="请输入手机号码"
-            :rules="[{ pattern: /^\d*$/, message: '请输入数字' }, { required: true, message: '请输入手机号码' }]"
+            v-model="userInfo.mobile" name="mobile" label="携帯電話番号" placeholder="携帯電話番号を入力してください"
+            :rules="[{ pattern: /^\d*$/, message: '数字を入力してください' }, { required: true, message: '携帯電話番号を入力してください' }]"
           />
         </van-cell-group>
         <div class="mt-[20px] w-full flex-center">
           <div class="w-[300px]">
             <van-button round block color="#FF5500" class="!text-[15px]" native-type="submit">
-              提交
+              送信
             </van-button>
           </div>
         </div>

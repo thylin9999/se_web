@@ -39,7 +39,7 @@ onMounted(() => {
 
 <template>
   <div class="w-full">
-    <NavBar title="定期记录" />
+    <NavBar title="定期的な記録" />
     <div class="px-[15px] pt-[10px]">
       <van-list v-model:loading="state.loading" :finished="state.finished" @load="handleLoadPage">
         <div
@@ -52,7 +52,7 @@ onMounted(() => {
               <img :src="icon_record_dq" class="w-[36px]" alt="" />
             </div>
             <div class="flex-col-center-start flex-auto">
-              <span class="mb-[6px] text-[14px] text-[#333]">转入</span>
+              <span class="mb-[6px] text-[14px] text-[#333]">転入</span>
               <span class="text-sm text-assist8">{{ item.created_at }}</span>
             </div>
             <div class="mr-[10px] flex-col-center-end">

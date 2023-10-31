@@ -210,25 +210,25 @@ onBeforeMount(() => {
             </div>
           </div>
           <div class="btns mt-[20px] flex flex-between-center text-[16px]">
-            <span class="flex-1 text-center lh-[40px]" @click="reset">撤销</span>
-            <span class="ml-[30px] flex-1 text-center lh-[40px]" @click="toBuy">认购</span>
+            <span class="flex-1 text-center lh-[40px]" @click="reset">キャンセル</span>
+            <span class="ml-[30px] flex-1 text-center lh-[40px]" @click="toBuy">サブスクリプション</span>
           </div>
         </div>
       </div>
       <div>
-        <span class="dot ml-[10px] display-block pl-[15px] line-height-[40px]">市场动态</span>
+        <span class="dot ml-[10px] display-block pl-[15px] line-height-[40px]">市場動向</span>
         <lineChart />
       </div>
     </div>
     <van-dialog
       v-model:show="show" :width="320" :show-cancel-button="false" :show-confirm-button="false"
-      title="订购明细(请确认订购单)"
+      title="ご注文内容（オーダーフォームをご確認ください）"
     >
       <div class="w-full table pl-[15px] pr-[15px] text-center text-[14px] lh-[40px]">
         <div class="row header flex flex-center">
-          <span class="flex-1">选项</span>
-          <span class="flex-1">杠杆倍率</span>
-          <span class="flex-1">金额</span>
+          <span class="flex-1">オプション</span>
+          <span class="flex-1">レバレッジ比率</span>
+          <span class="flex-1">額</span>
         </div>
         <div class="body w-full">
           <div v-for="item in buyList" :key="item.id" class="row flex flex-center">
@@ -237,12 +237,12 @@ onBeforeMount(() => {
             <span class="flex-1">{{ item.value }}</span>
           </div>
           <div class="text-right text-[12px]">
-            <span>总金额：</span>
+            <span>一時金：</span>
             <span class="text-[#f93]">{{ formatMoney1(total.toFixed(2)) }}</span>
           </div>
         </div>
         <div class="btns mb-[15px] mt-[15px] w-full flex flex-center lh-[40px]">
-          <span class="flex-1" @click="cancel">取消</span>
+          <span class="flex-1" @click="cancel">キャンセル</span>
           <!-- <div class="ml-[10px] flex-1 !w-[130px]">
             <van-button color="#ff5500" round class="w-100 bg-[#FF5500] text-white" type="primary" :loading="loading"
               loading-text="确定" @click="submit">
@@ -251,7 +251,7 @@ onBeforeMount(() => {
           </div> -->
           <span class="ml-[10px] flex-center flex-1 bg-[#FF5500] text-white" @click="submit">
             <van-loading v-if="loading" color="#fff" />
-            <span>确定</span>
+            <span>もちろん</span>
           </span>
         </div>
       </div>

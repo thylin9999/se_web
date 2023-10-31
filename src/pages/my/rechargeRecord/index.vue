@@ -20,34 +20,34 @@ const state = reactive({
 const router = useRouter()
 const depositTypeList = [
   {
-    label: '订单状态',
+    label: '注文の状況',
     value: 1,
   },
   {
-    label: '订单日期',
+    label: '注文日',
     value: 2,
   },
   {
-    label: '订单号',
+    label: '注文番号',
     value: 3,
   },
 ]
 
 const statusList = [
   {
-    label: '全部',
+    label: '全て',
     value: 0,
   },
   {
-    label: '存入成功',
+    label: '入金成功',
     value: 1,
   },
   {
-    label: '存入失败',
+    label: '入金に失敗しました',
     value: 2,
   },
   {
-    label: '等待付款',
+    label: '入金待ち',
     value: 3,
   },
 ]
@@ -123,7 +123,7 @@ watch(() => [state.start_date, state.statusValue, state.depositValue], (newValue
 
 <template>
   <div class="w-full">
-    <NavBar title="存入记录" />
+    <NavBar title="記録を保存する" />
     <div class="w-full bg-white p-[20px]">
       <div class="flex-start-center border-b-solid border-light pb-[20px]">
         <div
@@ -135,7 +135,7 @@ watch(() => [state.start_date, state.statusValue, state.depositValue], (newValue
         </div>
       </div>
       <p class="my-[14px] text-sm">
-        当前系统支持查询最近7天的交易记录
+        現在のシステムは、過去 7 日間の取引記録のクエリをサポートしています。
       </p>
 
       <div v-if="state.depositValue === 1" class="w-full flex-start-center-warp">
@@ -149,22 +149,22 @@ watch(() => [state.start_date, state.statusValue, state.depositValue], (newValue
       </div>
       <div v-else-if="state.depositValue === 2" class="w-full">
         <van-field
-          v-model="state.choose_date" readonly label="时间选择" placeholder="点击选择时间"
+          v-model="state.choose_date" readonly label="時間の選択" placeholder="クリックして時間を選択します"
           @click="state.showPicker = true"
         />
         <van-popup v-model:show="state.showPicker" position="bottom">
           <van-date-picker
-            v-model="state.picker_date" title="选择日期" :max-date="new Date()"
+            v-model="state.picker_date" title="日付を選択してください" :max-date="new Date()"
             @cancel="state.showPicker = false" @confirm="handleDateConfirm"
           />
         </van-popup>
       </div>
       <div v-else-if="state.depositValue === 3" class="border-b-solid border-light">
         <van-cell-group inset>
-          <van-field v-model="state.order_id" center clearable placeholder="请输入订单号">
+          <van-field v-model="state.order_id" center clearable placeholder="注文番号を入力してください">
             <template #button>
               <van-button size="small" color="#ff5500" @click="handleSearch">
-                搜索
+                検索
               </van-button>
             </template>
           </van-field>
@@ -183,7 +183,7 @@ watch(() => [state.start_date, state.statusValue, state.depositValue], (newValue
             <img :src="icon_record_cr" class="w-[36px]" alt="" />
           </div>
           <div class="flex-col-center-start flex-auto">
-            <span class="mb-[5px] text-[#333]">存入</span>
+            <span class="mb-[5px] text-[#333]">デポジット</span>
             <span class="text-sm text-assist8">{{ item.created_at }}</span>
           </div>
           <div class="mr-[10px] flex-col-center-end">

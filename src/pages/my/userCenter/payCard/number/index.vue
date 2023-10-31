@@ -33,16 +33,16 @@ async function onSubmit(values: any) {
 
 <template>
   <div class="h-full w-full">
-    <NavBar title="添加数字钱包" />
+    <NavBar title="仮想通貨ウォレットの追加" />
     <div class="w-full">
       <van-form @submit="onSubmit">
         <van-cell-group>
           <van-field
-            v-model="state.remark" name="remark" label="別名名称" required placeholder="请输入别名名称"
-            :rules="[{ required: true, message: '请输入别名名称' }]"
+            v-model="state.remark" name="remark" label="別名" required placeholder="別名を入力してください"
+            :rules="[{ required: true, message: '別名を入力してください' }]"
           />
 
-          <van-field label="虚拟币协议" required name="style" :rules="[{ required: true, message: '请选择虚拟币协议' }]">
+          <van-field label="仮想通貨プロトコル" required name="style" :rules="[{ required: true, message: '仮想通貨プロトコルを選択してください' }]">
             <template #input>
               <van-radio-group v-model="state.style" direction="horizontal">
                 <van-radio name="TRC20">
@@ -55,22 +55,22 @@ async function onSubmit(values: any) {
             </template>
           </van-field>
           <van-field
-            v-model="state.wallet" name="wallet" label="虚拟币地址" required placeholder="请输入虚拟币地址"
-            :rules="[{ required: true, message: '请输入虚拟币地址' }]"
+            v-model="state.wallet" name="wallet" label="仮想通貨アドレス" required placeholder="仮想通貨アドレスを入力してください"
+            :rules="[{ required: true, message: '仮想通貨アドレスを入力してください' }]"
           />
 
           <van-field
             v-model="state.trade_password" :right-icon="!state.passwordStatus ? 'closed-eye' : 'eye-o'"
-            :type="!state.passwordStatus ? 'password' : 'text'" name="trade_password" label="交易密码" required
-            placeholder="请输入交易密码" maxlength="6"
-            :rules="[{ required: true, message: '请输入交易密码' }, { pattern: /^\d{6}$/, message: '请输入6位数字交易密码' }]"
+            :type="!state.passwordStatus ? 'password' : 'text'" name="trade_password" required
+            label="取引パスワード" placeholder="取引パスワードを入力してください" maxlength="6"
+            :rules="[{ required: true, message: '取引パスワードを入力してください' }, { pattern: /^\d{6}$/, message: '6桁の数字の取引パスワードを入力してください' }]"
             @click-right-icon="state.passwordStatus = !state.passwordStatus"
           />
         </van-cell-group>
         <div class="mt-[20px] w-full flex-center">
           <div class="w-[300px]">
             <van-button round block color="#ff5500" class="!text-[15px]" native-type="submit">
-              确认添加
+              追加を確認
             </van-button>
           </div>
         </div>

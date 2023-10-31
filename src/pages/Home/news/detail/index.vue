@@ -23,7 +23,7 @@ onMounted(() => {
 
 <template>
   <div class="w-full bg-white">
-    <NavBar title="活动资讯详情" />
+    <NavBar title="イベント情報詳細" />
     <div class="w-full p-[20px]">
       <div class="mb-[20px] text-center text-md font-500">
         {{ newsDetail?.title }}

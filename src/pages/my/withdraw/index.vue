@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { showConfirmDialog } from 'vant'
+import {showConfirmDialog} from 'vant'
 
 import bankCard from './bankCard/index.vue'
 import numberCard from './numberCard/index.vue'
@@ -25,16 +25,15 @@ watch(active, (newValue, oldValue) => {
       console.log(res, 'asdf')
       if (res.code === 200 && res.data?.data?.length === 0) {
         showConfirmDialog({
-          title: '温馨提示',
-          message: '您还没有绑定银行卡，是否前往绑定吗？',
+          title: 'お知らせ',
+          message: 'まだ銀行カードがバインドされていません。バインドしますか？',
           className: 'app-dialog',
-          confirmButtonText: '去绑定',
+          confirmButtonText: 'バインド',
 
         }).then((result) => {
           router.push('/my/userCenter/payCard?id=0')
         })
-      }
-      else {
+      } else {
         state.card_id = res.data?.data[0]?.id
       }
     })
@@ -43,35 +42,34 @@ watch(active, (newValue, oldValue) => {
     getWallet().then((res) => {
       if (res.code === 200 && res.data?.items?.length === 0) {
         showConfirmDialog({
-          title: '温馨提示',
-          message: '您还沒有绑定数字钱包，确定去绑定吗？',
+          title: 'お知らせ',
+          message: 'まだデジタルウォレットがバインドされていません。バインドしますか？',
           className: 'app-dialog',
         }).then((result) => {
           router.push('/my/userCenter/payCard?id=1')
         })
-      }
-      else {
+      } else {
         state.wallet_id = res.data?.items[0]?.id
       }
     })
   }
-}, { immediate: true })
+}, {immediate: true})
 </script>
 
 <template>
   <div class="w-full bg-white">
-    <van-nav-bar title="赎回" left-arrow fixed @click-left="goBack">
+    <van-nav-bar title="引き出し" left-arrow fixed @click-left="goBack">
       <template #right>
-        <span class="text-primary" @click="toPage('/my/withdrawRecord')">赎回记录</span>
+        <span class="text-primary" @click="toPage('/my/withdrawRecord')">引き出し履歴</span>
       </template>
     </van-nav-bar>
     <div class="w-full">
       <van-tabs v-model:active="active">
-        <van-tab title="银行卡1">
-          <bankCard :card_id="state.card_id" />
+        <van-tab title="銀行カード">
+          <bankCard :card_id="state.card_id"/>
         </van-tab>
-        <van-tab title="数字钱包">
-          <numberCard :wallet_id="state.wallet_id" />
+        <van-tab title="デジタルウォレット">
+          <numberCard :wallet_id="state.wallet_id"/>
         </van-tab>
       </van-tabs>
     </div>
@@ -82,5 +80,5 @@ watch(active, (newValue, oldValue) => {
 
 <route lang="yaml">
 meta:
-  layout: user
+layout: user
 </route>

@@ -22,7 +22,7 @@ async function fetchGetUserRechargeRecord() {
 }
 function handleCopy(val: string) {
   copy(val)
-  showSuccessToast('复制成功')
+  showSuccessToast('正常にコピーされました')
 }
 
 onMounted(() => {
@@ -32,7 +32,7 @@ onMounted(() => {
 
 <template>
   <div class="w-full">
-    <NavBar title="存入记录详情" />
+    <NavBar title="入金記録の詳細" />
     <div class="w-full">
       <div class="w-full bg-white p-[20px]">
         <div v-if="state.detail?.status === 1" class="w-full flex-col-center">
@@ -47,27 +47,27 @@ onMounted(() => {
         </div>
         <div v-if="state.detail?.status === 3" class="w-full flex-col-center">
           <img class="w-[75px]" :src="loading_gif" alt="" />
-          <span class="my-[14px] font-500 text-assist3">等待付款</span>
+          <span class="my-[14px] font-500 text-assist3">入金待ち</span>
         </div>
       </div>
 
       <div class="mt-[8px] w-full bg-white">
         <van-cell-group>
-          <van-cell title="类型" value="存入" />
-          <van-cell title="存入金额" :value="formatMoney1(handleMoneySymbol(state.detail?.money))" />
-          <van-cell title="存入方式" :value="rechargeType[state.detail?.type]" />
-          <van-cell title="订单号" :value="state.detail?.order_number">
+          <van-cell title="タイプ" value="デポジット" />
+          <van-cell title="デポジット金額" :value="formatMoney1(handleMoneySymbol(state.detail?.money))" />
+          <van-cell title="デポジット方法" :value="rechargeType[state.detail?.type]" />
+          <van-cell title="注文番号" :value="state.detail?.order_number">
             <template #right-icon>
               <div
                 class="ml-[6px] rounded-[4px] bg-primary px-[8px] text-white"
                 @click="handleCopy(state.detail?.order_number)"
               >
-                复制
+                コピー
               </div>
             </template>
           </van-cell>
-          <van-cell title="状态" :value="rechargeStatusType[state.detail?.status]" />
-          <van-cell title="存入时间" :value="state.detail?.created_at" />
+          <van-cell title="ステータス" :value="rechargeStatusType[state.detail?.status]" />
+          <van-cell title="デポジット日時" :value="state.detail?.created_at" />
         </van-cell-group>
       </div>
     </div>

@@ -19,10 +19,10 @@ function toBack() {
       v-model:active="id" class="small-center-tab" color="#ff5500" title-active-color="#333"
       title-inactive-color="#9F9F9F" line-width="24" line-height="6"
     >
-      <van-tab title="银行卡">
+      <van-tab title="バンクカード">
         <bankCard />
       </van-tab>
-      <van-tab title="数字钱包">
+      <van-tab title="デジタルウォレット">
         <numberCard />
       </van-tab>
     </van-tabs>

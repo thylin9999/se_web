@@ -19,67 +19,66 @@ const state = reactive({
 const router = useRouter()
 const orderTypeList = [
   {
-    label: '订单状态',
+    label: '注文ステータス',
     value: 1,
   },
   {
-    label: '订单日期',
+    label: '注文日付',
     value: 2,
   },
 ]
 
 const statusList = [
   {
-    label: '全部',
+    label: 'すべて',
     value: 0,
   },
   {
-    label: '认购',
+    label: '購読',
     value: 1,
   },
   {
-    label: '存入',
+    label: 'デポジット',
     value: 2,
   },
   {
-    label: '匹配成功',
+    label: '一致成功',
     value: 3,
   },
   {
-    label: '赎回',
+    label: '償還',
     value: 4,
   },
   {
-    label: '赎回退回',
+    label: '償還返品',
     value: 5,
   },
   {
-    label: '调整添加余额',
+    label: '残高の調整追加',
     value: 6,
   },
   {
-    label: '礼金赠送',
+    label: 'ボーナスプレゼント',
     value: 7,
   },
-
   {
-    label: '调整減少余额',
+    label: '残高の調整減少',
     value: 8,
   },
   {
-    label: '定期转入15天',
+    label: '定期15日移動',
     value: 9,
   },
   {
-    label: '定期转出',
+    label: '定期解約',
     value: 10,
   },
   {
-    label: '定期转入30天',
+    label: '30日定期移動',
     value: 11,
   },
   {
-    label: '数字钱包',
+    label: 'デジタルウォレット',
     value: 12,
   },
 ]
@@ -151,7 +150,7 @@ watch(() => [state.start_date, state.statusValue, state.orderValue], (newValue, 
 
 <template>
   <div class="w-full">
-    <NavBar title="账变记录" />
+    <NavBar title="アカウント変更記録" />
 
     <div class="w-full bg-white p-[20px]">
       <div class="flex-start-center border-b-solid border-light pb-[20px]">
@@ -164,7 +163,7 @@ watch(() => [state.start_date, state.statusValue, state.orderValue], (newValue, 
         </div>
       </div>
       <p class="my-[14px] text-sm">
-        当前系统支持查询最近7天的交易记录
+        現在のシステムは、過去 7 日間の取引記録のクエリをサポートしています。
       </p>
 
       <div v-if="state.orderValue === 1" class="w-full flex-start-center-warp">
@@ -178,12 +177,12 @@ watch(() => [state.start_date, state.statusValue, state.orderValue], (newValue, 
       </div>
       <div v-else>
         <van-field
-          v-model="state.choose_date" readonly label="时间选择" placeholder="点击选择时间"
+          v-model="state.choose_date" readonly label="时间选择" placeholder="クリックして時間を選択します"
           @click="state.showPicker = true"
         />
         <van-popup v-model:show="state.showPicker" position="bottom">
           <van-date-picker
-            v-model="state.picker_date" title="选择日期" :max-date="new Date()"
+            v-model="state.picker_date" title="日付を選択してください" :max-date="new Date()"
             @cancel="state.showPicker = false" @confirm="handleDateConfirm"
           />
         </van-popup>

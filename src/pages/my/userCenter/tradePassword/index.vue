@@ -45,36 +45,36 @@ async function onSubmit(values: any) {
 
 <template>
   <div class="h-full w-full">
-    <NavBar title="修改交易密码" />
+    <NavBar title="取引パスワードの変更" />
     <div class="w-full">
       <van-form @submit="onSubmit">
         <van-cell-group>
           <van-field
             v-if="user.userInfo.trade_password" v-model="state.trade_password"
             :right-icon="!state.passwordStatus ? 'closed-eye' : 'eye-o'"
-            :type="!state.passwordStatus ? 'password' : 'text'" name="trade_password" label="旧交易密码" required
-            placeholder="请输入旧交易密码" maxlength="6"
-            :rules="[{ required: true, message: '请输入旧交易密码' }, { pattern: /^\d{6}$/, message: '請填寫6位數字交易密碼' }]"
+            :type="!state.passwordStatus ? 'password' : 'text'" name="trade_password" label="旧取引パスワード" required
+            placeholder="旧取引パスワードを入力" maxlength="6"
+            :rules="[{ required: true, message: '旧取引パスワードを入力してください' }, { pattern: /^\d{6}$/, message: '6桁の数字を入力してください' }]"
             @click-right-icon="state.passwordStatus = !state.passwordStatus"
           />
           <van-field
             v-model="state.new_trade_password" :right-icon="!state.newPasswordStatus ? 'closed-eye' : 'eye-o'"
-            :type="!state.newPasswordStatus ? 'password' : 'text'" name="new_trade_password" label="新交易密码" required
-            placeholder="请输入新交易密码" maxlength="6"
-            :rules="[{ required: true, message: '请输入新交易密码' }, { pattern: /^\d{6}$/, message: '請填寫6位數字交易密碼' }]"
+            :type="!state.newPasswordStatus ? 'password' : 'text'" name="new_trade_password" label="新しい取引パスワード" required
+            placeholder="新しい取引パスワードを入力" maxlength="6"
+            :rules="[{ required: true, message: '新しい取引パスワードを入力してください' }, { pattern: /^\d{6}$/, message: '6桁の数字を入力してください' }]"
             @click-right-icon="state.newPasswordStatus = !state.newPasswordStatus"
           />
           <van-field
             v-model="state.confirm_trade_password"
             :right-icon="!state.confirmPasswordStatus ? 'closed-eye' : 'eye-o'"
-            :type="!state.confirmPasswordStatus ? 'password' : 'text'" name="confirm_trade_password" label="确认密码" required
-            placeholder="请输入确认密码" :rules="[
-              { required: true, message: '请输入确认密码' },
+            :type="!state.confirmPasswordStatus ? 'password' : 'text'" name="confirm_trade_password" label="パスワードの確認" required
+            placeholder="パスワードの確認を入力" :rules="[
+              { required: true, message: 'パスワードの確認を入力してください' },
               {
                 validator: (val) => {
                   return val === state.new_trade_password;
                 },
-                message: '两次密码输入不一致',
+                message: 'パスワードが一致しません',
               },
             ]" @click-right-icon="state.confirmPasswordStatus = !state.confirmPasswordStatus"
           />
@@ -82,7 +82,7 @@ async function onSubmit(values: any) {
         <div class="mt-[40px] w-full flex-center">
           <div class="w-[300px]">
             <van-button round block class="font-500 text-white !text-[15px]" color="#FF5500" native-type="submit">
-              提交
+              送信
             </van-button>
           </div>
         </div>

@@ -53,12 +53,12 @@ async function onSubmit() {
 
 function toNext() {
   if (!state.money) {
-    showFailToast('请输入充值金额')
+    showFailToast('チャージ金額を入力してください')
     return
   }
 
   if (!isPositiveInteger.test(state.money)) {
-    showFailToast('请输入正整数')
+    showFailToast('正の整数を入力してください')
   }
   else if (
     !(
@@ -68,7 +68,7 @@ function toNext() {
     )
   ) {
     showFailToast(
-      `单笔存入范围：${common.config.depost_min} - ${common.config.depost_max}`,
+      `単一の入金範囲：${common.config.depost_min} - ${common.config.depost_max}`,
     )
   }
   else {
@@ -77,7 +77,7 @@ function toNext() {
 }
 function handleCopy(val: string) {
   copy(val)
-  showSuccessToast('复制成功')
+  showSuccessToast('正常にコピーされました')
 }
 
 function formatter(value: string) {
@@ -87,11 +87,11 @@ function formatter(value: string) {
 
 <template>
   <div class="h-full w-full bg-white">
-    <NavBar title="数字货币存入" />
+    <NavBar title="デジタル通貨預金" />
     <van-form @submit="onSubmit">
       <div v-if="!state.isNext" class="w-full p-[20px]">
         <h2 class="mb-[15px] text-md">
-          虚拟币协议
+          仮想通貨プロトコル
         </h2>
 
         <div class="flex-between-center border-b-solid border-light pb-[20px]">
@@ -125,14 +125,14 @@ function formatter(value: string) {
         </div>
         <van-field
           v-model="state.formatMoney" :formatter="formatter" format-trigger="onChange" name="money" label="存入金额"
-          placeholder="请输入存入金额" :rules="[
-            { required: true, message: '请输入存入金额' },
+          placeholder="入金額を入力してください" :rules="[
+            { required: true, message: '入金額を入力してください' },
             {
               validator: (value) => {
                 const val = formatToNumber(value)
                 return isPositiveNumber.test(val)
               },
-              message: '请输入正整数',
+              message: '正の整数を入力してください',
             },
             {
               validator: (value) => {
@@ -143,7 +143,7 @@ function formatter(value: string) {
                   && +val > 0
                 );
               },
-              message: `单笔存入范围：${formatMoney1(common.config.depost_min)} - ${formatMoney1(common.config.depost_max)}`,
+              message: `単一の入金範囲：${formatMoney1(common.config.depost_min)} - ${formatMoney1(common.config.depost_max)}`,
             },
           ]" @update:model-value="(value: any) => {
             state.money = value.replace(/\D/g, '')
@@ -151,7 +151,7 @@ function formatter(value: string) {
         />
         <div v-if="state.money" class="my-[14px] w-full text-assist5">
           <p class="mb-[4px]">
-            存入金额：
+            預金：
             <span>{{ formatMoney1(state.money) }}USDT ≈ </span>
             <span class="text-[#333]">{{
               formatAmount(`${(
@@ -159,27 +159,27 @@ function formatter(value: string) {
               ).toFixed(4)}`, 4)
             }}CNY</span>
           </p>
-          <p>参考汇率为1USDT ≈ {{ `${common.config.usdt_rate}` }}CNY</p>
+          <p>参考為替レートは、1USDT ≈ {{ `${common.config.usdt_rate}` }}CNY</p>
         </div>
         <div class="mt-[30px] w-full flex-center">
           <div class="w-[300px]">
             <van-button round block color="#FF5500" @click="toNext">
-              下一步
+              次のステップ
             </van-button>
           </div>
         </div>
 
         <div class="mt-[30px] flex-center text-sm">
-          <span>点击下一步获取地址钱包，存入遇到问题，请联系</span>
-          <a :href="common.config.kefu_link" class="font-600 text-[#333] decoration-underline">在线客服</a>。
+          <span>「次へ」をクリックしてアドレスウォレットを取得します。入金時に問題が発生した場合は、お問い合わせください。</span>
+          <a :href="common.config.kefu_link" class="font-600 text-[#333] decoration-underline">オンラインサービス</a>。
         </div>
       </div>
       <div v-else class="w-full px-[15px] py-[20px]">
         <p class="mb-[4px] text-[15px]">
-          USDT钱包地址
+          USDTウォレットアドレス
         </p>
         <p class="mt-[5px] text-[12px]">
-          下方产生钱包地址扫描QR码或者<span class="] text-[#FF5500]">"复制"</span>
+          以下のウォレットアドレスを生成し、QRコードをスキャンするか、<span class="] text-[#FF5500]">"コピー"</span>
         </p>
         <div class="mt-[40px] flex-between-center">
           <QrcodeVue :value="state.ustd_link" level="H" class="!h-[130px] !w-[130px]" />
@@ -191,21 +191,21 @@ function formatter(value: string) {
               class="mt-[20px] rounded-[4px] bg-[#FFE6E6] px-[18px] py-[7px] text-[14px] text-[#333]"
               @click="handleCopy(state.ustd_link)"
             >
-              复制
+              コピー
             </div>
           </div>
         </div>
         <div class="mb-[20px] mt-[60px] w-full flex-center">
           <div class="w-[300px]">
             <van-button round block class="!text-[15px]" color="#FF5500" native-type="submit">
-              请完成支付后，提交订单
+              支払いを完了して注文を送信してください
             </van-button>
           </div>
         </div>
         <div class="w-full lh-[19px]">
           <div class="w-full rounded-[8px] bg-white p-[20px] shadow-base">
             <div class="mb-[14px] flex-start-center">
-              <p>存入金额：</p>
+              <p>預金：</p>
               <span>{{ state.money }}USDT</span>
               <span class="mx-[4px]">≈</span>
               <span class="text-[#FF5500]">{{
@@ -215,7 +215,7 @@ function formatter(value: string) {
               }}</span>
             </div>
             <div class="mb-[14px] flex-start-center">
-              <p>实际金额：</p>
+              <p>実際の金額：</p>
               <span class="text-[#FF5500]">{{
                 `${(
                   Number(state.money) * Number(common.config.usdt_rate)
@@ -223,17 +223,17 @@ function formatter(value: string) {
               }}</span>
             </div>
             <p class="text-[#FF5500]">
-              交易所可能会收取手续费，交易所可能会收取手续费，交易所可能会收取手续费。
+              取引所では手数料がかかる場合があります 取引所では手数料がかかる場合があります 取引所では手数料がかかる場合があります
               <span class="text-[#333]">1USDT ≈ {{ `${common.config.usdt_rate}` }}CNY</span>
             </p>
           </div>
         </div>
         <div class="mt-[20px] flex-center text-sm">
-          存入遇到问题？请联系
+          入金に問題がありますか? お問い合わせください
           <a
             :href="common.config.kefu_link" target="_blank" rel="noopener noreferrer"
             class="font-600 text-[#333] decoration-underline"
-          >在线客服</a>
+          >オンラインサービス</a>
         </div>
       </div>
     </van-form>

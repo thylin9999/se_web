@@ -14,7 +14,7 @@ function toPage(room: any) {
   setStorage('room', room)
   const userStore = useUserStore()
   if (room.min_enter - userStore.balance > 0) {
-    showToast(`进入房间最小点数${room.min_enter}`)
+    showToast(`入室に必要な最低ポイント${room.min_enter}`)
     return
   }
 
@@ -33,11 +33,11 @@ function toPage(room: any) {
     <div class="h-[64px] w-full flex-between-center flex-1 bg-white px-[30px] text-[16px]">
       <div class="flex-col-center">
         <span class="font-semibold text-[#FF9933]">{{ formatMoney1(props.room.min_enter.toFixed(2)) }}</span>
-        <span class="mt-[10px] text-[14px]">入仓货币(￥)</span>
+        <span class="mt-[10px] text-[14px]">入国通貨(￥)</span>
       </div>
       <div class="flex-col-center">
         <span class="font-semibold text-[#FF9933]">{{ formatMoney1(props.room.min_bet.toFixed(2)) }}</span>
-        <span class="mt-[10px] text-[14px]">单笔认购(￥)</span>
+        <span class="mt-[10px] text-[14px]">単一のサブスクリプション(￥)</span>
       </div>
     </div>
     <div

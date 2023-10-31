@@ -8,14 +8,14 @@ const common = useCommonStore()
 const cardNavList = [
   {
     icon: bankCard,
-    cardName: '银联存入',
-    des: `单笔 ${formatMoney1(common.config.depost_min)}  -  ${formatMoney1(common.config.depost_max)}`,
+    cardName: '銀行カードで入金',
+    des: `一回 ${formatMoney1(common.config.depost_min)}  -  ${formatMoney1(common.config.depost_max)}`,
     path: '/my/deposit/bankCard',
   },
   {
     icon: numberCard,
-    cardName: '数字货币存入',
-    des: `单笔 ${formatMoney1(common.config.depost_min)}  -  ${formatMoney1(common.config.depost_max)}`,
+    cardName: 'デジタル通貨で入金',
+    des: `一回 ${formatMoney1(common.config.depost_min)}  -  ${formatMoney1(common.config.depost_max)}`,
     path: '/my/deposit/numberCard',
   },
 ]
@@ -24,10 +24,10 @@ const user = useUserStore()
 function toPage(path: string) {
   if (!user.userInfo.real_name) {
     showConfirmDialog({
-      title: '溫馨提示',
-      message: '您还未完善个人資料',
+      title: 'ご注意',
+      message: '個人情報が未完了です',
       className: 'app-dialog',
-      confirmButtonText: '确定',
+      confirmButtonText: '確認',
     }).then((result) => {
       router.push('/my/userCenter/baseInfo')
     })
@@ -44,7 +44,7 @@ function clickRight() {
 
 <template>
   <div class="w-full">
-    <NavBar title="存入方式" right-icon="icons/icon_jilu_cr" @click-right="clickRight" />
+    <NavBar title="入金方法" right-icon="icons/icon_jilu_cr" @click-right="clickRight" />
     <div class="w-full flex-col-center p-[20px]">
       <div
         v-for="(item, index) in cardNavList" :key="index"
@@ -66,5 +66,5 @@ function clickRight() {
 
 <route lang="yaml">
 meta:
-  layout: user
+layout: user
 </route>

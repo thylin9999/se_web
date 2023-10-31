@@ -30,7 +30,7 @@ function startLoop() {
 </script>
 
 <template>
-  <span class="text-[12px] font-400 text-[#4D453D]">交易人数:
+  <span class="text-[12px] font-400 text-[#4D453D]">トレーダーの数:
     <span class="font-50">
       {{ showValue }}
     </span></span>

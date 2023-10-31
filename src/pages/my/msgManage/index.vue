@@ -7,15 +7,15 @@ const active = ref<string>('systemMsg')
 
 <template>
   <div class="w-full">
-    <NavBar title="消息管理" />
+    <NavBar title="メッセージ管理" />
     <van-tabs
       v-model:active="active" color="#ff5500" shrink title-active-color="#333" title-inactive-color="#9F9F9F"
       line-width="24" line-height="6"
     >
-      <van-tab name="systemMsg" title="系统消息">
+      <van-tab name="systemMsg" title="システムインフォメーション">
         <systemMsgs />
       </van-tab>
-      <van-tab name="announcement" title="网站公告">
+      <van-tab name="announcement" title="ウェブサイトでのお知らせ">
         <announcement />
       </van-tab>
     </van-tabs>

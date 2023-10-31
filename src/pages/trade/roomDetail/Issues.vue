@@ -76,7 +76,7 @@ onMounted(() => {
   <div>
     <div class="box">
       <div class="header flex flex-between-center bg-[rgba(255,85,0,0.3)] pb-[10px] pl-[10px] pr-[10px] pt-[10px]">
-        <span class="font-semibold text-[#990F0F]">当前轮数：<span class="text-[16px] font-semibold">{{ firtRow.number
+        <span class="font-semibold text-[#990F0F]">現在のラウンド番号：<span class="text-[16px] font-semibold">{{ firtRow.number
         }}</span>
         </span>
         <div class="flex-start-center">
@@ -92,7 +92,7 @@ onMounted(() => {
       >
         <div v-for="item in list" :key="item.id" class="flex flex-between-center pl-[10px] pr-[15px]">
           <div class="">
-            <span>轮数：{{ item.number }}</span>
+            <span>ラウンド数：{{ item.number }}</span>
           </div>
           <div class="flex flex-center pl-[10px] pr-[10px]">
             <div class="result flex flex-start-center">

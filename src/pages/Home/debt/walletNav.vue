@@ -5,13 +5,13 @@ import icon_appxz from '~/assets/images/icons/icon_appxz.png'
 import icon_kf from '~/assets/images/icons/icon_kf.png'
 import icon_msg from '~/assets/images/icons/icon_message_home.png'
 
-const { isDemoAccount } = useGlobalData()
-const { toNewWindow } = useNewWindow()
+const {isDemoAccount} = useGlobalData()
+const {toNewWindow} = useNewWindow()
 const common = useCommonStore()
 const router = useRouter()
 const navList = [
   {
-    name: '银行卡',
+    name: '銀行カード',
     path: '/my/userCenter/payCard',
     icon: yhk,
     type: 'route',
@@ -26,13 +26,13 @@ const navList = [
   },
 
   {
-    name: '消息管理',
+    name: 'メッセージ管理',
     path: '/my/msgManage',
     icon: icon_msg,
     type: 'route',
   },
   {
-    name: 'APP下载',
+    name: 'アプリのダウンロード',
     path: isIOS()
       ? common.config.ios_download_link
       : common.config.android_download_link,
@@ -40,12 +40,13 @@ const navList = [
     type: 'link',
   },
   {
-    name: '客服',
+    name: 'カスタマーサポート',
     path: common.config.kefu_link,
     icon: icon_kf,
     type: 'link',
   },
 ]
+
 function toPage(type: string, path: string, item?: any) {
   if (item && item.validateDemo) {
     if (isDemoAccount())
@@ -67,7 +68,7 @@ function toPage(type: string, path: string, item?: any) {
       class="flex-col-center"
       @click="toPage(item.type, item.path, item)"
     >
-      <img :src="item.icon" alt="" class="mb-[8px] w-[42px]" />
+      <img :src="item.icon" alt="" class="mb-[8px] w-[42px]"/>
       <span class="text-base font-600 text-assist3">{{ item.name }}</span>
     </div>
   </div>

@@ -18,16 +18,16 @@ function handleAmount(val: string) {
 function toNext() {
   state.money = formatToNumber(state.formatMoney)
   if (!state.name) {
-    showFailToast('请输入存款人姓名')
+    showFailToast('入金者名を入力してください')
     return
   }
   if (!state.money) {
-    showFailToast('请输入充值金额')
+    showFailToast('入金額を入力してください')
     return
   }
 
   if (!isPositiveInteger.test(state.money)) {
-    showFailToast('请输入正整数')
+    showFailToast('正の整数を入力してください')
   }
   else if (
     !(
@@ -37,7 +37,7 @@ function toNext() {
     )
   ) {
     showFailToast(
-      `单笔存入范围：${common.config.depost_min} - ${common.config.depost_max}`,
+      `一回の入金範囲：${common.config.depost_min} - ${common.config.depost_max}`,
     )
   }
   else {
@@ -69,23 +69,23 @@ function formatter(value: string) {
 
 <template>
   <div class="h-full w-full bg-white">
-    <NavBar title="银联存入" />
+    <NavBar title="銀行入金" />
     <div class="w-full p-[20px]">
       <h2 v-if="!state.isNext" class="mb-[10px] text-md">
-        存款金额
+        入金額
       </h2>
       <van-form @submit="onSubmit">
         <template v-if="!state.isNext">
           <van-field
             v-model="state.formatMoney" :formatter="formatter" format-trigger="onChange" class="app-money"
-            name="money" label="￥" placeholder="请输入存款金额" :rules="[
-              { required: true, message: '请输入存款金额' },
+            name="money" label="￥" placeholder="入金額を入力してください" :rules="[
+              { required: true, message: '入金額を入力してください' },
               {
                 validator: (value) => {
                   const val = formatToNumber(value)
                   return isPositiveNumber.test(val)
                 },
-                message: '请输入正整数',
+                message: '正の整数を入力してください',
               },
               {
                 validator: (value) => {
@@ -96,17 +96,17 @@ function formatter(value: string) {
                     && +val > 0
                   )
                 },
-                message: `单笔存入范围：${formatMoney1(common.config.depost_min)} - ${formatMoney1(common.config.depost_max)}`,
+                message: `一回の入金範囲：${formatMoney1(common.config.depost_min)} - ${formatMoney1(common.config.depost_max)}`,
               }]"
           />
           <div class="mt-[10px] w-full flex-start-center py-[10px] text-sm">
-            <span class="text-assist7">单笔存款限额：</span>
+            <span class="text-assist7">一回の入金限度額：</span>
             <span class="text-[#222]">{{ formatMoney1(common.config.depost_min) }} - {{
-              formatMoney1(common.config.depost_max) }}￥
+                formatMoney1(common.config.depost_max) }}￥
             </span>
           </div>
           <h2 class="my-[20px] text-md">
-            选择金额
+            金額を選択
           </h2>
           <div class="flex-start-center-warp">
             <div
@@ -120,15 +120,15 @@ function formatter(value: string) {
           </div>
           <div class="mt-[10px] w-full border-b-solid border-light">
             <van-field
-              v-model="state.name" name="name" label="存款人姓名" placeholder="请填写存款人姓名"
-              :rules="[{ required: true, message: '请填写存款人姓名' }]"
+              v-model="state.name" name="name" label="入金者名" placeholder="入金者名を入力してください"
+              :rules="[{ required: true, message: '入金者名を入力してください' }]"
             />
           </div>
 
           <div class="mt-[30px] w-full flex-center">
             <div class="w-[300px]">
               <van-button round block class="!text-[15px]" color="#FF5500" @click="toNext">
-                立即提交
+                今すぐ送信
               </van-button>
             </div>
           </div>
@@ -137,37 +137,37 @@ function formatter(value: string) {
           <div class="">
             <div @click="toPage('/customer')">
               <van-field
-                name="card_name" label="收款银行" required placeholder="请联系在线客服获取收款银行"
-                :rules="[{ message: '请输入收款银行' }]"
+                name="card_name" label="受取銀行" required placeholder="受取銀行情報をオンラインカスタマーサービスにお問い合わせください"
+                :rules="[{ message: '受取銀行を入力してください' }]"
               />
               <van-field
-                name="card_name" label="收款户名" required placeholder="请联系在线客服获取收款户名"
-                :rules="[{ message: '请输入收款户名' }]"
+                name="card_name" label="受取人名" required placeholder="受取人情報をオンラインカスタマーサービスにお問い合わせください"
+                :rules="[{ message: '受取人名を入力してください' }]"
               />
               <van-field
-                name="card_name" label="收款账号" required placeholder="请联系在线客服获取收款账号"
-                :rules="[{ message: '请输入收款账号' }]"
+                name="card_name" label="受取口座番号" required placeholder="受取口座情報をオンラインカスタマーサービスにお問い合わせください"
+                :rules="[{ message: '受取口座番号を入力してください' }]"
               />
               <van-field
-                name="card_name" label="开户支行" required placeholder="请联系在线客服获取开户支行"
-                :rules="[{ message: '请输入开户支行' }]"
+                name="card_name" label="口座開設支店" required placeholder="口座開設支店情報をオンラインカスタマーサービスにお問い合わせください"
+                :rules="[{ message: '口座開設支店を入力してください' }]"
               />
             </div>
             <div class="text-[15px] lh-[50px] text-assist3">
-              <p>存款人信息</p>
+              <p>入金者情報</p>
               <div>
-                <span class="mr-[14px] display-inline-block w-[75px]">存款金额</span>
+                <span class="mr-[14px] display-inline-block w-[75px]">入金額</span>
                 <span>{{ state.money }}</span>
               </div>
               <div>
-                <span class="mr-[14px] display-inline-block w-[75px]">存款人姓名</span>
+                <span class="mr-[14px] display-inline-block w-[75px]">入金者名</span>
                 <span>{{ state.name }}</span>
               </div>
             </div>
             <div class="mt-[30px] w-full flex-center">
               <div class="w-[300px]">
                 <van-button round block class="!text-[15px]" color="#FF5500" native-type="submit">
-                  请完成支付后 提交订单
+                  お支払いを完了したら、注文を送信してください
                 </van-button>
               </div>
             </div>
@@ -175,25 +175,25 @@ function formatter(value: string) {
         </template>
       </van-form>
       <div class="light-[22px] mt-[40px] w-full lh-[22px] text-assist8">
-        <p>温馨提醒</p>
+        <p>注意事項</p>
         <p class="">
-          <span class="text-[#222]">为确保您的款项即时到帐,</span>
-          <span>请您留意以下内容</span>
+          <span class="text-[#222]">お支払いが即時に確認されるように、</span>
+          <span>以下の事項に注意してください</span>
         </p>
         <p class="">
-          1.公司入款账号不定时更换，每次付款之前请认真核对账号再付款，避免造成不必要的损失；
+          1. 企業の入金口座は不定期に変更されます。お支払いの前に口座情報を確認し、不要なトラブルを避けてください。
         </p>
         <p class="">
-          2.完成转账后请联系在线客服提供用户名帮您确认是否到账；
+          2. 送金が完了したら、オンラインカスタマーサービスにお問い合わせいただき、ユーザー名を提供し、入金確認をお願いいたします。
         </p>
         <p class="">
-          3.请如实填写大概存入时间；
+          3. 入金の予定日時を正確に記入してください。
         </p>
         <p class="">
-          4.请勿存入非整数金额（如存1000.32），以便财务查收；
+          4. 小数点以下の金額（たとえば1000.32など）を入金しないでください。財務部門が確認しやすくするため、整数の金額を入金してください。
         </p>
         <p class="">
-          5.转账完成后请保留单据为核对证明。
+          5. 送金が完了したら、証拠を保管して確認できるようにしてください。
         </p>
       </div>
     </div>

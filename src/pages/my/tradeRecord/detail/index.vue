@@ -25,7 +25,7 @@ onMounted(() => {
 
 <template>
   <div class="w-full">
-    <NavBar title="交易记录详情" />
+    <NavBar title="取引記録の詳細" />
     <div class="w-full">
       <div class="w-full flex-col-center bg-white p-[20px]">
         <img :src="state.detail.status === 1 ? tradeSuccess : tradeError" class="w-full" alt="" />
@@ -35,17 +35,17 @@ onMounted(() => {
 
       <div class="mt-[8px] w-full bg-white">
         <van-cell-group>
-          <van-cell title="交易大厅">
+          <van-cell title="トレーディングフロア">
             <template #value>
               <span class="text-[#ff5500]">{{ roomType[state.detail.room_id] }}</span>
             </template>
           </van-cell>
-          <van-cell title="盈亏" :value="formatMoney1(state.detail.change_money)" />
-          <van-cell title="轮数" :value="state.detail.issue" />
-          <van-cell title="內容" :value="state.detail.bet" />
-          <van-cell title="货币" :value="formatMoney1(state.detail.money)" />
-          <van-cell title="状态" :value="tradeStatusType[state.detail.status]" />
-          <van-cell title="日期" :value="state.detail.created_at" />
+          <van-cell title="利益と損失" :value="formatMoney1(state.detail.change_money)" />
+          <van-cell title="ラウンド" :value="state.detail.issue" />
+          <van-cell title="内容" :value="state.detail.bet" />
+          <van-cell title="通貨" :value="formatMoney1(state.detail.money)" />
+          <van-cell title="ステータス" :value="tradeStatusType[state.detail.status]" />
+          <van-cell title="日付" :value="state.detail.created_at" />
         </van-cell-group>
       </div>
     </div>

@@ -12,7 +12,7 @@ const user = useUserStore()
       class="bg bottom-[15px] z-[10] h-[98px] w-[258px] bg-white bg-center-cover p-[20px] shadow-base absolute-row-center"
     >
       <p class="text-md">
-        资产总额
+        総資産
       </p>
       <p class="mt-[12px] w-full text-nowrap-ellipsis text-xl font-500 text-assist3">
         {{ formatAmount(user.balance) }}

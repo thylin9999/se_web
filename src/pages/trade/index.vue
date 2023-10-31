@@ -18,34 +18,35 @@ interface IKeyObject {
 }
 
 const rooms = ref<any[]>([])
+
 async function getTotalRooms() {
   const colorMap: IKeyObject = {
     5: {
-      bg: '#F5F5F5;',
+      bg: '#F5F5F5',
       text: '#323232',
       icon: vip5,
-      label: '普通仓',
+      label: '通常の倉庫',
     },
     4: {
       bg: '#FFF7F0',
       text: '#927950',
       icon: vip4,
-      label: '贵宾仓',
+      label: 'VIP倉庫',
     },
     3: {
       bg: '#F0F2FF',
       text: '#373580',
       icon: vip3,
-      label: 'VIP仓',
+      label: 'VIP倉庫',
     },
     2: {
       bg: '#F7F0FF',
       text: '#63367B',
       icon: vip2,
-      label: '钻石仓',
+      label: 'ダイヤモンド倉庫',
     },
   }
-  const { code, data } = await getRooms()
+  const {code, data} = await getRooms()
   if (code === 200) {
     rooms.value = data?.data.reduce((all: any[], item: any) => {
       all.push({
@@ -77,7 +78,7 @@ onMounted(() => {
           backgroundPosition: 'center 45px',
         }"
       >
-        <TotalBalance />
+        <TotalBalance/>
         <div class="mt-[50px] w-full">
           <div class="title w-full flex-center p-[10px] text-center">
             <span
@@ -85,7 +86,7 @@ onMounted(() => {
                 backgroundImage: `linear-gradient(270deg, #FB7633 0%, rgba(244,91,61,0.00) 100%)`,
               }"
             ></span>
-            <span class="text-[16px] color-[#996500]">交易仓选择</span>
+            <span class="text-[16px] color-[#996500]">取引ポジションの選択</span>
             <span
               class="display-inline-block h-[2px] w-[60px]" :style="{
                 backgroundImage: `linear-gradient(270deg, rgba(244,91,61,0.00) 0%, #FB7633 100%)`,
@@ -94,7 +95,7 @@ onMounted(() => {
           </div>
           <div class="list flex-col-center">
             <template v-for="room in rooms" :key="room.id">
-              <room-card :room="room" />
+              <room-card :room="room"/>
             </template>
           </div>
         </div>
