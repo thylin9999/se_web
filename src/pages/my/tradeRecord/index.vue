@@ -23,33 +23,33 @@ const state = reactive({
   room_id: undefined as any,
   date_id: undefined as any,
   binTypeList: [{
-    label: '全部',
+    label: '全て',
     value: 0,
   }],
 })
 const router = useRouter()
 const recordTypeList = [
   {
-    label: '交易仓位',
+    label: '取引ポジション',
     value: 1,
   },
   {
-    label: '时间选择',
+    label: '時間の選択',
     value: 2,
   },
 ]
 
 const timeTypeList = [
   {
-    label: '昨天',
+    label: '昨日',
     value: 2,
   },
   {
-    label: '今天',
+    label: '今日',
     value: 1,
   },
   {
-    label: '近7天',
+    label: '過去7日間',
     value: 3,
   },
 ]
