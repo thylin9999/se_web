@@ -55,7 +55,7 @@ function autoDemo() {
 <template>
   <div
     class="h-[285px] w-full bg-center-cover p-[20px]"
-    style="background-image: linear-gradient(180deg, #FFFFFF 9%, #FFCCCC 43%, #FFCCCC 100%);"
+    style="background-image: linear-gradient(0, #b5e0d6 0%, #ffffff 100%);"
   >
     <div class="flex-between-center">
       <div v-if="token" class="flex-center">

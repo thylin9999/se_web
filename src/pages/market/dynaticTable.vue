@@ -20,7 +20,7 @@ const list = generateItem()
 <template>
   <div class="box w-full overflow-hidden">
     <div
-      class="header align-center font-size-[14px] border-radius-[5px] w-full flex justify-between bg-[rgba(255,0,0,0.3)] pl-[10px] pr-[10px] line-height-[45px] text-[#222]"
+      class="header align-center font-size-[14px] border-radius-[5px] w-full flex justify-between bg-[#C6EAE1] pl-[10px] pr-[10px] line-height-[45px]"
     >
       <span class="flex-1">取引ユーザー</span>
       <span class="w-[60px] flex-1 text-center">取引カテゴリ</span>
@@ -31,13 +31,13 @@ const list = generateItem()
         <ul>
           <li
             v-for="(item, index) in list" :key="`${item.label}-${index}`" :class="{
-              'bg-[rgba(255,0,0,0.1)]': index % 2 === 1,
+              'bg-[#E0F1EC]': index % 2 === 1,
             }"
             class="align-center font-size-[14px] w-full flex justify-between pl-[10px] pr-[10px] line-height-[45px]"
           >
             <span class="flex-1 text-[#333]">{{ item.label }}</span>
             <span class="w-[60px] flex-1 text-center">{{ item.type }}</span>
-            <span class="flex-1 text-right font-500 text-[#FF3333]">{{ formatMoney1(item.value) }}</span>
+            <span class="flex-1 text-right font-500 text-[#269e89]">{{ formatMoney1(item.value) }}</span>
           </li>
         </ul>
       </Vue3SeamlessScroll>

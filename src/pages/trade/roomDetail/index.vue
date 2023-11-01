@@ -283,7 +283,7 @@ onBeforeMount(() => {
     background-color: #f5f5f5;
 
     &.is-active {
-      background-color: rgba(250, 200, 175, 0.6);
+      background-color: rgba(224, 241, 236, 0.8);
 
     }
   }
@@ -297,12 +297,11 @@ onBeforeMount(() => {
 .btns {
   span {
     border-radius: 20px;
-    border: 1px solid #FF5500;
+    box-shadow: inset 0 0 4px 2.5px #269e89;
 
     &:hover {
-      background: #FF5500;
+      background: #269e89;
       color: #fff;
-
     }
   }
 }
@@ -325,10 +324,5 @@ onBeforeMount(() => {
 
 .tabs {
   border-radius: 10px 10px 0 0;
-  background-image: linear-gradient(#fbc8af 0%, #ffbb9a 100%);
-}
-
-::deep(.van-cell) {
-  padding: 5px 10px;
 }
 </style>

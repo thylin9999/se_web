@@ -106,8 +106,8 @@ onMounted(() => {
 
 <style lang="scss" scoped>
 .body {
-  height: calc(100vh - 55px);
-  background: #FAFAFA;
+  min-height: calc(100vh - 55px);
+  background: linear-gradient(180deg, #00B880 0%, #CAF8ED 100%);
 
   .row {
     box-shadow: 0px 2px 10px 0px #B1B1B13F;

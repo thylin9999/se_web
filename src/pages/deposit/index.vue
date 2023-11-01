@@ -195,11 +195,12 @@ function formatter(value: string) {
 
 <style lang="scss" scoped>
 .body {
-  height: calc(100% - 100px);
-  background: #FAFAFA;
+
+  min-height: calc(100vh - 55px);
+  background: linear-gradient(180deg, #00B880 0%, #CAF8ED 100%);
 
   .content {
-    background: #FAFAFA;
+    background: linear-gradient(180deg, #00B880 0%, #CAF8ED 100%);
   }
 
   .invest-section {
@@ -218,13 +219,11 @@ function formatter(value: string) {
       position: relative;
       background-color: #fff;
       margin-top: 1px;
-      color: #f00;
-      font-weight: 500;
 
       &.is-active {
         color: #fff;
         font-size: 16px;
-        background-image: linear-gradient(82deg, #991F1F 7%, #E62E2E 100%);
+        background: linear-gradient(90deg, #01B881 0%, #86E3C8 100%);
       }
 
     }
@@ -234,7 +233,7 @@ function formatter(value: string) {
       border-radius: 23px;
       background-clip: padding-box, border-box;
       background-origin: padding-box, border-box;
-      background-image: linear-gradient(82deg, #991F1F 7%, #E62E2E 100%);
+      background-image: linear-gradient(90deg, #03B982 0%, #86E3C8 100%);
     }
   }
 }

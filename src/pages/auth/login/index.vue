@@ -147,7 +147,7 @@ function handleCaptchaLink() {
   z-index: 9;
   width: 80%;
   height: 2px;
-  background-image: linear-gradient(90deg, #991F1F 4%, #E62E2E 96%);
+  background: linear-gradient(90deg, #00b880 0%, #88e8d1 100%);
 }
 
 .nav-active::after {
@@ -162,20 +162,16 @@ function handleCaptchaLink() {
   background: $primary-color;
   border-radius: 50%;
 }
-
 :deep() {
   .van-cell {
     padding: 12px 0px;
   }
-
   .van-field__label {
     width: auto;
   }
-
   .van-hairline--top-bottom::after {
     border: none;
   }
-
   .van-field__right-icon {
     i {
       font-size: 20px;

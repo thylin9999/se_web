@@ -35,31 +35,17 @@ function initChart() {
       zoomLock: true, // 如果设置为 true 则锁定选择区域的大小，也就是说，只能平移，不能缩放。
     }],
     grid: {
-      show: false,
-      top: '3%',
       left: 0,
       right: 0,
       bottom: '10%',
-      containLabel: true,
     },
     xAxis: {
       type: 'category',
       data: chartData.labels,
-      axisLabel: {
-        color: '#6C7B8A',
-      },
 
-      axisTick: {
-        show: false,
-      },
     },
     yAxis: {
       type: 'value',
-      axisLabel: {
-        color: '#BDCADB',
-        inside: true,
-        showMaxLabel: true,
-      },
       axisLine: {
         lineStyle: {
           color: '#6DCBA2', // 坐标轴线线的颜色。
@@ -79,20 +65,19 @@ function initChart() {
             x2: 0,
             y2: 1,
             colorStops: [{
-              offset: 0, color: '#991F1F', // 0% 处的颜色
+              offset: 0, color: '#a5dfc6', // 0% 处的颜色
             }, {
-              offset: 1, color: 'rgb(230, 46, 46, 0.2)', // 100% 处的颜色
+              offset: 1, color: 'rgba(165,223,198,0.5)', // 100% 处的颜色
             }],
             global: false, // 缺省为 false
           },
         },
         lineStyle: {
-          color: '#bb2525',
+          color: '#6DCBA2',
         },
       },
     ],
   }
-
   option && myChart && myChart.setOption(option)
 }
 onMounted(() => {
