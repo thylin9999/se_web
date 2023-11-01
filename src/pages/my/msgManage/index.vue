@@ -9,7 +9,7 @@ const active = ref<string>('systemMsg')
   <div class="w-full">
     <NavBar title="メッセージ管理" />
     <van-tabs
-      v-model:active="active" color="#ff5500" shrink title-active-color="#333" title-inactive-color="#9F9F9F"
+      v-model:active="active" color="#269E89" shrink title-active-color="#333" title-inactive-color="#9F9F9F"
       line-width="24" line-height="6"
     >
       <van-tab name="systemMsg" title="システムインフォメーション">

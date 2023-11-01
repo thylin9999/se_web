@@ -16,7 +16,7 @@ function toBack() {
   <div class="position-relative h-full w-full">
     <img class="back-arrow position-absolute h-[18px] w-[10px]" :src="backArrow" alt="" @click="toBack" />
     <van-tabs
-      v-model:active="id" class="small-center-tab" color="#ff5500" title-active-color="#333"
+      v-model:active="id" class="small-center-tab" color="#269E89" title-active-color="#333"
       title-inactive-color="#9F9F9F" line-width="24" line-height="6"
     >
       <van-tab title="バンクカード">

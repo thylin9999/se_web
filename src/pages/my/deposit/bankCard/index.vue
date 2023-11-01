@@ -127,7 +127,7 @@ function formatter(value: string) {
 
           <div class="mt-[30px] w-full flex-center">
             <div class="w-[300px]">
-              <van-button round block class="!text-[15px]" color="#FF5500" @click="toNext">
+              <van-button round block type="primary" @click="toNext">
                 今すぐ送信
               </van-button>
             </div>
@@ -166,7 +166,7 @@ function formatter(value: string) {
             </div>
             <div class="mt-[30px] w-full flex-center">
               <div class="w-[300px]">
-                <van-button round block class="!text-[15px]" color="#FF5500" native-type="submit">
+                <van-button round block type="primary" native-type="submit">
                   お支払いを完了したら、注文を送信してください
                 </van-button>
               </div>

@@ -53,7 +53,7 @@ onMounted(() => {
           <van-cell title="転送金額" :value="formatMoney1(state.detail?.balance)" />
           <van-cell title="予想収益">
             <template #value>
-              <span class="text-[#ff5500]">{{ state.detail?.estimate }}</span>
+              <span class="text-[#269E89]">{{ state.detail?.estimate }}</span>
             </template>
           </van-cell>
           <van-cell title="転送日時" :value="state.detail?.created_at" />
@@ -61,7 +61,7 @@ onMounted(() => {
         </van-cell-group>
       </div>
       <div v-if="isFinished" class="mt-[30px] w-full bg-white px-[20px]">
-        <van-button round block class="!text-[15px]" color="#FF5500" @click="withdrawBack">
+        <van-button round block class="!text-[15px]" color="#269E89" @click="withdrawBack">
           償還
         </van-button>
       </div>

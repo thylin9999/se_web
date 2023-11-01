@@ -117,7 +117,7 @@ function formatter(value: string) {
 
         <div class="mt-[30px] w-full flex-center">
           <div class="w-[300px]">
-            <van-button round block color="#FF5500" class="!text-[15px]" native-type="submit">
+            <van-button round block color="#269E89" class="!text-[15px]" native-type="submit">
               提出
             </van-button>
           </div>

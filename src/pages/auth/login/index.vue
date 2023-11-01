@@ -129,7 +129,7 @@ function handleCaptchaLink() {
         </van-cell-group>
 
         <div class="mb-[20px] mt-[80px]">
-          <van-button color="linear-gradient(0deg, #E62E2E 0%, #991F1F 100%)" block native-type="submit">
+          <van-button round block native-type="submit" type="primary">
             <span class="text-[18px] font-500 lh-[18px]">今すぐログイン</span>
           </van-button>
         </div>

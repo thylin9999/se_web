@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import tradeSuccess from '~/assets/images/user/trade_success.png'
-import tradeError from '~/assets/images/user/trade_error.png'
 
 const route = useRoute()
 const state = reactive({
@@ -13,7 +12,6 @@ async function fetchGetUserOrderRecord() {
     limit: 10,
     page: 1,
   })
-  console.log(res, 'res')
   if (res.code === 200)
     state.detail = res.data
 }
@@ -25,34 +23,31 @@ onMounted(() => {
 
 <template>
   <div class="w-full">
-    <NavBar title="取引記録の詳細" />
+    <NavBar title="交易記錄詳情" />
     <div class="w-full">
       <div class="w-full flex-col-center bg-white p-[20px]">
-        <img :src="state.detail.status === 1 ? tradeSuccess : tradeError" class="w-full" alt="" />
-        <span class="my-[14px] text-xxl font-500 text-assist3">{{ formatMoney1(handleMoneySymbol(state.detail.money))
-        }}</span>
+        <img :src="tradeSuccess" class="w-full" alt="" />
+        <span class="my-[14px] text-xxl font-500 text-assist3">{{ handleMoneySymbol(state.detail.money) }}</span>
       </div>
 
       <div class="mt-[8px] w-full bg-white">
         <van-cell-group>
-          <van-cell title="トレーディングフロア">
-            <template #value>
-              <span class="text-[#ff5500]">{{ roomType[state.detail.room_id] }}</span>
-            </template>
-          </van-cell>
-          <van-cell title="利益と損失" :value="formatMoney1(state.detail.change_money)" />
-          <van-cell title="ラウンド" :value="state.detail.issue" />
-          <van-cell title="内容" :value="state.detail.bet" />
-          <van-cell title="通貨" :value="formatMoney1(state.detail.money)" />
-          <van-cell title="ステータス" :value="tradeStatusType[state.detail.status]" />
-          <van-cell title="日付" :value="state.detail.created_at" />
+          <van-cell title="交易大廳" :value="roomType[state.detail.room_id]" />
+          <van-cell title="盈虧" :value="state.detail.change_money" />
+          <van-cell title="輪數" :value="state.detail.issue" />
+          <van-cell title="內容" :value="state.detail.bet" />
+          <van-cell title="貨幣" :value="state.detail.money" />
+          <van-cell title="狀態" :value="tradeStatusType[state.detail.status]" />
+          <van-cell title="日期" :value="state.detail.created_at" />
         </van-cell-group>
       </div>
     </div>
   </div>
 </template>
 
-<style scoped></style>
+<style scoped>
+
+</style>
 
 <route lang="yaml">
 meta:

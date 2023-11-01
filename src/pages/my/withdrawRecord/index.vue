@@ -163,7 +163,7 @@ watch(() => [state.start_date, state.statusValue, state.depositValue], (newValue
         <van-cell-group inset>
           <van-field v-model="state.order_id" center clearable placeholder="注文番号を入力してください">
             <template #button>
-              <van-button size="small" color="#ff5500" @click="handleSearch">
+              <van-button size="small" color="#269E89" @click="handleSearch">
                 検索
               </van-button>
             </template>

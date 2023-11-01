@@ -244,12 +244,12 @@ onBeforeMount(() => {
         <div class="btns mb-[15px] mt-[15px] w-full flex flex-center lh-[40px]">
           <span class="flex-1" @click="cancel">キャンセル</span>
           <!-- <div class="ml-[10px] flex-1 !w-[130px]">
-            <van-button color="#ff5500" round class="w-100 bg-[#FF5500] text-white" type="primary" :loading="loading"
+            <van-button color="#269E89" round class="w-100 bg-[#269E89] text-white" type="primary" :loading="loading"
               loading-text="确定" @click="submit">
               确定
             </van-button>
           </div> -->
-          <span class="ml-[10px] flex-center flex-1 bg-[#FF5500] text-white" @click="submit">
+          <span class="ml-[10px] flex-center flex-1 bg-[#269E89] text-white" @click="submit">
             <van-loading v-if="loading" color="#fff" />
             <span>もちろん</span>
           </span>

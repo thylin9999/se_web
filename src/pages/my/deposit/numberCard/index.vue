@@ -163,7 +163,7 @@ function formatter(value: string) {
         </div>
         <div class="mt-[30px] w-full flex-center">
           <div class="w-[300px]">
-            <van-button round block color="#FF5500" @click="toNext">
+            <van-button round block type="primary" @click="toNext">
               次のステップ
             </van-button>
           </div>
@@ -179,7 +179,7 @@ function formatter(value: string) {
           USDTウォレットアドレス
         </p>
         <p class="mt-[5px] text-[12px]">
-          以下のウォレットアドレスを生成し、QRコードをスキャンするか、<span class="] text-[#FF5500]">"コピー"</span>
+          以下のウォレットアドレスを生成し、QRコードをスキャンするか、<span class="] text-[#269189]">"コピー"</span>
         </p>
         <div class="mt-[40px] flex-between-center">
           <QrcodeVue :value="state.ustd_link" level="H" class="!h-[130px] !w-[130px]" />
@@ -197,7 +197,7 @@ function formatter(value: string) {
         </div>
         <div class="mb-[20px] mt-[60px] w-full flex-center">
           <div class="w-[300px]">
-            <van-button round block class="!text-[15px]" color="#FF5500" native-type="submit">
+            <van-button round block type="primary" native-type="submit">
               支払いを完了して注文を送信してください
             </van-button>
           </div>
@@ -208,7 +208,7 @@ function formatter(value: string) {
               <p>預金：</p>
               <span>{{ state.money }}USDT</span>
               <span class="mx-[4px]">≈</span>
-              <span class="text-[#FF5500]">{{
+              <span class="text-[#269189]">{{
                 `${(
                   Number(state.money) * Number(common.config.usdt_rate)
                 ).toFixed(2)}`
@@ -216,13 +216,13 @@ function formatter(value: string) {
             </div>
             <div class="mb-[14px] flex-start-center">
               <p>実際の金額：</p>
-              <span class="text-[#FF5500]">{{
+              <span class="text-[#269189]">{{
                 `${(
                   Number(state.money) * Number(common.config.usdt_rate)
                 ).toFixed(2)}`
               }}</span>
             </div>
-            <p class="text-[#FF5500]">
+            <p class="text-[#269189]">
               取引所では手数料がかかる場合があります 取引所では手数料がかかる場合があります 取引所では手数料がかかる場合があります
               <span class="text-[#333]">1USDT ≈ {{ `${common.config.usdt_rate}` }}JPY</span>
             </p>

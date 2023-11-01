@@ -51,7 +51,17 @@ const navList = [
 function toPage(path: string, type?: string) {
   if (type && type === 'link')
     toNewWindow(path)
-  else router.push(path)
+  else{
+    if(path === '/my'){
+      if(!userToken.getToken()){
+       router.push({path:"/auth/login"})
+      }else{
+        router.push(path)
+      }
+    }else{
+      router.push(path)
+    }
+  }
 }
 </script>
 

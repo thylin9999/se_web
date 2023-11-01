@@ -32,7 +32,7 @@ async function afterRead(file: any) {
 function autoDemo() {
   showConfirmDialog({
     className: 'auto-login-dialog',
-    confirmButtonColor: '#FF5500',
+    confirmButtonColor: '#269E89',
     message:
       '确定登录模拟账户？',
   })

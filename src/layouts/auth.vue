@@ -45,6 +45,8 @@ function goHome() {
 
 <style lang="scss" scoped>
 .page {
-  background-image: linear-gradient(90deg, #991F1F 4%, #E62E2E 96%);
+  //background-image: linear-gradient(90deg, #991F1F 4%, #E62E2E 96%);
+    background-color: rgba(38,158,137,1);
+
 }
 </style>
