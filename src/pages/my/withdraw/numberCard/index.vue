@@ -112,7 +112,7 @@ function formatter(value: string) {
               }}</span>
             USDT
           </p>
-          <p>参考為替レート：1USDT ≈ {{ `${common.config.usdt_rate}` }}CNY</p>
+          <p>参考為替レート：1USDT ≈ {{ `${common.config.usdt_rate}` }}JPY</p>
         </div>
 
         <div class="mt-[30px] w-full flex-center">

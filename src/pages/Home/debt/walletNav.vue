@@ -32,7 +32,7 @@ const navList = [
     type: 'route',
   },
   {
-    name: 'アプリのダウンロード',
+    name: 'アプリの取得',
     path: isIOS()
       ? common.config.ios_download_link
       : common.config.android_download_link,
@@ -40,7 +40,7 @@ const navList = [
     type: 'link',
   },
   {
-    name: 'カスタマーサポート',
+    name: 'サポート',
     path: common.config.kefu_link,
     icon: icon_kf,
     type: 'link',

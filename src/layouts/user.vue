@@ -1,6 +1,5 @@
 <script setup lang="ts">
 const route = useRoute()
-console.log(route, '222222')
 const isMyPayCard = route.name === 'my-userCenter-payCard'
 </script>
 

@@ -51,11 +51,11 @@ const showList = ref<any[]>([])
 const tabs = [
   {
     id: 1,
-    tab: '动态',
+    tab: '動的',
   },
   {
     id: 2,
-    tab: '极值',
+    tab: '極値',
   },
 ]
 function changeTab(tab: any) {
@@ -133,7 +133,7 @@ async function submit() {
 const isClosing = ref(false)
 function changeStatus(value: boolean) {
   if (!isClosing.value && value)
-    showFailToast('封单中')
+    showFailToast('表紙に')
 
   isClosing.value = value
 }
@@ -192,7 +192,7 @@ onBeforeMount(() => {
                 >
                   <div class="flex flex-center font-500 text-[#222]">
                     <div
-                      class="label h-[36px] w-[80px] flex-between-center flex-shrink-0 bg-[#FBC8AF] pl-[5px] pr-[5px] lh-[44px]"
+                      class="label h-[36px] w-[95px] flex-between-center flex-shrink-0 bg-[#FBC8AF] pl-[5px] pr-[5px] lh-[44px]"
                     >
                       <span>{{ item.name }}</span>
                       <span>1:{{ item.rate }}</span>

@@ -36,26 +36,32 @@ async function onSubmit(values: any) {
 </script>
 
 <template>
-  <div class="h-full w-full">
+  <div class="h-full w-full" style="padding-top: 50px">
     <NavBar title="銀行カードを追加する" />
     <div class="w-full bg-white p-[15px]">
-      <van-form label-width="70" @submit="onSubmit">
+      <van-form label-width="80" @submit="onSubmit">
         <van-cell-group>
           <van-field
-            v-model="state.card_name" name="card_name" label="姓名" required placeholder="カードの名前を入力してください"
+            v-model="state.card_name" name="card_name" label="口座名義" required placeholder="カードの名前を入力してください"
             :rules="[{ required: true, message: '名前を入力してください' }]"
           />
           <van-field
-            v-model="state.card_number" name="card_number" label="卡号" required placeholder="銀行カード番号を入力してください"
+            v-model="state.card_number" name="card_number" label="口座番号" required placeholder="銀行カード番号を入力してください"
             :rules="[{ required: true, message: 'カード番号を入力してください' }]"
           />
           <van-field
-            v-model="state.start_bank" name="start_bank" label="口座開設銀行" required placeholder="銀行名を入力してください"
+            v-model="state.start_bank" name="start_bank" label="銀行名" required placeholder="銀行名を入力してください"
             :rules="[{ required: true, message: '銀行名を入力してください' }]"
           />
-          <van-field v-model="state.province" name="province" label="口座開設都道府県" placeholder="都道府県を入力してください" />
-          <van-field v-model="state.city" name="city" label="口座開設市町村" placeholder="市町村を入力してください" />
-          <van-field v-model="state.branch_name" name="branch_name" label="支店名" placeholder="例: 湖北省武漢市工商銀行支店" />
+          <van-field v-model="state.province" name="province" label="支店番号" required placeholder="都道府県を入力してください"
+                     :rules="[{ required: true, message: '口座開設の都道府県を入力してください' }]"
+          />
+          <van-field v-model="state.city" name="city" label="取引種類" required placeholder="市町村を入力してください"
+                     :rules="[{ required: true, message: '口座開設の市町村を入力してください' }]"
+          />
+          <van-field v-model="state.branch_name" name="branch_name" required label="支店名" placeholder="支店名を入力してください"
+                     :rules="[{ required: true, message: '支店名を入力してください' }]"
+          />
           <van-field
             v-model="state.trade_password" :right-icon="!state.passwordStatus ? 'closed-eye' : 'eye-o'"
             :type="!state.passwordStatus ? 'password' : 'text'" name="trade_password" label="取引パスワード" required

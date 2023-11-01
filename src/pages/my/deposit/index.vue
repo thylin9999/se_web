@@ -43,7 +43,7 @@ function clickRight() {
 </script>
 
 <template>
-  <div class="w-full">
+  <div class="w-full" style="padding-top: 50px">
     <NavBar title="入金方法" right-icon="icons/icon_jilu_cr" @click-right="clickRight" />
     <div class="w-full flex-col-center p-[20px]">
       <div

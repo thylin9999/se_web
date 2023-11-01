@@ -32,7 +32,7 @@ export default {
 
         'Home': 'ホーム', // 首页
         'Market': 'マーケット', // 行情
-        'Customer Service': 'カスタマーサービス', // 客服
+        'Customer Service': 'サポート', // 客服
         'My': '私の', // 我的
         'No Content': 'コンテンツはありません', // 暂无内容
     }

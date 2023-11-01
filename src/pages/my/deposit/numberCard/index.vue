@@ -157,9 +157,9 @@ function formatter(value: string) {
               formatAmount(`${(
                 Number(state.money) * Number(common.config.usdt_rate)
               ).toFixed(4)}`, 4)
-            }}CNY</span>
+            }}JPY</span>
           </p>
-          <p>参考為替レートは、1USDT ≈ {{ `${common.config.usdt_rate}` }}CNY</p>
+          <p>参考為替レートは、1USDT ≈ {{ `${common.config.usdt_rate}` }}JPY</p>
         </div>
         <div class="mt-[30px] w-full flex-center">
           <div class="w-[300px]">
@@ -224,7 +224,7 @@ function formatter(value: string) {
             </div>
             <p class="text-[#FF5500]">
               取引所では手数料がかかる場合があります 取引所では手数料がかかる場合があります 取引所では手数料がかかる場合があります
-              <span class="text-[#333]">1USDT ≈ {{ `${common.config.usdt_rate}` }}CNY</span>
+              <span class="text-[#333]">1USDT ≈ {{ `${common.config.usdt_rate}` }}JPY</span>
             </p>
           </div>
         </div>

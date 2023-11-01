@@ -22,7 +22,7 @@ onMounted(() => {
 
 <template>
   <div class="w-full">
-    <NavBar title="账变记录详情" />
+    <NavBar title="アカウント変更記録の詳細" />
     <div class="w-full">
       <div class="w-full bg-white p-[20px]">
         <div class="w-full flex-col-center">
@@ -32,16 +32,16 @@ onMounted(() => {
         </div>
       </div>
 
-      <div class="mt-[8px] w-full bg-white">
-        <van-cell-group>
-          <van-cell title="操作类型" :value="billStatusType[state.detail?.type]" />
-          <van-cell title="订单号" :value="state.detail?.order_number" />
-          <van-cell title="操作前金额" :value="formatMoney1(state.detail?.before_balance)" />
-          <van-cell title="操作金额" :value="formatMoney1(handleMoneySymbol(state.detail?.balance))" />
-          <van-cell title="操作后金额" :value="formatMoney1(state.detail?.after_balance)" />
-          <van-cell title="存入时间" :value="state.detail?.created_at" />
-        </van-cell-group>
-      </div>
+        <div class="mt-[8px] w-full bg-white">
+            <van-cell-group>
+                <van-cell title="操作タイプ" :value="billStatusType[state.detail?.type]" />
+                <van-cell title="注文番号" :value="state.detail?.order_number" />
+                <van-cell title="操作前の金額" :value="formatMoney1(state.detail?.before_balance)" />
+                <van-cell title="操作金額" :value="formatMoney1(handleMoneySymbol(state.detail?.balance))" />
+                <van-cell title="操作後の金額" :value="formatMoney1(state.detail?.after_balance)" />
+                <van-cell title="入金時間" :value="state.detail?.created_at" />
+            </van-cell-group>
+        </div>
     </div>
   </div>
 </template>

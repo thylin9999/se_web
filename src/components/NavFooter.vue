@@ -33,7 +33,7 @@ const navList = [
         activeIcon: trade,
     },
     {
-        name: 'カスタマーサービス', // 客服
+        name: 'サポート', // 客服
         // path: "/customer",
         // path: '/customer',
         path: common.config.kefu_link,

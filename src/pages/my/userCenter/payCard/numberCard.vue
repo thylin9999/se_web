@@ -100,7 +100,7 @@ onMounted(() => {
         </div>
         <div class="ml-[20px] break-all text-md text-white">
           <p class="mb-[14px] break-all">
-            別名：{{ item.alias }}
+            エイリアス：{{ item.alias }}
           </p>
           <p class="mb-[14px] break-all">
             {{ item.style }}

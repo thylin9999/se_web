@@ -25,7 +25,6 @@ useHead({
     },
   ],
 })
-console.log('test')
 function setInitTime() {
   let countTime = 0
   if (isIOS() && initLoad) {
@@ -55,7 +54,7 @@ function logTime() {
     'padding: 5px',
   ].join(';')
   console.log(
-      `%c打包时间: ${__APP_INFO__.buildTime}`,
+      `%c${__APP_INFO__.buildTime}`,
       styles,
   )
 }
