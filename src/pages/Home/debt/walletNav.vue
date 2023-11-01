@@ -24,19 +24,19 @@ const navList = [
   },
 
   {
-    name: '錢包管理',
+    name: '財布管理',
     path: '/my/userCenter/payCard',
     icon: icon_yhk,
     type: 'route',
   },
   {
-    name: 'APP下載',
+    name: 'アプリ取得"',
     path: isIOS() ? common.config.ios_download_link : common.config.android_download_link,
     icon: icon_appxz,
     type: 'link',
   },
   {
-    name: '客服',
+    name: 'サポート',
     path: common.config.kefu_link,
     icon: icon_kf,
     type: 'link',
