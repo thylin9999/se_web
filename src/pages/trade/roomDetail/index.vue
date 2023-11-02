@@ -106,10 +106,21 @@ async function submit() {
     all[item.name] = formatToNumber(item.value)
     return all
   }, {})
+  let newBet = {}
+  for(let key in bet){
+    if(key === 'ガウド') newBet['高多'] = bet[key]
+    if(key === 'ローポリ') newBet['低多'] = bet[key]
+    if(key === '高地') newBet['高空'] = bet[key]
+    if(key === '低地') newBet['低空'] = bet[key]
+    if(key === '高い') newBet['高'] = bet[key]
+    if(key === '低い') newBet['低'] = bet[key]
+    if(key === '多くの') newBet['多'] = bet[key]
+    if(key === 'ヌル') newBet['空'] = bet[key]
+  }
   try {
     loading.value = true
     const { code, msg } = await submitBet({
-      bet: JSON.stringify(bet),
+      bet: JSON.stringify(newBet),
       issue_id: currentIssueId.value,
     })
 
@@ -192,7 +203,7 @@ onBeforeMount(() => {
                 >
                   <div class="flex flex-center font-500 text-[#222]">
                     <div
-                      class="label h-[36px] w-[95px] flex-between-center flex-shrink-0 bg-[#FBC8AF] pl-[5px] pr-[5px] lh-[44px]"
+                      class="label h-[36px] w-[95px] flex-between-center flex-shrink-0 bg-[#e0f1ec] pl-[5px] pr-[5px] lh-[44px]"
                     >
                       <span>{{ item.name }}</span>
                       <span>1:{{ item.rate }}</span>
@@ -324,5 +335,6 @@ onBeforeMount(() => {
 
 .tabs {
   border-radius: 10px 10px 0 0;
+  background-color: #c6eae1;
 }
 </style>

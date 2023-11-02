@@ -36,10 +36,10 @@ async function onSubmit(values: any) {
     fetchGlobalUserInfo()
     if (!user.userInfo.trade_password) {
       showConfirmDialog({
-        title: '温馨提示',
-        message: '您还未设置交易密码',
+        title: '親切なヒント',
+        message: '取引パスワードをまだ設定していません',
         className: 'app-dialog',
-        confirmButtonText: '确定',
+        confirmButtonText: 'もちろん',
       }).then((result) => {
         router.push('/my/userCenter/tradePassword')
       })

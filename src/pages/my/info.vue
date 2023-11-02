@@ -2,7 +2,7 @@
 import { showConfirmDialog, showSuccessToast } from 'vant'
 import setting from '~/assets/images/icons/icon_setting.png'
 import edit from '~/assets/images/icons/icon_edit.png'
-import notLogin from '~/assets/images/user/not_login.png'
+// import notLogin from '~/assets/images/user/not_login.png'
 
 const commonStore = useCommonStore()
 const { fetchGlobalUserInfo, isDemoAccount } = useGlobalData()
@@ -66,7 +66,7 @@ function autoDemo() {
       </div>
       <!-- 未登录 -->
       <div v-else class="flex-center" @click="toLogin">
-        <img :src="notLogin" alt="" class="w-[34px]" />
+<!--        <img :src="notLogin" alt="" class="w-[34px]" />-->
         <span class="mx-[6px] max-w-[120px] text-nowrap-ellipsis text-lg text-assist3">ログイン/登録</span>
       </div>
       <div class="flex-center">

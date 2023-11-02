@@ -38,6 +38,7 @@ async function onSubmit(values: any) {
       <van-form @submit="onSubmit">
         <van-cell-group>
           <van-field
+              style="padding-top: 50px;"
             v-model="state.remark" name="remark" label="エイリアス" required placeholder="別名を入力してください"
             :rules="[{ required: true, message: '別名を入力してください' }]"
           />

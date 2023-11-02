@@ -74,15 +74,15 @@ onMounted(() => {
 
 <template>
   <div>
-    <div class="box">
-      <div class="header flex flex-between-center bg-[rgba(255,85,0,0.3)] pb-[10px] pl-[10px] pr-[10px] pt-[10px]">
-        <span class="font-semibold text-[#990F0F]">現在のラウンド番号：<span class="text-[16px] font-semibold">{{ firtRow.number
+    <div class="box" style="background-color: #c6eae1">
+      <div class="header flex flex-between-center pb-[10px] pl-[10px] pr-[10px] pt-[10px]">
+        <span class="font-semibold text-[#269e89]">現在のラウンド番号：<span class="text-[16px] font-semibold">{{ firtRow.number
         }}</span>
         </span>
         <div class="flex-start-center">
           <img class="h-[20px] w-[20px]" :src="IClock" alt="" />
-          <!-- <van-icon class="text-[#990F0F]" name="clock-o" /> -->
-          <span class="ml-[5px] text-[16px] font-semibold text-[#990F0F]">{{ leftTime }}s</span>
+          <!-- <van-icon class="text-[#269e89]" name="clock-o" /> -->
+          <span class="ml-[5px] text-[16px] font-semibold text-[#269e89]">{{ leftTime }}s</span>
         </div>
       </div>
       <div

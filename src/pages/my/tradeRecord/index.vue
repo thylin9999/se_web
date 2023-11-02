@@ -23,33 +23,33 @@ const state = reactive({
   room_id: undefined as any,
   date_id: undefined as any,
   binTypeList: [{
-    label: '全部',
+    label: '全て',
     value: 0,
   }],
 })
 const router = useRouter()
 const recordTypeList = [
   {
-    label: '交易倉位',
+    label: '取引ポジション',
     value: 1,
   },
   {
-    label: '時間選擇',
+    label: '時間の選択',
     value: 2,
   },
 ]
 
 const timeTypeList = [
   {
-    label: '昨天',
+    label: '昨日',
     value: 2,
   },
   {
-    label: '今天',
+    label: '今日',
     value: 1,
   },
   {
-    label: '近7天',
+    label: '過去7日間',
     value: 3,
   },
 ]
@@ -135,7 +135,7 @@ watch(() => [state.binValue, state.timeValue], (newValue, oldValue) => {
 
 <template>
   <div class="w-full">
-    <NavBar title="交易記錄" />
+    <NavBar title="取引履歴" />
 
     <div class="w-full bg-white p-[20px]">
       <div class="flex-start-center border-b-solid border-light pb-[20px]">
@@ -150,7 +150,7 @@ watch(() => [state.binValue, state.timeValue], (newValue, oldValue) => {
         </div>
       </div>
       <p class="my-[14px] text-sm">
-        當前系統支持查詢最近7天的交易記錄
+        現在のシステムは、過去 7 日間の取引記録のクエリをサポートしています。
       </p>
 
       <div v-if="state.recordValue === 1" class="w-full flex-start-center-warp">
@@ -192,7 +192,7 @@ watch(() => [state.binValue, state.timeValue], (newValue, oldValue) => {
             <span class="text-sm text-assist8">{{ item.created_at }}</span>
           </div>
           <div class="mr-[10px] flex-col-center-end">
-            <span class="mb-[6px] text-primary">{{ item.status === 3 ? '匹配中' : item.change_money }}</span>
+            <span class="mb-[6px] text-primary">{{ item.status === 3 ? 'マッチング' : item.change_money }}</span>
             <span class="text-sm text-assist8">{{ item.issue }}</span>
           </div>
           <div i-carbon:chevron-right class="text-lg text-assist8"></div>

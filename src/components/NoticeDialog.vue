@@ -1,5 +1,5 @@
 <script setup>
-import noticeIcon from '~/assets/images/home/img_jxw.png'
+// import noticeIcon from '~/assets/images/home/img_jxw.png'
 import closeIcon from '~/assets/images/home/icon_closure_announcement.png'
 
 // {
@@ -56,7 +56,7 @@ function close() {
     <div class="position-relative px-[20px] pb-[60px] pt-[30px] container" @click="close">
       <img class="position-absolute right-[15px] top-[20px] h-[19px] w-[19px]" :src="closeIcon" alt="" />
       <div class="flex-center">
-        <img class="h-[65px] w-[45px]" :src="noticeIcon" alt="" />
+<!--        <img class="h-[65px] w-[45px]" :src="noticeIcon" alt="" />-->
         <span class="ml-[10px] text-xxl font-500 text-[#FF5533]">重要なお知らせ</span>
       </div>
       <div v-if="showDialog" class="text-base font-400 lh-[20px] text-assist1" v-html="showInfo.content"></div>
