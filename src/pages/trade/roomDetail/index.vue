@@ -108,6 +108,7 @@ async function submit() {
   }, {})
   let newBet = {}
   for(let key in bet){
+      console.log(activeTab.value)
     if(key === 'ガウド') newBet['高多'] = bet[key]
     if(key === 'ローポリ') newBet['低多'] = bet[key]
     if(key === '高地') newBet['高空'] = bet[key]
@@ -120,7 +121,7 @@ async function submit() {
   try {
     loading.value = true
     const { code, msg } = await submitBet({
-      bet: JSON.stringify(newBet),
+      bet: JSON.stringify(activeTab.value == 1 ? newBet : bet),
       issue_id: currentIssueId.value,
     })
 

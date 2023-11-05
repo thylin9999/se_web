@@ -2,6 +2,7 @@
 import { showConfirmDialog } from 'vant'
 import bankCard from '~/assets/images/icons/icon_bank_card.png'
 import numberCard from '~/assets/images/icons/icon_number_card.png'
+import icon_jilu_cr from '~/assets/images/icons/icon_jilu_cr.png'
 
 const router = useRouter()
 const common = useCommonStore()
@@ -44,7 +45,7 @@ function clickRight() {
 
 <template>
   <div class="w-full" style="padding-top: 50px">
-    <NavBar title="入金方法" right-icon="icons/icon_jilu_cr" @click-right="clickRight" />
+    <NavBar title="入金方法" :right-icon="icon_jilu_cr" @click-right="clickRight" />
     <div class="w-full flex-col-center p-[20px]">
       <div
         v-for="(item, index) in cardNavList" :key="index"

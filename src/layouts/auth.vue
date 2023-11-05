@@ -32,7 +32,7 @@ function goHome() {
         <div class="mt-[25px] w-full">
           <img :src="logoAuth" class="w-[144px]" alt="" />
           <p class="mt-[12px] text-lg text-white">
-              広東銀行の資産運用、幸せと共に
+              ソウアンファン、未来を勝ち取る
           </p>
         </div>
         <div class="pl-[10px]">

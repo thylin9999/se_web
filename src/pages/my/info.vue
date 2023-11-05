@@ -80,12 +80,12 @@ function autoDemo() {
           <UserAvatar round class="h-[60px] w-[60px]" :src="user.userInfo.url_img" />
         </van-uploader>
         <h2 class="mt-[10px] text-[24px] font-500 text-assist3">
-          広銀財務　幸せと共に
+            ソウアンファン、未来を勝ち取る
         </h2>
       </template>
       <template v-else>
         <p class="mt-[34px] text-lg text-assist3">
-          広銀にログインして、富を抱きしめる
+          ソウアンにログインして、富を抱きしめる
         </p>
         <span
           class="login-btn mt-[15px] h-[36px] w-[120px] text-center text-base lh-[36px] text-white"
