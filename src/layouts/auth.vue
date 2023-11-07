@@ -32,7 +32,7 @@ function goHome() {
         <div class="mt-[25px] w-full">
           <img :src="logoAuth" class="w-[144px]" alt="" />
           <p class="mt-[12px] text-lg text-white">
-              ソウアンファン、未来を勝ち取る
+            宙安ファイナンス  未来勝利
           </p>
         </div>
         <div class="pl-[10px]">

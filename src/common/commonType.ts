@@ -40,10 +40,10 @@ export const terminalStatusType: Record<number, string> = {
 };
 
 export const roomType: Record<number, string> = {
-  5: '一般倉庫', // 普通仓
-  4: 'VIP倉庫', // 贵宾仓
+  5: '普通仓', // 普通仓
+  4: '贵宾仓', // 贵宾仓
   3: 'VIP倉庫', // VIP仓
-  2: 'ダイヤモンド倉庫', // 钻石仓
+  2: '至高倉', // 钻石仓
 };
 
 export const tradeStatusType: Record<number, string> = {
