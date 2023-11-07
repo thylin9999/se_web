@@ -198,7 +198,7 @@ onBeforeMount(() => {
               </ul>
               <ul v-if="showList" class="tables room flex flex-wrap pb-[15px] pl-[10px] pr-[10px]">
                 <li
-                  v-for="(item, index) in showList" :key="item.id" class="mt-[10px] w-[155px] bg-[#F5F5F5]" :class="{
+                  v-for="(item, index) in showList" :key="item.id" class="mt-[10px] bg-[#F5F5F5]" :class="{
                     'mr-[10px]': index % 2 === 0,
                   }"
                 >
@@ -289,7 +289,21 @@ onBeforeMount(() => {
 }
 
 .tables {
+  padding: 0;
+  width: 100%;
+  margin: 0;
+  display: flex;
+  justify-content: space-between;
   box-shadow: 0 2px 6px 0 rgba(0, 0, 0, .1);
+  font-size: 13px;
+
+  li{
+    width: 49.5%;
+    margin-right: 2px;
+  }
+  li:nth-child(2n){
+    margin-right: 0!important;
+  }
 
   .input {
     background-color: #f5f5f5;
@@ -298,6 +312,11 @@ onBeforeMount(() => {
       background-color: rgba(224, 241, 236, 0.8);
 
     }
+  }
+  .transparent.van-cell{
+    padding-left: 4px;
+    padding-right: 0;
+    //text-indent: 4px;
   }
 
   .label {

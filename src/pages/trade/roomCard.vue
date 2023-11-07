@@ -37,7 +37,7 @@ function toPage(room: any) {
       </div>
       <div class="flex-col-center">
         <span class="font-semibold text-[#FF9933]">{{ formatMoney1(props.room.min_bet.toFixed(2)) }}</span>
-        <span class="mt-[10px] text-[14px]">単一のサブスクリプション(￥)</span>
+        <span class="mt-[10px] text-[14px]">単独申し込み</span>
       </div>
     </div>
     <div
