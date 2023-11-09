@@ -19,7 +19,7 @@ enum Api {
   APP_WITHDRAW = '/api/withdraw', // 用户提现
   APP_RECHARGE = '/api/recharge', // 用户充值
   APP_GET_RECHARGES = '/api/recharges', // 用户充值记录·
-  APP_GET_ORDERS = '/api/orders', // 用户交易记录
+  APP_GET_ORDERS = '/api/orders', // 用户取引记录
   APP_GET_BILLS = '/api/bills', // 用户账变记录
   APP_GET_TERMINALS = '/api/moveRecords', // 用户定期记录
   API_MOVE_OUT = '/api/moveOut', // 用户定期记录 赎回

@@ -6,14 +6,14 @@ export default {
         'RechargeSuccess': 'チャージ成功', //充值成功
         'RechargeFailure': 'チャージ失敗', //充值失败
         'WaitingForPayment': '支払い待ち', //等待付款
-        'RedeemSuccess': '償還成功', //赎回成功
-        'RedeemFailure': '償還失敗', //赎回失败
+        'RedeemSuccess': '返金成功', //赎回成功
+        'RedeemFailure': '返金失敗', //赎回失败
         'InProgress': '進行中', //申请中
         'Subscription': '購読', //认购
         'Deposit': '預金', //存入
         'MatchSuccess': 'マッチング成功', //匹配成功
-        'Redeem': '償還', //赎回
-        'RedeemRefund': '償還払い戻し', //赎回退回
+        'Redeem': '返金', //赎回
+        'RedeemRefund': '返金払い戻し', //赎回退回
         'AdjustmentAddBalance': '調整、残高追加', //调整添加余额
         'GiftPresentation': 'ギフトプレゼンテーション', //礼金赠送
         'AdjustmentReduceBalance': '調整、残高減少', //调整减少余额
@@ -23,7 +23,7 @@ export default {
         'DigitalWallet': 'デジタルウォレット', //数字钱包
         'Freezing': '凍結中', //冻结中
         'Completed': '完了', //已完成
-        'Redeemed': '償還済み', //已赎回
+        'Redeemed': '返金済み', //已赎回
         'NormalRoom': '通常の部屋', //普通仓
         'VIPRoom': 'VIP部屋', //贵宾仓
         'DiamondRoom': 'ダイヤモンドルーム', //钻石仓

@@ -14,7 +14,7 @@ const navList = [
     validateDemo: true,
   },
   {
-    name: '償還',
+    name: '返金',
     path: '/my/withdraw',
     icon: sh,
     validateDemo: true,

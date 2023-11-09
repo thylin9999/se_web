@@ -46,11 +46,11 @@ const statusList = [
     value: 3,
   },
   {
-    label: '償還',
+    label: '返金',
     value: 4,
   },
   {
-    label: '償還返品',
+    label: '返金返品',
     value: 5,
   },
   {

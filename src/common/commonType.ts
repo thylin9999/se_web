@@ -13,8 +13,8 @@ export const rechargeStatusType: Record<number, string> = {
 };
 
 export const withdrawStatusType: Record<number, string> = {
-  1: '償還成功', // 赎回成功
-  2: '償還失敗', // 赎回失败
+  1: '返金成功', // 赎回成功
+  2: '返金失敗', // 赎回失败
   3: '申請中', // 申请中
 };
 
@@ -22,8 +22,8 @@ export const billStatusType: Record<number, string> = {
   1: '購読', // 认购
   2: '入金', // 存入
   3: 'マッチ成功', // 匹配成功
-  4: '償還', // 赎回
-  5: '償還返金', // 赎回退回
+  4: '返金', // 赎回
+  5: '返金返金', // 赎回退回
   6: '残高追加調整', // 调整添加余额
   7: 'ギフト贈呈', // 礼金赠送
   8: '残高減少調整', // 调整减少余额
@@ -36,7 +36,7 @@ export const billStatusType: Record<number, string> = {
 export const terminalStatusType: Record<number, string> = {
   1: '凍結中', // 冻结中
   2: '完了', // 已完成
-  3: '償還済み', // 已赎回
+  3: '返金済み', // 已赎回
 };
 
 export const roomType: Record<number, string> = {

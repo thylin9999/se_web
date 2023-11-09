@@ -51,7 +51,7 @@ const showList = ref<any[]>([])
 const tabs = [
   {
     id: 1,
-    tab: '動的',
+    tab: 'ダイナミック',
   },
   {
     id: 2,
@@ -108,15 +108,14 @@ async function submit() {
   }, {})
   let newBet = {}
   for(let key in bet){
-      console.log(activeTab.value)
-    if(key === 'ガウド') newBet['高多'] = bet[key]
-    if(key === 'ローポリ') newBet['低多'] = bet[key]
-    if(key === '高地') newBet['高空'] = bet[key]
-    if(key === '低地') newBet['低空'] = bet[key]
-    if(key === '高い') newBet['高'] = bet[key]
-    if(key === '低い') newBet['低'] = bet[key]
-    if(key === '多くの') newBet['多'] = bet[key]
-    if(key === 'ヌル') newBet['空'] = bet[key]
+    if(key === '高と多') newBet['高多'] = bet[key]
+    if(key === '低と多') newBet['低多'] = bet[key]
+    if(key === '高と空') newBet['高空'] = bet[key]
+    if(key === '低と空') newBet['低空'] = bet[key]
+    if(key === '高') newBet['高'] = bet[key]
+    if(key === '低') newBet['低'] = bet[key]
+    if(key === '多') newBet['多'] = bet[key]
+    if(key === '空') newBet['空'] = bet[key]
   }
   try {
     loading.value = true
@@ -228,7 +227,7 @@ onBeforeMount(() => {
         </div>
       </div>
       <div>
-        <span class="dot ml-[10px] display-block pl-[15px] line-height-[40px]">市場動向</span>
+        <span class="dot ml-[10px] display-block pl-[15px] line-height-[40px]">市場の動向</span>
         <lineChart />
       </div>
     </div>

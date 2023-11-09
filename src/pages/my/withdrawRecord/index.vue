@@ -39,11 +39,11 @@ const statusList = [
     value: 0,
   },
   {
-    label: '償還成功',
+    label: '返金成功',
     value: 1,
   },
   {
-    label: '償還失敗',
+    label: '返金失敗',
     value: 2,
   },
   {
@@ -123,7 +123,7 @@ watch(() => [state.start_date, state.statusValue, state.depositValue], (newValue
 
 <template>
   <div class="w-full">
-    <NavBar title="償還履歴" />
+    <NavBar title="返金履歴" />
     <div class="w-full bg-white p-[20px]">
       <div class="flex-start-center border-b-solid border-light pb-[20px]">
         <div
@@ -183,7 +183,7 @@ watch(() => [state.start_date, state.statusValue, state.depositValue], (newValue
             <img :src="icon_record_sh" class="w-[36px]" alt="" />
           </div>
           <div class="flex-col-center-start flex-auto">
-            <span class="mb-[6px]">償還</span>
+            <span class="mb-[6px]">返金</span>
             <span class="text-sm text-assist8">{{ item.created_at }}</span>
           </div>
           <div class="mr-[10px] flex-col-center-end">

@@ -74,8 +74,8 @@ async function onSubmit(values: any) {
               formatMoney1(common.config.withdraw_max) }}</span>
         </div>
         <div class="mt-[10px] w-full border-b-solid border-light">
-          <!-- <van-field v-model="state.trade_password" name="name" label="交易密码" placeholder="请填写交易密码" maxlength="6"
-            :rules="[{ required: true, message: '请填写交易密码' }, { pattern: /^\d{6}$/, message: '请填写6位数字交易密码' }]" /> -->
+          <!-- <van-field v-model="state.trade_password" name="name" label="取引密码" placeholder="请填写取引密码" maxlength="6"
+            :rules="[{ required: true, message: '请填写取引密码' }, { pattern: /^\d{6}$/, message: '请填写6位数字取引密码' }]" /> -->
 
           <van-field
             v-model="state.trade_password" name="trade_password"

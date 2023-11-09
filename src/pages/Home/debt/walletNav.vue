@@ -24,7 +24,7 @@ const navList = [
   },
 
   {
-    name: '財布管理',
+    name: 'ウォレット管理',
     path: '/my/userCenter/payCard',
     icon: icon_yhk,
     type: 'route',

@@ -23,7 +23,7 @@ onMounted(() => {
 
 <template>
   <div class="w-full">
-    <NavBar title="交易記錄詳情" />
+    <NavBar title="取引記錄詳情" />
     <div class="w-full">
       <div class="w-full flex-col-center bg-white p-[20px]">
         <img :src="tradeSuccess" class="w-full" alt="" />
@@ -32,7 +32,7 @@ onMounted(() => {
 
       <div class="mt-[8px] w-full bg-white">
         <van-cell-group>
-          <van-cell title="交易大廳" :value="roomType[state.detail.room_id]" />
+          <van-cell title="取引大廳" :value="roomType[state.detail.room_id]" />
           <van-cell title="盈虧" :value="state.detail.change_money" />
           <van-cell title="輪數" :value="state.detail.issue" />
           <van-cell title="內容" :value="state.detail.bet" />

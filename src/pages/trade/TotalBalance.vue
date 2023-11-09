@@ -8,7 +8,7 @@ const timer = ref()
 async function getBalance() {
   timer.value = setInterval(() => {
     fetchGetUserBalance()
-  }, 3000)
+  }, 4000)
 }
 
 onMounted(() => {
