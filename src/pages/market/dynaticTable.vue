@@ -3,7 +3,7 @@ import { Vue3SeamlessScroll } from 'vue3-seamless-scroll'
 import { randomName } from '~/utils/tools'
 
 function generateItem(num = 19) {
-  const types = ['高所', '高', '低', '所', '高度', '低所', '低度', '多']
+  const types = ['高と空', '高', '低', '空', '高と多', '低と空', '低と多', '多']
   const data = []
   for (let i = 0; i < num; i++) {
     data.push({

@@ -80,7 +80,7 @@ function autoDemo() {
           <UserAvatar round class="h-[60px] w-[60px]" :src="user.userInfo.url_img" />
         </van-uploader>
         <h2 class="mt-[10px] text-[24px] font-500 text-assist3">
-          宙安ファイナンス  未来勝利
+          ZA BANK  未来勝利
         </h2>
       </template>
       <template v-else>
