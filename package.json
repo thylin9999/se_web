@@ -53,6 +53,7 @@
     "cypress-vite": "^1.4.0",
     "eslint": "^8.41.0",
     "eslint-plugin-cypress": "^2.13.3",
+    "eslint-plugin-import": "^2.29.0",
     "https-localhost": "^4.7.1",
     "lint-staged": "^13.2.2",
     "pnpm": "^8.5.1",

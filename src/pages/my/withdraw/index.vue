@@ -19,7 +19,7 @@ function toPage(path: string) {
   router.push(path)
 }
 
-watch(active, (newValue, oldValue) => {
+watch(active, (newValue,) => {
   if (newValue === 0) {
     getCard().then((res) => {
       console.log(res, 'asdf')
@@ -30,7 +30,7 @@ watch(active, (newValue, oldValue) => {
           className: 'app-dialog',
           confirmButtonText: 'バインド',
 
-        }).then((result) => {
+        }).then(() => {
           router.push('/my/userCenter/payCard?id=0')
         })
       } else {
@@ -45,7 +45,7 @@ watch(active, (newValue, oldValue) => {
           title: 'お知らせ',
           message: 'まだデジタルウォレットがバインドされていません。バインドしますか？',
           className: 'app-dialog',
-        }).then((result) => {
+        }).then(() => {
           router.push('/my/userCenter/payCard?id=1')
         })
       } else {
@@ -57,7 +57,7 @@ watch(active, (newValue, oldValue) => {
 </script>
 
 <template>
-  <div class="w-full bg-white">
+  <div class="w-full pt-[55px] bg-white">
     <van-nav-bar title="引き出し" left-arrow fixed @click-left="goBack">
       <template #right>
         <span class="text-primary" @click="toPage('/my/withdrawRecord')">引き出し履歴</span>

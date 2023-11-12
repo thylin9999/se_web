@@ -16,7 +16,8 @@ const cardNavList = [
   {
     icon: numberCard,
     cardName: 'デジタル通貨で入金',
-    des: `一回 ${formatMoney1(common.config.depost_min)}  -  ${formatMoney1(common.config.depost_max)}`,
+    // des: `一回 ${formatMoney1(common.config.depost_min)}  -  ${formatMoney1(common.config.depost_max)}`,
+    des: `一回 ${formatMoney1('50')}  -  ${formatMoney1(common.config.depost_max)}`,
     path: '/my/deposit/numberCard',
   },
 ]

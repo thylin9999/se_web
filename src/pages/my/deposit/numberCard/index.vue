@@ -18,6 +18,9 @@ const amountList = [
 const usdtList = ['TRC20', 'ERC20']
 const user = useUserStore()
 const common = useCommonStore()
+// 替换common.config.depost_min
+// const depositMinVal = common.config.depost_min
+const depositMinVal = '50'
 const router = useRouter()
 const state = reactive({
   currentAmount: '',
@@ -62,13 +65,13 @@ function toNext() {
   }
   else if (
     !(
-      +common.config.depost_min <= +state.money
+      +depositMinVal <= +state.money
       && +state.money <= +common.config.depost_max
       && +state.money > 0
     )
   ) {
     showFailToast(
-      `単一の入金範囲：${common.config.depost_min} - ${common.config.depost_max}`,
+      `単一の入金範囲：${depositMinVal} - ${common.config.depost_max}`,
     )
   }
   else {
@@ -138,12 +141,12 @@ function formatter(value: string) {
               validator: (value) => {
                 const val = formatToNumber(value)
                 return (
-                  +common.config.depost_min <= +val
+                  +depositMinVal <= +val
                   && +val <= +common.config.depost_max
                   && +val > 0
                 );
               },
-              message: `単一の入金範囲：${formatMoney1(common.config.depost_min)} - ${formatMoney1(common.config.depost_max)}`,
+              message: `単一の入金範囲：${formatMoney1(depositMinVal)} - ${formatMoney1(common.config.depost_max)}`,
             },
           ]" @update:model-value="(value: any) => {
             state.money = value.replace(/\D/g, '')
