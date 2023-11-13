@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { showFailToast, showSuccessToast } from 'vant'
 
-const amountList = [10000, 100000, 200000, 400000, 1000000, 2000000, 4000000, 10000000]
+const amountList = [30000, 100000, 200000, 400000, 1000000, 2000000, 4000000, 10000000]
 const { toNewWindow } = useNewWindow()
 const common = useCommonStore()
 const user = useUserStore()
