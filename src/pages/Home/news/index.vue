@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import newsTitle from '~/assets/images/home/news_title.png'
-import newspaper from '~/assets/images/home/newspaper.png'
 import news_banner_01 from '~/assets/images/home/news_banner_01.png'
 import news_banner_02 from '~/assets/images/home/news_banner_02.png'
 import news_banner_03 from '~/assets/images/home/news_banner_03.png'
@@ -33,24 +31,23 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="w-full flex-col-top-center px-[20px]">
-    <div class="h-[44px] w-full flex-center bg-top-cover" :style="{ backgroundImage: `url(${newsTitle})` }">
-      <img :src="newspaper" alt="" class="mr-[6px] w-[50px]" />
-      <span class="text-lg">
+  <div class="w-full flex-col-top-center px-[15px]">
+    <div class="h-[44px] w-full bg-top-cover">
+      <span class="text-lg font-500 text-[#664747]">
         最新資訊
       </span>
     </div>
     <div class="w-full flex-col-top-center bg-white">
       <div
-        v-for="(item, index) in newsList" :key="index" class="mb-[14px] w-full px-[8px]"
+        v-for="(item, index) in newsList" :key="index" class="item mb-[14px] w-full px-[8px]"
         @click="toPage(`/home/news/detail?id=${item.id}`)"
       >
-        <div class="w-full flex-between-center border-b border-[#f0f0f0] border-dashed py-[10px]">
-          <div class="h-[80px] w-[120px]">
+        <div class="w-full flex-start-center py-[5px]">
+          <div class="h-[100px] w-[100px]">
             <img :src="bannerList[index]" alt="" class="img-cover rounded-[8px]" />
           </div>
-          <div class="w-[188px]">
-            <p class="news-content line-clamp-2 mb-[10px] text-wrap-ellipsis" v-html="item.title">
+          <div class="ml-[8.5px] w-[188px]">
+            <p class="news-content line-clamp-2 mb-[25px] text-wrap-ellipsis" v-html="item.title">
             </p>
             <span class="text-sm text-assist4">{{ item.created_at }}</span>
           </div>
@@ -61,6 +58,9 @@ onMounted(() => {
 </template>
 
 <style scoped lang="scss">
+.item {
+  background-image: linear-gradient(179deg, #FEE5E5 0%, #FFF5F5 100%);
+}
 :deep() {
   .news-content {
     p {

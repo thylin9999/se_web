@@ -3,14 +3,12 @@ import headerTitle from './headerTitle.vue'
 import tradeNav from './tradeNav.vue'
 import detailBtnVue from './detailBtn.vue'
 import walletNav from './walletNav.vue'
-import dabtBg from '~/assets/images/home/debt_bg.png'
 </script>
 
 <template>
   <div class="w-full bg-white">
     <div
-      class="h-[230px] w-full bg-top-cover"
-      :style="{ backgroundImage: `url(${dabtBg})`, backgroundPosition: '0 -20px' }"
+      class="header-bg h-[230px] w-full bg-top-cover"
     >
       <headerTitle />
       <tradeNav />
@@ -20,4 +18,8 @@ import dabtBg from '~/assets/images/home/debt_bg.png'
   </div>
 </template>
 
-<style scoped></style>
+<style lang="scss" scoped>
+.header-bg {
+  background-image: linear-gradient(180deg, #FFF5F5 48%, #FECCCC 100%);
+}
+</style>

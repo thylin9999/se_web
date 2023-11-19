@@ -14,7 +14,7 @@ export default defineConfig({
     colors: {
       // 添加需要使用的颜色
       white: '#fff',
-      primary: '#269E89',
+      primary: '#7E0000',
       light: '#ebedf0', // border颜色
       assist1: '#333',
       assist2: '#7e5400',
@@ -37,7 +37,6 @@ export default defineConfig({
     boxShadow: {
       base: '0 4px 8px 4px rgba(0,0,0,0.06)',
     },
-
   },
   shortcuts: [
     ['bg-center-cover', 'bg-no-repeat bg-cover bg-center'],
@@ -52,7 +51,10 @@ export default defineConfig({
     ['flex-start-center-warp', 'flex  justify-start items-center  flex-wrap'],
     ['img-cover', 'w-full h-full object-cover'],
     ['text-nowrap-ellipsis', 'overflow-hidden whitespace-nowrap text-ellipsis'],
-    ['text-wrap-ellipsis', 'overflow-hidden  text-ellipsis break-words break-all'],
+    [
+      'text-wrap-ellipsis',
+      'overflow-hidden  text-ellipsis break-words break-all',
+    ],
     ['border-b-solid', 'border-b border-solid'],
     ['absolute-row-center', 'left-[50%] transform -translate-x-1/2 absolute'],
   ],
