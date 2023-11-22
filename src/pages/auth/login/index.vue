@@ -64,7 +64,7 @@ function handleCaptchaLink() {
       <div
         v-for="(item, index) in navList"
         :key="index"
-        class="relative mr-[25px] mt-[20px] h-full text-lg font-500"
+        class="relative mr-[25px] text-lg font-500"
         :class="route.path === item.path && 'nav-active'"
         @click="toPage(item.path)"
       >
@@ -147,7 +147,7 @@ function handleCaptchaLink() {
             <div class="absolute right-0">
               <van-field name="rememberAccount">
                 <template #input>
-                  <van-checkbox v-model="state.rememberAccount">
+                  <van-checkbox v-model="state.rememberAccount" checked-color="#f6362d">
                     記住賬號
                   </van-checkbox>
                 </template>
@@ -157,7 +157,7 @@ function handleCaptchaLink() {
         </van-cell-group>
 
         <div class="mb-[20px] mt-[80px]">
-          <van-button round block type="primary" native-type="submit">
+          <van-button block type="primary" color="linear-gradient(to bottom, #FE9672 2%,#F6362D 100%)" native-type="submit">
             立即登錄
           </van-button>
         </div>
@@ -167,29 +167,10 @@ function handleCaptchaLink() {
 </template>
 
 <style scoped lang="scss">
-.nav-active::before {
-    content: "";
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    z-index: 9;
-    width: 80%;
-    height: 2px;
-    background: linear-gradient(90deg, #00b880 0%, #88e8d1 100%);
+.nav-active {
+  font-size: 22px;
 }
 
-.nav-active::after {
-    content: "";
-    position: absolute;
-    top: 22px;
-    right: 0;
-    z-index: 9;
-    width: 14px;
-    height: 14px;
-    opacity: 0.2;
-    background: $primary-color;
-    border-radius: 50%;
-}
 :deep() {
     .van-cell {
         padding: 12px 0px;

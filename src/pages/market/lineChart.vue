@@ -48,7 +48,7 @@ function initChart() {
       type: 'value',
       axisLine: {
         lineStyle: {
-          color: '#6DCBA2', // 坐标轴线线的颜色。
+          color: '#991F1F', // 坐标轴线线的颜色。
         },
       },
     },
@@ -65,15 +65,15 @@ function initChart() {
             x2: 0,
             y2: 1,
             colorStops: [{
-              offset: 0, color: '#a5dfc6', // 0% 处的颜色
+              offset: 0, color: '#991F1F', // 0% 处的颜色
             }, {
-              offset: 1, color: 'rgba(165,223,198,0.5)', // 100% 处的颜色
+              offset: 1, color: '#E62E2E', // 100% 处的颜色
             }],
             global: false, // 缺省为 false
           },
         },
         lineStyle: {
-          color: '#6DCBA2',
+          color: '#991F1F',
         },
       },
     ],

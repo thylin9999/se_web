@@ -52,7 +52,9 @@ function toPage(type: string, path: string) {
 </script>
 
 <template>
-  <div class="flex-between-center bg-[#FAF4F4] p-[20px]">
+  <div
+    class="flex-between-center bg-[#FAF4F4] p-[20px]"
+  >
     <div v-for="(item, index) in navList" :key="index" class="flex-col-center" @click="toPage(item.type, item.path)">
       <img :src="item.icon" alt="" class="mb-[8px] w-[64px]" />
       <span class="text-base font-400 text-[#331313]">{{ item.name }}</span>

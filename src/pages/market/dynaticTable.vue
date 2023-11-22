@@ -20,7 +20,7 @@ const list = generateItem()
 <template>
   <div class="box w-full overflow-hidden">
     <div
-      class="header align-center font-size-[14px] border-radius-[5px] w-full flex justify-between bg-[#C6EAE1] pl-[10px] pr-[10px] line-height-[45px]"
+      class="header align-center font-size-[14px] border-radius-[5px] w-full flex justify-between bg-[#fdb2b3] pl-[10px] pr-[10px] line-height-[45px]"
     >
       <span class="flex-1">交易用戶</span>
       <span class="w-[60px] flex-1 text-center">交易品類</span>
@@ -31,13 +31,13 @@ const list = generateItem()
         <ul>
           <li
             v-for="(item, index) in list" :key="`${item.label}-${index}`" :class="{
-              'bg-[#E0F1EC]': index % 2 === 1,
+              'bg-[#ffe5e5]': index % 2 === 1,
             }"
             class="align-center font-size-[14px] w-full flex justify-between pl-[10px] pr-[10px] line-height-[45px]"
           >
             <span class="flex-1">{{ item.label }}</span>
             <span class="w-[60px] flex-1 text-center">{{ item.type }}</span>
-            <span class="flex-1 text-right text-[#269e89]">{{ item.value }}</span>
+            <span class="] text-[#FF3333 flex-1 text-right">{{ item.value }}</span>
           </li>
         </ul>
       </Vue3SeamlessScroll>

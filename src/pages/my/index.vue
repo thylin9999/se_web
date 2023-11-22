@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import info from './info.vue'
-import walletNav from './walletNav.vue'
 import oftenNav from './oftenNav.vue'
 
 const { fetchGlobalUserInfo, fetchGetUserBalance } = useGlobalData()
@@ -22,10 +21,10 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div>
+  <div class="bg-main">
     <info />
-    <div class="relative w-full p-[20px]">
-      <walletNav />
+    <div class="relative w-full px-[15px] py-[20px]">
+      <!-- <walletNav /> -->
       <oftenNav />
     </div>
   </div>
