@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { showSuccessToast } from 'vant'
+import numberCard from '~/assets/images/user/number_active.png'
 
 const router = useRouter()
 const { fetchGlobalUserInfo } = useGlobalData()
@@ -29,11 +30,14 @@ async function onSubmit(values: any) {
     toPage('/my/userCenter/payCard?id=0')
   }
 }
+function setStyle(style: string) {
+  state.style = style
+}
 </script>
 
 <template>
   <div class="h-full w-full">
-    <NavBar title="添加數字錢包" />
+    <NavBar title="添加數字錢包11" />
     <div class="w-full">
       <van-form @submit="onSubmit">
         <van-cell-group>
@@ -46,16 +50,32 @@ async function onSubmit(values: any) {
             :rules="[{ required: true, message: '請輸入別名名稱' }]"
           />
 
-          <van-field label="虛擬幣協議" required name="style" :rules="[{ required: true, message: '請選擇虛擬幣協議' }]">
+          <van-field v-model="state.style" label="虛擬幣協議" required name="style" :rules="[{ required: true, message: '請選擇虛擬幣協議' }]">
             <template #input>
-              <van-radio-group v-model="state.style" direction="horizontal">
+              <!-- <van-radio-group v-model="state.style" direction="horizontal">
                 <van-radio name="TRC20">
                   TRC20
                 </van-radio>
                 <van-radio name="ERC20">
                   ERC20
                 </van-radio>
-              </van-radio-group>
+              </van-radio-group> -->
+              <div class="style flex-center">
+                <span
+                  class="w-[64px] border-1 border-[#333] rounded-[8px] border-solid py-[3px] text-center text-[15px] text-assist3"
+                  :style="{
+                    backgroundImage: state.style === 'TRC20' ? `url(${numberCard})` : '',
+                  }"
+                  @click="setStyle('TRC20')"
+                >TRC20</span>
+                <span
+                  class="ml-[10px] w-[64px] border-1 border-[#333] rounded-[8px] border-solid py-[3px] text-center text-[15px] text-assist3"
+                  :style="{
+                    backgroundImage: state.style === 'ERC20' ? `url(${numberCard})` : '',
+                  }"
+                  @click="setStyle('ERC20')"
+                >ERC20</span>
+              </div>
             </template>
           </van-field>
           <van-field
@@ -82,7 +102,7 @@ async function onSubmit(values: any) {
         </van-cell-group>
         <div class="mt-[20px] w-full flex-center">
           <div class="w-[300px]">
-            <van-button round block type="primary" native-type="submit">
+            <van-button round block color="#F60002" native-type="submit">
               提交
             </van-button>
           </div>
@@ -99,6 +119,13 @@ async function onSubmit(values: any) {
             font-size: 20px;
         }
     }
+}
+.style {
+  span {
+    background-size: 22px 15px;
+    background-repeat: no-repeat;
+    background-position: bottom right;
+  }
 }
 </style>
 

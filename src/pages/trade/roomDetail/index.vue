@@ -4,7 +4,6 @@ import { showFailToast, showSuccessToast } from 'vant'
 import lineChart from '../../market/lineChart.vue'
 import TotalBalance from '../TotalBalance.vue'
 import Issues from './Issues.vue'
-import tradeBg from '~/assets/images/trade/trade_bg.png'
 import { getStorage } from '~/utils/storage'
 
 const route = useRoute()
@@ -140,17 +139,12 @@ onBeforeMount(() => {
   <div>
     <NavBar :title="title" />
     <div
-      class="w-full pt-[60px]" :style="{
-        backgroundImage: `url(${tradeBg})`,
-        backgroundRepeat: 'no-repeat',
-        backgroundSize: '90% 100%',
-        backgroundPosition: 'center 95px',
-      }"
+      class="w-full bg-[#FAFAFA] pt-[60px]"
     >
-      <div class="nums ml-[15px] mr-[15px]">
+      <div class="nums mx-[15px] rounded-[10px]">
         <TotalBalance />
       </div>
-      <div class="h-[80px] bg-white">
+      <div class="mt-[10px] h-[80px] bg-white">
         <Issues :id="id" @change-status="changeStatus" />
       </div>
       <div class="bg-white pl-[15px] pr-[15px]">
@@ -161,7 +155,7 @@ onBeforeMount(() => {
         >
           <div class="text-center">
             <div class="text-center">
-              <ul class="tabs flex flex-center bg-[#C6EAE1]">
+              <ul class="tabs flex flex-center">
                 <li
                   v-for="tab in tabs" :key="tab.id" :class="{
                     'is-active': tab.id === activeTab,
@@ -179,7 +173,7 @@ onBeforeMount(() => {
                 >
                   <div class="flex flex-center">
                     <div
-                      class="label h-[40px] w-[80px] flex-between-center flex-shrink-0 bg-[#E0F1EC] pl-[5px] pr-[5px] lh-[44px]"
+                      class="label h-[40px] w-[80px] flex-between-center flex-shrink-0 bg-[#FBAFAF] pl-[5px] pr-[5px] font-500 lh-[44px]"
                     >
                       <span>{{ item.name }}</span>
                       <span>1:{{ item.rate }}</span>
@@ -198,7 +192,7 @@ onBeforeMount(() => {
           </div>
           <div class="btns mt-[20px] flex flex-between-center">
             <span class="flex-1 text-center lh-[40px]" @click="reset">撤銷</span>
-            <span class="ml-[30px] flex-1 text-center lh-[40px]" @click="toBuy">認購</span>
+            <span class="active ml-[30px] flex-1 text-center lh-[40px]" @click="toBuy">認購</span>
           </div>
         </div>
       </div>
@@ -230,7 +224,7 @@ onBeforeMount(() => {
         </div>
         <div class="btns mb-[15px] mt-[15px] w-full flex flex-center lh-[40px]">
           <span class="flex-1" @click="cancel">取消</span>
-          <span class="ml-[10px] flex-1 bg-[#269e89] text-white" @click="submit">確定</span>
+          <span class="ml-[10px] flex-1 bg-primary text-white" @click="submit">確定</span>
         </div>
       </div>
     </van-dialog>
@@ -238,6 +232,9 @@ onBeforeMount(() => {
 </template>
 
 <style lang="scss" scoped>
+.nums {
+  background-image: linear-gradient(180deg, #f4e2e2, #dba3a3);
+}
 .tab.is-active {
   position: relative;
 
@@ -261,7 +258,7 @@ onBeforeMount(() => {
     background-color: #f5f5f5;
 
     &.is-active {
-      background-color: rgba(224, 241, 236, 0.8);
+      background-color: rgba(240, 233, 237, 0.8);
 
     }
   }
@@ -275,10 +272,10 @@ onBeforeMount(() => {
 .btns {
   span {
     border-radius: 20px;
-    box-shadow: inset 0 0 4px 2.5px #269e89;
+    border: 1px solid #F60002;
 
-    &:hover {
-      background: #269e89;
+    &.active {
+      background: #F60002;
       color: #fff;
     }
   }
@@ -301,6 +298,7 @@ onBeforeMount(() => {
 }
 
 .tabs {
+  background-image: linear-gradient(180deg, #FBAFAF 9%, #FF9999 100%);
   border-radius: 10px 10px 0 0;
 }
 </style>

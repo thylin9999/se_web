@@ -44,12 +44,7 @@ export default defineConfig({
     Layouts(),
 
     AutoImport({
-      imports: [
-        'vue',
-        'vue-router',
-        '@vueuse/head',
-        '@vueuse/core',
-      ],
+      imports: ['vue', 'vue-router', '@vueuse/head', '@vueuse/core'],
       dts: 'src/auto-imports.d.ts',
       dirs: [
         'src/stores',

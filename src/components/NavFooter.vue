@@ -3,7 +3,8 @@ import home from '~/assets/images/icons/icon_home.png'
 import homeActive from '~/assets/images/icons/icon_home_active.png'
 import market from '~/assets/images/icons/icon_market.png'
 import marketActive from '~/assets/images/icons/icon_market_active.png'
-import trade from '~/assets/images/icons/icon_trade.png'
+
+// import trade from '~/assets/images/icons/icon_trade.png'
 import customer from '~/assets/images/icons/icon_customer.png'
 import customerActive from '~/assets/images/icons/icon_customer_active.png'
 import my from '~/assets/images/icons/icon_my.png'
@@ -26,12 +27,12 @@ const navList = [
     icon: market,
     activeIcon: marketActive,
   },
-  {
-    name: '',
-    path: '/trade',
-    icon: '',
-    activeIcon: trade,
-  },
+  // {
+  //   name: '',
+  //   path: '/trade',
+  //   icon: '',
+  //   activeIcon: trade,
+  // },
   {
     name: '客服',
     // path: '/customer',

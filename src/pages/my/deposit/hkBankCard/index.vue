@@ -2,21 +2,23 @@
 import { showFailToast, showSuccessToast } from 'vant'
 import { formatMoney1, formatToNumber } from '~/utils/tools'
 
-const amountList = [500, 5000, 10000, 20000, 50000, 100000, 200000, 500000]
+const amountList = ['500', '5000', '10000', '20000', '50000', '100000', '200000', '500000']
 const common = useCommonStore()
 const { toNewWindow } = useNewWindow()
 
 const router = useRouter()
 const state = reactive({
+  currentAmount: '',
   money: '',
   name: '',
   isNext: false,
 })
 function handleAmount(val: string) {
+  state.currentAmount = val
   state.money = formatToNumber(val)
 }
 function toNext() {
-    state.money = formatToNumber(state.money)
+  state.money = formatToNumber(state.money)
   if (!state.name) {
     showFailToast('請輸入存款人姓名')
     return
@@ -46,8 +48,8 @@ function toNext() {
 }
 
 function toPage(path: string) {
-  //router.push(path)  内嵌客服页面暂停使用
-  toNewWindow(common.config.kefu_link)    // 改为外链
+  // router.push(path)  内嵌客服页面暂停使用
+  toNewWindow(common.config.kefu_link) // 改为外链
 }
 async function onSubmit() {
   const res = await userRecharge({
@@ -58,7 +60,7 @@ async function onSubmit() {
   if (res.code === 200) {
     showSuccessToast(res.msg)
     // toPage('/my/rechargeRecord')
-    await router.push({path: "/my/rechargeRecord"})
+    await router.push({ path: '/my/rechargeRecord' })
   }
 }
 
@@ -71,7 +73,7 @@ function formatter(value: string) {
   <div class="h-full w-full bg-white">
     <NavBar title="香港卡存入" />
     <div class="w-full p-[20px]">
-      <h2  v-if="!state.isNext"  class="mb-[10px] text-md">
+      <h2 v-if="!state.isNext" class="mb-[10px] text-md">
         存款金額
       </h2>
       <van-form @submit="onSubmit">
@@ -98,6 +100,9 @@ function formatter(value: string) {
                 },
                 message: `單筆存入範圍：${formatMoney1(common.config.depost_min)} - ${formatMoney1(common.config.depost_max)}`,
               }]"
+            @update:model-value="(value:any) => {
+              state.currentAmount = value.replace(/\D/g, '')
+            }"
           />
           <div class="mt-[10px] w-full flex-start-center py-[10px] text-sm">
             <span class="text-assist7">單筆存款限額：</span>
@@ -113,7 +118,12 @@ function formatter(value: string) {
               v-for="(item, index) in amountList" :key="index" class="mb-[14px] w-[25%] flex-center"
               @click="handleAmount(`${item}`)"
             >
-              <div class="h-[30px] w-[72px] flex-center rounded-[8px] shadow-base">
+              <div
+                class="h-[30px] w-[72px] flex-center rounded-[8px] shadow-base"
+                :class="
+                  state.currentAmount === item && 'bg-[#FFE4E4] text-assist3'
+                "
+              >
                 {{ formatMoney1(`${item}`) }}
               </div>
             </div>
@@ -127,7 +137,7 @@ function formatter(value: string) {
 
           <div class="mt-[30px] w-full flex-center">
             <div class="w-[300px]">
-              <van-button type="primary" native-type="submit" round  block @click="toNext">
+              <van-button color="#F60002" native-type="submit" round block @click="toNext">
                 提交
               </van-button>
             </div>
@@ -148,10 +158,10 @@ function formatter(value: string) {
                 name="card_name" label="收款賬號" required placeholder="請聯繫在線客服獲取收款賬號"
                 :rules="[{ message: '請輸入收款賬號' }]"
               />
-<!--              <van-field-->
-<!--                name="card_name" label="開戶支行" required placeholder="請聯繫在線客服獲取開戶支行"-->
-<!--                :rules="[{ message: '請輸入開戶支行' }]"-->
-<!--              />-->
+              <!--              <van-field -->
+              <!--                name="card_name" label="開戶支行" required placeholder="請聯繫在線客服獲取開戶支行" -->
+              <!--                :rules="[{ message: '請輸入開戶支行' }]" -->
+              <!--              /> -->
             </div>
             <div class="text-[15px] lh-[50px] text-assist3">
               <p>存款人信息</p>
@@ -179,17 +189,17 @@ function formatter(value: string) {
           存入金额：
           <span>{{ state.money }}HKD ≈ </span>
           <span class="text-primary">{{
-              `${(
-                Number(formatToNumber(state.money)) * Number(common.config.xgcard_rate)
-              ).toFixed(4)}`
-            }}CNY</span>
+            `${(
+              Number(formatToNumber(state.money)) * Number(common.config.xgcard_rate)
+            ).toFixed(4)}`
+          }}CNY</span>
         </p>
         <p>参考汇率为1HKD ≈ {{ `${common.config.xgcard_rate}` }}CNY</p>
       </div>
       <div class="light-[16px] mt-[40px] w-full lh-[18px] text-assist8">
         <p>溫馨提醒</p>
         <p class="mt-[8px]">
-          <span class="text-primary">為確保您的款項即時到賬</span>
+          <span class="text-assist3">為確保您的款項及時到賬，</span>
           <span>請您留意以下內容</span>
         </p>
         <p class="mt-[8px]">

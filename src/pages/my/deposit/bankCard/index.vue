@@ -2,17 +2,19 @@
 import { showFailToast, showSuccessToast } from 'vant'
 import { formatMoney1, formatToNumber } from '~/utils/tools'
 
-const amountList = [500, 5000, 10000, 20000, 50000, 100000, 200000, 500000]
+const amountList = ['500', '5000', '10000', '20000', '50000', '100000', '200000', '500000']
 const { toNewWindow } = useNewWindow()
 const common = useCommonStore()
 const router = useRouter()
 const state = reactive({
+  currentAmount: '',
   money: '',
   formatMoney: '',
   name: '',
   isNext: false,
 })
 function handleAmount(val: string) {
+  state.currentAmount = val
   state.formatMoney = val
 }
 function toNext() {
@@ -46,8 +48,8 @@ function toNext() {
 }
 
 function toPage(path: string) {
-    //router.push(path)  内嵌客服页面暂停使用
-    toNewWindow(common.config.kefu_link)    // 改为外链
+  // router.push(path)  内嵌客服页面暂停使用
+  toNewWindow(common.config.kefu_link) // 改为外链
 }
 async function onSubmit() {
   const res = await userRecharge({
@@ -58,7 +60,7 @@ async function onSubmit() {
   if (res.code === 200) {
     showSuccessToast(res.msg)
     // toPage('/my/rechargeRecord')
-      await router.push({path: "/my/rechargeRecord"})
+    await router.push({ path: '/my/rechargeRecord' })
   }
 }
 
@@ -98,6 +100,9 @@ function formatter(value: string) {
                 },
                 message: `單筆存入範圍：${formatMoney1(common.config.depost_min)} - ${formatMoney1(common.config.depost_max)}`,
               }]"
+            @update:model-value="(value:any) => {
+              state.currentAmount = value.replace(/\D/g, '')
+            }"
           />
           <div class="mt-[10px] w-full flex-start-center py-[10px] text-sm">
             <span class="text-assist7">單筆存款限額：</span>
@@ -113,7 +118,11 @@ function formatter(value: string) {
               v-for="(item, index) in amountList" :key="index" class="mb-[14px] w-[25%] flex-center"
               @click="handleAmount(`${item}`)"
             >
-              <div class="h-[30px] w-[72px] flex-center rounded-[8px] shadow-base">
+              <div
+                class="h-[30px] w-[72px] flex-center rounded-[8px] shadow-base"
+                :class="state.currentAmount === item && 'bg-[#FFE4E4] text-assist3'
+                "
+              >
                 {{ formatMoney1(`${item}`) }}
               </div>
             </div>
@@ -127,7 +136,7 @@ function formatter(value: string) {
 
           <div class="mt-[30px] w-full flex-center">
             <div class="w-[300px]">
-              <van-button round block type="primary" native-type="submit" @click="toNext">
+              <van-button color="#F60002" round block native-type="submit" @click="toNext">
                 提交
               </van-button>
             </div>
@@ -166,7 +175,7 @@ function formatter(value: string) {
             </div>
             <div class="mt-[30px] w-full flex-center">
               <div class="w-[300px]">
-                <van-button round block class="!text-[15px]" type="primary" native-type="submit">
+                <van-button color="#F60002" round block class="!text-[15px]" native-type="submit">
                   請完成支付後 提交訂單
                 </van-button>
               </div>
@@ -177,7 +186,7 @@ function formatter(value: string) {
       <div class="light-[16px] mt-[40px] w-full lh-[18px] text-assist8">
         <p>溫馨提醒</p>
         <p class="mt-[8px]">
-          <span class="text-primary">為確保您的款項即時到賬</span>
+          <span class="text-assist3">為確保您的款項及時到賬，</span>
           <span>請您留意以下內容</span>
         </p>
         <p class="mt-[8px]">

@@ -11,7 +11,7 @@ function toPage(path: string) {
 <template>
   <div class="position-relative mt-[10px] w-full flex-start-center" @click="toPage('/trade')">
     <img :src="detailBtn" class="left-icon position-absolute h-[83px] w-[83px]" alt="" />
-    <div class="right ml-[55px] mr-[20px] flex-between-center pb-[8px] pl-[35px] pt-[8px]">
+    <div class="right ml-[55px] mr-[20px] mt-[20px] flex-between-center pb-[8px] pl-[35px] pt-[8px]">
       <div class="detail-btn flex-col-center-start text-[#331313]">
         <span class="text-md font-bold">最新行情</span>
         <span class="mt-[10px] text-base">最新行情，查看详情来看看吧！</span>

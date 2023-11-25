@@ -8,7 +8,7 @@ import walletNav from './walletNav.vue'
 <template>
   <div class="w-full bg-white">
     <div
-      class="header-bg h-[230px] w-full bg-top-cover"
+      class="header-bg h-[250px] w-full bg-top-cover"
     >
       <headerTitle />
       <tradeNav />

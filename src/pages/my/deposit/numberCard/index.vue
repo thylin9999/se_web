@@ -92,8 +92,8 @@ function handleCopy(val: string) {
           <div
             v-for="(item, index) in usdtList"
             :key="index"
-            class="relative h-[78px] w-[162px] flex-center border-[1px] border-[#8f8f8f] rounded-[8px] border-solid"
-            :class="state.currentUsdt === item && 'border-primary'"
+            class="relative h-[78px] w-[162px] flex-center border-[1px] border-[#333333] rounded-[8px] border-solid"
+
             @click="handleUstd(item)"
           >
             <img :src="icon_number_card" class="w-[56px]" alt="" />
@@ -121,7 +121,7 @@ function handleCopy(val: string) {
             <div
               class="h-[30px] w-[72px] flex-center rounded-[8px] shadow-base"
               :class="
-                state.currentAmount === item && 'bg-primary text-white'
+                state.currentAmount === item && 'bg-[#FFE4E4] text-assist3'
               "
             >
               {{ formatAmount(item, 0) }}
@@ -149,6 +149,7 @@ function handleCopy(val: string) {
           ]"
           @update:model-value="(value:any) => {
             state.money = value.replace(/\D/g, '')
+            state.currentAmount = value
           }"
         />
         <div v-if="state.money" class="my-[14px] w-full text-assist5">
@@ -165,7 +166,7 @@ function handleCopy(val: string) {
         </div>
         <div class="mt-[30px] w-full flex-center">
           <div class="w-[300px]">
-            <van-button round block type="primary" @click="toNext">
+            <van-button color="#F60002" round block @click="toNext">
               下一步
             </van-button>
           </div>
@@ -192,7 +193,7 @@ function handleCopy(val: string) {
               {{ state.ustd_link }}
             </div>
             <div
-              class="mt-[20px] rounded-[4px] bg-primary px-[12px] py-[6px] text-white"
+              class="mt-[20px] rounded-[4px] bg-[#FFE4E4] px-[12px] py-[6px] text-assist3"
               @click="handleCopy(state.ustd_link)"
             >
               複製
@@ -201,7 +202,7 @@ function handleCopy(val: string) {
         </div>
         <div class="mb-[20px] mt-[60px] w-full flex-center">
           <div class="w-[300px]">
-            <van-button round block type="primary" native-type="submit">
+            <van-button round block color="#F60002" native-type="submit">
               請完成支付後，提交訂單
             </van-button>
           </div>
@@ -212,7 +213,7 @@ function handleCopy(val: string) {
               <p>存入金額：</p>
               <span>{{ state.money }}USDT</span>
               <span class="mx-[4px]">≈</span>
-              <span class="text-primary">{{
+              <span class="text-[#F60002]">{{
                 `${(
                   Number(state.money) * Number(common.config.usdt_rate)
                 ).toFixed(2)}`
@@ -220,13 +221,13 @@ function handleCopy(val: string) {
             </div>
             <div class="mb-[14px] flex-start-center">
               <p>實際金額：</p>
-              <span class="text-primary">{{
+              <span class="text-[#F60002]">{{
                 `${(
                   Number(state.money) * Number(common.config.usdt_rate)
                 ).toFixed(2)}`
               }}</span>
             </div>
-            <p class="text-primary">
+            <p class="text-[#F60002]">
               交易所可能會收取手續費，交易所可能會收取手續費，交易所可能會收取手續費
             </p>
           </div>
@@ -237,7 +238,7 @@ function handleCopy(val: string) {
             :href="common.config.kefu_link"
             target="_blank"
             rel="noopener noreferrer"
-            class="text-primary"
+            class="text-assist3"
           >在線客服</a>
         </div>
       </div>

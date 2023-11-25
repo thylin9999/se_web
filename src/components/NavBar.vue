@@ -17,7 +17,11 @@ function goBack() {
       fixed
       :right-text="rightText"
       @click-left="goBack"
-    />
+    >
+      <template #right>
+        <slot></slot>
+      </template>
+    </van-nav-bar>
   </div>
 </template>
 

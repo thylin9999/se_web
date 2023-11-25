@@ -32,7 +32,7 @@ body,
 }
 
 :root {
-  --van-primary-color: #269E89 !important;
+  --van-primary-color: #F60002 !important;
 }
 
 .app-dialog {
@@ -40,8 +40,8 @@ body,
   .van-button {
     height: 40px;
     &.van-dialog__confirm {
-      background: $primary-color;
-      color: #fff;
+      background: #c95d5d;
+      color: #fff!important;
       border: none;
     }
     &.van-dialog__cancel {

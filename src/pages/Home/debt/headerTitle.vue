@@ -9,7 +9,7 @@ const user = useUserStore()
     <img :src="headerTitle" class="h-[32px] w-[140px]" alt="" />
     <div>
       <div v-if="userToken.getToken()" class="flex-center">
-        <span class="mr-[4px] text-md text-white">{{ user.userInfo.username }}</span>
+        <span class="mr-[4px] text-md text-primary">{{ user.userInfo.username }}</span>
         <UserAvatar
           round
           class="h-[30px] w-[30px] flex-1"

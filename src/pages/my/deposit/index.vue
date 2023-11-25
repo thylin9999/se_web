@@ -3,6 +3,7 @@ import { showConfirmDialog } from 'vant'
 import bankCard from '~/assets/images/icons/icon_bank_card.png'
 import hkCard from '~/assets/images/icons/icon_hk_card.png'
 import numberCard from '~/assets/images/icons/icon_number_card.png'
+import iconCr from '~/assets/images/icons/icon_jilu_cr.png'
 
 const router = useRouter()
 const common = useCommonStore()
@@ -43,11 +44,16 @@ function toPage(path: string) {
     router.push(path)
   }
 }
+function toCr() {
+  router.push('/my/rechargeRecord')
+}
 </script>
 
 <template>
   <div class="w-full">
-    <NavBar title="存入方式" />
+    <NavBar title="存入方式">
+      <img class="w-[24px]" :src="iconCr" alt="" @click="toCr" />
+    </NavBar>
     <div class="w-full flex-col-center p-[20px]">
       <div
         v-for="(item, index) in cardNavList"

@@ -38,7 +38,7 @@ function startInterval() {
 // 獲取issues
 async function fetchData() {
   const { code, data } = await getIssues(apiParams.value)
-  if (code === 200) {
+  if (code === 200 && data.data.length) {
     firtRow.value = data.data[0]
     list.value = data.data.slice(1).reduce((all, item) => {
       const nums = item.result.split(',')
@@ -72,12 +72,12 @@ onMounted(() => {
 <template>
   <div>
     <div class="box">
-      <div class="header flex flex-between-center bg-[#C6EAE1] pb-[10px] pl-[10px] pr-[10px] pt-[10px]">
-        <span class="text-[#269E89]">當前輪數：<span class="text-[16px] font-semibold">{{ firtRow.number }}</span>
+      <div class="header flex flex-between-center pb-[10px] pl-[10px] pr-[10px] pt-[10px]">
+        <span class="text-dzPrimary">當前輪數：<span class="text-[16px] font-semibold">{{ firtRow.number }}</span>
         </span>
         <div class="">
           <van-icon name="clock-o" />
-          <span class="ml-[5px] text-[16px] font-semibold text-[#269E89]">{{ leftTime }}s</span>
+          <span class="ml-[5px] text-[16px] font-semibold text-dzPrimary">{{ leftTime }}s</span>
         </div>
       </div>
       <div
@@ -118,6 +118,9 @@ onMounted(() => {
 </template>
 
 <style lang="scss" scoped>
+.header {
+  background-image: linear-gradient(180deg, #FFF5F5 0%, #FECCCC 100%);
+}
 .rows {
   z-index: 100;
   max-height: 40px;

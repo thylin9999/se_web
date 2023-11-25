@@ -81,7 +81,7 @@ onMounted(() => {
 <template>
   <div class="body h-full">
     <div class="content w-full">
-      <span class="display-block w-full text-center text-[24px] line-height-[54px] text-primary">定期</span>
+      <span class="display-block w-full text-center text-[24px] line-height-[54px]">定期</span>
       <div class="total mt-[30px]">
         <div
           class="m-auto h-[233px] bg-contain bg-no-repeat pt-[20px]"
@@ -103,7 +103,7 @@ onMounted(() => {
           </div>
         </div>
       </div>
-      <div class="invest-section relative m-auto h-[387px] w-[340px] bg-white pb-[20px] pl-[12px] pr-[12px] pt-[20px]">
+      <div class="invest-section relative m-auto h-[387px] w-[340px] px-[25px] pb-[20px] pt-[20px]">
         <span
           class="zr-icon absolute left-[120px] top-0 display-inline-block h-[24px] w-[100px] bg-cover bg-no-repeat text-center text-base line-height-[24px] text-white"
           :style="{
@@ -117,11 +117,11 @@ onMounted(() => {
             }" @click="depositType = 1"
           >
             <div class="title">
-              <span class="text-[16px] font-medium">定{{ investInfo && investInfo.one_day }}天</span>
+              <span class="text-[16px] font-500">定{{ investInfo && investInfo.one_day }}天</span>
               <span class="ml-[20px] text-[14px] text-[#269E89]">+{{ rateMap.oneDay.rate }}%</span>
             </div>
             <div class="mt-[20px] h-[40px] flex flex-between-center">
-              <div class="w-[220px] bg-[#F5F5F5]">
+              <div class="w-[220px] bg-[#FFE8E8]">
                 <van-field
                   v-model="oneday" placeholder="请输入金額" class="bg-transparent" label-width="40" type="number"
                   label="金額:"
@@ -140,12 +140,12 @@ onMounted(() => {
             }" @click="depositType = 2"
           >
             <div class="title">
-              <span class="text-[16px] font-medium">定{{ investInfo && investInfo.fifteen_day }}天</span>
+              <span class="text-[16px] font-500">定{{ investInfo && investInfo.fifteen_day }}天</span>
               <span class="ml-[20px] text-[14px] text-[#269E89]">+{{ rateMap.fifteen.rate }}%</span>
             </div>
 
             <div class="mt-[20px] h-[40px] flex flex-between-center">
-              <div class="w-[225px] bg-[#F5F5F5]">
+              <div class="w-[225px] bg-[#FFE8E8]">
                 <van-field v-model="fifteen" placeholder="请输入金額" label-width="40" type="number" label="金額:" />
               </div>
               <div class="flex flex-col text-center">
@@ -157,10 +157,10 @@ onMounted(() => {
           <div class="mb-[20px] mt-[20px] h-[1px] w-full bg-[#F1F1F1]"></div>
           <div class="btns flex flex-center text-center">
             <div class="box h-[44px] w-[148px]" @click="toDepositRecord">
-              <span class="lh-[40px]">轉出</span>
+              <span class="is-active font-600 lh-[40px]">轉出</span>
             </div>
             <div class="box ml-[20px] h-[44px] w-[148px]">
-              <span class="is-active lh-[40px]" @click="moveIn">轉入</span>
+              <span class="border-1px border-[#F60002] border-solid font-600 lh-[40px]" @click="moveIn">轉入</span>
             </div>
           </div>
         </div>
@@ -189,21 +189,14 @@ onMounted(() => {
       position: relative;
       background-color: #fff;
       margin-top: 1px;
-
+      box-sizing: border-box;
       &.is-active {
         color: #fff;
         font-size: 16px;
-        background: linear-gradient(90deg, #01B881 0%, #86E3C8 100%);
+        background-color:  #F60002;
+        // background: linear-gradient(90deg, #01B881 0%, #86E3C8 100%);
       }
 
-    }
-
-    .box {
-      border: 1px solid transparent;
-      border-radius: 23px;
-      background-clip: padding-box, border-box;
-      background-origin: padding-box, border-box;
-      background-image: linear-gradient(90deg, #03B982 0%, #86E3C8 100%);
     }
   }
 }
