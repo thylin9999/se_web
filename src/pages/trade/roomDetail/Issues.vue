@@ -1,4 +1,6 @@
 <script lang="ts" setup>
+import pClock from '~/assets/images/trade/clock.png'
+
 const props = defineProps({
   id: {
     type: String,
@@ -75,8 +77,8 @@ onMounted(() => {
       <div class="header flex flex-between-center pb-[10px] pl-[10px] pr-[10px] pt-[10px]">
         <span class="text-dzPrimary">當前輪數：<span class="text-[16px] font-semibold">{{ firtRow.number }}</span>
         </span>
-        <div class="">
-          <van-icon name="clock-o" />
+        <div class="flex-center">
+          <img class="w-[20px]" :src="pClock" alt="" />
           <span class="ml-[5px] text-[16px] font-semibold text-dzPrimary">{{ leftTime }}s</span>
         </div>
       </div>
@@ -85,7 +87,7 @@ onMounted(() => {
           'is-expand': isExpand,
         }"
       >
-        <div v-for="item in list" :key="item.id" class="flex flex-between-center pl-[10px] pr-[15px]">
+        <div v-for="item in list" :key="item.id" class="flex flex-between-center pl-[10px] pr-[15px] text-dzPrimary">
           <div class="">
             <span>輪數：{{ item.number }}</span>
           </div>
@@ -93,20 +95,20 @@ onMounted(() => {
             <div class="result flex flex-start-center">
               <div
                 v-for="(num, index) in item.nums" :key="index"
-                class="flex flex-center pb-[10px] pt-[10px] text-center lh-[20px] text-white"
+                class="flex flex-center pb-[10px] pt-[10px] text-center lh-[20px] text-assist1"
               >
-                <span class="circle display-block bg-[#333]">{{ num }}</span>
+                <span class="circle display-block bg-[#E6E6E6]">{{ num }}</span>
                 <span v-if="index !== item.nums.length - 1" class="pl-[5px] pr-[5px] text-[#444]">+</span>
               </div>
               <div class="ml-[5px] flex flex-center text-center">
                 <span>=</span>
                 <span
-                  class="circle sum font-seimbold ml-[5px] display-block w-[30px] bg-[orange] text-[14px] lh-[20px] text-white"
+                  class="circle sum font-seimbold ml-[5px] display-block w-[30px] bg-[#F60002] text-[14px] lh-[20px] text-white"
                 >{{
                   item.sum }}</span>
               </div>
             </div>
-            <span class="ml-[10px] text-[orange]">{{ item.play_way.substr(-2) }}</span>
+            <span class="ml-[10px] text-primary">{{ item.play_way.substr(-2) }}</span>
           </div>
         </div>
         <span class="position-absolute right-[5px] top-[12px]" @click="toggle">
