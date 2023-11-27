@@ -35,10 +35,10 @@ const navList = [
   // },
   {
     name: '客服',
-    // path: '/customer',
-    path: common.config.kefu_link,
+    path: '/customer',
+    // path: common.config.kefu_link,
     icon: customer,
-    type: 'link',
+    // type: 'link',
     activeIcon: customerActive,
   },
   {
