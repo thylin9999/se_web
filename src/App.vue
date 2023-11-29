@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import initPage from '~/assets/images/app/init_page_bg.png'
+import initPage from '~/assets/images/app/init_page_bg.jpg'
 
 const common = useCommonStore()
 const initLoad = computed(() => common.initLoad)

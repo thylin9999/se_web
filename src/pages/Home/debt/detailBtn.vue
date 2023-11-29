@@ -9,7 +9,7 @@ function toPage(path: string) {
 </script>
 
 <template>
-  <div class="position-relative mt-[10px] w-full flex-start-center" @click="toPage('/trade')">
+  <div class="position-relative mt-[10px] w-full flex-start-center" @click="toPage('/market')">
     <img :src="detailBtn" class="left-icon position-absolute h-[83px] w-[83px]" alt="" />
     <div class="right ml-[55px] mr-[20px] mt-[20px] flex-between-center pb-[8px] pl-[35px] pt-[8px]">
       <div class="detail-btn flex-col-center-start text-[#331313]">

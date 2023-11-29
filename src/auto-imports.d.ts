@@ -507,7 +507,6 @@ declare module 'vue' {
     readonly idNumber: UnwrapRef<typeof import('./utils/validate')['idNumber']>
     readonly ignorableWatch: UnwrapRef<typeof import('@vueuse/core')['ignorableWatch']>
     readonly inject: UnwrapRef<typeof import('vue')['inject']>
-    readonly injectLocal: UnwrapRef<typeof import('@vueuse/core')['injectLocal']>
     readonly is12Hours: UnwrapRef<typeof import('./utils/validate')['is12Hours']>
     readonly is24Hours: UnwrapRef<typeof import('./utils/validate')['is24Hours']>
     readonly isAmount: UnwrapRef<typeof import('./utils/validate')['isAmount']>
@@ -571,7 +570,6 @@ declare module 'vue' {
     readonly pausableWatch: UnwrapRef<typeof import('@vueuse/core')['pausableWatch']>
     readonly prodMode: UnwrapRef<typeof import('./config/env')['prodMode']>
     readonly provide: UnwrapRef<typeof import('vue')['provide']>
-    readonly provideLocal: UnwrapRef<typeof import('@vueuse/core')['provideLocal']>
     readonly pxToVw: UnwrapRef<typeof import('./config/pxtovw')['pxToVw']>
     readonly randomName: UnwrapRef<typeof import('./utils/tools')['randomName']>
     readonly randomNum: UnwrapRef<typeof import('./utils/tools')['randomNum']>
@@ -655,7 +653,6 @@ declare module 'vue' {
     readonly useBrowserLocation: UnwrapRef<typeof import('@vueuse/core')['useBrowserLocation']>
     readonly useCached: UnwrapRef<typeof import('@vueuse/core')['useCached']>
     readonly useClipboard: UnwrapRef<typeof import('@vueuse/core')['useClipboard']>
-    readonly useClipboardItems: UnwrapRef<typeof import('@vueuse/core')['useClipboardItems']>
     readonly useCloned: UnwrapRef<typeof import('@vueuse/core')['useCloned']>
     readonly useColorMode: UnwrapRef<typeof import('@vueuse/core')['useColorMode']>
     readonly useCommonStore: UnwrapRef<typeof import('./stores/common')['useCommonStore']>
@@ -914,7 +911,6 @@ declare module '@vue/runtime-core' {
     readonly idNumber: UnwrapRef<typeof import('./utils/validate')['idNumber']>
     readonly ignorableWatch: UnwrapRef<typeof import('@vueuse/core')['ignorableWatch']>
     readonly inject: UnwrapRef<typeof import('vue')['inject']>
-    readonly injectLocal: UnwrapRef<typeof import('@vueuse/core')['injectLocal']>
     readonly is12Hours: UnwrapRef<typeof import('./utils/validate')['is12Hours']>
     readonly is24Hours: UnwrapRef<typeof import('./utils/validate')['is24Hours']>
     readonly isAmount: UnwrapRef<typeof import('./utils/validate')['isAmount']>
@@ -978,7 +974,6 @@ declare module '@vue/runtime-core' {
     readonly pausableWatch: UnwrapRef<typeof import('@vueuse/core')['pausableWatch']>
     readonly prodMode: UnwrapRef<typeof import('./config/env')['prodMode']>
     readonly provide: UnwrapRef<typeof import('vue')['provide']>
-    readonly provideLocal: UnwrapRef<typeof import('@vueuse/core')['provideLocal']>
     readonly pxToVw: UnwrapRef<typeof import('./config/pxtovw')['pxToVw']>
     readonly randomName: UnwrapRef<typeof import('./utils/tools')['randomName']>
     readonly randomNum: UnwrapRef<typeof import('./utils/tools')['randomNum']>
@@ -1062,7 +1057,6 @@ declare module '@vue/runtime-core' {
     readonly useBrowserLocation: UnwrapRef<typeof import('@vueuse/core')['useBrowserLocation']>
     readonly useCached: UnwrapRef<typeof import('@vueuse/core')['useCached']>
     readonly useClipboard: UnwrapRef<typeof import('@vueuse/core')['useClipboard']>
-    readonly useClipboardItems: UnwrapRef<typeof import('@vueuse/core')['useClipboardItems']>
     readonly useCloned: UnwrapRef<typeof import('@vueuse/core')['useCloned']>
     readonly useColorMode: UnwrapRef<typeof import('@vueuse/core')['useColorMode']>
     readonly useCommonStore: UnwrapRef<typeof import('./stores/common')['useCommonStore']>

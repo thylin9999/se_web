@@ -23,7 +23,7 @@ const navList = [
   },
   {
     name: '行情',
-    path: '/market',
+    path: '/trade',
     icon: market,
     activeIcon: marketActive,
   },
@@ -65,7 +65,7 @@ function toPage(path: string, type?: string) {
         @click="toPage(item.path, item.type)"
       >
         <div
-          v-if="item.path !== '/trade'"
+          v-if="item.path !== '/market'"
           class="h-full w-[80px] flex-col-center"
         >
           <img
