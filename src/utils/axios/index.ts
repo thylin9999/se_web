@@ -111,7 +111,7 @@ function createAxios(options?: Partial<CreateAxiosOptions>) {
     ...{
       baseURL: API_URL,
       // 请求时间
-      timeout: 10 * 1000,
+      timeout: 16 * 1000,
       // (拦截器)数据处理方式
       interceptor,
       headers: { 'Content-Type': ContentTypeEnum.JSON },

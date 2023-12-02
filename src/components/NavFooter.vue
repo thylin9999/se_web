@@ -22,7 +22,7 @@ const navList = [
     activeIcon: homeActive,
   },
   {
-    name: '行情',
+    name: '交易',
     path: '/trade',
     icon: market,
     activeIcon: marketActive,
