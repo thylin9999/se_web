@@ -27,6 +27,7 @@ useHead({
 })
 
 function setInitTime() {
+  console.log( 'test' ) 
   let countTime = 0
   if (isIOS() && initLoad) {
     const time = setInterval(() => {
