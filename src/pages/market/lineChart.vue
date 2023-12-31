@@ -12,7 +12,7 @@ function generateData() {
     labels: [],
     values: [],
   }
-  for (let i = 0; i < 30; i++) {
+  for (let i = 0; i < 50; i++) {
     const item = dayjs().subtract(i, 'day')
     const value = Math.random() * 5000 + 5000
     data.labels.unshift(`${dayjs(item).date()}日`)
@@ -30,7 +30,7 @@ function initChart() {
       type: 'inside', // 1平移 缩放
       throttle: '50', // 设置触发视图刷新的频率。单位为毫秒（ms）。
       minValueSpan: 6, // 用于限制窗口大小的最小值,在类目轴上可以设置为 5 表示 5 个类目
-      start: 50, // 数据窗口范围的起始百分比 范围是：0 ~ 100。表示 0% ~ 100%。
+      start: 0.1, // 数据窗口范围的起始百分比 范围是：0 ~ 100。表示 0% ~ 100%。
       end: 100, // 数据窗口范围的结束百分比。范围是：0 ~ 100。
       zoomLock: true, // 如果设置为 true 则锁定选择区域的大小，也就是说，只能平移，不能缩放。
     }],

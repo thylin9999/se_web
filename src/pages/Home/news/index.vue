@@ -4,8 +4,8 @@ import news_banner_02 from '~/assets/images/home/news_banner_02.png'
 import news_banner_03 from '~/assets/images/home/news_banner_03.png'
 
 const bannerList: Record<number, string> = {
-  0: news_banner_03,
-  1: news_banner_02,
+  0: news_banner_02,
+  1: news_banner_03,
   2: news_banner_01,
 }
 
