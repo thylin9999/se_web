@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import tradeSuccess from '~/assets/images/user/trade_success.png'
+import tradeError from '~/assets/images/user/trade_error.png'
 
 const route = useRoute()
 const state = reactive({
@@ -24,9 +25,9 @@ onMounted(() => {
 <template>
   <div class="w-full">
     <NavBar title="交易記錄詳情" />
-    <div class="w-full">
+    <div class="w-full" v-if="state.detail.change_money">
       <div class="w-full flex-col-center bg-white p-[20px]">
-        <img :src="tradeSuccess" class="w-full" alt="" />
+        <img :src="state.detail.change_money > 0 ? tradeSuccess : tradeError" class="w-full" alt="" />
         <span class="my-[14px] text-xxl font-500 text-assist3">{{ handleMoneySymbol(state.detail.change_money) }}</span>
       </div>
 
