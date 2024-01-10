@@ -2,7 +2,7 @@
 import { showConfirmDialog } from 'vant'
 import bankCard from '~/assets/images/icons/icon_bank_card.png'
 import numberCard from '~/assets/images/icons/icon_number_card.png'
-
+import hkCard from '~/assets/images/icons/icon_hk_card.png'
 const router = useRouter()
 const common = useCommonStore()
 const cardNavList = [
@@ -11,6 +11,12 @@ const cardNavList = [
     cardName: '银联存入',
     des: `单笔 ${formatMoney1(common.config.depost_min)}  -  ${formatMoney1(common.config.depost_max)}`,
     path: '/my/deposit/bankCard',
+  },
+  {
+    icon: hkCard,
+    cardName: '香港卡存入',
+    des: `单笔 ${formatMoney1(common.config.depost_min)}  -  ${formatMoney1(common.config.depost_max)}`,
+    path: '/my/deposit/hkBankCard',
   },
   {
     icon: numberCard,
@@ -24,8 +30,8 @@ const user = useUserStore()
 function toPage(path: string) {
   if (!user.userInfo.real_name) {
     showConfirmDialog({
-      title: '溫馨提示',
-      message: '您还未完善个人資料',
+      title: '温馨提示',
+      message: '您还未完善个人资料',
       className: 'app-dialog',
       confirmButtonText: '确定',
     }).then((result) => {

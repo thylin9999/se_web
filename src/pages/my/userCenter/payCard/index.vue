@@ -2,7 +2,7 @@
 import bankCard from './bankCard.vue'
 import numberCard from './numberCard.vue'
 import backArrow from '~/assets/images/icons/back_arrow.png'
-
+import hkCard from './hkCard.vue'
 const router = useRouter()
 const route = useRoute()
 const { id } = route.query as any
@@ -24,6 +24,9 @@ function toBack() {
       </van-tab>
       <van-tab title="数字钱包">
         <numberCard />
+      </van-tab>
+      <van-tab title="香港卡">
+        <hkCard />
       </van-tab>
     </van-tabs>
   </div>
