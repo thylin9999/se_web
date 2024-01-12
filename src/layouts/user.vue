@@ -1,7 +1,9 @@
 <script setup lang="ts">
 const route = useRoute()
-console.log(route, '222222')
-const isMyPayCard = route.name === 'my-userCenter-payCard'
+let isMyPayCard = route.name === 'my-userCenter-payCard'
+watch(() => route.path, newRoute => {
+  if (isMyPayCard) isMyPayCard = route.name === 'my-userCenter-payCard'
+})
 </script>
 
 <template>
@@ -10,6 +12,6 @@ const isMyPayCard = route.name === 'my-userCenter-payCard'
       'pt-[46px]': !isMyPayCard,
     }"
   >
-    <RouterView />
+    <RouterView/>
   </main>
 </template>

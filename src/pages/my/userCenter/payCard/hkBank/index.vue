@@ -49,8 +49,8 @@ async function onSubmit(values: any) {
             :rules="[{ required: true, message: '请输入账户姓名' }]"
           />
           <van-field
-            v-model="state.card_number" name="card_number" label="账户密码" required placeholder="请输入账户密码"
-            :rules="[{ required: true, message: '请输入账户密码' }]"
+            v-model="state.card_number" name="card_number" label="账户号码" required placeholder="请输入账户号码"
+            :rules="[{ required: true, message: '请输入账户号码' }]"
           />
           <van-field
             v-model="state.start_bank" name="start_bank" label="银行名称" required placeholder="请输入银行名称"
