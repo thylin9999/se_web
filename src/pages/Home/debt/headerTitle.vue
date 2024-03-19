@@ -5,8 +5,8 @@ const user = useUserStore()
 </script>
 
 <template>
-  <div class="flex-between-center px-[10px] py-[8px]">
-    <img :src="headerTitle" class="h-[32px] w-[140px]" alt="" />
+  <div class="flex-between-center px-[10px] py-[14px]">
+    <img :src="headerTitle" class="w-[140px]" alt="" />
     <div>
       <div v-if="userToken.getToken()" class="flex-center">
         <span class="mr-[4px] text-md text-primary">{{ user.userInfo.username }}</span>

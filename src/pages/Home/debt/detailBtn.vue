@@ -1,36 +1,46 @@
 <script setup lang="ts">
-import detailBtn from '~/assets/images/home/detail_btn.png'
-import detailZs from '~/assets/images/home/detail_zs.png'
+import noticeTitle from '~/assets/images/home/notice_title.png'
 
-const router = useRouter()
-function toPage(path: string) {
-  router.push(path)
+const notice = ref('')
+
+async function fetchGetNotice() {
+  const res = await getNotice()
+  if (res.code === 200)
+    notice.value = res.data?.data?.map((item: any, index: number) => `${index + 1}.${item.content}  `)?.join('')
 }
+onMounted(() => {
+  fetchGetNotice()
+})
 </script>
 
 <template>
-  <div class="position-relative mt-[10px] w-full flex-start-center" @click="toPage('/market')">
-    <img :src="detailBtn" class="left-icon position-absolute h-[83px] w-[83px]" alt="" />
-    <div class="right ml-[55px] mr-[20px] mt-[20px] flex-between-center pb-[8px] pl-[35px] pt-[8px]">
-      <div class="detail-btn flex-col-center-start text-[#331313]">
-        <span class="text-md font-bold">最新行情</span>
-        <span class="mt-[10px] text-base">最新行情，查看详情来看看吧！</span>
-      </div>
-      <img :src="detailZs" class="mr-[10px] h-[45px] w-[45px]" alt="" />
-    </div>
+  <div class="notice">
+    <van-notice-bar
+      :text="notice"
+      :left-icon="noticeTitle"
+    />
   </div>
 </template>
 
-<style scoped>
-.left-icon{
-  left: 5px;
-  top: 0;
+<style scoped lang="scss">
+.notice{
+  width: 90%;
+  margin: auto;
+  border-radius: 5px;
+  color: #fff!important;
+  overflow: hidden;
+  background-color: transparent;
 }
-  .right {
-    flex: 1;
-    background-image: linear-gradient(90deg, #FFEBEB 0%, #FECCCC 100%);
-    border: 1px solid #FFCCCC;
-    box-shadow: inset 0 2px 0 0 #FFFFFF;
-    border-radius: 10px;
-  }
+:deep(.van-icon__image) {
+  width: 15px;
+  height: 15px;
+  margin-right: 6px;
+}
+:deep(.van-notice-bar) {
+  color:#fff;
+  font-size: 12px;
+  height: 30px;
+  background-color: rgba(250,250,250,.3);
+  border: 1px solid #fafafa;
+}
 </style>

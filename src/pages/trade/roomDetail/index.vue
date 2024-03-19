@@ -272,10 +272,10 @@ onBeforeMount(() => {
 .btns {
   span {
     border-radius: 20px;
-    border: 1px solid #F60002;
+    border: 1px solid #7E5400;
 
     &.active {
-      background: #F60002;
+      background: #7E5400;
       color: #fff;
     }
   }

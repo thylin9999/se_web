@@ -103,7 +103,7 @@ onMounted(() => {
               <div class="ml-[5px] flex flex-center text-center">
                 <span>=</span>
                 <span
-                  class="circle sum font-seimbold ml-[5px] display-block w-[30px] bg-[#F60002] text-[14px] lh-[20px] text-white"
+                  class="circle sum font-seimbold ml-[5px] display-block w-[30px] bg-[#7E5400] text-[14px] lh-[20px] text-white"
                 >{{
                   item.sum }}</span>
               </div>

@@ -7,8 +7,8 @@ import news from './news/index.vue'
 
 <template>
   <dabt />
-  <notice />
   <swiper />
+  <notice />
   <news />
 </template>
 

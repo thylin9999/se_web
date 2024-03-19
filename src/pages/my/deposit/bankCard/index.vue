@@ -136,7 +136,7 @@ function formatter(value: string) {
 
           <div class="mt-[30px] w-full flex-center">
             <div class="w-[300px]">
-              <van-button color="#F60002" round block native-type="submit" @click="toNext">
+              <van-button color="#7E5400" round block native-type="submit" @click="toNext">
                 提交
               </van-button>
             </div>
@@ -175,7 +175,7 @@ function formatter(value: string) {
             </div>
             <div class="mt-[30px] w-full flex-center">
               <div class="w-[300px]">
-                <van-button color="#F60002" round block class="!text-[15px]" native-type="submit">
+                <van-button color="#7E5400" round block class="!text-[15px]" native-type="submit">
                   請完成支付後 提交訂單
                 </van-button>
               </div>

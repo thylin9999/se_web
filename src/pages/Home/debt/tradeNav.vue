@@ -39,14 +39,18 @@ function toPage(path: string) {
 </script>
 
 <template>
-  <div class="mt-[30px] flex-between-center px-[20px]">
+  <div class=" flex-between-center px-[20px] p-t[20px]">
     <div v-for="(item, index) in navList" :key="index" class="flex-col-center" @click="toPage(item.path)">
-      <img :src="item.icon" alt="" class="mb-[8px] w-[58px]" />
+      <img :src="item.icon" alt="" class="mb-[8px] w-[50px]" />
       <span class="text-base font-600 text-dzPrimary">{{ item.name }}</span>
     </div>
   </div>
 </template>
 
 <style scoped>
-
+.flex-between-center{
+  background-color: #fff;
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
+}
 </style>

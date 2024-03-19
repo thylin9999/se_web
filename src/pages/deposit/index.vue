@@ -160,7 +160,7 @@ onMounted(() => {
               <span class="is-active font-600 lh-[40px]">轉出</span>
             </div>
             <div class="box ml-[20px] h-[44px] w-[148px]">
-              <span class="border-1px border-[#F60002] border-solid font-600 lh-[40px]" @click="moveIn">轉入</span>
+              <span class="border-1px border-[#7E5400] border-solid font-600 lh-[40px]" @click="moveIn">轉入</span>
             </div>
           </div>
         </div>
@@ -193,7 +193,7 @@ onMounted(() => {
       &.is-active {
         color: #fff;
         font-size: 16px;
-        background-color:  #F60002;
+        background-color:  #7E5400;
         // background: linear-gradient(90deg, #01B881 0%, #86E3C8 100%);
       }
 
