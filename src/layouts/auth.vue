@@ -13,7 +13,7 @@ function goHome() {
 <template>
   <div class="h-full w-full text-base text-dzPrimary">
     <div class="bg-main min-h-full w-full overflow-auto">
-      <div class="w-full pl-[15px] pt-[50px]">
+      <div class="w-full pt-[50px]">
         <div
           class="fixed left-0 right-0 top-0 z-[9] h-[50px] w-full flex-between-center pl-[6px] pr-[10px] text-white"
         >
@@ -34,12 +34,12 @@ function goHome() {
           </div>
         </div>
         <div class="mt-[25px] w-full">
-          <img :src="logoAuth" class="w-[210px]" alt="" />
+          <img :src="logoAuth" class="img-logo w-[141px]" alt="" />
           <!-- <p class="mt-[20px] text-lg">
             眾安基金，您贏未來
           </p> -->
         </div>
-        <div class="pl-[10px]">
+        <div>
           <RouterView />
         </div>
       </div>
@@ -49,6 +49,10 @@ function goHome() {
 
 <style lang="scss" scoped>
 .bg-main {
-  background-image: linear-gradient(180deg, #FFF5F5 0%, #FECCCC 100%);
+  background-image: linear-gradient(180deg, #fff 0%, #fff 100%);
+}
+.img-logo{
+  display: block;
+  margin: auto;
 }
 </style>

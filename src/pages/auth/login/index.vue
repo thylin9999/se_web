@@ -59,7 +59,7 @@ function handleCaptchaLink() {
 </script>
 
 <template>
-  <div class="mt-[30px] w-full rounded-tl-[60px] bg-white p-[30px]">
+  <div class="form-box m-auto mt-[30px] w-[90%] rounded-tl-[60px] bg-white p-[30px]">
     <div class="h-[30px] w-full flex-start-center">
       <div
         v-for="(item, index) in navList"
@@ -147,7 +147,7 @@ function handleCaptchaLink() {
             <div class="absolute right-0">
               <van-field name="rememberAccount">
                 <template #input>
-                  <van-checkbox v-model="state.rememberAccount" checked-color="#f6362d">
+                  <van-checkbox v-model="state.rememberAccount" checked-color="#9A814D">
                     記住賬號
                   </van-checkbox>
                 </template>
@@ -157,7 +157,7 @@ function handleCaptchaLink() {
         </van-cell-group>
 
         <div class="mb-[20px] mt-[80px]">
-          <van-button block type="primary" color="linear-gradient(to bottom, #FE9672 2%,#F6362D 100%)" native-type="submit">
+          <van-button block type="primary" color="linear-gradient(to bottom, #997F4D 2%,#B39B6B 100%)" native-type="submit">
             立即登錄
           </van-button>
         </div>
@@ -167,6 +167,11 @@ function handleCaptchaLink() {
 </template>
 
 <style scoped lang="scss">
+.form-box{
+  background: #FFFFFF;
+  box-shadow: 0 5px 15px 0 rgba(0,0,0,0.10);
+  border-radius: 20px 20px 20px 20px;
+}
 .nav-active {
   font-size: 22px;
 }
