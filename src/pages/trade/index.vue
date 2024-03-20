@@ -24,6 +24,7 @@ interface IKeyObject {
 }
 
 const rooms = ref<any[]>([])
+
 async function getTotalRooms() {
   const colorMap: IKeyObject = {
     5: {
@@ -51,7 +52,10 @@ async function getTotalRooms() {
       label: '鑽石艙',
     },
   }
-  const { code, data } = await getRooms()
+  const {
+    code,
+    data,
+  } = await getRooms()
   if (code === 200) {
     rooms.value = data?.data.reduce((all: any[], item: any) => {
       all.push({
@@ -65,8 +69,10 @@ async function getTotalRooms() {
     console.log(rooms.value, 'res')
   }
 }
+
 // 进入详情页
 const router = useRouter()
+
 function toPage(room: any) {
   setStorage('room', room)
   const userStore = useUserStore()
@@ -84,6 +90,7 @@ function toPage(room: any) {
     },
   })
 }
+
 onMounted(() => {
   getTotalRooms()
 })
@@ -96,40 +103,37 @@ onMounted(() => {
       <div
         class="w-full"
       >
-        <div class="mx-[15px] border-1 border-white rounded-[10px] border-solid">
+        <div class="top-box mx-[0px] border-white border-solid">
           <TotalBalance />
         </div>
-        <div class="mt-[50px] w-full">
+        <div class="title-txt">
+          交易仓选择
+        </div>
+        <div class="mt-[20px] w-full">
           <div class="list flex-col-center">
             <div
-              v-for="room in rooms" :key="room.id"
-              class="row position-relative mb-[10px] h-[167px] w-[301px] overflow-hidden bg-white"
+              v-for="room in rooms" :key="room.id" class="row position-relative mb-[10px] h-[100px] w-[92%] overflow-hidden"
+              :style="{ backgroundImage: `url(${room.bg})` } "
+              @click="toPage(room)"
             >
               <span
-                class="absolute left-[110px] top-0 h-[20px] w-[80px] bg-cover text-center text-[14px] font-medium line-height-[20px] text-white"
-                :style="{ backgroundImage: `url(${room.icon})`, backgroundPosition: 'center' }"
-              >{{ room.title }}</span>
-              <div class="mt-[30px] flex-center">
-                <randomTradeCount :room="room" />
-              </div>
-              <span
                 class="absolute right-[15px] top-[10px] h-[45px] w-[45px] bg-cover"
-                :style="{ backgroundImage: `url(${room.bg})`, backgroundPosition: 'center' }"
               ></span>
-              <div class="mt-[15px] flex-between-center px-[40px]">
-                <div class="flex-col-center">
-                  <span class="text-base">單筆認購</span>
-                  <span class="mt-[10px] text-xl font-semibold text-primary">{{ room.min_bet.toFixed(2) }}</span>
+              <div class="ul-box mt-[15px] px-[10px]">
+                <div class="mt-[20px] w-[33%] flex-col-center">
+                  <span class="text-base">單筆認購（¥）</span>
+                  <span class="mt-[10px] text-xl text-primary">{{ room.min_bet.toFixed(2) }}</span>
                 </div>
-                <div class="flex-col-center">
+                <div class="mt-[20px] w-[33%] flex-col-center">
                   <span class="text-base">入倉貨幣</span>
-                  <span class="mt-[10px] text-xl font-semibold text-primary">{{ room.min_enter.toFixed(2) }}</span>
+                  <span class="mt-[10px] text-xl text-primary">{{ room.min_enter.toFixed(2) }}</span>
                 </div>
-              </div>
-              <div class="mx-[15px] mt-[15px]">
-                <van-button size="small" round block type="primary" @click="toPage(room)">
-                  立即买入
-                </van-button>
+                <div class="w-[33%] flex-col-center">
+                  <div class="cang mb-[10px] mt[10px]">
+                    {{ room.title }}
+                  </div>
+                  <randomTradeCount :room="room" />
+                </div>
               </div>
             </div>
           </div>
@@ -140,17 +144,57 @@ onMounted(() => {
 </template>
 
 <style lang="scss" scoped>
+.position-relative{
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+}
 .body {
   min-height: calc(100vh - 55px);
-  background-image: linear-gradient(180deg, #FFF5F5 0%, #FECCCC 100%);
+  background-image: linear-gradient(180deg, #fff 0%, #fff 100%);
 
   .row {
     box-shadow: 0px 2px 10px 0px #B1B1B13F;
     border-radius: 10px;
-    background-image: linear-gradient(180deg, rgba(255,255,255,0.50) 0%, #FFFFFF 99%);
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.50) 0%, #FFFFFF 99%);
+
     .trade-count {
       border-radius: 5px 0 5px 0;
     }
   }
+}
+
+.cang{
+  font-size: 16px;
+  color: #333333;
+  letter-spacing: 0;
+  text-align: center;
+  line-height: 16px;
+  font-weight: 600;
+}
+
+.title-txt {
+  padding-top: 20px;
+  text-indent: 15px;
+  font-size: 22px;
+  color: #222222;
+  letter-spacing: 0.46px;
+  line-height: 22px;
+  font-weight: 600;
+}
+
+.text-assist3, .top-box {
+  width: 100%;
+  background-image: linear-gradient(to right, #E8DABF 0%, #FDFCFA 50%, #E8DABF 100%);
+}
+
+.ul-box {
+  display: flex;
+  justify-content: space-between;
+}
+
+.text-xl {
+  font-size: 14px;
+  color: #333;
 }
 </style>

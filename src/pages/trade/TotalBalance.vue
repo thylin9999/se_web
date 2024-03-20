@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import userBalance from '~/assets/images/user/user_balance.png'
+import userBalance from '~/assets/images/user/img_wallet.png'
 
 const { fetchGetUserBalance } = useGlobalData()
 const user = useUserStore()
@@ -21,14 +21,27 @@ onUnmounted(() => {
 
 <template>
   <div
-    class="m-auto h-[98px] w-[345px] bg-cover pl-[15px] pt-[20px]"
-    :style="{ backgroundImage: `url(${userBalance})`, backgroundPosition: 'center' }"
+    class="box m-auto h-[98px] w-[345px] bg-cover pl-[15px] pt-[20px]"
   >
     <div class="flex flex-col">
-      <span class="text-md font-medium line-height-[15px]">資產總額</span>
-      <span class="mt-[15px] text-[28px] font-600 text-assist3">{{ formatAmount(user.balance, 2) }}</span>
+      <span class="text-md font-medium line-height-[15px]">資產總額（¥）</span>
+      <span class="mt-[15px] text-[28px] font-500 text-[#996600]">{{ formatAmount(user.balance, 2) }}</span>
     </div>
+    <img :src="userBalance" alt="" />
   </div>
 </template>
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+.box{
+  color: #333;
+  background-color: #fff;
+  border-radius: 10px 10px  0 0 ;
+  position: relative;
+  img{
+    width: 145px;
+    position:absolute;
+    right: 0;
+    top: 0;
+  }
+}
+</style>
