@@ -160,7 +160,7 @@ onBeforeMount(() => {
                   v-for="tab in tabs" :key="tab.id" :class="{
                     'is-active': tab.id === activeTab,
 
-                  }" class="flex-1 text-center lh-[40px] tab" @click="changeTab(tab)"
+                  }" class="flex-1 text-center lh-[40px] tab text-[#fff]" @click="changeTab(tab)"
                 >
                   {{ tab.tab }}
                 </li>
@@ -173,10 +173,10 @@ onBeforeMount(() => {
                 >
                   <div class="flex flex-center">
                     <div
-                      class="label h-[40px] w-[80px] flex-between-center flex-shrink-0 bg-[#FBAFAF] pl-[5px] pr-[5px] font-500 lh-[44px]"
+                      class="label h-[40px] w-[80px] flex-between-center flex-shrink-0 bg-[#CCB88F] pl-[5px] pr-[5px] font-500 lh-[44px]"
                     >
-                      <span>{{ item.name }}</span>
-                      <span>1:{{ item.rate }}</span>
+                      <span class="text-[#fff]">{{ item.name }}</span>
+                      <span class="text-[#fff]">1:{{ item.rate }}</span>
                     </div>
                     <div
                       class="input" :class="{
@@ -246,7 +246,7 @@ onBeforeMount(() => {
     height: 4px;
     left: 50%;
     bottom: 2px;
-    background-color: #000;
+    background-color: #fff;
     transform: translateX(-50%);
   }
 }
@@ -272,10 +272,10 @@ onBeforeMount(() => {
 .btns {
   span {
     border-radius: 20px;
-    border: 1px solid #7E5400;
+    border: 1px solid #cc8800;
 
     &.active {
-      background: #7E5400;
+      background: #CD8801;
       color: #fff;
     }
   }
@@ -298,7 +298,7 @@ onBeforeMount(() => {
 }
 
 .tabs {
-  background-image: linear-gradient(180deg, #FBAFAF 9%, #FF9999 100%);
+  background-image: linear-gradient(180deg, #BE9139 9%, #BE9139 100%);
   border-radius: 10px 10px 0 0;
 }
 </style>
