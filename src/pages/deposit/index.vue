@@ -1,21 +1,30 @@
 <script setup lang="ts">
 import { showFailToast, showSuccessToast } from 'vant'
 import TotalBalance from '../trade/TotalBalance.vue'
-import zrBg from '~/assets/images/app/img_bg_zr.png'
+import back from '~/assets/images/home/arrow-right.png'
 
 const investInfo = ref<any>(null)
+
 async function fetchData() {
-  const { code, data } = await getInvestMents()
+  const {
+    code,
+    data,
+  } = await getInvestMents()
   if (code === 200)
     investInfo.value = data
 }
 
 const totalBalance = ref('0.00')
+
 async function fetchTotalBalance() {
-  const { code, data } = await getUserBalance()
+  const {
+    code,
+    data,
+  } = await getUserBalance()
   if (code === 200)
     totalBalance.value = data.balance
 }
+
 const commonStore = useCommonStore()
 const rateMap = {
   oneDay: {
@@ -34,6 +43,7 @@ const oneday = ref(null)
 const fifteen = ref(null)
 const onedayIncome = computed(() => oneday.value ? (oneday.value * rateMap.oneDay.rate / 100).toFixed(2) : '0.00')
 const fifteenIncome = computed(() => fifteen.value ? (fifteen.value * rateMap.fifteen.rate / 100).toFixed(2) : '0.00')
+
 function validate(type: string) {
   const rate = type === 'oneday' ? rateMap.oneDay : rateMap.fifteen
   const value = (type === 'oneday' ? oneday.value : fifteen.value) || 0
@@ -41,15 +51,23 @@ function validate(type: string) {
   if (!isValidate.value)
     showFailToast(`該套餐最低存入${rate.limit}`)
 }
+
 // 转出
 const router = useRouter()
+
+const goBack = function () {
+  router.go(-1)
+}
+
 function toDepositRecord() {
   router.push({
     path: '/my/terminalRecord',
   })
 }
+
 // 当前是哪一种
 const depositType = ref(1)
+
 // 转入
 async function moveIn() {
   const money = depositType.value === 1 ? oneday.value : fifteen.value
@@ -60,7 +78,11 @@ async function moveIn() {
   validate(depositType.value === 1 ? 'oneday' : 'fifteen')
   if (!isValidate.value)
     return
-  const { code, msg } = await depositIn({
+
+  const {
+    code,
+    msg,
+  } = await depositIn({
     money,
     duration: depositType.value === 1 ? investInfo.value.one_day : investInfo.value.fifteen_day,
   })
@@ -81,36 +103,38 @@ onMounted(() => {
 <template>
   <div class="body h-full">
     <div class="content w-full">
-      <span class="display-block w-full text-center text-[24px] line-height-[54px]">定期</span>
-      <div class="total mt-[30px]">
+      <span class="title-top-dingqi display-block w-full text-center text-[24px] line-height-[54px]">
+        <img class="back" :src="back" alt="" @click="goBack" />
+        <span class="mr-[46px]">定期</span>
+      </span>
+      <div class="box-1">
         <div
-          class="m-auto h-[233px] bg-contain bg-no-repeat pt-[20px]"
+          class="box-deposit m-auto h-[100px] bg-contain bg-no-repeat"
         >
           <TotalBalance />
-          <div class="m-auto mt-[10px] w-[345px] flex flex-center border-[1px] border-white rounded-[10px] border-solid pb-[20px] pt-[20px]">
-            <div class="flex flex-1 flex-col text-center">
-              <span class="text-xl font-bold text-[#0F9954]">{{ investInfo ? formatAmount(investInfo.total_income)
-                : '0.00'
-              }}</span>
-              <span class="mt-[10px] text-base text-assist1">總收益</span>
-            </div>
-            <div class="flex flex-1 flex-col text-center">
-              <span class="text-xl font-bold text-[#FFA900]">{{ investInfo ? formatAmount(investInfo.yesterday_income)
-                : '0.00'
-              }}</span>
-              <span class="mt-[10px] text-base text-assist1">昨日收益</span>
-            </div>
-          </div>
+        </div>
+      </div>
+      <div
+        class="m-auto mt-[10px] w-[345px] flex flex-center rounded-[10px] pb-[20px] pt-[20px]"
+      >
+        <div class="flex flex-1 flex-col text-center">
+          <span class="text-base text-assist1">總收益</span>
+          <span class="mt-[10px] text-xl text-[#0F9954]">{{ investInfo ? formatAmount(investInfo.total_income)
+            : '0.00'
+          }}</span>
+        </div>
+        <div class="flex flex-1 flex-col text-center">
+          <span class="text-base text-assist1">昨日收益</span>
+          <span class="mt-[10px] text-xl text-[#FFA900]">{{ investInfo ? formatAmount(investInfo.yesterday_income)
+            : '0.00'
+          }}</span>
         </div>
       </div>
       <div class="invest-section relative m-auto h-[387px] w-[340px] px-[25px] pb-[20px] pt-[20px]">
-        <span
-          class="zr-icon absolute left-[120px] top-0 display-inline-block h-[24px] w-[100px] bg-cover bg-no-repeat text-center text-base line-height-[24px] text-white"
-          :style="{
-            backgroundImage: `url(${zrBg})`,
-          }"
-        >貨幣轉入</span>
-        <div class="form mt-[60px]">
+        <div class="txt-title">
+          貨幣轉入
+        </div>
+        <div class="form mt-[30px]">
           <div
             class="row" :class="{
               'opacity-[0.5]': depositType !== 1,
@@ -121,7 +145,7 @@ onMounted(() => {
               <span class="ml-[20px] text-[14px] text-[#269E89]">+{{ rateMap.oneDay.rate }}%</span>
             </div>
             <div class="mt-[20px] h-[40px] flex flex-between-center">
-              <div class="w-[220px] bg-[#FFE8E8]">
+              <div class="w-[220px] bg-[#🌬️飞枫]">
                 <van-field
                   v-model="oneday" placeholder="请输入金額" class="bg-transparent" label-width="40" type="number"
                   label="金額:"
@@ -145,7 +169,7 @@ onMounted(() => {
             </div>
 
             <div class="mt-[20px] h-[40px] flex flex-between-center">
-              <div class="w-[225px] bg-[#FFE8E8]">
+              <div class="w-[225px] bg-[#f5f5f5]">
                 <van-field v-model="fifteen" placeholder="请输入金額" label-width="40" type="number" label="金額:" />
               </div>
               <div class="flex flex-col text-center">
@@ -157,10 +181,10 @@ onMounted(() => {
           <div class="mb-[20px] mt-[20px] h-[1px] w-full bg-[#F1F1F1]"></div>
           <div class="btns flex flex-center text-center">
             <div class="box h-[44px] w-[148px]" @click="toDepositRecord">
-              <span class="is-active font-600 lh-[40px]">轉出</span>
+              <span class="is-active lh-[40px]">轉出</span>
             </div>
             <div class="box ml-[20px] h-[44px] w-[148px]">
-              <span class="border-1px border-[#7E5400] border-solid font-600 lh-[40px]" @click="moveIn">轉入</span>
+              <span class="border-1px border-[#996600] border-solid lh-[40px] text-[#996600]" @click="moveIn">轉入</span>
             </div>
           </div>
         </div>
@@ -170,15 +194,33 @@ onMounted(() => {
 </template>
 
 <style lang="scss" scoped>
+.box-1, .title-top-dingqi {
+  background: linear-gradient(to right, #E6D8BA 0%, #FFFFFE 50%, #E8DABE 100%);
+}
+
+.box-deposit {
+  background-color: #fff;
+  width: 90%;
+  margin: auto;
+  border-radius: 15px 15px 0 0;
+}
+
+.back {
+  float: left;
+  margin: 14px 20px;
+  transform: rotate(180deg);
+}
+
 .body {
 
   min-height: calc(100vh - 55px);
 
   .invest-section {
-    background-image: linear-gradient(180deg, rgba(255,255,255,0.50) 0%, #FFFFFF 99%);
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.50) 0%, #FFFFFF 99%);
     border: 2px solid #FFFFFF;
     border-radius: 10px;
   }
+
   .btns {
     span {
       border-radius: 23px;
@@ -190,15 +232,26 @@ onMounted(() => {
       background-color: #fff;
       margin-top: 1px;
       box-sizing: border-box;
+
       &.is-active {
         color: #fff;
-        font-size: 16px;
-        background-color:  #7E5400;
+        //font-size: 16px;
+        //background-color: #7E5400;
         // background: linear-gradient(90deg, #01B881 0%, #86E3C8 100%);
+
+        background-image: linear-gradient(-66deg, #B38324 0%, #CCA352 96%);
+        border-radius: 25px;
       }
 
     }
   }
+}
+
+.txt-title {
+  font-size: 22px;
+  color: #222222;
+  letter-spacing: 0.46px;
+  line-height: 22px;
 }
 
 :deep() {
