@@ -45,7 +45,7 @@ async function fetchUserLoginOut() {
     </div>
     <div class="mt-[60px] w-full flex-center">
       <div class="w-[300px]">
-        <van-button round block type="primary" native-type="submit" @click="fetchUserLoginOut">
+        <van-button class="withdraw-btn" round block type="primary" native-type="submit" @click="fetchUserLoginOut">
           退出登錄
         </van-button>
       </div>
@@ -53,7 +53,12 @@ async function fetchUserLoginOut() {
   </div>
 </template>
 
-<style scoped></style>
+<style scoped>
+.withdraw-btn{
+  background-color: transparent;
+  color:#cc8800
+}
+</style>
 
 <route lang="yaml">
 meta:

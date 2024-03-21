@@ -120,7 +120,7 @@ function formatter(value: string) {
             >
               <div
                 class="h-[30px] w-[72px] flex-center rounded-[8px] shadow-base"
-                :class="state.currentAmount === item && 'bg-[#FFE4E4] text-assist3'
+                :class="state.currentAmount === item && 'bg-[#C9A04E] text-assist3'
                 "
               >
                 {{ formatMoney1(`${item}`) }}
@@ -136,7 +136,7 @@ function formatter(value: string) {
 
           <div class="mt-[30px] w-full flex-center">
             <div class="w-[300px]">
-              <van-button color="#7E5400" round block native-type="submit" @click="toNext">
+              <van-button color="#CD8801" round block native-type="submit" @click="toNext">
                 提交
               </van-button>
             </div>
@@ -175,7 +175,7 @@ function formatter(value: string) {
             </div>
             <div class="mt-[30px] w-full flex-center">
               <div class="w-[300px]">
-                <van-button color="#7E5400" round block class="!text-[15px]" native-type="submit">
+                <van-button color="#CD8801" round block class="!text-[15px]" native-type="submit">
                   請完成支付後 提交訂單
                 </van-button>
               </div>

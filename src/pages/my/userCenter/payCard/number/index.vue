@@ -102,7 +102,7 @@ function setStyle(style: string) {
         </van-cell-group>
         <div class="mt-[20px] w-full flex-center">
           <div class="w-[300px]">
-            <van-button round block color="#7E5400" native-type="submit">
+            <van-button round block color="#CD8801" native-type="submit">
               提交
             </van-button>
           </div>

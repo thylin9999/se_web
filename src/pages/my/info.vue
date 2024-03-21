@@ -44,9 +44,9 @@ async function afterRead(file: any) {
             :src="user.userInfo.url_img"
           />
         </van-uploader>
-        <div>
+        <div @click="toPage('/my/userCenter')">
           <span class="mx-[6px] max-w-[120px] text-nowrap-ellipsis text-lg text-assist3">{{ user.userInfo.username }}</span>
-          <img :src="edit" alt="" class="w-[16px]" @click="toPage('/my/userCenter')" />
+          <img :src="edit" alt="" class="w-[16px]"/>
         </div>
       </div>
       <div class="mt-[15px] w-full flex-between-center">

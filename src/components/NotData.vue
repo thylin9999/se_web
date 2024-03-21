@@ -1,10 +1,10 @@
 <script setup lang="ts">
-
+import noData from '~/assets/images/trade/no_data.png'
 </script>
 
 <template>
   <div class="mt-[20px] w-full">
-    <van-empty description="暫無內容" />
+    <van-empty :image="noData" description="暫無內容" />
   </div>
 </template>
 

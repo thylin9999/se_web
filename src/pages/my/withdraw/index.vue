@@ -34,7 +34,7 @@ watch(active, (newValue) => {
             title: '溫馨提示',
             message: '您還沒有綁定銀行卡，確定去綁定嗎？',
             className: 'app-dialog',
-            confirmButtonText: '確定',
+            confirmButtonText: '去綁定',
           }).then((_) => {
             router.push(`/my/userCenter/payCard?id=${newValue}`)
           })

@@ -236,7 +236,7 @@ onMounted(() => {
       &.is-active {
         color: #fff;
         //font-size: 16px;
-        //background-color: #7E5400;
+        //background-color: #CD8801;
         // background: linear-gradient(90deg, #01B881 0%, #86E3C8 100%);
 
         background-image: linear-gradient(-66deg, #B38324 0%, #CCA352 96%);

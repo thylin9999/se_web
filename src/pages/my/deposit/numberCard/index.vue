@@ -121,7 +121,7 @@ function handleCopy(val: string) {
             <div
               class="h-[30px] w-[72px] flex-center rounded-[8px] shadow-base"
               :class="
-                state.currentAmount === item && 'bg-[#FFE4E4] text-assist3'
+                state.currentAmount === item && 'bg-[#C9A04E] text-assist3'
               "
             >
               {{ formatAmount(item, 0) }}
@@ -166,7 +166,7 @@ function handleCopy(val: string) {
         </div>
         <div class="mt-[30px] w-full flex-center">
           <div class="w-[300px]">
-            <van-button color="#7E5400" round block @click="toNext">
+            <van-button color="#CD8801" round block @click="toNext">
               下一步
             </van-button>
           </div>
@@ -193,7 +193,7 @@ function handleCopy(val: string) {
               {{ state.ustd_link }}
             </div>
             <div
-              class="mt-[20px] rounded-[4px] bg-[#FFE4E4] px-[12px] py-[6px] text-assist3"
+              class="mt-[20px] rounded-[4px] bg-[#C9A04E] px-[12px] py-[6px] text-[#fff]"
               @click="handleCopy(state.ustd_link)"
             >
               複製
@@ -202,7 +202,7 @@ function handleCopy(val: string) {
         </div>
         <div class="mb-[20px] mt-[60px] w-full flex-center">
           <div class="w-[300px]">
-            <van-button round block color="#7E5400" native-type="submit">
+            <van-button round block color="#CD8801" native-type="submit">
               請完成支付後，提交訂單
             </van-button>
           </div>
@@ -213,7 +213,7 @@ function handleCopy(val: string) {
               <p>存入金額：</p>
               <span>{{ state.money }}USDT</span>
               <span class="mx-[4px]">≈</span>
-              <span class="text-[#7E5400]">{{
+              <span class="text-[#CD8801]">{{
                 `${(
                   Number(state.money) * Number(common.config.usdt_rate)
                 ).toFixed(2)}`
@@ -221,13 +221,13 @@ function handleCopy(val: string) {
             </div>
             <div class="mb-[14px] flex-start-center">
               <p>實際金額：</p>
-              <span class="text-[#7E5400]">{{
+              <span class="text-[#CD8801]">{{
                 `${(
                   Number(state.money) * Number(common.config.usdt_rate)
                 ).toFixed(2)}`
               }}</span>
             </div>
-            <p class="text-[#7E5400]">
+            <p class="text-[#CD8801]">
               交易所可能會收取手續費，交易所可能會收取手續費，交易所可能會收取手續費
             </p>
           </div>
