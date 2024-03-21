@@ -8,7 +8,7 @@ watch(route, (newValue, oldValue) => {
 </script>
 
 <template>
-  <main class="bg-linear1 w-full text-base text-assist1">
+  <main class="bg-linear1 w-full h-full text-base text-assist1 bg-[#FAFAFA]">
     <div :class="isFull ? 'h-full w-full' : 'w-full pb-[70px]'">
       <RouterView />
     </div>
