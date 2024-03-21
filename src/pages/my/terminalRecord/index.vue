@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import icon_record_dq from '~/assets/images/icons/icon_record_dq.png'
+import icon_record_dq from '~/assets/images/icons/icon_record_usdt.png'
 
 const router = useRouter()
 const state = reactive({

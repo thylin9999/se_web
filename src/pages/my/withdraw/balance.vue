@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import tradeBalanceDown from '~/assets/images/user/trade_balance_down.png'
 import tradeBalance from '~/assets/images/user/trade_balance_bg.png'
 
 const user = useUserStore()
@@ -15,7 +14,6 @@ const user = useUserStore()
         {{ formatAmount(user.balance) }}
       </p>
     </div>
-<!--    <img :src="tradeBalanceDown" class="bottom-[5px] z-[9] w-[340px] absolute-row-center" alt="" />-->
   </div>
 </template>
 

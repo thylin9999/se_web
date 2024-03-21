@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import dayjs from 'dayjs'
-import icon_record_cr from '~/assets/images/icons/icon_record_cr.png'
+import icon_record_cr from '~/assets/images/icons/icon_record_usdt.png'
 
 const state = reactive({
   depositValue: 1,
