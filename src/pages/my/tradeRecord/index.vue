@@ -59,7 +59,7 @@ function changeRecordType(type: number) {
     initState()
     state.recordValue = type
   }
-  if (type === 2) {  //初次切换到时间选择
+  if (type === 2) { // 初次切换到时间选择
     state.date_id = 1
     fetchGetUserOrderRecord()
   }
@@ -93,6 +93,7 @@ function initState() {
   state.date_id = undefined
   state.room_id = undefined
 }
+
 async function fetchGetRooms() {
   const res = await getRooms()
   if (res.code === 200) {
@@ -186,7 +187,11 @@ watch(() => [state.binValue, state.timeValue], (newValue, oldValue) => {
 
       @load="handleLoadPage"
     >
-      <div v-for="(item, index) in state.recordList" :key="index" class="mt-[8px] w-full border-b-solid border-light bg-white p-[20px]" @click="toPage(`/my/tradeRecord/detail?order_id=${item.id}`)">
+      <div
+        v-for="(item, index) in state.recordList" :key="index"
+        class="mt-[8px] w-full border-b-solid border-light bg-white p-[20px]"
+        @click="toPage(`/my/tradeRecord/detail?order_id=${item.id}`)"
+      >
         <div class="flex-between-center">
           <div class="mr-[6px]">
             <img :src="roomImageType[item.room_id]" class="w-[36px]" alt="" />
@@ -211,5 +216,5 @@ watch(() => [state.binValue, state.timeValue], (newValue, oldValue) => {
 
 <route lang="yaml">
 meta:
-  layout: user
+layout: user
 </route>

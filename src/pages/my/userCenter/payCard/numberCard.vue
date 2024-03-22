@@ -77,11 +77,10 @@ onMounted(() => {
         </p>
       </div>
     </div>
-    <div v-else class="w-full p-[20px]">
+    <div v-else class="w-full pt-[20px]">
       <div
         v-for="(item, index) in cardList" :key="index"
-        class="min-h-[147px] w-full flex-start-center rounded-[8px] bg-center-cover p-[20px]"
-        :style="{ backgroundImage: `url(${number_card_bg})` }"
+        class="card-bg min-h-[147px] w-full flex-start-center rounded-[8px] bg-center-cover p-[20px]"
       >
         <div class="h-[42px] w-[42px] flex-center rounded-[50%] bg-white">
           <img :src="icon_number_card" class="w-[32px]" alt="" />
@@ -102,7 +101,14 @@ onMounted(() => {
   </div>
 </template>
 
-<style scoped></style>
+<style scoped lang="scss">
+.card-bg{
+  width: 96%;
+  margin: auto;
+  border-radius: 15px;
+  background: linear-gradient(to right, #B7F2E2 0%, #46CDA5 96%);
+}
+</style>
 
 <route lang="yaml">
 meta:
