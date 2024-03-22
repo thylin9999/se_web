@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import news_banner_01 from '~/assets/images/home/news_banner_01.png'
-import news_banner_02 from '~/assets/images/home/news_banner_02.png'
+import news_banner_01 from '~/assets/images/home/news_banner_02.png'
+import news_banner_02 from '~/assets/images/home/news_banner_01.png'
 import news_banner_03 from '~/assets/images/home/news_banner_03.png'
 
 const bannerList: Record<number, string> = {
@@ -12,6 +12,7 @@ const bannerList: Record<number, string> = {
 const newsList = ref<any[]>([])
 
 const router = useRouter()
+
 function toPage(path: string) {
   router.push(path)
 }
@@ -25,6 +26,7 @@ async function fetchGetNews() {
     })
   }
 }
+
 onMounted(() => {
   fetchGetNews()
 })
@@ -32,24 +34,16 @@ onMounted(() => {
 
 <template>
   <div class="w-full flex-col-top-center px-[15px]">
-    <div class="h-[44px] w-full bg-top-cover">
-      <span class="text-lg font-500 text-[#664747]">
-        最新資訊
-      </span>
-    </div>
     <div class="w-full flex-col-top-center bg-white">
-      <div
-        v-for="(item, index) in newsList" :key="index" class="item mb-[14px] w-full px-[8px]"
-        @click="toPage(`/home/news/detail?id=${item.id}`)"
+      <div class="item mb-[14px] w-full"
       >
-        <div class="w-full flex-start-center py-[5px]">
-          <div class="h-[100px] w-[100px]">
-            <img :src="bannerList[index]" alt="" class="img-cover rounded-[8px]" />
+        <div class="w-full img-list py-[5px]">
+          <div class="w-[48%]">
+            <img :src="bannerList[0]" alt="" class="img-cover w-[100%] rounded-[8px]" @click="toPage(`/home/news/detail?id=${newsList[0].id}`)"/>
           </div>
-          <div class="ml-[8.5px] w-[188px]">
-            <p class="news-content line-clamp-2 mb-[25px] text-wrap-ellipsis" v-html="item.title">
-            </p>
-            <span class="text-sm text-assist4">{{ item.created_at }}</span>
+          <div class="w-[48%]">
+            <img :src="bannerList[1]" alt="" class="img-cover rounded-[8px] w-[100%] h-[50%]" @click="toPage(`/home/news/detail?id=${newsList[1].id}`)"/>
+            <img :src="bannerList[2]" alt="" class="img-cover rounded-[8px] w-[100%] h-[50%]" @click="toPage(`/home/news/detail?id=${newsList[2].id}`)"/>
           </div>
         </div>
       </div>
@@ -59,8 +53,14 @@ onMounted(() => {
 
 <style scoped lang="scss">
 .item {
-  background-image: linear-gradient(179deg, #FEE5E5 0%, #FFF5F5 100%);
+  //background-image: linear-gradient(179deg, #FEE5E5 0%, #FFF5F5 100%);
 }
+
+.img-list{
+  display: flex;
+  justify-content: space-around;
+}
+
 :deep() {
   .news-content {
     p {
