@@ -20,6 +20,7 @@ interface IKeyObject {
     text: string
     icon: any
     label: string
+    color: string
   }
 }
 
@@ -32,24 +33,28 @@ async function getTotalRooms() {
       icon: vip5,
       bg: bg5,
       label: '普通艙',
+      color: 'text-[#333]',
     },
     4: {
       text: '#927950',
       icon: vip4,
       bg: bg4,
       label: '貴賓艙',
+      color: 'text-[#CA823A]',
     },
     3: {
       text: '#373580',
       icon: vip3,
       bg: bg3,
       label: 'VIP艙',
+      color: 'text-[#0099e6]',
     },
     2: {
       text: '#63367B',
       icon: vip2,
       bg: bg2,
       label: '鑽石艙',
+      color: 'text-[#ca4e3a]',
     },
   }
   const {
@@ -63,6 +68,7 @@ async function getTotalRooms() {
         bg: colorMap[item!.id].bg,
         text: colorMap[item!.id].text,
         icon: colorMap[item!.id].icon,
+        color: colorMap[item!.id].color,
       })
       return all
     }, [])
@@ -99,7 +105,7 @@ onMounted(() => {
 <template>
   <div class="body h-full">
     <div class="w-full">
-      <span class="display-block w-full text-center text-[24px] line-height-[54px] text-assist3">交易</span>
+      <span class="display-block w-full text-center text-[24px] line-height-[64px] text-assist3">交易</span>
       <div
         class="w-full"
       >
@@ -112,7 +118,8 @@ onMounted(() => {
         <div class="mt-[20px] w-full">
           <div class="list flex-col-center">
             <div
-              v-for="room in rooms" :key="room.id" class="row position-relative mb-[10px] h-[100px] w-[92%] overflow-hidden"
+              v-for="room in rooms" :key="room.id"
+              class="row position-relative mb-[6px] h-[110px] w-[92%] overflow-hidden"
               :style="{ backgroundImage: `url(${room.bg})` } "
               @click="toPage(room)"
             >
@@ -120,16 +127,16 @@ onMounted(() => {
                 class="absolute right-[15px] top-[10px] h-[45px] w-[45px] bg-cover"
               ></span>
               <div class="ul-box mt-[15px] px-[10px]">
-                <div class="mt-[20px] w-[33%] flex-col-center">
-                  <span class="text-base">單筆認購（¥）</span>
-                  <span class="mt-[10px] text-xl text-primary">{{ room.min_bet.toFixed(2) }}</span>
+                <div class="mt-[10px] w-[33%] flex-col-center">
+                  <span class="text-base text-[#fff]"> {{ room.min_bet.toFixed(2) }}</span>
+                  <span class="mt-[10px] text-[#fff] text-primary">單筆認購（¥）</span>
                 </div>
                 <div class="mt-[20px] w-[33%] flex-col-center">
-                  <span class="text-base">入倉貨幣</span>
-                  <span class="mt-[10px] text-xl text-primary">{{ room.min_enter.toFixed(2) }}</span>
+                  <span class="text-base text-[#fff]">{{ room.min_enter.toFixed(2) }}</span>
+                  <span class="mt-[10px] text-[#fff] text-primary">入倉貨幣 </span>
                 </div>
                 <div class="w-[33%] flex-col-center">
-                  <div class="cang mb-[10px] mt[10px]">
+                  <div class="cang mb-[10px] mt[10px]" :class="room.color">
                     {{ room.title }}
                   </div>
                   <randomTradeCount :room="room" />
@@ -144,19 +151,18 @@ onMounted(() => {
 </template>
 
 <style lang="scss" scoped>
-.position-relative{
-    background-size: cover;
-    background-position: center center;
-    background-repeat: no-repeat;
+.position-relative {
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
 }
+
 .body {
   min-height: calc(100vh - 55px);
-  background-image: linear-gradient(180deg, #fff 0%, #fff 100%);
 
   .row {
-    box-shadow: 0px 2px 10px 0px #B1B1B13F;
-    border-radius: 10px;
-    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.50) 0%, #FFFFFF 99%);
+    background-size: 100% 100% !important;
+    border-radius: 15px;
 
     .trade-count {
       border-radius: 5px 0 5px 0;
@@ -164,9 +170,9 @@ onMounted(() => {
   }
 }
 
-.cang{
+.cang {
   font-size: 16px;
-  color: #333333;
+  //color: #333333;
   letter-spacing: 0;
   text-align: center;
   line-height: 16px;

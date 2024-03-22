@@ -9,7 +9,7 @@ const user = useUserStore()
     <img :src="headerTitle" class="w-[140px]" alt="" />
     <div>
       <div v-if="userToken.getToken()" class="flex-center">
-        <span class="mr-[4px] text-md text-primary text-[#fafafa]">{{ user.userInfo.username }}</span>
+        <span class="mr-[4px] text-md text-[#fafafa] text-primary">{{ user.userInfo.username }}</span>
         <UserAvatar
           round
           class="h-[30px] w-[30px] flex-1"
@@ -17,11 +17,11 @@ const user = useUserStore()
         />
       </div>
       <div v-else class="flex-center rounded-[16px] bg-white p-[8px] text-primary">
-        <router-link to="/auth/login" class="mx-[4px] text-base text-primary no-underline">
+        <router-link to="/auth/login" class="mx-[4px] text-base text-[#7e5400] text-primary no-underline">
           登錄
         </router-link>
         <span>/</span>
-        <router-link to="/auth/register" class="mx-[4px] text-base text-primary no-underline">
+        <router-link to="/auth/register" class="mx-[4px] text-base text-[#7e5400] text-primary no-underline">
           註冊
         </router-link>
       </div>

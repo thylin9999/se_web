@@ -1,12 +1,13 @@
 <script setup lang="ts">
-import {showSuccessToast} from 'vant'
+import { showSuccessToast } from 'vant'
 import walletNav from './walletNav.vue'
 import edit from '~/assets/images/icons/icon_edit.png'
 import setting from '~/assets/images/icons/icon_setting.png'
-import message from '~/assets/images/icons/icon_messages.png'
+
+// import message from '~/assets/images/icons/icon_messages.png'
 import infoBg from '~/assets/images/auth/info_bg.png'
 
-const {fetchGlobalUserInfo} = useGlobalData()
+const { fetchGlobalUserInfo } = useGlobalData()
 const user = useUserStore()
 const router = useRouter()
 
@@ -31,8 +32,8 @@ async function afterRead(file: any) {
     :style="{ backgroundImage: `url(${infoBg})`, backgroundPosition: 'center' }"
   >
     <div class="flex-between-center">
-      <img :src="message" class="w-[24px] mr-[16px]" alt="" @click="toPage('/my/message')"/>
-      <img :src="setting" class="w-[24px]" alt="" @click="toPage('/my/setting')"/>
+      <!--      <img :src="message" class="w-[24px] mr-[16px]" alt="" @click="toPage('/my/msgManage')"/> -->
+      <img :src="setting" class="w-[24px]" alt="" @click="toPage('/my/setting')" />
     </div>
     <div class="mt-[0px] w-full flex-col-center">
       <van-uploader :after-read="afterRead">
@@ -44,12 +45,12 @@ async function afterRead(file: any) {
       </van-uploader>
       <div @click="toPage('/my/userCenter')">
         <span class="mx-[6px] max-w-[120px] text-nowrap-ellipsis text-lg text-assist3">{{ user.userInfo.username
-          }}</span>
-        <img :src="edit" alt="" class="w-[16px]"/>
+        }}</span>
+        <img :src="edit" alt="" class="w-[16px]" />
       </div>
     </div>
     <div class="info-box mt-[20px] flex-col">
-      <div class="h-[60px] w-full flex-between-center info-top">
+      <div class="info-top h-[60px] w-full flex-between-center">
         <div class="w-[50%] flex-col-center">
           <span class="mb-[4px] text-[22px] font-500 text-[#fff]">{{ formatAmount(user.balance, 2) }}</span>
           <span class="text-[#fff]">持倉賬戶</span>
@@ -61,7 +62,7 @@ async function afterRead(file: any) {
       </div>
 
       <div class="card relative">
-        <walletNav no-bg/>
+        <walletNav no-bg />
       </div>
     </div>
   </div>

@@ -32,7 +32,7 @@ function startLoop() {
 </script>
 
 <template>
-  <span>交易人數</span>
+  <span class="line-height-[20px] text-[#4D453D]">交易人數</span>
   <span>{{ showValue }}</span>
 </template>
 

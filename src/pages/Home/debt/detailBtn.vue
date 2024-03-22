@@ -41,6 +41,6 @@ onMounted(() => {
   font-size: 12px;
   height: 30px;
   background-color: rgba(250,250,250,.3);
-  border: 1px solid #fafafa;
+  //border: 1px solid #fafafa;
 }
 </style>
