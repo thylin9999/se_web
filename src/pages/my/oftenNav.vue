@@ -64,17 +64,29 @@ function toPage(path: string) {
   <div class="mt-[35px] w-full rounded-[16px] bg-white shadow-base">
     <div class="w-full flex-start-center p-[20px]">
       <!-- <div class="mr-[4px] h-[16px] w-[5px] rounded-[5px] bg-primary"></div> -->
-      <span class="text-lg font-500 text-assist6">常用功能</span>
+      <span class="txt-title text-lg font-500 text-assist6">常用功能</span>
     </div>
     <div class="mt-[8px] w-full flex-start-center-warp">
       <div v-for="(item, index) in navList" :key="index" class="mb-[18px] w-[25%] flex-col-center" @click="toPage(item.path)">
-        <img :src="item.icon" alt="" class="mb-[5px] w-[64px]" />
+        <img :src="item.icon" alt="" class="mb-[5px] w-[48px]" />
         <span class="text-sm font-400 text-assist3">{{ item.name }}</span>
       </div>
     </div>
   </div>
 </template>
 
-<style scoped>
-
+<style scoped lang="scss">
+.txt-title{
+  display: block;
+  position: relative;
+}
+.txt-title::after{
+  content:'';
+  left: -10px;
+  width: 5px;
+  height: 100%;
+  position: absolute;
+  background: #996600;
+  border-radius: 5px;
+}
 </style>

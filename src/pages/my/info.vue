@@ -35,7 +35,7 @@ async function afterRead(file: any) {
       <!--      <img :src="message" class="w-[24px] mr-[16px]" alt="" @click="toPage('/my/msgManage')"/> -->
       <img :src="setting" class="w-[24px]" alt="" @click="toPage('/my/setting')" />
     </div>
-    <div class="mt-[0px] w-full flex-col-center">
+    <div class="mt-[0px] w-full flex-col-start flex">
       <van-uploader :after-read="afterRead">
         <UserAvatar
           round
@@ -43,7 +43,7 @@ async function afterRead(file: any) {
           :src="user.userInfo.url_img"
         />
       </van-uploader>
-      <div @click="toPage('/my/userCenter')">
+      <div @click="toPage('/my/userCenter')" class="mt-[20px]">
         <span class="mx-[6px] max-w-[120px] text-nowrap-ellipsis text-lg text-assist3">{{ user.userInfo.username
         }}</span>
         <img :src="edit" alt="" class="w-[16px]" />
