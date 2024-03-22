@@ -59,6 +59,10 @@ function changeRecordType(type: number) {
     initState()
     state.recordValue = type
   }
+  if (type === 2) {  //初次切换到时间选择
+    state.date_id = 1
+    fetchGetUserOrderRecord()
+  }
 }
 
 function changeBinType(type: number) {
