@@ -14,6 +14,7 @@ const commonStore = useCommonStore()
 const show = ref(false)
 watch(() => commonStore.$state.showAnnounceDialog,
   () => {
+    console.log(commonStore.$state.showAnnounceDialog, 'commonStore.$state.showAnnounceDialog')
     show.value = commonStore.$state.showAnnounceDialog
   }, {
   immediate: true,
@@ -52,8 +53,8 @@ function close() {
 </script>
 
 <template>
-  <van-dialog v-model:show="showDialog" width="280" class="notice-dialog" :show-confirm-button="false">
-    <div class="position-relative px-[20px] pb-[60px] pt-[30px] container" :style="{
+  <van-dialog v-model:show="showDialog" width="80%" class="notice-dialog" :show-confirm-button="false">
+    <div class="position-relative px-[20px] pb-[30px] pt-[30px] container" :style="{
     backgroundImage: `url(${bg})`
   }">
       <img class="position-absolute right-[15px] top-[20px] h-[19px] w-[19px]" :src="closeIcon" alt="" @click="close" />
