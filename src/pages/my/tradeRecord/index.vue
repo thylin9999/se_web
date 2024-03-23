@@ -215,6 +215,6 @@ watch(() => [state.binValue, state.timeValue], (newValue, oldValue) => {
 <style scoped></style>
 
 <route lang="yaml">
-meta:
-layout: user
-</route>
+  meta:
+    layout: user
+  </route>

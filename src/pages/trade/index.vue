@@ -113,7 +113,7 @@ onMounted(() => {
           <TotalBalance />
         </div>
         <div class="title-txt">
-          交易仓选择
+          交易倉選擇
         </div>
         <div class="mt-[20px] w-full">
           <div class="list flex-col-center">
