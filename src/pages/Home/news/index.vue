@@ -39,11 +39,11 @@ onMounted(() => {
       >
         <div class="w-full img-list py-[5px]">
           <div class="w-[48%]">
-            <img :src="bannerList[0]" alt="" class="img-cover w-[100%] rounded-[8px]" @click="toPage(`/home/news/detail?id=${newsList[0].id}`)"/>
+            <img :src="bannerList[0]" alt="" class="img-cover w-[100%] rounded-[8px]" @click="toPage(`/home/news/detail?id=${newsList[2].id}`)"/>
           </div>
           <div class="w-[48%]">
             <img :src="bannerList[1]" alt="" class="img-cover rounded-[8px] w-[100%] h-[50%]" @click="toPage(`/home/news/detail?id=${newsList[1].id}`)"/>
-            <img :src="bannerList[2]" alt="" class="img-cover rounded-[8px] w-[100%] h-[50%]" @click="toPage(`/home/news/detail?id=${newsList[2].id}`)"/>
+            <img :src="bannerList[2]" alt="" class="img-cover rounded-[8px] w-[100%] h-[50%]" @click="toPage(`/home/news/detail?id=${newsList[0].id}`)"/>
           </div>
         </div>
       </div>
