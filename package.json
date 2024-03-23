@@ -1,7 +1,6 @@
 {
   "type": "module",
   "private": true,
-  "packageManager": "pnpm@8.5.1",
   "scripts": {
     "build": "vite build --mode production",
     "start": "vite --mode development --port 3333 --open --host",
