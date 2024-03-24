@@ -6,7 +6,7 @@ const notice = ref('')
 const router = useRouter()
 
 function fetchGetNotice() {
-  notice.value = '最新行情如何，看看詳情來看看吧！'
+  notice.value = '最新行情，查看詳情來看看吧！'
   // const res = await getNotice()
   // if (res.code === 200)
   //   notice.value = res.data?.data?.map((item: any, index: number) => `${index + 1}.${item.content}  `)?.join('')

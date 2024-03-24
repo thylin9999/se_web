@@ -23,7 +23,7 @@ watch(active, (newValue) => {
   if (newValue === 0  || newValue === 2) {
     getCard().then((res) => {
       let bolCard =  false  //普通卡
-      let bolHKB =  false  //香港卡
+      let bolHKB =  false  //香港帳戶
       if (res.code === 200) {
         res.data?.data.forEach(item => {
           if(item.type == 1) bolCard = true
@@ -78,13 +78,13 @@ watch(active, (newValue) => {
     </van-nav-bar>
     <div class="w-full">
       <van-tabs v-model:active="active">
-        <van-tab title="銀聯卡">
+        <van-tab title="中國銀聯卡">
           <bankCard :card_id="state.wallet_id" />
         </van-tab>
         <van-tab title="數字錢包">
           <numberCard :wallet_id="state.wallet_id" />
         </van-tab>
-        <van-tab title="香港卡">
+        <van-tab title="香港帳戶">
           <hkBankCard :card_id="state.wallet_id" />
         </van-tab>
       </van-tabs>

@@ -47,7 +47,7 @@ onMounted(() => {
       <div class="w-full flex-col-center">
         <img :src="noBankCard" class="w-full" alt="" />
         <p class="mt-[20px] text-assist7">
-          暫無香港卡
+          暫無香港帳戶
         </p>
       </div>
 
@@ -57,7 +57,7 @@ onMounted(() => {
             @click="toPage('/my/userCenter/payCard/hkBank')">
             <div class="flex-center">
               <div i-carbon:add class="mr-[2px] text-lg"></div>
-              <span>添加香港卡</span>
+              <span>添加香港帳戶</span>
             </div>
           </van-button>
         </div>

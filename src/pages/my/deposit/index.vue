@@ -10,13 +10,13 @@ const common = useCommonStore()
 const cardNavList = [
   {
     icon: bankCard,
-    cardName: '银联存入',
+    cardName: '中國銀聯存入',
     des: `單筆 ${common.config.depost_min}  -  ${common.config.depost_max}`,
     path: '/my/deposit/bankCard',
   },
   {
     icon: hkCard,
-    cardName: '香港卡存入',
+    cardName: '香港帳戶存入',
     des: `單筆 ${common.config.depost_min}  -  ${common.config.depost_max}`,
     path: '/my/deposit/hkBankCard',
   },

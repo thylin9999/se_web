@@ -71,7 +71,7 @@ function formatter(value: string) {
 
 <template>
   <div class="h-full w-full bg-white">
-    <NavBar title="香港卡存入" />
+    <NavBar title="香港帳戶存入" />
     <div class="w-full p-[20px]">
       <h2 v-if="!state.isNext" class="mb-[10px] text-md">
         存款金額

@@ -18,7 +18,7 @@ const { id } = route.query as any
         <van-tab title="數字錢包">
           <numberCard />
         </van-tab>
-        <van-tab title="香港卡" >
+        <van-tab title="香港帳戶" >
             <hkCard/>
         </van-tab>
       </van-tabs>

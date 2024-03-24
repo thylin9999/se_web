@@ -1,5 +1,5 @@
 export const rechargeType: Record<number, string> = {
-  0: '銀聯充值',
+  0: '中國銀聯充值',
   1: '添加金额',
   2: '减少金额',
   3: '減少金額',
