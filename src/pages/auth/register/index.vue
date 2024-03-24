@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { showSuccessToast } from 'vant'
 import { getStorage, setStorage } from '~/utils/storage'
+import { isEmail } from '~/utils/validate'
 import authLock from '~/assets/images/icons/icon_auth_lock.png'
 import authSafe from '~/assets/images/icons/icon_auth_safe.png'
 import authUser from '~/assets/images/icons/icon_auth_user.png'
@@ -28,6 +29,7 @@ const state = reactive({
     username: (getStorage('userName') as string) ?? '',
     password: '',
     mobile: '',
+    email: '',
     confirm_password: '',
     captcha: '',
   },
@@ -54,6 +56,7 @@ async function onSubmit(values: any) {
     password: values.password,
     mobile: values.mobile,
     captcha: values.captcha,
+    email: values.email
   })
   if (res.code === 200) {
     showSuccessToast(res.msg)
@@ -127,6 +130,13 @@ function handleCaptchaLink() {
                   </div>
                 </template>
               </van-popover>
+            </template>
+          </van-field>
+          <van-field v-model="state.params.email" name="email" placeholder="請填寫郵箱" :rules="[
+              { pattern: isEmail, message: '請填寫正確的郵箱地址' },
+            ]">
+            <template #label>
+              <img :src="authUser" class="relative top-[-4px] w-[28px]" alt="" />
             </template>
           </van-field>
           <van-field v-model="state.params.password" :right-icon="!state.passwordStatus ? 'closed-eye' : 'eye-o'"

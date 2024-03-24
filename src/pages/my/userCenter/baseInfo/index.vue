@@ -8,6 +8,7 @@ const userInfo = reactive({
   real_name: user.userInfo.real_name,
   mobile: user.userInfo.mobile,
   nickname: user.userInfo.nickname,
+  email: user.userInfo.email
 })
 
 function toPage(path: string) {
@@ -91,6 +92,12 @@ async function onSubmit(values: any) {
             label="手機號碼"
             placeholder="請填寫手機號碼"
             :rules="[{ pattern: /^\d*$/, message: '請填寫數字' }, { required: true, message: '請填寫手機號碼' }]"
+          />
+          <van-field
+            v-model="userInfo.email"
+            name="mobile"
+            disabled
+            label="用戶郵箱"
           />
         </van-cell-group>
         <div class="mt-[20px] w-full flex-center">
