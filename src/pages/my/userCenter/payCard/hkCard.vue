@@ -28,10 +28,10 @@ async function fetchGetCard() {
   loading.value = true
   const res = await getCard()
   if (res.code === 200)
-    res.data.data.forEach(item =>{
-        if(item.type == 2){
-            cardList.value.push(item)
-        }
+    res.data.data.forEach(item => {
+      if (item.type == 2) {
+        cardList.value.push(item)
+      }
     })
   loading.value = false
 }
@@ -53,13 +53,11 @@ onMounted(() => {
 
       <div class="mt-[40px] w-full flex-center">
         <div class="w-[300px]">
-          <van-button
-            round block type="primary" class="!text-[15px]" native-type="submit"
-            @click="toPage('/my/userCenter/payCard/hkBank')"
-          >
+          <van-button round block type="primary" class="!text-[15px]" native-type="submit"
+            @click="toPage('/my/userCenter/payCard/hkBank')">
             <div class="flex-center">
               <div i-carbon:add class="mr-[2px] text-lg"></div>
-              <span>添加銀行卡</span>
+              <span>添加香港卡</span>
             </div>
           </van-button>
         </div>
@@ -72,10 +70,8 @@ onMounted(() => {
       </div> -->
     </div>
     <div v-else class="w-full pt-[20px]">
-      <div
-        v-for="(item, index) in cardList" :key="index"
-        class="card-bg h-[147px] w-full flex-start-center bg-center-cover p-[20px]"
-      >
+      <div v-for="(item, index) in cardList" :key="index"
+        class="card-bg h-[147px] w-full flex-start-center bg-center-cover p-[20px]">
         <div class="h-[42px] w-[42px] flex-center rounded-[50%] bg-white">
           <img :src="icon_bank_card" class="w-[32px]" alt="" />
         </div>
@@ -96,7 +92,7 @@ onMounted(() => {
 </template>
 
 <style scoped lang="scss">
-.card-bg{
+.card-bg {
   width: 96%;
   margin: auto;
   border-radius: 15px;
