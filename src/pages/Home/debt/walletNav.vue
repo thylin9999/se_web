@@ -29,11 +29,17 @@ const navList = [
     icon: icon_yhk,
     type: 'route',
   },
+  // {
+  //   name: 'APP下載',
+  //   path: isIOS() ? common.config.ios_download_link : common.config.android_download_link,
+  //   icon: icon_appxz,
+  //   type: 'link',
+  // },
   {
     name: 'APP下載',
-    path: isIOS() ? common.config.ios_download_link : common.config.android_download_link,
+    path: '/maintain',
     icon: icon_appxz,
-    type: 'link',
+    type: 'route',
   },
   {
     name: '客服',
@@ -52,9 +58,7 @@ function toPage(type: string, path: string) {
 </script>
 
 <template>
-  <div
-    class="flex-between-center bg-[#fff] p-[20px]"
-  >
+  <div class="flex-between-center bg-[#fff] p-[20px]">
     <div v-for="(item, index) in navList" :key="index" class="flex-col-center" @click="toPage(item.type, item.path)">
       <img :src="item.icon" alt="" class="mb-[8px] w-[54px]" />
       <span class="text-base font-400 text-[#331313]">{{ item.name }}</span>

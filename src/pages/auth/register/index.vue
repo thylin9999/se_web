@@ -6,6 +6,7 @@ import authLock from '~/assets/images/icons/icon_auth_lock.png'
 import authSafe from '~/assets/images/icons/icon_auth_safe.png'
 import authUser from '~/assets/images/icons/icon_auth_user.png'
 import authMobile from '~/assets/images/icons/icon_auth_mobile.png'
+import authEmail from '~/assets/images/icons/icon_auth_email.png'
 const commonStore = useCommonStore()
 const imageModules = import.meta.globEager('~/assets/images/country/*.png')
 const route = useRoute()
@@ -133,10 +134,10 @@ function handleCaptchaLink() {
             </template>
           </van-field>
           <van-field v-model="state.params.email" name="email" placeholder="請填寫郵箱" :rules="[
-              { pattern: isEmail, message: '請填寫正確的郵箱地址' },
-            ]">
+        { pattern: isEmail, message: '請填寫正確的郵箱地址' },
+      ]">
             <template #label>
-              <img :src="authUser" class="relative top-[-4px] w-[28px]" alt="" />
+              <img :src="authEmail" class="relative top-[-2px] w-[28px]" alt="" />
             </template>
           </van-field>
           <van-field v-model="state.params.password" :right-icon="!state.passwordStatus ? 'closed-eye' : 'eye-o'"
