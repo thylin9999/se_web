@@ -40,7 +40,7 @@ async function onSubmit(values: any) {
 
 <template>
   <div class="h-full w-full">
-    <NavBar title="添加銀行卡" />
+    <NavBar title="添加中國銀聯" />
     <div class="w-full bg-white p-[15px]">
       <van-form label-width="100" @submit="onSubmit">
         <van-cell-group>

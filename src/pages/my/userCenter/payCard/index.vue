@@ -12,7 +12,7 @@ const { id } = route.query as any
     <NavBar title="錢包管理" />
     <div class="w-full">
       <van-tabs v-model:active="id">
-        <van-tab title="銀行卡">
+        <van-tab title="中國銀聯">
           <bankCard />
         </van-tab>
         <van-tab title="數字錢包">

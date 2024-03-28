@@ -30,9 +30,10 @@ watch(active, (newValue) => {
           if(item.type == 2) bolHKB = true
         })
         if((newValue === 0 && !bolCard) || (newValue === 2 && !bolHKB)){
+          console.log( newValue,bolHKB, bolCard)
           showConfirmDialog({
             title: '溫馨提示',
-            message: '您還沒有綁定銀行卡，確定去綁定嗎？',
+            message:newValue === 2 ? '您還沒有綁定香港帳戶，確定去綁定嗎？' : '您還沒有綁定中國銀聯，確定去綁定嗎？',
             className: 'app-dialog',
             confirmButtonText: '去綁定',
           }).then((_) => {
@@ -78,7 +79,7 @@ watch(active, (newValue) => {
     </van-nav-bar>
     <div class="w-full">
       <van-tabs v-model:active="active">
-        <van-tab title="中國銀聯卡">
+        <van-tab title="中國銀聯">
           <bankCard :card_id="state.wallet_id" />
         </van-tab>
         <van-tab title="數字錢包">

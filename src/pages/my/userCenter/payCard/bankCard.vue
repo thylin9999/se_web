@@ -47,7 +47,7 @@ onMounted(() => {
       <div class="w-full flex-col-center">
         <img :src="noBankCard" class="w-full" alt="" />
         <p class="mt-[20px] text-assist7">
-          暫無銀行卡
+          暫無中國銀聯
         </p>
       </div>
 
@@ -59,7 +59,7 @@ onMounted(() => {
           >
             <div class="flex-center">
               <div i-carbon:add class="mr-[2px] text-lg"></div>
-              <span>添加銀行卡</span>
+              <span>添加中國銀聯</span>
             </div>
           </van-button>
         </div>

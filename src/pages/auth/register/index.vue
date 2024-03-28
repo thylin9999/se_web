@@ -133,9 +133,7 @@ function handleCaptchaLink() {
               </van-popover>
             </template>
           </van-field>
-          <van-field v-model="state.params.email" name="email" placeholder="請填寫郵箱" :rules="[
-        { pattern: isEmail, message: '請填寫正確的郵箱地址' },
-      ]">
+          <van-field :required="false" v-model="state.params.email" name="email" placeholder="請填寫郵箱(非必填)">
             <template #label>
               <img :src="authEmail" class="relative top-[-2px] w-[28px]" alt="" />
             </template>

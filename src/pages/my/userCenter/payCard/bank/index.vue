@@ -38,7 +38,7 @@ async function onSubmit(values: any) {
 
 <template>
   <div class="h-full w-full">
-    <NavBar title="添加銀行卡" />
+    <NavBar title="添加中國銀聯" />
     <div class="w-full bg-white p-[15px]">
       <van-form label-width="70" @submit="onSubmit">
         <van-cell-group>
@@ -47,8 +47,8 @@ async function onSubmit(values: any) {
             :rules="[{ required: true, message: '請輸入持卡人姓名' }]"
           />
           <van-field
-            v-model="state.card_number" name="card_number" label="卡號" required placeholder="請輸入銀行卡號"
-            :rules="[{ required: true, message: '請輸入銀行卡號' }]"
+            v-model="state.card_number" name="card_number" label="卡號" required placeholder="請輸入中國銀聯號"
+            :rules="[{ required: true, message: '請輸入中國銀聯號' }]"
           />
           <van-field
             v-model="state.start_bank" name="start_bank" label="開戶行" required placeholder="請輸入開戶銀行"
