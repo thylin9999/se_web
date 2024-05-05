@@ -12,7 +12,7 @@ function goHome() {
 <template>
   <div class="h-full w-full text-base text-dzPrimary">
     <div class="bg-main min-h-full w-full overflow-auto">
-      <div class="w-full pt-[50px]">
+      <div class="box w-full pt-[50px]">
         <div
           class="fixed left-0 right-0 top-0 z-[9] h-[50px] w-full flex-between-center pl-[6px] pr-[10px] text-white"
         >
@@ -44,7 +44,7 @@ function goHome() {
             顯卓理財
           </p>
         </div>
-        <div>
+        <div class="box-form">
           <RouterView />
         </div>
       </div>
@@ -81,6 +81,11 @@ function goHome() {
     line-height: 0;
     font-family: cursive;
   }
+}
 
+.box{
+    background-image: linear-gradient(270deg, #00344D 0%, #006799 100%);
+    background-size: 100% 210px;
+    background-repeat: no-repeat;
 }
 </style>
