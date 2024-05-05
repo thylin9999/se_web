@@ -4,6 +4,7 @@ import { getStorage, setStorage } from '~/utils/storage'
 import authLock from '~/assets/images/icons/icon_auth_lock.png'
 import authSafe from '~/assets/images/icons/icon_auth_safe.png'
 import authUser from '~/assets/images/icons/icon_auth_user.png'
+
 const commonStore = useCommonStore()
 const route = useRoute()
 const { fetchGlobalUserInfo } = useGlobalData()
@@ -60,44 +61,52 @@ function handleCaptchaLink() {
 </script>
 
 <template>
-  <div class="form-box m-auto mt-[30px] w-[90%] rounded-tl-[60px] bg-white p-[30px]">
+  <div class="form-box m-auto w-[90%] rounded-tl-[60px] bg-white p-[30px]">
     <div class="h-[30px] w-full flex-start-center">
-      <div v-for="(item, index) in navList" :key="index" class="relative mr-[25px] text-lg font-500"
-        :class="route.path === item.path && 'nav-active'" @click="toPage(item.path)">
+      <div
+        v-for="(item, index) in navList" :key="index" class="relative mr-[25px] text-lg font-500"
+        :class="route.path === item.path && 'nav-active'" @click="toPage(item.path)"
+      >
         {{ item.name }}
       </div>
     </div>
     <div class="mt-[30px] min-h-[362px] w-full">
       <van-form @submit="onSubmit">
         <van-cell-group>
-          <van-field v-model="state.username" name="username" placeholder="請填寫用戶名" :rules="[
-        {
-          pattern: /^[A-Za-z0-9]{6,12}$/,
-          message: '請填寫6到12位字母或者數字',
-        },
-        { required: true, message: '請填寫用戶名' },
-      ]">
+          <van-field
+            v-model="state.username" name="username" placeholder="請填寫用戶名" :rules="[
+              {
+                pattern: /^[A-Za-z0-9]{6,12}$/,
+                message: '請填寫6到12位字母或者數字',
+              },
+              { required: true, message: '請填寫用戶名' },
+            ]"
+          >
             <template #label>
               <img :src="authUser" class="relative top-[-4px] w-[28px]" alt="" />
             </template>
           </van-field>
-          <van-field v-model="state.password" name="password" placeholder="請填寫密碼"
+          <van-field
+            v-model="state.password" name="password" placeholder="請填寫密碼"
             :right-icon="!state.passwordStatus ? 'closed-eye' : 'eye-o'"
             :type="!state.passwordStatus ? 'password' : 'text'" maxlength="12" :rules="[
-        {
-          pattern: /^[A-Za-z0-9]{6,12}$/,
-          message: '請填寫6到12位字母或者數字',
-        },
-        { required: true, message: '請填寫密碼' },
-      ]" @click-right-icon="state.passwordStatus = !state.passwordStatus">
+              {
+                pattern: /^[A-Za-z0-9]{6,12}$/,
+                message: '請填寫6到12位字母或者數字',
+              },
+              { required: true, message: '請填寫密碼' },
+            ]" @click-right-icon="state.passwordStatus = !state.passwordStatus"
+          >
             <template #label>
               <img :src="authLock" class="relative top-[-4px] w-[28px]" alt="" />
             </template>
           </van-field>
-          <van-field v-model="state.captcha" name="captcha" placeholder="請填寫驗證碼" :rules="[
-        { pattern: /^\d{4}$/, message: '請填寫4位數字驗證碼' },
-        { required: true, message: '請填寫驗證碼' },
-      ]">
+          <van-field
+            v-model="state.captcha" name="captcha" placeholder="請填寫驗證碼" :rules="[
+              { pattern: /^\d{4}$/, message: '請填寫4位數字驗證碼' },
+              { required: true, message: '請填寫驗證碼' },
+            ]"
+          >
             <template #label>
               <img :src="authSafe" class="relative top-[-4px] w-[28px]" alt="" />
             </template>
@@ -109,7 +118,7 @@ function handleCaptchaLink() {
             <div class="absolute right-0">
               <van-field name="rememberAccount">
                 <template #input>
-                  <van-checkbox v-model="state.rememberAccount" checked-color="#9A814D">
+                  <van-checkbox v-model="state.rememberAccount" checked-color="#004567">
                     記住賬號
                   </van-checkbox>
                 </template>
@@ -119,8 +128,10 @@ function handleCaptchaLink() {
         </van-cell-group>
 
         <div class="mb-[20px] mt-[80px]">
-          <van-button block type="primary" color="linear-gradient(to bottom, #997F4D 2%,#B39B6B 100%)"
-            native-type="submit">
+          <van-button
+            block type="primary"
+            native-type="submit"
+          >
             立即登錄
           </van-button>
         </div>
@@ -138,6 +149,19 @@ function handleCaptchaLink() {
 
 .nav-active {
   font-size: 22px;
+  color: #002131;
+  position: relative;
+}
+.nav-active:after{
+  position: absolute;
+  content: '';
+  height: 4px;
+  width: 80%;
+  background-color: #002131;
+  bottom: -6px;
+  left: 10%;
+  background-image: linear-gradient(180deg, #00344D 0%, #006799 100%);
+  border-radius: 3px;
 }
 
 :deep() {

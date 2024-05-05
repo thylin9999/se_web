@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import logoAuth from '~/assets/images/auth/logo_auth.png'
 import authKf from '~/assets/images/icons/icon_auth_kf.png'
 
 const common = useCommonStore()
@@ -33,11 +32,17 @@ function goHome() {
             >聯繫客服</a>
           </div>
         </div>
-        <div class="mt-[25px] w-full">
-          <img :src="logoAuth" class="img-logo w-[141px]" alt="" />
+        <div class="top-img">
+          <!--          <img :src="logoAuth" class="img-logo w-[141px]" alt="" /> -->
           <!-- <p class="mt-[20px] text-lg">
             眾安基金，您贏未來
           </p> -->
+          <p class="p1">
+            SupermeGold
+          </p>
+          <p class="p2">
+            顯卓理財
+          </p>
         </div>
         <div>
           <RouterView />
@@ -54,5 +59,28 @@ function goHome() {
 .img-logo{
   display: block;
   margin: auto;
+}
+.top-img{
+  margin: 30px auto 0;
+  width: 242px;
+  height: 54px;
+  background-image: linear-gradient(180deg, #C4AB88 0%, #917350 100%);
+  border-radius: 8px 8px 0 0;
+  .p1{
+    text-align: center;
+    color: #fff;
+    font-size: 22px;
+    line-height: 25px;
+    font-family: cursive;
+  }
+
+  .p2{
+    text-align: center;
+    color: #fff;
+    font-size: 18px;
+    line-height: 0;
+    font-family: cursive;
+  }
+
 }
 </style>

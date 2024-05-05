@@ -73,6 +73,8 @@ body,
   background-color:  var(--van-toast-background) !important;
 }
 .van-button--primary{
-  background-image: linear-gradient(-77deg, #B38324 0%, #CCA352 96%)!important;
   color: #fff!important;
+  border: none;
+  background-image: linear-gradient(180deg, #00344D 0%, #006799 100%);
+  border-radius: 8px;
 }
