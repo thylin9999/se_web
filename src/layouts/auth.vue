@@ -17,8 +17,8 @@ function goHome() {
           class="fixed left-0 right-0 top-0 z-[9] h-[50px] w-full flex-between-center pl-[6px] pr-[10px] text-white"
         >
           <div class="flex-center" @click="goHome">
-            <div i-carbon:chevron-left class="text-xl font-500 text-dzPrimary"></div>
-            <div class="text-md text-dzPrimary">
+            <div i-carbon:chevron-left class="text-xl font-500"></div>
+            <div class="text-md text-[#fff]">
               返回首頁
             </div>
           </div>
@@ -28,7 +28,7 @@ function goHome() {
               :href="common.config.kefu_link"
               target="_blank"
               rel="noopener noreferrer"
-              class="text-sm text-dzPrimary"
+              class="text-sm text-[#fff]"
             >聯繫客服</a>
           </div>
         </div>
