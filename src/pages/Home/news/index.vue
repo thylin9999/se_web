@@ -33,17 +33,18 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="w-full flex-col-top-center px-[15px]">
+  <div class=" box px-[10px] b-rd-[10px] py-[15px] mx-[10px]">
+    <p class="text-md text-assist1 line-height-[18px] text-left mb-[10px] font-500">最新資訊</p>
     <div class="w-full flex-col-top-center bg-white">
       <div class="item mb-[14px] w-full"
       >
-        <div class="w-full img-list py-[5px]">
-          <div class="w-[48%]">
+        <div class="w-full ">
+          <div class="mb-[9px]">
             <img :src="bannerList[0]" alt="" class="img-cover w-[100%] rounded-[8px]" @click="toPage(`/home/news/detail?id=${newsList[0].id}`)"/>
           </div>
-          <div class="w-[48%]">
-            <img :src="bannerList[1]" alt="" class="img-cover rounded-[8px] w-[100%] h-[50%]" @click="toPage(`/home/news/detail?id=${newsList[1].id}`)"/>
-            <img :src="bannerList[2]" alt="" class="img-cover rounded-[8px] w-[100%] h-[50%]" @click="toPage(`/home/news/detail?id=${newsList[2].id}`)"/>
+          <div class="flex">
+            <img :src="bannerList[1]" alt="" class="img-cover mr-[9px] rounded-[8px] w-[163px] h-[50%]" @click="toPage(`/home/news/detail?id=${newsList[1].id}`)"/>
+            <img :src="bannerList[2]" alt="" class="img-cover rounded-[8px] w-[163px] h-[50%]" @click="toPage(`/home/news/detail?id=${newsList[2].id}`)"/>
           </div>
         </div>
       </div>
@@ -52,7 +53,9 @@ onMounted(() => {
 </template>
 
 <style scoped lang="scss">
-.item {
+.box {
+  background: #FFFFFF;
+  box-shadow: 0 2px 8px 0 rgba(0,0,0,0.10);
   //background-image: linear-gradient(179deg, #FEE5E5 0%, #FFF5F5 100%);
 }
 

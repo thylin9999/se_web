@@ -27,9 +27,9 @@ onMounted(() => {
       <img :src="arrow" alt="" />
     </div>
     <van-notice-bar
+      color="#fff"
       :text="notice"
       :left-icon="noticeTitle"
-      class="!bg-[#FFF6E6] !text-assist1"
     />
   </div>
 </template>
@@ -41,15 +41,20 @@ onMounted(() => {
   margin-right: 10px;
 }
 
+:deep(.van-notice-bar) {
+  background-image: linear-gradient(180deg, #00344D 0%, #006799 100%);
+  border-radius: 0 0 8px 8px;
+}
+
 .box{
   position: relative;
+  
 }
 
 .circle{
   position: absolute;
   width: 26px;
   height: 26px;
-  background-color: #fff;
   z-index: 999;
   right:  30px;
   top: 7px;

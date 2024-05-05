@@ -16,6 +16,7 @@ onMounted(() => {
 <template>
   <div class="notice">
     <van-notice-bar
+      color="#917350"
       :text="notice"
       :left-icon="noticeTitle"
     />
@@ -24,10 +25,10 @@ onMounted(() => {
 
 <style scoped lang="scss">
 .notice{
-  width: 90%;
+  width: 100%;
   margin: auto;
   border-radius: 5px;
-  color: #fff!important;
+  // color: #917350!important;
   overflow: hidden;
   background-color: transparent;
 }
@@ -37,10 +38,10 @@ onMounted(() => {
   margin-right: 6px;
 }
 :deep(.van-notice-bar) {
-  color:#fff;
-  font-size: 12px;
+  // color:#917350;
+  font-size: 14px;
   height: 30px;
-  background-color: rgba(250,250,250,.3);
-  //border: 1px solid #fafafa;
+  line-height: 30px;
+  background-color:  rgb(145, 115, 80, 0.1);
 }
 </style>

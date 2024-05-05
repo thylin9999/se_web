@@ -14,7 +14,7 @@ export default defineConfig({
     colors: {
       // 添加需要使用的颜色
       white: '#fff',
-      primary: '#CD8801',
+      primary: '#002131',
       light: '#ebedf0', // border颜色
       assist1: '#333',
       assist2: '#CD8801',

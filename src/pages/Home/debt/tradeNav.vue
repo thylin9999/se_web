@@ -10,20 +10,17 @@ const navList = [
     name: '立即存入',
     path: '/my/deposit',
     icon: ljcr,
-
   },
   {
     name: '我要贖回',
     path: '/my/withdraw',
     icon: wysh,
-
   },
-
   {
-    name: '我要交易',
-    path: '/trade',
+    name: '交易記錄',
+    path: '/my/tradeRecord',
+    // path: '/trade',
     icon: wyjy,
-
   },
   {
     name: '我的賬變',
@@ -39,18 +36,16 @@ function toPage(path: string) {
 </script>
 
 <template>
-  <div class=" flex-between-center px-[20px] p-t[20px]">
-    <div v-for="(item, index) in navList" :key="index" class="flex-col-center" @click="toPage(item.path)">
-      <img :src="item.icon" alt="" class="mb-[8px] w-[50px]" />
-      <span class="text-base text-dzPrimary">{{ item.name }}</span>
+  <div class=" flex-center m-auto p-t[20px]">
+    <div v-for="(item, index) in navList" :key="index" class=" flex-col-center py-[8px] mx-[4px] w-[80px] b-rd-[10px] item" @click="toPage(item.path)">
+      <img :src="item.icon" alt="" class="mb-[6px] w-[36px]" />
+      <span class="text-base text-[#919199]">{{ item.name }}</span>
     </div>
   </div>
 </template>
 
 <style scoped>
-.flex-between-center{
-  background-color: #fff;
-  border-top-left-radius: 16px;
-  border-top-right-radius: 16px;
+.item {
+  background-image: linear-gradient(180deg, #CFDEE6 0%, #FFFFFF 100%);
 }
 </style>
