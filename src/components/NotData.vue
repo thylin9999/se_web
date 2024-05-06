@@ -9,5 +9,7 @@ import noData from '~/assets/images/trade/no_data.png'
 </template>
 
 <style scoped>
-
+/deep/ .van-empty__image{
+    width: auto;
+}
 </style>

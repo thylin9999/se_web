@@ -56,7 +56,7 @@ async function fetchUserLoginOut() {
 <style scoped>
 .withdraw-btn{
   background-color: transparent;
-  color:#cc8800
+  color:#cc8800;
 }
 </style>
 
