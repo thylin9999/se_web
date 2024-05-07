@@ -33,7 +33,7 @@ function startLoop() {
 
 <template>
   <span class="line-height-[20px] text-[#4D453D]">交易人數</span>
-  <span>{{ showValue }}</span>
+  <span class="font-600">{{ showValue }}</span>
 </template>
 
 <style lang="scss" scoped></style>

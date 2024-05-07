@@ -65,15 +65,15 @@ function initChart() {
             x2: 0,
             y2: 1,
             colorStops: [{
-              offset: 0, color: '#F2E7D3', // 0% 处的颜色
+              offset: 0, color: '#d1dbf0', // 0% 处的颜色
             }, {
-              offset: 1, color: '#FEFAF7', // 100% 处的颜色
+              offset: 1, color: '#f1f4fa', // 100% 处的颜色
             }],
             global: false, // 缺省为 false
           },
         },
         lineStyle: {
-          color: '#BDA26A',
+          color: '#00344D',
         },
       },
     ],
