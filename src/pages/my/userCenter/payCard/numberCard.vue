@@ -2,7 +2,6 @@
 import { showConfirmDialog } from 'vant'
 import noBankCard from '~/assets/images/user/no_bank_card.png'
 import warn from '~/assets/images/icons/icon_user_warn.png'
-import number_card_bg from '~/assets/images/user/number_card_bg.png'
 import icon_number_card from '~/assets/images/icons/icon_number_card.png'
 
 const router = useRouter()
@@ -61,7 +60,7 @@ onMounted(() => {
 
       <div class="mt-[40px] w-full flex-center">
         <div class="w-[300px]">
-          <van-button round block color="#CD8801" native-type="submit" @click="toPage('/my/userCenter/payCard/number')">
+          <van-button round block color="#00344D" native-type="submit" @click="toPage('/my/userCenter/payCard/number')">
             <div class="flex-center">
               <div i-carbon:add class="mr-[2px] text-lg"></div>
               <span>暫無虛擬卡</span>

@@ -17,7 +17,7 @@ export default defineConfig({
       primary: '#002131',
       light: '#ebedf0', // border颜色
       assist1: '#333',
-      assist2: '#CD8801',
+      assist2: '#00344D',
       assist3: '#222',
       assist4: '#666',
       assist5: '#6c6c6c',

@@ -160,7 +160,7 @@ onBeforeMount(() => {
                   v-for="tab in tabs" :key="tab.id" :class="{
                     'is-active': tab.id === activeTab,
 
-                  }" class="flex-1 text-center lh-[40px] tab text-[#fff]" @click="changeTab(tab)"
+                  }" class="flex-1 text-center lh-[40px] text-[#fff] tab" @click="changeTab(tab)"
                 >
                   {{ tab.tab }}
                 </li>
@@ -206,7 +206,7 @@ onBeforeMount(() => {
       title="訂購明細(請確認認購單)"
     >
       <div class="w-full table pl-[15px] pr-[15px] text-center text-[14px] lh-[40px]">
-        <div class="header row flex flex-center">
+        <div class="row header flex flex-center">
           <span class="flex-1">選項</span>
           <span class="flex-1">槓桿倍率</span>
           <span class="flex-1">金額</span>
@@ -275,7 +275,7 @@ onBeforeMount(() => {
     border: 1px solid #cc8800;
 
     &.active {
-      background: #CD8801;
+      background: #00344D;
       color: #fff;
     }
   }
