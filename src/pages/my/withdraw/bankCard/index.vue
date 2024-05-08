@@ -31,11 +31,11 @@ async function onSubmit(values: any) {
     trade_password: values.trade_password,
     card_id: props.card_id,
   })
-  if (res.code === 200){
-      state.money = ''
-      state.formatMoney = ''
-      state.trade_password = ''
-      showSuccessToast(res.msg)
+  if (res.code === 200) {
+    state.money = ''
+    state.formatMoney = ''
+    state.trade_password = ''
+    showSuccessToast(res.msg)
   }
 }
 </script>
@@ -43,68 +43,70 @@ async function onSubmit(values: any) {
 <template>
   <div class="w-full">
     <balance />
-    <div class="w-full p-[20px]">
-      <h2 class="mb-[10px] text-md">
-        贖回金額
-      </h2>
-      <van-form @submit="onSubmit">
-        <van-field
-          v-model="state.formatMoney" :formatter="formatter" format-trigger="onChange" class="app-money"
-          name="amount" label="￥" placeholder="請填寫贖回金額" :rules="[
-            { required: true, message: '請填寫贖回金額' },
-            {
-              validator: (value) => {
-                const val = formatToNumber(value)
-                return isPositiveNumber.test(val)
-              },
-              message: '請輸入正整數',
-            },
-            {
-              validator: (value) => {
-                const val = formatToNumber(value)
-                return (
-                  +common.config.withdraw_min <= +val && +val <= +common.config.withdraw_max
-                );
-              },
-              message: `單筆贖回範圍：${formatMoney1(common.config.withdraw_min)} - ${formatMoney1(common.config.withdraw_max)}`,
-            }]"
-        />
-        <div class="w-full flex-start-center py-[10px] text-sm">
-          <span class="text-assist7">單筆贖回範圍 </span>
-          <span class="text-primary">{{ formatMoney1(common.config.withdraw_min) }} - {{
-            formatMoney1(common.config.withdraw_max) }}</span>
-        </div>
-        <div class="mt-[10px] w-full border-b-solid border-light">
+    <div class="bank-box w-full">
+      <div class="w-full p-[20px]">
+        <h2 class="mb-[10px] text-md">
+          贖回金額
+        </h2>
+        <van-form @submit="onSubmit">
           <van-field
-            v-model="state.trade_password" name="trade_password"
-            :right-icon="!state.passwordStatus ? 'closed-eye' : 'eye-o'"
-            :type="!state.passwordStatus ? 'password' : 'text'" label="交易密碼" placeholder="請輸入交易密碼" maxlength="6" :rules="[
-              { required: true, message: '請輸入交易密碼' },
-              { pattern: /^\d{6}$/, message: '請輸入6為數字交易密碼' },
-            ]" @click-right-icon="state.passwordStatus = !state.passwordStatus"
+            v-model="state.formatMoney" :formatter="formatter" format-trigger="onChange" class="app-money"
+            name="amount" label="￥" placeholder="請填寫贖回金額" :rules="[
+              { required: true, message: '請填寫贖回金額' },
+              {
+                validator: (value) => {
+                  const val = formatToNumber(value)
+                  return isPositiveNumber.test(val)
+                },
+                message: '請輸入正整數',
+              },
+              {
+                validator: (value) => {
+                  const val = formatToNumber(value)
+                  return (
+                    +common.config.withdraw_min <= +val && +val <= +common.config.withdraw_max
+                  );
+                },
+                message: `單筆贖回範圍：${formatMoney1(common.config.withdraw_min)} - ${formatMoney1(common.config.withdraw_max)}`,
+              }]"
           />
-        </div>
-
-        <div class="mt-[30px] w-full flex-center">
-          <div class="w-[300px]">
-            <van-button round block type="primary" class="!text-[15px]" native-type="submit">
-              提交
-            </van-button>
+          <div class="w-full flex-start-center py-[10px] text-sm">
+            <span class="text-assist7">單筆贖回範圍 </span>
+            <span class="text-primary">{{ formatMoney1(common.config.withdraw_min) }} - {{
+              formatMoney1(common.config.withdraw_max) }}</span>
           </div>
+          <div class="mt-[10px] w-full border-b-solid border-light">
+            <van-field
+              v-model="state.trade_password" name="trade_password"
+              :right-icon="!state.passwordStatus ? 'closed-eye' : 'eye-o'"
+              :type="!state.passwordStatus ? 'password' : 'text'" label="交易密碼" placeholder="請輸入交易密碼" maxlength="6" :rules="[
+                { required: true, message: '請輸入交易密碼' },
+                { pattern: /^\d{6}$/, message: '請輸入6為數字交易密碼' },
+              ]" @click-right-icon="state.passwordStatus = !state.passwordStatus"
+            />
+          </div>
+
+          <div class="mt-[30px] w-full flex-center">
+            <div class="w-[300px]">
+              <van-button round block type="primary" class="!text-[15px]" native-type="submit">
+                提交
+              </van-button>
+            </div>
+          </div>
+        </van-form>
+        <div class="light-[16px] mt-[40px] w-full lh-[18px] text-assist8">
+          <p>溫馨提醒</p>
+          <p class="lh-[24px]">
+            1.每日贖回不受時間，額度，次數的限制
+          </p>
+          <p class="lh-[24px]">
+            2.贖回過程中如果出現什麼問題，請及時聯繫
+            <a
+              href="http://" target="_blank" rel="noopener noreferrer"
+              class="font-600 text-[#333] decoration-underline"
+            >在線客服</a>
+          </p>
         </div>
-      </van-form>
-      <div class="light-[16px] mt-[40px] w-full lh-[18px] text-assist8">
-        <p>溫馨提醒</p>
-        <p class="lh-[24px]">
-          1.每日贖回不受時間，額度，次數的限制
-        </p>
-        <p class="lh-[24px]">
-          2.贖回過程中如果出現什麼問題，請及時聯繫
-          <a
-            href="http://" target="_blank" rel="noopener noreferrer"
-            class="font-600 text-[#333] decoration-underline"
-          >在線客服</a>
-        </p>
       </div>
     </div>
   </div>
@@ -119,5 +121,10 @@ async function onSubmit(values: any) {
   .van-field__label {
     width: auto;
   }
+}
+
+.bank-box{
+    border-radius: 15px;
+    background-color: #fff;
 }
 </style>

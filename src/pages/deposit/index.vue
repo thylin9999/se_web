@@ -2,6 +2,7 @@
 import { showFailToast, showSuccessToast } from 'vant'
 import TotalBalance from '../trade/TotalBalance.vue'
 import back from '~/assets/images/home/arrow-right.png'
+import headerBg from '~/assets/images/trade/header_bg.png'
 
 const investInfo = ref<any>(null)
 
@@ -103,33 +104,36 @@ onMounted(() => {
 <template>
   <div class="body h-full">
     <div class="content w-full">
-      <span class="title-top-dingqi display-block w-full text-center text-[24px] line-height-[54px]">
-        <img class="back" :src="back" alt="" @click="goBack" />
-        <span class="mr-[46px]">定期</span>
-      </span>
-      <div class="box-1">
-        <div
-          class="box-deposit m-auto h-[100px] bg-contain bg-no-repeat"
-        >
-          <TotalBalance />
+      <div class="des-box" :style="{ backgroundImage: `url(${headerBg})` }">
+        <span class="title-top-dingqi display-block w-full text-center text-[24px] line-height-[54px]">
+          <img class="back" :src="back" alt="" @click="goBack" />
+          <span class="mr-[46px]">定期</span>
+        </span>
+        <div class="box-1">
+          <div
+            class="box-deposit m-auto h-[100px] flex bg-contain bg-no-repeat"
+          >
+            <TotalBalance />
+          </div>
+        </div>
+        <div class="box-prof m-auto w-[100%] flex flex-center pb-[20px] pt-[20px]">
+          <div class="flex flex-1 flex-col text-center">
+            <span class="text-base text-[#fff]">總收益</span>
+            <span class="mt-[10px] text-xl text-[#0F9954]">{{ investInfo ? formatAmount(investInfo.total_income)
+              : '0.00'
+            }}</span>
+          </div>
+          <div class="flex flex-1 flex-col text-center">
+            <span class="text-base text-[#fff]">昨日收益</span>
+            <span
+              class="mt-[10px] text-xl text-[#FFA900]"
+            >{{ investInfo ? formatAmount(investInfo.yesterday_income)
+              : '0.00'
+            }}</span>
+          </div>
         </div>
       </div>
-      <div
-        class="m-auto mt-[10px] w-[345px] flex flex-center rounded-[10px] pb-[20px] pt-[20px]"
-      >
-        <div class="flex flex-1 flex-col text-center">
-          <span class="text-base text-assist1">總收益</span>
-          <span class="mt-[10px] text-xl text-[#0F9954]">{{ investInfo ? formatAmount(investInfo.total_income)
-            : '0.00'
-          }}</span>
-        </div>
-        <div class="flex flex-1 flex-col text-center">
-          <span class="text-base text-assist1">昨日收益</span>
-          <span class="mt-[10px] text-xl text-[#FFA900]">{{ investInfo ? formatAmount(investInfo.yesterday_income)
-            : '0.00'
-          }}</span>
-        </div>
-      </div>
+
       <div class="invest-section relative m-auto h-[387px] w-[340px] px-[25px] pb-[20px] pt-[20px]">
         <div class="txt-title">
           貨幣轉入
@@ -147,13 +151,15 @@ onMounted(() => {
             <div class="mt-[20px] h-[40px] flex flex-between-center">
               <div class="w-[220px] bg-[#🌬️飞枫]">
                 <van-field
-                  v-model="oneday" placeholder="请输入金額" class="bg-transparent" label-width="40" type="number"
+                  v-model="oneday" placeholder="请输入金額" class="bg-transparent" label-width="40"
+                  type="number"
                   label="金額:"
                 />
               </div>
               <div class="flex flex-col text-center">
                 <span class="text-[14px]">收益</span>
-                <span class="mt-[10px] text-[18px] font-semibold text-[#269E89]">{{ onedayIncome }}</span>
+                <span class="mt-[10px] text-[18px] font-semibold text-[#269E89]">{{ onedayIncome
+                }}</span>
               </div>
             </div>
           </div>
@@ -170,11 +176,15 @@ onMounted(() => {
 
             <div class="mt-[20px] h-[40px] flex flex-between-center">
               <div class="w-[225px] bg-[#f5f5f5]">
-                <van-field v-model="fifteen" placeholder="请输入金額" label-width="40" type="number" label="金額:" />
+                <van-field
+                  v-model="fifteen" placeholder="请输入金額" label-width="40" type="number"
+                  label="金額:"
+                />
               </div>
               <div class="flex flex-col text-center">
                 <span class="text-[14px]">收益</span>
-                <span class="mt-[10px] text-[18px] font-semibold text-[#269E89]">{{ fifteenIncome }}</span>
+                <span class="mt-[10px] text-[18px] font-semibold text-[#269E89]">{{ fifteenIncome
+                }}</span>
               </div>
             </div>
           </div>
@@ -184,7 +194,10 @@ onMounted(() => {
               <span class="is-active lh-[40px]">轉出</span>
             </div>
             <div class="box ml-[20px] h-[44px] w-[148px]">
-              <span class="border-1px border-[#996600] border-solid lh-[40px] text-[#996600]" @click="moveIn">轉入</span>
+              <span
+                class="] ] border-[#00344D text-[#00344D border-1px border-solid lh-[40px]"
+                @click="moveIn"
+              >轉入</span>
             </div>
           </div>
         </div>
@@ -194,69 +207,77 @@ onMounted(() => {
 </template>
 
 <style lang="scss" scoped>
+.des-box{
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+}
+
 .box-1, .title-top-dingqi {
-  background: linear-gradient(to right, #E6D8BA 0%, #FFFFFE 50%, #E8DABE 100%);
+    color: #fff;
+    //margin-top: -1px;
+    //background-image: linear-gradient(to right, #002131 0%, #163C4E 100%);
 }
 
 .box-deposit {
-  background-color: #fff;
-  width: 90%;
-  margin: auto;
-  border-radius: 15px 15px 0 0;
+    width: 90%;
+    margin: auto;
+    border-radius: 15px 15px 0 0;
 }
 
 .back {
-  float: left;
-  margin: 14px 20px;
-  transform: rotate(180deg);
+    float: left;
+    margin: 14px 20px;
+    width: 12px;
+    transform: rotate(180deg);
 }
 
 .body {
 
-  min-height: calc(100vh - 55px);
+    min-height: calc(100vh - 55px);
 
-  .invest-section {
-    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.50) 0%, #FFFFFF 99%);
-    border: 2px solid #FFFFFF;
-    border-radius: 10px;
-  }
-
-  .btns {
-    span {
-      border-radius: 23px;
-      font-size: 18px;
-      width: 144px;
-      height: 40px;
-      display: inline-block;
-      position: relative;
-      background-color: #fff;
-      margin-top: 1px;
-      box-sizing: border-box;
-
-      &.is-active {
-        color: #fff;
-        //font-size: 16px;
-        //background-color: #00344D;
-        // background: linear-gradient(90deg, #01B881 0%, #86E3C8 100%);
-
-        background-image: linear-gradient(-66deg, #B38324 0%, #CCA352 96%);
-        border-radius: 25px;
-      }
-
+    .invest-section {
+        background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.50) 0%, #FFFFFF 99%);
+        border: 2px solid #FFFFFF;
+        border-radius: 10px;
     }
-  }
+
+    .btns {
+        span {
+            border-radius: 23px;
+            font-size: 18px;
+            width: 144px;
+            height: 40px;
+            display: inline-block;
+            position: relative;
+            background-color: #fff;
+            margin-top: 1px;
+            box-sizing: border-box;
+
+            &.is-active {
+                color: #fff;
+                border-radius: 25px;
+                background-image: linear-gradient(180deg, #00344D 0%, #006799 100%);
+            }
+
+        }
+    }
 }
 
 .txt-title {
-  font-size: 22px;
-  color: #222222;
-  letter-spacing: 0.46px;
-  line-height: 22px;
+    font-size: 22px;
+    color: #222222;
+    letter-spacing: 0.46px;
+    line-height: 22px;
 }
 
 :deep() {
-  .van-cell {
-    background-color: transparent;
-  }
+    .van-cell {
+        background-color: transparent;
+    }
+}
+
+.box-prof {
+    color: #fff;
+    background-image: linear-gradient(180deg, rgba(14, 50, 68, .1) 90%, #fff 100%);
 }
 </style>

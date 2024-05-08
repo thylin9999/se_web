@@ -5,7 +5,7 @@ import edit from '~/assets/images/icons/icon_edit.png'
 import setting from '~/assets/images/icons/icon_setting.png'
 
 // import message from '~/assets/images/icons/icon_messages.png'
-import infoBg from '~/assets/images/auth/info_bg.png'
+import headerBg from '~/assets/images/trade/header_bg.png'
 
 const { fetchGlobalUserInfo } = useGlobalData()
 const user = useUserStore()
@@ -29,13 +29,13 @@ async function afterRead(file: any) {
 <template>
   <div
     class="h-[285px] w-full bg-center-cover px-[15px] py-[20px]"
-    :style="{ backgroundImage: `url(${infoBg})`, backgroundPosition: 'center' }"
+    :style="{ backgroundImage: `url(${headerBg})`, backgroundPosition: 'center' }"
   >
     <div class="flex-between-center">
       <!--      <img :src="message" class="w-[24px] mr-[16px]" alt="" @click="toPage('/my/msgManage')"/> -->
       <img :src="setting" class="w-[24px]" alt="" @click="toPage('/my/setting')" />
     </div>
-    <div class="mt-[0px] w-full flex-col-start flex">
+    <div class="flex-col-start mt-[0px] w-full flex">
       <van-uploader :after-read="afterRead">
         <UserAvatar
           round
@@ -43,14 +43,17 @@ async function afterRead(file: any) {
           :src="user.userInfo.url_img"
         />
       </van-uploader>
-      <div @click="toPage('/my/userCenter')" class="mt-[20px]">
+      <div class="mt-[20px]" @click="toPage('/my/userCenter')">
         <span class="mx-[6px] max-w-[120px] text-nowrap-ellipsis text-lg text-assist3">{{ user.userInfo.username
         }}</span>
         <img :src="edit" alt="" class="w-[16px]" />
       </div>
     </div>
     <div class="info-box mt-[20px] flex-col">
-      <div class="info-top h-[60px] w-full flex-between-center">
+      <div class="card relative">
+        <walletNav no-bg />
+      </div>
+      <div class="info-top m-auto h-[60px] w-[90%] flex-between-center">
         <div class="w-[50%] flex-col-center">
           <span class="mb-[4px] text-[22px] font-500 text-[#fff]">{{ formatAmount(user.balance, 2) }}</span>
           <span class="text-[#fff]">持倉賬戶</span>
@@ -59,10 +62,6 @@ async function afterRead(file: any) {
           <span class="mb-[6px] text-[22px] font-500 text-[#fff]">{{ formatAmount(user.userInfo.profit, 2) }}</span>
           <span class="text-[#fff]">今日盈虧</span>
         </div>
-      </div>
-
-      <div class="card relative">
-        <walletNav no-bg />
       </div>
     </div>
   </div>
@@ -78,7 +77,8 @@ async function afterRead(file: any) {
 
 .info-top {
   border-radius: 15px 15px 0 0 ;
-  background-image: linear-gradient(0deg, #B38324 5%, #CCB17A 100%);
+  background-image: linear-gradient(180deg, #C4AB88 0%, #917350 100%);
+
 }
 
 .flex-between-center{

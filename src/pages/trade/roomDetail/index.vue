@@ -5,6 +5,7 @@ import lineChart from '../../market/lineChart.vue'
 import TotalBalance from '../TotalBalance.vue'
 import Issues from './Issues.vue'
 import { getStorage } from '~/utils/storage'
+import headerBg from '~/assets/images/trade/header_bg.png'
 
 const route = useRoute()
 const title = computed(() => route.query.label)
@@ -136,18 +137,20 @@ onBeforeMount(() => {
 </script>
 
 <template>
-  <div>
-    <NavBar :title="title" />
+  <div class="detail-box">
     <div
-      class="w-full bg-[#FAFAFA] pt-[60px]"
+      class="w-full"
     >
-      <div class="nums mx-[15px] rounded-[10px]">
-        <TotalBalance />
+      <div class="room-box" :style="{ backgroundImage: `url(${headerBg})` }">
+        <NavBar class="h-[50px]" :title="title" />
+        <div class="nums mx-[15px] rounded-[10px]">
+          <TotalBalance />
+        </div>
+        <div class="mt-[10px] h-[80px]">
+          <Issues :id="id" @change-status="changeStatus" />
+        </div>
       </div>
-      <div class="mt-[10px] h-[80px] bg-white">
-        <Issues :id="id" @change-status="changeStatus" />
-      </div>
-      <div class="bg-white pl-[15px] pr-[15px]">
+      <div class="m-t[20px] bg-white pl-[15px] pr-[15px]">
         <div
           class="w-full" :class="{
             'not-allowed': isClosing,
@@ -173,7 +176,7 @@ onBeforeMount(() => {
                 >
                   <div class="flex flex-center">
                     <div
-                      class="label h-[40px] w-[80px] flex-between-center flex-shrink-0 bg-[#CCB88F] pl-[5px] pr-[5px] font-500 lh-[44px]"
+                      class="label h-[40px] w-[80px] flex-between-center flex-shrink-0 bg-[#4D8099] pl-[5px] pr-[5px] font-500 lh-[44px]"
                     >
                       <span class="text-[#fff]">{{ item.name }}</span>
                       <span class="text-[#fff]">1:{{ item.rate }}</span>
@@ -232,9 +235,6 @@ onBeforeMount(() => {
 </template>
 
 <style lang="scss" scoped>
-.nums {
-  background-image: linear-gradient(180deg, #f4e2e2, #dba3a3);
-}
 .tab.is-active {
   position: relative;
 
@@ -272,7 +272,7 @@ onBeforeMount(() => {
 .btns {
   span {
     border-radius: 20px;
-    border: 1px solid #cc8800;
+    border: 1px solid #003E5C;
 
     &.active {
       background: #00344D;
@@ -298,7 +298,13 @@ onBeforeMount(() => {
 }
 
 .tabs {
-  background-image: linear-gradient(180deg, #BE9139 9%, #BE9139 100%);
+  background-image: linear-gradient(180deg, #00344D 0%, #006799 100%);
   border-radius: 10px 10px 0 0;
+}
+
+.room-box{
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    background-position: center;
 }
 </style>

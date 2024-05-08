@@ -66,8 +66,11 @@ function toPage(path: string) {
       <!-- <div class="mr-[4px] h-[16px] w-[5px] rounded-[5px] bg-primary"></div> -->
       <span class="txt-title text-lg font-500 text-assist6">常用功能</span>
     </div>
-    <div class="mt-[8px] w-full flex-start-center-warp">
-      <div v-for="(item, index) in navList" :key="index" class="mb-[18px] w-[25%] flex-col-center" @click="toPage(item.path)">
+    <div class="info-list mt-[8px] w-full flex-start-center-warp">
+      <div
+        v-for="(item, index) in navList" :key="index" class="info-item m-auto mb-[18px] w-[90%]"
+        @click="toPage(item.path)"
+      >
         <img :src="item.icon" alt="" class="mb-[5px] w-[48px]" />
         <span class="text-sm font-400 text-assist3">{{ item.name }}</span>
       </div>
@@ -76,17 +79,32 @@ function toPage(path: string) {
 </template>
 
 <style scoped lang="scss">
-.txt-title{
-  display: block;
-  position: relative;
+.info-list {
+    flex-direction: column;
+    .info-item{
+        display: flex;
+        line-height: 50px;
+        border-bottom: 1px solid #eee;
+        .text-assist3{
+            line-height: 50px;
+            color: #222;
+            text-indent: 4px;
+        }
+    }
 }
-.txt-title::after{
-  content:'';
-  left: -10px;
-  width: 5px;
-  height: 100%;
-  position: absolute;
-  background: #996600;
-  border-radius: 5px;
+
+.txt-title {
+    display: block;
+    position: relative;
+}
+
+.txt-title::after {
+    content: '';
+    left: -10px;
+    width: 5px;
+    height: 100%;
+    position: absolute;
+    background: #00344D;
+    border-radius: 5px;
 }
 </style>
