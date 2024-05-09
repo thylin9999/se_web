@@ -5,10 +5,6 @@ import TotalBalance from './TotalBalance.vue'
 import randomTradeCount from './randomTradeCount.vue'
 import { setStorage } from '~/utils/storage'
 import headerBg from '~/assets/images/trade/header_bg.png'
-import vip2 from '~/assets/images/trade/vip2.png'
-import vip3 from '~/assets/images/trade/vip3.png'
-import vip4 from '~/assets/images/trade/vip4.png'
-import vip5 from '~/assets/images/trade/vip5.png'
 import icon1 from '~/assets/images/trade/icon1.png'
 import icon2 from '~/assets/images/trade/icon2.png'
 import icon3 from '~/assets/images/trade/icon3.png'
@@ -107,17 +103,17 @@ onMounted(() => {
 <template>
   <div class="body h-full">
     <div class="w-full">
-      <div 
-        class="bg-no-repeat bg-cover h-[240px]"
+      <div
+        class="h-[240px] bg-cover bg-no-repeat"
         :style="{
-          backgroundImage: `url(${headerBg})`
+          backgroundImage: `url(${headerBg})`,
         }"
       >
         <span class="display-block w-full text-center text-[24px] line-height-[64px] text-white">交易</span>
         <TotalBalance />
-        <div class="mask-filter h-[88px] mt-[20px]"></div>
-      </div> 
-      
+        <div class="mask-filter mt-[20px] h-[88px]"></div>
+      </div>
+
       <div
         class="w-full"
       >
@@ -125,38 +121,39 @@ onMounted(() => {
           <div class="list flex-col-center">
             <div
               v-for="(room, index) in rooms" :key="room.id"
-              class="row position-relative mb-[6px]  w-[92%] overflow-hidden flex-center"
-              
+              class="row position-relative mb-[6px] w-[92%] flex-center overflow-hidden"
+              @click="toPage(room)"
             >
-              <div class="left box-border py-[12px] flex-center w-[261px] b-rd-[10px]"
+              <div
+                class="left box-border w-[261px] flex-center b-rd-[10px] py-[12px]"
                 :class="[
-                  `item-${index}`
+                  `item-${index}`,
                 ]"
               >
-                <div class="name   ml-[20px] flex-col-center">
-                  <img class="w-[40px] h-[40px]" :src="room.icon" alt="">
-                  <span class="text-md mt-[5px] font-600 text-assist1">{{ room.label }}</span>
-                  <div  class="mt-[10px] text-sm flex-col-center">
+                <div class="name ml-[20px] flex-col-center">
+                  <img class="h-[40px] w-[40px]" :src="room.icon" alt="" />
+                  <span class="mt-[5px] text-md font-600 text-assist1">{{ room.label }}</span>
+                  <div class="mt-[10px] flex-col-center text-sm">
                     <randomTradeCount :room="room" />
                   </div>
                 </div>
-                <div class="divider ml-[29px] w-[1px] h-[90px] bg-[#fff]"></div>
-                <div class="flex-col-center w-[163px]">
-                  <div class=" flex-col-center">
-                    <span class="text-md text-assist1 font-500"> {{ room.min_bet.toFixed(2) }}</span>
+                <div class="divider ml-[29px] h-[90px] w-[1px] bg-[#fff]"></div>
+                <div class="w-[163px] flex-col-center">
+                  <div class="flex-col-center">
+                    <span class="text-md font-500 text-assist1"> {{ room.min_bet.toFixed(2) }}</span>
                     <span class="mt-[10px] text-base text-assist1">單筆認購(¥)</span>
                   </div>
-                  <div class="mt-[20px]  flex-col-center">
+                  <div class="mt-[20px] flex-col-center">
                     <span class="text-base text-assist1">{{ room.min_enter.toFixed(2) }}</span>
                     <span class="mt-[10px] text-assist1 text-primary">入倉貨幣(¥)</span>
                   </div>
                 </div>
               </div>
-              <div class="right w-[84px] h-[104px] flex-col-center"
+              <div
+                class="right h-[104px] w-[84px] flex-col-center"
                 :class="[`btn${index}`]"
-                @click="toPage(room)"
               >
-                <span class="py-[6px] px-[8px] text-sm text-white b-rd-[12px]">查看詳情</span>
+                <span class="b-rd-[12px] px-[8px] py-[6px] text-sm text-white">查看詳情</span>
               </div>
             </div>
           </div>
@@ -194,7 +191,6 @@ onMounted(() => {
   line-height: 16px;
   font-weight: 600;
 }
-
 
 .text-assist3, .top-box {
   width: 100%;
