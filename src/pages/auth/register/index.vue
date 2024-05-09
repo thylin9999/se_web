@@ -5,6 +5,7 @@ import authLock from '~/assets/images/icons/icon_auth_lock.png'
 import authSafe from '~/assets/images/icons/icon_auth_safe.png'
 import authUser from '~/assets/images/icons/icon_auth_user.png'
 import authMobile from '~/assets/images/icons/icon_auth_mobile.png'
+import authEmail from '~/assets/images/icons/icon_auth_email.png'
 
 const commonStore = useCommonStore()
 const imageModules = import.meta.globEager('~/assets/images/country/*.png')
@@ -140,11 +141,11 @@ function handleCaptchaLink() {
               </van-popover>
             </template>
           </van-field>
-          <!--          <van-field v-model="state.params.email" :required="false" name="email" placeholder="請填寫郵箱(非必填)"> -->
-          <!--            <template #label> -->
-          <!--              <img :src="authEmail" class="relative top-[-2px] w-[28px]" alt="" /> -->
-          <!--            </template> -->
-          <!--          </van-field> -->
+          <van-field v-model="state.params.email" :required="false" name="email" placeholder="請填寫郵箱(非必填)">
+            <template #label>
+              <img :src="authEmail" class="relative top-[-2px] w-[28px]" alt=""/>
+            </template>
+          </van-field>
           <van-field
             v-model="state.params.password" :right-icon="!state.passwordStatus ? 'closed-eye' : 'eye-o'"
             :type="!state.passwordStatus ? 'password' : 'text'" name="password" placeholder="請填寫密碼" maxlength="12"

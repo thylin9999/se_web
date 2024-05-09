@@ -22,7 +22,6 @@ watch(() => commonStore.$state.showAnnounceDialog,
 })
 const showDialog = computed(() => {
   return list.value.length > 0 && !!show.value
-  // return true
 })
 const showInfo = computed(() => {
   return showDialog ? list.value[0] : {}
@@ -30,13 +29,13 @@ const showInfo = computed(() => {
 async function fetchData() {
   try {
     const { data, code } = await getAppAdvertizement()
-    data.data.push({
-      id: 9, // id
-      title: '测试', // 标题
-      status: 0, // 状态0开启1关闭',
-      content: '<p>活动详情：</p><p>    欢迎光临平安财富！</p><p><br></p>', // 内容
-      created_at: '2022-03-22 19:20:25', // 创建时间
-    })
+    // data.data.push({
+    //   id: 9, // id
+    //   title: '测试', // 标题
+    //   status: 0, // 状态0开启1关闭',
+    //   content: '<p>活动详情：</p><p>    欢迎光临平安财富！</p><p><br></p>', // 内容
+    //   created_at: '2022-03-22 19:20:25', // 创建时间
+    // })
     if (code === 200)
       list.value = [].concat(data.data)
   }
