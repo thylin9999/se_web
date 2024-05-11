@@ -102,7 +102,7 @@ async function onSubmit(values: any) {
           <p class="lh-[24px]">
             2.贖回過程中如果出現什麼問題，請及時聯繫
             <a
-              href="http://" target="_blank" rel="noopener noreferrer"
+              href="common.config.kefu_link" target="_blank" rel="noopener noreferrer"
               class="font-600 text-[#333] decoration-underline"
             >在線客服</a>
           </p>

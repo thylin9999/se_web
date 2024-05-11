@@ -264,4 +264,9 @@ onMounted(() => {
     border: 1px solid rgba(255,255,255,0.40);
   }
 }
+
+.text-assist1{
+  min-width: 80px;
+  text-align: center;
+}
 </style>
