@@ -1,7 +1,15 @@
 <script setup lang="ts">
 import dayjs from 'dayjs'
 import icon_record_usdt from '~/assets/images/icons/icon_record_usdt.png'
-
+import icon_record_sh from '~/assets/images/icons/icon_record_sh.png'
+import icon_record_rg from '~/assets/images/icons/icon_record_rg.png'
+import icon_record_pp from '~/assets/images/icons/icon_record_pp.png'
+import icon_record_shth from '~/assets/images/icons/icon_record_shth.png'
+import icon_record_tztjye from '~/assets/images/icons/icon_record_tztjye.png'
+import icon_record_ljzs from '~/assets/images/icons/icon_record_ljzs.png'
+import icon_tzjsye_zb from '~/assets/images/icons/icon_tzjsye_zb.png'
+import icon_szqb_zb from '~/assets/images/icons/icon_szqb_zb.png'
+import icon_dqzc_zb from '~/assets/images/icons/icon_dqzc_zb.png'
 const state = reactive({
   orderValue: 1,
   statusValue: 0,
@@ -27,60 +35,92 @@ const orderTypeList = [
     value: 2,
   },
 ]
-
+// 1: '認購',
+//   2: '存入',
+//   3: '匹配成功',
+//   4: '贖回',
+//   5: '贖回退回',
+//   6: '調整添加餘額',
+//   7: '禮金贈送',
+//   8: '調整減少餘額',
+//   9: '定期轉入15天',
+//   10: '定期轉出',
+//   11: '定期轉入30天',
+//   12: '數字錢包',
 const statusList = [
   {
     label: '全部',
     value: 0,
+    iconId: 1,
+    icon: icon_record_usdt,
   },
   {
     label: '認購',
     value: 1,
+    iconId: 1,
+    icon: icon_record_rg,
   },
   {
     label: '存入',
     value: 2,
+    iconId: 2,
+    icon: icon_record_usdt,
   },
   {
     label: '匹配成功',
     value: 3,
+    iconId: 3,
+    icon: icon_record_pp,
   },
   {
     label: '贖回',
     value: 4,
+    iconId: 4,
+    icon: icon_record_sh,
   },
   {
     label: '贖回退回',
     value: 5,
+    iconId: 5,
+    icon: icon_record_shth,
   },
   {
     label: '調整添加餘額',
     value: 6,
+    iconId: 6,
+    icon: icon_record_tztjye
   },
   {
     label: '禮金贈送',
     value: 7,
+    iconId: 7,
+    icon: icon_record_ljzs
   },
-
   {
     label: '調整減少餘額',
     value: 8,
+    iconId: 8,
+    icon: icon_tzjsye_zb
   },
   {
     label: '餘額寶轉入15天',
     value: 9,
+    icon: icon_record_tztjye
   },
   {
     label: '定期轉出',
     value: 10,
+    icon: icon_dqzc_zb
   },
   {
     label: '餘額寶轉入30天',
     value: 11,
+    icon: icon_record_tztjye
   },
   {
     label: '數字錢包',
     value: 12,
+    icon: icon_szqb_zb
   },
 ]
 
@@ -128,7 +168,15 @@ async function fetchGetUserBillRecord() {
   })
   if (res.code === 200) {
     state.loading = false
-    state.recordList = [...state.recordList, ...res.data.data]
+    const _data = res.data.data.reduce((all, item) => {
+      const statusInfo = statusList[item.type]
+      all.push({
+        ...item,
+        statusInfo: statusInfo
+      })
+      return all
+    }, [])
+    state.recordList = [...state.recordList, ..._data]
     if (state.recordList.length >= res.data.total)
       state.finished = true
   }
@@ -208,7 +256,7 @@ watch(() => [state.start_date, state.statusValue, state.orderValue], (newValue, 
       <div v-for="(item, index) in state.recordList" :key="index" class="mt-[8px] w-full border-b-solid border-light bg-white p-[20px]" @click="toPage(`/my/ledgerRecord/detail?id=${item.id}`)">
         <div class="flex-between-center">
           <div class="mr-[6px]">
-            <img :src="icon_record_usdt" class="w-[36px]" alt="" />
+            <img :src="item.statusInfo?.icon" class="w-[36px]" alt="" />
           </div>
           <div class="flex-col-center-start flex-auto">
             <span class="mb-[6px]">{{ billStatusType[item.type] }}</span>

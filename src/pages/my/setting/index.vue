@@ -45,7 +45,7 @@ async function fetchUserLoginOut() {
     </div>
     <div class="mt-[60px] w-full flex-center">
       <div class="w-[300px]">
-        <van-button class="withdraw-btn" round block type="primary" native-type="submit" @click="fetchUserLoginOut">
+        <van-button class="withdraw-btn" round block color="#0C77B9" native-type="submit" @click="fetchUserLoginOut">
           退出登錄
         </van-button>
       </div>

@@ -54,7 +54,7 @@ onMounted(() => {
       <div class="mt-[40px] w-full flex-center">
         <div class="w-[300px]">
           <van-button
-            round block type="primary" class="!text-[15px]" native-type="submit"
+            round block color="#0C77B9" class="!text-[15px]" native-type="submit"
             @click="toPage('/my/userCenter/payCard/bank')"
           >
             <div class="flex-center">

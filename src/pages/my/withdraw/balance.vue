@@ -1,13 +1,12 @@
 <script setup lang="ts">
-import headerBg from '~/assets/images/trade/header_bg.png'
-
+// import headerBg from '~/assets/images/trade/header_bg.png'
 const user = useUserStore()
 </script>
 
 <template>
-  <div class="b-box relative mt-[4px] h-[190px] w-full bg-white" :style="{ backgroundImage: `url(${headerBg})` }">
+  <div class="b-box relative mt-[4px] h-[190px] w-full bg-primary" >
     <div class="balance-box bottom-[18px] z-[10] h-[100px] w-[90%] p-[20px] absolute-row-center">
-      <p class="text-md text-[#917350]">
+      <p class="text-md text-[#fff]">
         資產總額(¥)
       </p>
       <p class="mt-[12px] w-full text-nowrap-ellipsis text-xl font-500 text-[#fff]">

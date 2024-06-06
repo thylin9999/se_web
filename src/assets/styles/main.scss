@@ -40,7 +40,8 @@ body,
   .van-button {
     height: 40px;
     &.van-dialog__confirm {
-      background-image: linear-gradient(180deg, #00344D 0%, #006799 100%);
+      // background-image: linear-gradient(180deg, #00344D 0%, #006799 100%);
+      background-color: #0C77B9;
       border-radius: 0 0 12px 0;
       color: #fff!important;
       border: none;
@@ -76,6 +77,7 @@ body,
 .van-button--primary{
   color: #fff!important;
   border: none;
+  background: #0C77B9;
   // background-image: linear-gradient(180deg, #00344D 0%, #006799 100%);
   border-radius: 8px;
 }

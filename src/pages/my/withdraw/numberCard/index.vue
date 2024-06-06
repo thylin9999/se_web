@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { showFailToast, showSuccessToast } from 'vant'
-import balance from '../balance.vue'
+import TotalBalance from '~/pages/trade/TotalBalance.vue';
 
 const props = defineProps({
   wallet_id: String,
@@ -60,7 +60,9 @@ function formatter(value: string) {
 
 <template>
   <div class="w-full">
-    <balance />
+    <div class="bg-primary pt-[20px] pb-[40px]">
+      <TotalBalance />
+    </div>
     <div class="w-full p-[20px]">
       <h2 class="mb-[10px] text-md">
         贖回金額
@@ -117,7 +119,7 @@ function formatter(value: string) {
 
         <div class="mt-[30px] w-full flex-center">
           <div class="w-[300px]">
-            <van-button round block type="primary" class="!text-[15px]" native-type="submit">
+            <van-button round block color="#0C77B9" class="!text-[15px]" native-type="submit">
               提交
             </van-button>
           </div>
