@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import authKf from '~/assets/images/icons/icon_auth_kf.png'
-
+import logoAuth from '~/assets/images/auth/logo_auth.png'
 const common = useCommonStore()
 const router = useRouter()
 
@@ -12,7 +12,7 @@ function goHome() {
 <template>
   <div class="h-full w-full text-base text-dzPrimary">
     <div class="bg-main min-h-full w-full overflow-auto">
-      <div class="box w-full pt-[50px]">
+      <div class="box w-full pt-[50px] bg-[#0C77B9]">
         <div
           class="fixed left-0 right-0 top-0 z-[9] h-[50px] w-full flex-between-center pl-[6px] pr-[10px] text-white"
         >
@@ -32,20 +32,13 @@ function goHome() {
             >聯繫客服</a>
           </div>
         </div>
-        <div class="top-img">
-          <!--          <img :src="logoAuth" class="img-logo w-[141px]" alt="" /> -->
-          <!-- <p class="mt-[20px] text-lg">
-            眾安基金，您贏未來
-          </p> -->
-          <p class="p1">
-            SupermeGold
-          </p>
-          <p class="p2">
-            顯卓理財
-          </p>
+        <div class="top-img bg-white h-[120px]">
+            <img :src="logoAuth" class="img-logo w-[141px]" alt="" />
         </div>
-        <div class="box-form">
-          <RouterView />
+        <div class="box-form ">
+          <div class="w-full bg-white">
+            <RouterView class="mt-[-40px]" />
+          </div>
         </div>
       </div>
     </div>
@@ -63,8 +56,6 @@ function goHome() {
 .top-img{
   margin: 30px auto 0;
   width: 242px;
-  height: 54px;
-  background-image: linear-gradient(180deg, #C4AB88 0%, #917350 100%);
   border-radius: 8px 8px 0 0;
   .p1{
     text-align: center;
@@ -84,7 +75,6 @@ function goHome() {
 }
 
 .box{
-    background-image: linear-gradient(270deg, #00344D 0%, #006799 100%);
     background-size: 100% 210px;
     background-repeat: no-repeat;
 }

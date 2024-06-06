@@ -5,7 +5,7 @@ import lineChart from '../../market/lineChart.vue'
 import TotalBalance from '../TotalBalance.vue'
 import Issues from './Issues.vue'
 import { getStorage } from '~/utils/storage'
-import headerBg from '~/assets/images/trade/header_bg.png'
+import tabsBg from '~/assets/images/trade/tabs_bg.png'
 
 const route = useRoute()
 const title = computed(() => route.query.label)
@@ -141,8 +141,8 @@ onBeforeMount(() => {
     <div
       class="w-full"
     >
-      <div class="room-box" :style="{ backgroundImage: `url(${headerBg})` }">
-        <NavBar class="h-[50px]" :title="title" />
+      <div class="room-box bg-primary" >
+        <NavBar class="h-[50px] " :title="title" />
         <div class="nums mx-[15px] rounded-[10px]">
           <TotalBalance />
         </div>
@@ -158,7 +158,11 @@ onBeforeMount(() => {
         >
           <div class="text-center">
             <div class="text-center">
-              <ul class="tabs flex flex-center">
+              <ul class="tabs flex flex-center  bg-cover bg-no-repeat"
+                :style="{
+                  backgroundImage: `url(${tabsBg})`
+                }"
+              >
                 <li
                   v-for="tab in tabs" :key="tab.id" :class="{
                     'is-active': tab.id === activeTab,
@@ -195,7 +199,7 @@ onBeforeMount(() => {
           </div>
           <div class="btns mt-[20px] flex flex-between-center">
             <span class="flex-1 text-center lh-[40px]" @click="reset">撤銷</span>
-            <span class="active ml-[30px] flex-1 text-center lh-[40px]" @click="toBuy">認購</span>
+            <span class="active bg-primary ml-[30px] flex-1 text-center lh-[40px]" @click="toBuy">認購</span>
           </div>
         </div>
       </div>
@@ -272,11 +276,11 @@ onBeforeMount(() => {
 .btns {
   span {
     border-radius: 20px;
-    border: 1px solid #003E5C;
+    border: 1px solid #002131;
 
     &.active {
-      background: #00344D;
       color: #fff;
+      border-color: transparent;
     }
   }
 }
@@ -298,7 +302,7 @@ onBeforeMount(() => {
 }
 
 .tabs {
-  background-image: linear-gradient(180deg, #00344D 0%, #006799 100%);
+  // background-image: linear-gradient(180deg, #00344D 0%, #006799 100%);
   border-radius: 10px 10px 0 0;
 }
 

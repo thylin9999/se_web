@@ -122,6 +122,7 @@ onMounted(() => {
 <style lang="scss" scoped>
 .header {
   color: #fff;
+  background-image: linear-gradient(180deg, rgba(255,255,255,0.09) 0%, rgba(255,255,255,0.00) 100%);
 }
 .rows {
   z-index: 100;

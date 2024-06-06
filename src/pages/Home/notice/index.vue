@@ -42,8 +42,8 @@ onMounted(() => {
 }
 
 :deep(.van-notice-bar) {
-  background-image: linear-gradient(180deg, #00344D 0%, #006799 100%);
   border-radius: 0 0 8px 8px;
+  background:  #0C77B9;
 }
 
 .box{

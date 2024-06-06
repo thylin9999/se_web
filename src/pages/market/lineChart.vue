@@ -65,15 +65,27 @@ function initChart() {
             x2: 0,
             y2: 1,
             colorStops: [{
-              offset: 0, color: '#d1dbf0', // 0% 处的颜色
+              offset: 0.1, color: '#6688CC ', // 0% 处的颜色
             }, {
-              offset: 1, color: '#f1f4fa', // 100% 处的颜色
+              offset: 1, color: '#FFFFFF', // 100% 处的颜色
             }],
             global: false, // 缺省为 false
           },
         },
         lineStyle: {
-          color: '#00344D',
+          color: {
+            type: 'linear',
+            x: 0,
+            y: 0,
+            x2: 1,
+            y2: 0,
+            colorStops: [{
+                offset: 0, color: '#0473EA' // 0% 处的颜色
+            }, {
+                offset: 1, color: '#46D200' // 100% 处的颜色
+            }],
+            global: false // 缺省为 false
+          },
         },
       },
     ],

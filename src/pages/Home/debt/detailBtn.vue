@@ -16,7 +16,7 @@ onMounted(() => {
 <template>
   <div class="notice">
     <van-notice-bar
-      color="#917350"
+      color="#fff"
       :text="notice"
       :left-icon="noticeTitle"
     />
@@ -28,7 +28,6 @@ onMounted(() => {
   width: 100%;
   margin: auto;
   border-radius: 5px;
-  // color: #917350!important;
   overflow: hidden;
   background-color: transparent;
 }
@@ -42,6 +41,6 @@ onMounted(() => {
   font-size: 14px;
   height: 30px;
   line-height: 30px;
-  background-color:  rgb(145, 115, 80, 0.1);
+  background-color:  rgb(255,255,255, 0.1);
 }
 </style>

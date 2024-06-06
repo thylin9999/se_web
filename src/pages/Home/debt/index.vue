@@ -6,7 +6,7 @@ import detailBtnVue from './detailBtn.vue'
 </script>
 
 <template>
-  <div class="w-full bg-[#002131] pb-[24px]">
+  <div class="w-full bg-[#0C77B9] pb-[24px]">
     <div
       class="pb-[20px] w-full bg-top-cover"
     >

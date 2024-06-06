@@ -104,7 +104,7 @@ onMounted(() => {
 <template>
   <div class="body h-full">
     <div class="content w-full">
-      <div class="des-box" :style="{ backgroundImage: `url(${headerBg})` }">
+      <div class="des-box bg-primary" >
         <span class="title-top-dingqi display-block w-full text-center text-[24px] line-height-[54px]">
           <img class="back" :src="back" alt="" @click="goBack" />
           <span class="mr-[46px]">定期</span>
@@ -116,17 +116,17 @@ onMounted(() => {
             <TotalBalance />
           </div>
         </div>
-        <div class="box-prof m-auto w-[100%] flex flex-center pb-[20px] pt-[20px]">
+        <div class="box-prof relative z-2 m-auto w-[100%] flex flex-center pb-[20px] pt-[20px]">
           <div class="flex flex-1 flex-col text-center">
             <span class="text-base text-[#fff]">總收益</span>
-            <span class="mt-[10px] text-xl text-[#0F9954]">{{ investInfo ? formatAmount(investInfo.total_income)
+            <span class="mt-[10px] text-xl text-[#FFA900]">{{ investInfo ? formatAmount(investInfo.total_income)
               : '0.00'
             }}</span>
           </div>
           <div class="flex flex-1 flex-col text-center">
             <span class="text-base text-[#fff]">昨日收益</span>
             <span
-              class="mt-[10px] text-xl text-[#FFA900]"
+              class="mt-[10px] text-xl text-[#fff]"
             >{{ investInfo ? formatAmount(investInfo.yesterday_income)
               : '0.00'
             }}</span>
@@ -135,7 +135,7 @@ onMounted(() => {
       </div>
 
       <div class="invest-section relative m-auto h-[387px] w-[340px] px-[25px] pb-[20px] pt-[20px]">
-        <div class="txt-title">
+        <div class="txt-title text-center">
           貨幣轉入
         </div>
         <div class="form mt-[30px]">
@@ -146,7 +146,7 @@ onMounted(() => {
           >
             <div class="title">
               <span class="text-[16px] font-500">定{{ investInfo && investInfo.one_day }}天</span>
-              <span class="ml-[20px] text-[14px] text-[#269E89]">+{{ rateMap.oneDay.rate }}%</span>
+              <span class="ml-[20px] text-[14px] text-[#0F9954]">+{{ rateMap.oneDay.rate }}%</span>
             </div>
             <div class="mt-[20px] h-[40px] flex flex-between-center">
               <div class="w-[220px] bg-[#🌬️飞枫]">
@@ -158,7 +158,7 @@ onMounted(() => {
               </div>
               <div class="flex flex-col text-center">
                 <span class="text-[14px]">收益</span>
-                <span class="mt-[10px] text-[18px] font-semibold text-[#269E89]">{{ onedayIncome
+                <span class="mt-[10px] text-[18px] font-semibold text-[#0F9954]">{{ onedayIncome
                 }}</span>
               </div>
             </div>
@@ -171,7 +171,7 @@ onMounted(() => {
           >
             <div class="title">
               <span class="text-[16px] font-500">定{{ investInfo && investInfo.fifteen_day }}天</span>
-              <span class="ml-[20px] text-[14px] text-[#269E89]">+{{ rateMap.fifteen.rate }}%</span>
+              <span class="ml-[20px] text-[14px] text-[#0F9954]">+{{ rateMap.fifteen.rate }}%</span>
             </div>
 
             <div class="mt-[20px] h-[40px] flex flex-between-center">
@@ -183,7 +183,7 @@ onMounted(() => {
               </div>
               <div class="flex flex-col text-center">
                 <span class="text-[14px]">收益</span>
-                <span class="mt-[10px] text-[18px] font-semibold text-[#269E89]">{{ fifteenIncome
+                <span class="mt-[10px] text-[18px] font-semibold text-[#0F9954]">{{ fifteenIncome
                 }}</span>
               </div>
             </div>
@@ -191,11 +191,11 @@ onMounted(() => {
           <div class="mb-[20px] mt-[20px] h-[1px] w-full bg-[#F1F1F1]"></div>
           <div class="btns flex flex-center text-center">
             <div class="box h-[44px] w-[148px]" @click="toDepositRecord">
-              <span class="is-active lh-[40px]">轉出</span>
+              <span class=" lh-[40px] border-[#00344D text-[#00344D] border-1px border-solid">轉出</span>
             </div>
-            <div class="box ml-[20px] h-[44px] w-[148px]">
+            <div class="box  is-active ml-[20px] h-[44px] w-[148px]">
               <span
-                class="] ] border-[#00344D text-[#00344D border-1px border-solid lh-[40px]"
+                class="border-[#00344D] bg-primary text-[#fff] border-1px border-solid lh-[40px]"
                 @click="moveIn"
               >轉入</span>
             </div>
@@ -249,14 +249,13 @@ onMounted(() => {
             height: 40px;
             display: inline-block;
             position: relative;
-            background-color: #fff;
             margin-top: 1px;
             box-sizing: border-box;
 
             &.is-active {
                 color: #fff;
                 border-radius: 25px;
-                background-image: linear-gradient(180deg, #00344D 0%, #006799 100%);
+                // background-image: linear-gradient(180deg, #00344D 0%, #006799 100%);
             }
 
         }

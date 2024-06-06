@@ -1,15 +1,17 @@
 <script setup>
-import noticeIcon from '~/assets/images/home/img_jxw.jpg'
+import noticeIcon from '~/assets/images/home/img_jxw.png'
 import closeIcon from '~/assets/images/home/icon_closure_announcement.jpg'
-import bg from '~/assets/images/home/bg.jpg'
+import bg from '~/assets/images/home/bg.png'
+
+const list = ref([
 // {
 //   id: 9, // id
 //   title: '测试', // 标题
 //   status: 0, // 状态0开启1关闭',
-//   content: '<p>活动详情：</p><p>    欢迎光临平安财富！</p><p><br></p>', // 内容
+//   content: '<p>活动详情：</p><p>    近期，平台上出现不法分子通过非法账户，利用“宏富理财”进行违规认购等开展非法金融、洗钱等违法行为。我司在此特别提示，广大用户如收到国家反诈电话96110，请第一时间告知在线客服，配合平台进行核实，以免造成资金损失，共同营造良好的理财环境。！</p><p><br></p>', // 内容
 //   created_at: '2022-03-22 19:20:25', // 创建时间
 // }
-const list = ref([])
+])
 const commonStore = useCommonStore()
 const show = ref(false)
 watch(() => commonStore.$state.showAnnounceDialog,

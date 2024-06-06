@@ -211,8 +211,9 @@ function handleCaptchaLink() {
 
         <div class="mb-[20px] mt-[80px]">
           <van-button
-            block type="primary"
+            block 
             native-type="submit"
+            color="#0C77B9"
           >
             立即註冊
           </van-button>
@@ -239,13 +240,23 @@ function handleCaptchaLink() {
   content: '';
   height: 4px;
   width: 80%;
-  background-color: #002131;
+  background-color: #0C77B9;
   bottom: -6px;
   left: 10%;
-  background-image: linear-gradient(180deg, #00344D 0%, #006799 100%);
   border-radius: 3px;
 }
-
+.nav-active:before {
+  position: absolute;
+  content: '';
+  height: 12px;
+  width: 12px;
+  background-color: #0C77B9;
+  bottom: -6px;
+  right: 10px;
+  opacity: 0.8;
+  border-radius: 6px;
+  background-image: linear-gradient(180deg, #46D200 0%, #0473EA 100%);
+}
 :deep() {
   .van-cell {
     padding: 12px 0px;

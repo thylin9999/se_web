@@ -1,17 +1,16 @@
 <script setup lang="ts">
+import headerTitle from "~/assets/images/auth/logo_auth.png";
 const user = useUserStore()
 </script>
 
 <template>
   <div class="flex-between-center px-[10px] py-[14px]">
-    <!-- <img :src="headerTitle" class="w-[140px]" alt="" /> -->
     <div class="flex-col-center text-lg text-[#917350]">
-      <span>SupremeGold</span>
-      <span class="mt-[5px] text-base">顯卓理財</span>
+      <img :src="headerTitle" class="w-[92px] h-[40px]" alt="" />
     </div>
     <div>
       <div v-if="userToken.getToken()" class="flex-center">
-        <span class="mr-[4px] text-md text-[#917350]">{{ user.userInfo.username }}</span>
+        <span class="mr-[4px] text-md text-white">{{ user.userInfo.username }}</span>
         <UserAvatar
           round
           class="h-[30px] w-[30px] flex-1"

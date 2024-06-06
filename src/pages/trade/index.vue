@@ -104,10 +104,7 @@ onMounted(() => {
   <div class="body h-full">
     <div class="w-full">
       <div
-        class="h-[240px] bg-cover bg-no-repeat"
-        :style="{
-          backgroundImage: `url(${headerBg})`,
-        }"
+        class="h-[240px] bg-[#0C77B9]"
       >
         <span class="display-block w-full text-center text-[24px] line-height-[64px] text-white">交易</span>
         <TotalBalance />
@@ -145,7 +142,7 @@ onMounted(() => {
                   </div>
                   <div class="mt-[20px] flex-col-center">
                     <span class="text-base text-assist1">{{ room.min_enter.toFixed(2) }}</span>
-                    <span class="mt-[10px] text-assist1 text-primary">入倉貨幣(¥)</span>
+                    <span class="mt-[10px] text-assist1 text-[#333]">入倉貨幣(¥)</span>
                   </div>
                 </div>
               </div>
@@ -223,6 +220,7 @@ onMounted(() => {
   span {
     background-image: linear-gradient(0deg, #FFFFFF 0%, #999999 51%, #FFFFFF 100%);
     border: 1px solid rgba(255,255,255,0.40);
+    border-radius: 12px;
   }
 }
 .item-1 {

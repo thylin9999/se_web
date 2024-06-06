@@ -58,7 +58,7 @@ function toPage(path: string, type?: string) {
 </script>
 
 <template>
-  <div class="fixed bottom-0 left-0 right-0 z-[99] h-[54px] w-full bg-primary">
+  <div class="fixed bottom-0 left-0 right-0 z-[99] h-[54px] w-full bg-white">
     <div class="relative h-full w-full flex-between-center">
       <div
         v-for="(item, index) in navList"
@@ -77,7 +77,7 @@ function toPage(path: string, type?: string) {
           />
           <span
           class="text-sm"
-            :class="route.path === item.path ? 'text-[#fff]' : 'text-[#909399]'"
+            :class="route.path === item.path ? 'text-primary' : 'text-[#909399]'"
           >{{ item.name }}</span>
         </div>
         <div v-else class="mx-[20px] flex-center">
