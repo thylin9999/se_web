@@ -143,7 +143,7 @@ function handleCaptchaLink() {
           </van-field>
           <van-field v-model="state.params.email" :required="false" name="email" placeholder="請填寫郵箱(非必填)">
             <template #label>
-              <img :src="authEmail" class="relative top-[-2px] w-[28px]" alt=""/>
+              <img :src="authEmail" class="relative top-[-2px] w-[28px]" alt="" />
             </template>
           </van-field>
           <van-field
@@ -211,7 +211,7 @@ function handleCaptchaLink() {
 
         <div class="mb-[20px] mt-[80px]">
           <van-button
-            block 
+            block
             native-type="submit"
             color="#0C77B9"
           >

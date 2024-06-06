@@ -1,12 +1,13 @@
 <script setup lang="ts">
-import headerTitle from "~/assets/images/auth/logo_auth.png";
+import headerTitle from '~/assets/images/auth/logo_auth.png'
+
 const user = useUserStore()
 </script>
 
 <template>
   <div class="flex-between-center px-[10px] py-[14px]">
     <div class="flex-col-center text-lg text-[#917350]">
-      <img :src="headerTitle" class="w-[92px] h-[40px]" alt="" />
+      <img :src="headerTitle" class="h-[40px] w-[92px]" alt="" />
     </div>
     <div>
       <div v-if="userToken.getToken()" class="flex-center">

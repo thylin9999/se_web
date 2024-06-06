@@ -4,7 +4,6 @@ import { showToast } from 'vant'
 import TotalBalance from './TotalBalance.vue'
 import randomTradeCount from './randomTradeCount.vue'
 import { setStorage } from '~/utils/storage'
-import headerBg from '~/assets/images/trade/header_bg.png'
 import icon1 from '~/assets/images/trade/icon1.png'
 import icon2 from '~/assets/images/trade/icon2.png'
 import icon3 from '~/assets/images/trade/icon3.png'
@@ -142,7 +141,7 @@ onMounted(() => {
                   </div>
                   <div class="mt-[20px] flex-col-center">
                     <span class="text-base text-assist1">{{ room.min_enter.toFixed(2) }}</span>
-                    <span class="mt-[10px] text-assist1 text-[#333]">入倉貨幣(¥)</span>
+                    <span class="mt-[10px] text-[#333] text-assist1">入倉貨幣(¥)</span>
                   </div>
                 </div>
               </div>

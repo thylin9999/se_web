@@ -4,6 +4,7 @@ import walletNav from './walletNav.vue'
 import edit from '~/assets/images/icons/icon_edit.png'
 import setting from '~/assets/images/icons/icon_setting.png'
 import kf from '~/assets/images/icons/kf.png'
+
 // import message from '~/assets/images/icons/icon_messages.png'
 // import headerBg from '~/assets/images/trade/header_bg.png'
 
@@ -28,14 +29,13 @@ async function afterRead(file: any) {
 
 <template>
   <div
-    class="h-[205px] w-full bg-center-cover bg-primary px-[15px] py-[20px]"
-    
+    class="h-[205px] w-full bg-primary bg-center-cover px-[15px] py-[20px]"
   >
     <div class="flex-between-center">
       <img :src="kf" class="w-[24px]" alt="" @click="toPage('/customer')" />
-      <img :src="setting" class="w-[24px] ml-[10px]" alt="" @click="toPage('/my/setting')" />
+      <img :src="setting" class="ml-[10px] w-[24px]" alt="" @click="toPage('/my/setting')" />
     </div>
-    <div class="flex-col items-center mt-[0px] w-full flex">
+    <div class="mt-[0px] w-full flex flex-col items-center">
       <van-uploader :after-read="afterRead">
         <UserAvatar
           round
@@ -44,7 +44,7 @@ async function afterRead(file: any) {
         />
       </van-uploader>
       <div class="mt-[10px]" @click="toPage('/my/userCenter')">
-        <span class="mx-[6px] max-w-[120px]  text-nowrap-ellipsis text-lg text-[#fff]">{{ user.userInfo.username
+        <span class="mx-[6px] max-w-[120px] text-nowrap-ellipsis text-lg text-[#fff]">{{ user.userInfo.username
         }}</span>
         <img :src="edit" alt="" class="w-[16px]" />
       </div>
@@ -53,18 +53,17 @@ async function afterRead(file: any) {
       <div class="card relative">
         <walletNav no-bg />
       </div>
-   
     </div>
     <div class="info-top m-auto h-[60px] w-[90%] flex-between-center">
-        <div class="w-[50%] flex-col-center">
-          <span class="mb-[4px] text-[22px] font-500 text-[#fff]">{{ formatAmount(user.balance, 2) }}</span>
-          <span class="text-[#fff]">持倉賬戶</span>
-        </div>
-        <div class="w-[50%] flex-col-center">
-          <span class="mb-[6px] text-[22px] font-500 text-[#fff]">{{ formatAmount(user.userInfo.profit, 2) }}</span>
-          <span class="text-[#fff]">今日盈虧</span>
-        </div>
+      <div class="w-[50%] flex-col-center">
+        <span class="mb-[4px] text-[22px] font-500 text-[#fff]">{{ formatAmount(user.balance, 2) }}</span>
+        <span class="text-[#fff]">持倉賬戶</span>
       </div>
+      <div class="w-[50%] flex-col-center">
+        <span class="mb-[6px] text-[22px] font-500 text-[#fff]">{{ formatAmount(user.userInfo.profit, 2) }}</span>
+        <span class="text-[#fff]">今日盈虧</span>
+      </div>
+    </div>
   </div>
 </template>
 

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import authKf from '~/assets/images/icons/icon_auth_kf.png'
 import logoAuth from '~/assets/images/auth/logo_auth.png'
+
 const common = useCommonStore()
 const router = useRouter()
 
@@ -12,7 +13,7 @@ function goHome() {
 <template>
   <div class="h-full w-full text-base text-dzPrimary">
     <div class="bg-main min-h-full w-full overflow-auto">
-      <div class="box w-full pt-[50px] bg-[#0C77B9]">
+      <div class="box w-full bg-[#0C77B9] pt-[50px]">
         <div
           class="fixed left-0 right-0 top-0 z-[9] h-[50px] w-full flex-between-center pl-[6px] pr-[10px] text-white"
         >
@@ -32,10 +33,10 @@ function goHome() {
             >聯繫客服</a>
           </div>
         </div>
-        <div class="top-img bg-white h-[120px]">
-            <img :src="logoAuth" class="img-logo w-[141px]" alt="" />
+        <div class="top-img h-[120px] bg-white">
+          <img :src="logoAuth" class="img-logo w-[141px]" alt="" />
         </div>
-        <div class="box-form ">
+        <div class="box-form">
           <div class="w-full bg-white">
             <RouterView class="mt-[-40px]" />
           </div>

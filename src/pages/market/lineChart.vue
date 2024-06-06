@@ -80,11 +80,11 @@ function initChart() {
             x2: 1,
             y2: 0,
             colorStops: [{
-                offset: 0, color: '#0473EA' // 0% 处的颜色
+              offset: 0, color: '#0473EA', // 0% 处的颜色
             }, {
-                offset: 1, color: '#46D200' // 100% 处的颜色
+              offset: 1, color: '#46D200', // 100% 处的颜色
             }],
-            global: false // 缺省为 false
+            global: false, // 缺省为 false
           },
         },
       },

@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import balanceBg from '~/assets/images/icons/balance.png'
+
 const { fetchGetUserBalance } = useGlobalData()
 const user = useUserStore()
 
@@ -20,13 +21,13 @@ onUnmounted(() => {
 
 <template>
   <div
-    class="box m-auto h-[98px] w-[335px] bg-cover pt-[20px] "
+    class="box m-auto h-[98px] w-[335px] bg-cover pt-[20px]"
   >
     <div class="flex flex-col pt-[15px]">
       <span class="text-md font-medium line-height-[15px] text-[#fff]">資產總額（¥）</span>
       <span class="mt-[15px] text-[22px] font-500 text-white">{{ formatAmount(user.balance, 2) }}</span>
     </div>
-    <img class="w-[120px] relative z-1 mt-15px" :src="balanceBg" alt="" />
+    <img class="relative z-1 mt-15px w-[120px]" :src="balanceBg" alt="" />
   </div>
 </template>
 

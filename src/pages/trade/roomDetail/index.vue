@@ -141,8 +141,8 @@ onBeforeMount(() => {
     <div
       class="w-full"
     >
-      <div class="room-box bg-primary" >
-        <NavBar class="h-[50px] " :title="title" />
+      <div class="room-box bg-primary">
+        <NavBar class="h-[50px]" :title="title" />
         <div class="nums mx-[15px] rounded-[10px]">
           <TotalBalance />
         </div>
@@ -158,9 +158,10 @@ onBeforeMount(() => {
         >
           <div class="text-center">
             <div class="text-center">
-              <ul class="tabs flex flex-center  bg-cover bg-no-repeat"
+              <ul
+                class="tabs flex flex-center bg-cover bg-no-repeat"
                 :style="{
-                  backgroundImage: `url(${tabsBg})`
+                  backgroundImage: `url(${tabsBg})`,
                 }"
               >
                 <li
@@ -199,7 +200,7 @@ onBeforeMount(() => {
           </div>
           <div class="btns mt-[20px] flex flex-between-center">
             <span class="flex-1 text-center lh-[40px]" @click="reset">撤銷</span>
-            <span class="active bg-primary ml-[30px] flex-1 text-center lh-[40px]" @click="toBuy">認購</span>
+            <span class="active ml-[30px] flex-1 bg-primary text-center lh-[40px]" @click="toBuy">認購</span>
           </div>
         </div>
       </div>

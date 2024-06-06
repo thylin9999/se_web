@@ -48,7 +48,7 @@ onMounted(() => {
 
 .box{
   position: relative;
-  
+
 }
 
 .circle{

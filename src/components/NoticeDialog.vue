@@ -19,9 +19,9 @@ watch(() => commonStore.$state.showAnnounceDialog,
     console.log(commonStore.$state.showAnnounceDialog, 'commonStore.$state.showAnnounceDialog')
     show.value = commonStore.$state.showAnnounceDialog
   }, {
-  immediate: true,
-  deep: true,
-})
+    immediate: true,
+    deep: true,
+  })
 const showDialog = computed(() => {
   return list.value.length > 0 && !!show.value
 })
@@ -56,15 +56,17 @@ function close() {
 
 <template>
   <van-dialog v-model:show="showDialog" width="80%" class="notice-dialog" :show-confirm-button="false">
-    <div class="position-relative px-[20px] pb-[30px] pt-[30px] container" :style="{
-    backgroundImage: `url(${bg})`
-  }">
+    <div
+      class="position-relative px-[20px] pb-[30px] pt-[30px] container" :style="{
+        backgroundImage: `url(${bg})`,
+      }"
+    >
       <img class="position-absolute right-[15px] top-[20px] h-[19px] w-[19px]" :src="closeIcon" alt="" @click="close" />
       <div class="flex-col-center">
-        <img class=" w-[100px]" :src="noticeIcon" alt="" />
-        <span class="ml-[10px] mt-[10px] font-700 text-[30px] font- text-black">重要通知</span>
+        <img class="w-[100px]" :src="noticeIcon" alt="" />
+        <span class="font- ml-[10px] mt-[10px] text-[30px] font-700 text-black">重要通知</span>
       </div>
-      <div v-if="showDialog" class="text-md mt-[10px] font-500 lh-[24px] text-assist1" v-html="showInfo.content">
+      <div v-if="showDialog" class="mt-[10px] text-md font-500 lh-[24px] text-assist1" v-html="showInfo.content">
       </div>
     </div>
   </van-dialog>

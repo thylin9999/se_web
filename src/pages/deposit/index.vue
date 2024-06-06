@@ -2,7 +2,6 @@
 import { showFailToast, showSuccessToast } from 'vant'
 import TotalBalance from '../trade/TotalBalance.vue'
 import back from '~/assets/images/home/arrow-right.png'
-import headerBg from '~/assets/images/trade/header_bg.png'
 
 const investInfo = ref<any>(null)
 
@@ -104,7 +103,7 @@ onMounted(() => {
 <template>
   <div class="body h-full">
     <div class="content w-full">
-      <div class="des-box bg-primary" >
+      <div class="des-box bg-primary">
         <span class="title-top-dingqi display-block w-full text-center text-[24px] line-height-[54px]">
           <img class="back" :src="back" alt="" @click="goBack" />
           <span class="mr-[46px]">定期</span>
@@ -191,11 +190,11 @@ onMounted(() => {
           <div class="mb-[20px] mt-[20px] h-[1px] w-full bg-[#F1F1F1]"></div>
           <div class="btns flex flex-center text-center">
             <div class="box h-[44px] w-[148px]" @click="toDepositRecord">
-              <span class=" lh-[40px] border-[#00344D text-[#00344D] border-1px border-solid">轉出</span>
+              <span class="border-[#00344D border-1px border-solid lh-[40px] text-[#00344D]">轉出</span>
             </div>
-            <div class="box  is-active ml-[20px] h-[44px] w-[148px]">
+            <div class="box is-active ml-[20px] h-[44px] w-[148px]">
               <span
-                class="border-[#00344D] bg-primary text-[#fff] border-1px border-solid lh-[40px]"
+                class="border-1px border-[#00344D] border-solid bg-primary lh-[40px] text-[#fff]"
                 @click="moveIn"
               >轉入</span>
             </div>

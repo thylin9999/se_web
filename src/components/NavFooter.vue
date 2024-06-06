@@ -49,10 +49,10 @@ const navList = [
   },
 ]
 function toPage(path: string, type?: string) {
-    console.log( path )
+  console.log(path)
   if (path && path === '/customer')
     // toNewWindow(path)
-      window.location.href = 'https://vue.livehelp100servicestandby.com/chatwindow.aspx?siteId=5001171&planId=53020000-0000-0000-0000-008e004c4fd3'
+    window.location.href = 'https://vue.livehelp100servicestandby.com/chatwindow.aspx?siteId=5001171&planId=53020000-0000-0000-0000-008e004c4fd3'
   else router.push(path)
 }
 </script>
@@ -76,7 +76,7 @@ function toPage(path: string, type?: string) {
             class="mb-[4px] w-[25px]"
           />
           <span
-          class="text-sm"
+            class="text-sm"
             :class="route.path === item.path ? 'text-primary' : 'text-[#909399]'"
           >{{ item.name }}</span>
         </div>
