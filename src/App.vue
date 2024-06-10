@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import initPage from '~/assets/images/app/init_page_bg.jpg'
+import initPage from '~/assets/images/app/init_page_bg.png'
 
 const common = useCommonStore()
 const initLoad = computed(() => common.initLoad)
@@ -27,7 +27,7 @@ useHead({
 })
 
 function setInitTime() {
-  console.log( 'test' ) 
+  console.log('test')
   let countTime = 0
   if (isIOS() && initLoad) {
     const time = setInterval(() => {
