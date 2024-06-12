@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import authKf from '~/assets/images/icons/icon_auth_kf.png'
-import logoAuth from '~/assets/images/auth/logo_auth.png'
+import logoAuth from '~/assets/images/auth/logo_login.png'
 
 const common = useCommonStore()
 const router = useRouter()
