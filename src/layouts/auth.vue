@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import authKf from '~/assets/images/icons/icon_auth_kf.png'
-import logoAuth from '~/assets/images/auth/logo_login.png'
+import logoAuth from '~/assets/images/auth/logo_auth.png'
 
 const common = useCommonStore()
 const router = useRouter()
@@ -33,7 +33,7 @@ function goHome() {
             >聯繫客服</a>
           </div>
         </div>
-        <div class="top-img h-[120px] bg-white">
+        <div class="top-img h-[120px]">
           <img :src="logoAuth" class="img-logo w-[141px]" alt="" />
         </div>
         <div class="box-form">
