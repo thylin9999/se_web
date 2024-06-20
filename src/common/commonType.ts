@@ -1,9 +1,11 @@
 export const rechargeType: Record<number, string> = {
-  0: '中國銀聯充值',
+  0: '中國銀聯儲值',
   1: '添加金额',
   2: '减少金额',
-  3: '減少金額',
-  4: 'USDT充值',
+  3: '添加金额',
+  4: 'USDT儲值',
+  5: 'USDT儲值',
+  6: '香港帳戶儲值',
 }
 
 export const rechargeStatusType: Record<number, string> = {
