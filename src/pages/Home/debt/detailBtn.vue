@@ -14,7 +14,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="notice">
+  <div class="notice p-t[20px]">
     <van-notice-bar
       :text="notice"
       :left-icon="noticeTitle"

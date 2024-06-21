@@ -6,7 +6,18 @@ const user = useUserStore()
 
 <template>
   <div class="flex-between-center px-[10px] py-[14px]">
-    <img :src="headerTitle" class="w-[140px]" alt="" />
+    <div class="flex-col-center">
+      <img :src="headerTitle" class="w-[100px]" alt="" />
+      <div class="fs-[12px] mt-[10px] h-[20px] rounded-5 bg-[#FFDDA9] pl-[4px] pr-[4px] text-[#DD3929]">
+        <router-link to="/auth/login" class="mx-[4px] text-xs lh-[20px] text-[#DD3929] text-primary no-underline">
+          登錄
+        </router-link>
+        <span>/</span>
+        <router-link to="/auth/register" class="mx-[4px] text-xs text-[#DD3929] text-primary no-underline">
+          註冊
+        </router-link>
+      </div>
+    </div>
     <div>
       <div v-if="userToken.getToken()" class="flex-center">
         <span class="mr-[4px] text-md text-[#fafafa] text-primary">{{ user.userInfo.username }}</span>
@@ -17,13 +28,7 @@ const user = useUserStore()
         />
       </div>
       <div v-else class="flex-center rounded-[16px] bg-white p-[8px] text-primary">
-        <router-link to="/auth/login" class="mx-[4px] text-base text-[#7e5400] text-primary no-underline">
-          登錄
-        </router-link>
-        <span>/</span>
-        <router-link to="/auth/register" class="mx-[4px] text-base text-[#7e5400] text-primary no-underline">
-          註冊
-        </router-link>
+        <img :src="headerTitle" class="w-[100px]" alt="" />
       </div>
     </div>
   </div>
