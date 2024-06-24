@@ -14,7 +14,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="notice p-t[20px]">
+  <div class="notice rounded-[15px]">
     <van-notice-bar
       :text="notice"
       :left-icon="noticeTitle"
@@ -25,8 +25,7 @@ onMounted(() => {
 <style scoped lang="scss">
 .notice{
   width: 90%;
-  margin: auto;
-  border-radius: 5px;
+  margin: 20px auto;
   color: #fff!important;
   overflow: hidden;
   background-color: transparent;

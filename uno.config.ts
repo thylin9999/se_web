@@ -43,6 +43,7 @@ export default defineConfig({
     ['bg-center-cover', 'bg-no-repeat bg-cover bg-center'],
     ['bg-top-cover', 'bg-top bg-no-repeat bg-cover'],
     ['flex-center', 'flex justify-center items-center'],
+    ['flex-evenly', 'flex justify-evenly items-center'],
     ['flex-start-center', 'flex justify-start items-center'],
     ['flex-between-center', 'flex items-center justify-between'],
     ['flex-col-center', 'flex flex-col justify-center items-center'],

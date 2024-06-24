@@ -6,7 +6,7 @@ import walletNav from './walletNav.vue'
 </script>
 
 <template>
-  <div class="header-bg top-box w-full bg-white">
+  <div class="header-bg top-box w-full flex flex-col bg-white">
     <div
       class="h-[65px] w-full bg-top-cover"
     >
@@ -20,20 +20,23 @@ import walletNav from './walletNav.vue'
 
 <style lang="scss" scoped>
 .header-bg {
-  background-image: linear-gradient(180deg, #D0B98F 48%, #AA905B 100%);
+  //background-image: linear-gradient(90deg, rgba(255, 140, 62, 1) 0%,rgba(255, 85, 69, 1) 43%, rgba(254, 77, 78, 1) 100%);
+  //height: 90%;
+  position: relative;
 }
 
 .top-box {
   position: relative;
 }
 
-.top-box::after {
+.top-box::before {
   content: '';
   position: absolute;
-  top: 100%;
+  top: 0;
   left: 0;
-  width: 100%;
-  height: 16%;
-  background-color: red;
+  right: 0;
+  height: 90%;
+  background-image: linear-gradient(90deg, rgba(255, 140, 62, 1) 0%, rgba(255, 85, 69, 1) 43%, rgba(254, 77, 78, 1) 100%);
+  //z-index: 1;
 }
 </style>

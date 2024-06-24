@@ -5,7 +5,7 @@ const user = useUserStore()
 </script>
 
 <template>
-  <div class="flex-between-center px-[10px] py-[14px]">
+  <div class="z-10 flex-between-center px-[10px] py-[14px]">
     <div class="flex-col-center">
       <img :src="headerTitle" class="w-[100px]" alt="" />
       <div class="fs-[12px] mt-[10px] h-[20px] rounded-5 bg-[#FFDDA9] pl-[4px] pr-[4px] text-[#DD3929]">

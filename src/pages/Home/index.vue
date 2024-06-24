@@ -8,9 +8,9 @@ import NoticeDialog from '~/components/NoticeDialog.vue'
 
 <template>
   <dabt />
-  <swiper />
-  <notice />
   <news />
+  <notice />
+  <swiper />
   <NoticeDialog />
 </template>
 
