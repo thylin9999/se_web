@@ -6,7 +6,7 @@ import walletNav from './walletNav.vue'
 </script>
 
 <template>
-  <div class="header-bg top-box w-full flex flex-col bg-white">
+  <div class="header-bg top-box w-full flex flex-col">
     <div
       class="h-[65px] w-full bg-top-cover"
     >

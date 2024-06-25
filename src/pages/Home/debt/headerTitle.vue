@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import headerTitle from '~/assets/images/home/header_title.png'
+import logoicon from '~/assets/images/home/logoicon.png'
 
 const user = useUserStore()
 </script>
@@ -27,8 +28,8 @@ const user = useUserStore()
           :src="user.userInfo.url_img"
         />
       </div>
-      <div v-else class="flex-center rounded-[16px] bg-white p-[8px] text-primary">
-        <img :src="headerTitle" class="w-[100px]" alt="" />
+      <div v-else class="flex-center rounded-[16px] p-[8px] text-primary">
+        <img :src="logoicon" class="w-[100px]" alt="" />
       </div>
     </div>
   </div>

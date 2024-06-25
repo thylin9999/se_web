@@ -22,7 +22,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="box px-[15px] p-b[10px]" @click="toPage('/market')">
+  <div class="box w-full" @click="toPage('/market')">
     <div class="circle">
       <img :src="arrow" alt="" />
     </div>
@@ -39,10 +39,6 @@ onMounted(() => {
   width: 22px;
   height: 22px;
   margin-right: 10px;
-}
-
-.box{
-  position: relative;
 }
 
 .circle{

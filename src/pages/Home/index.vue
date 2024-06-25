@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import dabt from './debt/index.vue'
-import notice from './notice/index.vue'
+
+// import notice from './notice/index.vue'
 import swiper from './swiper/index.vue'
 import news from './news/index.vue'
 import NoticeDialog from '~/components/NoticeDialog.vue'
@@ -9,7 +10,7 @@ import NoticeDialog from '~/components/NoticeDialog.vue'
 <template>
   <dabt />
   <news />
-  <notice />
+  <!--  <notice /> -->
   <swiper />
   <NoticeDialog />
 </template>
