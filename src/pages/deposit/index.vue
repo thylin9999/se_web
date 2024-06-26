@@ -1,41 +1,40 @@
 <script setup lang="ts">
-import {showFailToast, showSuccessToast} from 'vant'
-import TotalBalance from '../trade/TotalBalance.vue'
+import { showFailToast, showSuccessToast } from 'vant'
+import TotalBalance from './TotalBalance.vue'
 import back from '~/assets/images/home/arrow-right.png'
-import title_bg from '~/assets/images/trade/title_bg.png'
 
 const investInfo = ref<any>(null)
 
 async function fetchData() {
-    const {
-        code,
-        data,
-    } = await getInvestMents()
-    if (code === 200)
-        investInfo.value = data
+  const {
+    code,
+    data,
+  } = await getInvestMents()
+  if (code === 200)
+    investInfo.value = data
 }
 
 const totalBalance = ref('0.00')
 
 async function fetchTotalBalance() {
-    const {
-        code,
-        data,
-    } = await getUserBalance()
-    if (code === 200)
-        totalBalance.value = data.balance
+  const {
+    code,
+    data,
+  } = await getUserBalance()
+  if (code === 200)
+    totalBalance.value = data.balance
 }
 
 const commonStore = useCommonStore()
 const rateMap = {
-    oneDay: {
-        rate: commonStore.config.one_day_rate,
-        limit: commonStore.config.one_day_limit,
-    },
-    fifteen: {
-        rate: commonStore.config.fifteen_day_rate,
-        limit: commonStore.config.fifteen_day_limit,
-    },
+  oneDay: {
+    rate: commonStore.config.one_day_rate,
+    limit: commonStore.config.one_day_limit,
+  },
+  fifteen: {
+    rate: commonStore.config.fifteen_day_rate,
+    limit: commonStore.config.fifteen_day_limit,
+  },
 }
 
 // 定期存入
@@ -46,24 +45,24 @@ const onedayIncome = computed(() => oneday.value ? (oneday.value * rateMap.oneDa
 const fifteenIncome = computed(() => fifteen.value ? (fifteen.value * rateMap.fifteen.rate / 100).toFixed(2) : '0.00')
 
 function validate(type: string) {
-    const rate = type === 'oneday' ? rateMap.oneDay : rateMap.fifteen
-    const value = (type === 'oneday' ? oneday.value : fifteen.value) || 0
-    isValidate.value = value - rate.limit >= 0
-    if (!isValidate.value)
-        showFailToast(`該套餐最低存入${rate.limit}`)
+  const rate = type === 'oneday' ? rateMap.oneDay : rateMap.fifteen
+  const value = (type === 'oneday' ? oneday.value : fifteen.value) || 0
+  isValidate.value = value - rate.limit >= 0
+  if (!isValidate.value)
+    showFailToast(`該套餐最低存入${rate.limit}`)
 }
 
 // 转出
 const router = useRouter()
 
 const goBack = function () {
-    router.go(-1)
+  router.go(-1)
 }
 
 function toDepositRecord() {
-    router.push({
-        path: '/my/terminalRecord',
-    })
+  router.push({
+    path: '/my/terminalRecord',
+  })
 }
 
 // 当前是哪一种
@@ -71,134 +70,139 @@ const depositType = ref(1)
 
 // 转入
 async function moveIn() {
-    const money = depositType.value === 1 ? oneday.value : fifteen.value
-    if (!money) {
-        showFailToast('请输入金额')
-        return
-    }
-    validate(depositType.value === 1 ? 'oneday' : 'fifteen')
-    if (!isValidate.value)
-        return
+  const money = depositType.value === 1 ? oneday.value : fifteen.value
+  if (!money) {
+    showFailToast('请输入金额')
+    return
+  }
+  validate(depositType.value === 1 ? 'oneday' : 'fifteen')
+  if (!isValidate.value)
+    return
 
-    const {
-        code,
-        msg,
-    } = await depositIn({
-        money,
-        duration: depositType.value === 1 ? investInfo.value.one_day : investInfo.value.fifteen_day,
+  const {
+    code,
+    msg,
+  } = await depositIn({
+    money,
+    duration: depositType.value === 1 ? investInfo.value.one_day : investInfo.value.fifteen_day,
+  })
+  if (code === 200) {
+    showSuccessToast(msg)
+    router.push({
+      path: '/my/terminalRecord',
     })
-    if (code === 200) {
-        showSuccessToast(msg)
-        router.push({
-            path: '/my/terminalRecord',
-        })
-    }
+  }
 }
 
 onMounted(() => {
-    fetchTotalBalance()
-    fetchData()
+  fetchTotalBalance()
+  fetchData()
 })
 </script>
 
 <template>
-    <div class="body h-full">
-        <div class="content w-full">
+  <div class="body h-full">
+    <div class="content w-full">
       <span class="title-top-dingqi display-block w-full text-center text-[24px] line-height-[54px]">
-        <img class="back" :src="back" alt="" @click="goBack"/>
+        <img class="back" :src="back" alt="" @click="goBack" />
         <span class="mr-[46px] text-[#fff]">定期</span>
       </span>
-            <div class="box-1">
-                <div
-                    class="box-deposit m-auto h-[80px] bg-contain bg-no-repeat"
-                >
-                    <TotalBalance/>
-                </div>
-            </div>
-            <div
-                class="profit m-auto w-[90%] flex flex-center rounded-[10px] pb-[10px] pt-[10px]"
-            >
-                <div class="flex flex-1 flex-col text-center">
-                    <span class="text-base text-[#999]">總收益</span>
-                    <span class="mt-[2px] text-base text-[#333]">{{ investInfo ? formatAmount(investInfo.total_income)
-                        : '0.00'
-                        }}</span>
-                </div>
-                <div class="flex flex-1 flex-col text-center">
-                    <span class="text-base text-[#999]">昨日收益</span>
-                    <span
-                        class="mt-[2px] text-base text-[#333]">{{ investInfo ? formatAmount(investInfo.yesterday_income)
-                        : '0.00'
-                        }}</span>
-                </div>
-            </div>
-            <div class="invest-section relative m-auto h-[387px] w-[340px] px-[25px] pb-[20px] mt-[50px] bg-[#fffaf6]">
-                <div class="txt-title">
-                    貨幣轉入
-                </div>
-                <div class="form mt-[30px]">
-                    <div
-                        class="row" :class="{
+      <div class="box-1">
+        <div
+          class="box-deposit m-auto h-[80px] bg-contain bg-no-repeat"
+        >
+          <TotalBalance />
+        </div>
+      </div>
+      <div
+        class="profit m-auto w-[90%] flex flex-center rounded-[10px] pb-[10px] pt-[10px]"
+      >
+        <div class="flex flex-1 flex-col text-center">
+          <span class="text-base text-[#999]">總收益</span>
+          <span class="mt-[2px] text-base text-[#333]">{{ investInfo ? formatAmount(investInfo.total_income)
+            : '0.00'
+          }}</span>
+        </div>
+        <div class="flex flex-1 flex-col text-center">
+          <span class="text-base text-[#999]">昨日收益</span>
+          <span
+            class="mt-[2px] text-base text-[#333]"
+          >{{ investInfo ? formatAmount(investInfo.yesterday_income)
+            : '0.00'
+          }}</span>
+        </div>
+      </div>
+      <div class="invest-section relative m-auto mt-[50px] h-[387px] w-[340px] bg-[#fffaf6] px-[25px] pb-[20px]">
+        <div class="txt-title">
+          貨幣轉入
+        </div>
+        <div class="form mt-[30px]">
+          <div
+            class="row" :class="{
               'opacity-[0.5]': depositType !== 1,
             }" @click="depositType = 1"
-                    >
-                        <div class="title p-[10px]">
-                            <span class="text-[16px] font-500 text-[#fff]">定{{ investInfo && investInfo.one_day
-                                }}天</span>
-                            <span class="ml-[20px] text-[14px] text-[#fff]">+{{ rateMap.oneDay.rate }}%</span>
-                        </div>
-                        <div class="mt-[20px] h-[40px] flex flex-between-center">
-                            <div class="w-[220px] bg-[#🌬️飞枫]">
-                                <van-field
-                                    v-model="oneday" placeholder="请输入金額" class="bg-transparent" label-width="40"
-                                    type="number"
-                                    label="金額:"
-                                />
-                            </div>
-                            <div class="flex flex-col text-center">
-                                <span class="text-[14px]">收益</span>
-                                <span class="mt-[10px] text-[18px] font-semibold text-[#f8544a]">{{ onedayIncome
-                                    }}</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="mb-[20px] mt-[20px] h-[1px] w-full bg-[#F1F1F1]"></div>
-                    <div
-                        class="row" :class="{
+          >
+            <div class="title p-[10px]">
+              <span class="text-[16px] font-500 text-[#fff]">定{{ investInfo && investInfo.one_day
+              }}天</span>
+              <span class="ml-[20px] text-[14px] text-[#fff]">+{{ rateMap.oneDay.rate }}%</span>
+            </div>
+            <div class="mt-[20px] h-[40px] flex flex-between-center">
+              <div class="w-[220px] bg-[#🌬️飞枫]">
+                <van-field
+                  v-model="oneday" placeholder="请输入金額" class="bg-transparent" label-width="40"
+                  type="number"
+                  label="金額:"
+                />
+              </div>
+              <div class="flex flex-col text-center">
+                <span class="text-[14px]">收益</span>
+                <span class="mt-[10px] text-[18px] font-semibold text-[#f8544a]">{{ onedayIncome
+                }}</span>
+              </div>
+            </div>
+          </div>
+          <div class="mb-[20px] mt-[20px] h-[1px] w-full bg-[#F1F1F1]"></div>
+          <div
+            class="row" :class="{
               'opacity-[0.5]': depositType !== 2,
             }" @click="depositType = 2"
-                    >
-                        <div class="title p-[10px]">
-                            <span class="font-500 text-[#fff]">定{{ investInfo && investInfo.fifteen_day }}天</span>
-                            <span class="ml-[20px] text-[14px] text-[#fff]">+{{ rateMap.fifteen.rate }}%</span>
-                        </div>
-
-                        <div class="mt-[20px] h-[40px] flex flex-between-center">
-                            <div class="w-[225px] bg-[#f5f5f5]">
-                                <van-field v-model="fifteen" placeholder="请输入金額" label-width="40" type="number"
-                                           label="金額:"/>
-                            </div>
-                            <div class="flex flex-col text-center">
-                                <span class="text-[14px]">收益</span>
-                                <span class="mt-[10px] text-[18px] font-semibold text-[#f8544a]">{{ fifteenIncome
-                                    }}</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="mb-[20px] mt-[20px] h-[1px] w-full bg-[#F1F1F1]"></div>
-                    <div class="btns flex flex-center text-center">
-                        <div class="box h-[44px] w-[148px]" @click="toDepositRecord">
-                            <span class="is-active lh-[40px] text-[#f8544a]">轉出</span>
-                        </div>
-                        <div class="box ml-[20px] h-[44px] w-[148px]">
-                            <span class="border-1px border-[#f8544a] border-solid lh-[40px] text-[#fff]"
-                                  @click="moveIn">轉入</span>
-                        </div>
-                    </div>
-                </div>
+          >
+            <div class="title p-[10px]">
+              <span class="font-500 text-[#fff]">定{{ investInfo && investInfo.fifteen_day }}天</span>
+              <span class="ml-[20px] text-[14px] text-[#fff]">+{{ rateMap.fifteen.rate }}%</span>
             </div>
+
+            <div class="mt-[20px] h-[40px] flex flex-between-center">
+              <div class="w-[225px] bg-[#f5f5f5]">
+                <van-field
+                  v-model="fifteen" placeholder="请输入金額" label-width="40" type="number"
+                  label="金額:"
+                />
+              </div>
+              <div class="flex flex-col text-center">
+                <span class="text-[14px]">收益</span>
+                <span class="mt-[10px] text-[18px] font-semibold text-[#f8544a]">{{ fifteenIncome
+                }}</span>
+              </div>
+            </div>
+          </div>
+          <div class="mb-[20px] mt-[20px] h-[1px] w-full bg-[#F1F1F1]"></div>
+          <div class="btns flex flex-center text-center">
+            <div class="box h-[44px] w-[148px]" @click="toDepositRecord">
+              <span class="is-active lh-[40px] text-[#f8544a]">轉出</span>
+            </div>
+            <div class="box ml-[20px] h-[44px] w-[148px]">
+              <span
+                class="border-1px border-[#f8544a] border-solid lh-[40px] text-[#fff]"
+                @click="moveIn"
+              >轉入</span>
+            </div>
+          </div>
         </div>
+      </div>
     </div>
+  </div>
 </template>
 
 <style lang="scss" scoped>

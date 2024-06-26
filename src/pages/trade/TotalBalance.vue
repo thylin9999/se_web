@@ -21,13 +21,13 @@ onUnmounted(() => {
 
 <template>
   <div
-    class="box m-auto h-[98px] w-[100%] bg-cover pl-[15px] pt-[10px] ba-[#fff3eb]"
+    class="box ba-[#fff3eb] m-auto h-[98px] w-[100%] bg-cover pl-[15px] pt-[10px]"
   >
     <div class="flex flex-col">
-      <span class="text-sm font-medium line-height-[15px] text-[#999]">資產總額（¥）</span>
-      <span class="mt-[15px] text-[22px] font-500 text-[#333]">{{ formatAmount(user.balance, 2) }}</span>
+      <span class="text-sm font-medium line-height-[15px] text-[#fff]">資產總額（¥）</span>
+      <span class="mt-[15px] text-[22px] font-500 text-[#fff]">{{ formatAmount(user.balance, 2) }}</span>
     </div>
-<!--    <img :src="userBalance" alt="" class="absolute right-0 top-30px w-[145px]" />-->
+    <img :src="userBalance" alt="" class="absolute right-0 top-30px w-[145px]" />
   </div>
 </template>
 
