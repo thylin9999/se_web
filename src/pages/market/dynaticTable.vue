@@ -18,9 +18,9 @@ const list = generateItem()
 </script>
 
 <template>
-  <div class="box w-full overflow-hidden">
+  <div class="box w-full overflow-hidden bg-[#fffaf6]">
     <div
-      class="header align-center font-size-[14px] border-radius-[5px] w-full flex justify-between bg-[#FAFAFA] pl-[10px] pr-[10px] line-height-[45px]"
+      class="header align-center font-size-[14px] border-radius-[5px] w-full flex justify-between bg-[#fffaf6] pl-[10px] pr-[10px] line-height-[45px]"
     >
       <span class="flex-1">交易用戶</span>
       <span class="w-[60px] flex-1 text-center">交易品類</span>
