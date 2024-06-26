@@ -6,10 +6,10 @@ const user = useUserStore()
 </script>
 
 <template>
-  <div class="z-10 flex-between-center px-[10px]">
+  <div class="z-10 flex-between-center px-[10px]" :class="{ 'py-[20px]': userToken.getToken() }">
     <div class="flex-col-center">
       <img :src="headerTitle" class="w-[100px]" alt="" />
-      <div class="fs-[12px] mt-[10px] h-[30px] rounded-5 bg-[#FFDDA9] pl-[10px] pr-[10px] lh-[30px] text-[#DD3929]">
+      <div v-if="!userToken.getToken()" class="fs-[12px] mt-[10px] h-[30px] rounded-5 bg-[#FFDDA9] pl-[10px] pr-[10px] lh-[30px] text-[#DD3929]">
         <router-link to="/auth/login" class="mx-[4px] text-base lh-[20px] text-[#DD3929] text-primary no-underline">
           登錄
         </router-link>

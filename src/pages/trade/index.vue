@@ -8,10 +8,11 @@ import vip2 from '~/assets/images/trade/vip2.png'
 import vip3 from '~/assets/images/trade/vip3.png'
 import vip4 from '~/assets/images/trade/vip4.png'
 import vip5 from '~/assets/images/trade/vip5.png'
-import bg5 from '~/assets/images/trade/bg5.png'
-import bg4 from '~/assets/images/trade/bg4.png'
-import bg3 from '~/assets/images/trade/bg3.png'
-import bg2 from '~/assets/images/trade/bg2.png'
+
+// import bg5 from '~/assets/images/trade/bg5.png'
+// import bg4 from '~/assets/images/trade/bg4.png'
+// import bg3 from '~/assets/images/trade/bg3.png'
+// import bg2 from '~/assets/images/trade/bg2.png'
 
 // 各種艙
 interface IKeyObject {
@@ -31,28 +32,31 @@ async function getTotalRooms() {
     5: {
       text: '#323232',
       icon: vip5,
-      bg: bg5,
+      bg: 'linear-gradient(to right, #fefefe 0%,#dbe5ef 17%,#d2deea 55.5%, #c2d3ed 100%)',
       label: '普通艙',
       color: 'text-[#333]',
     },
     4: {
       text: '#927950',
       icon: vip4,
-      bg: bg4,
+      bg: 'linear-gradient(to right, #fbeec2 0%,#fae9a1 17%,#f5d16b 55.5%, #f8cf65 100%)',
+
       label: '貴賓艙',
       color: 'text-[#CA823A]',
     },
     3: {
       text: '#373580',
       icon: vip3,
-      bg: bg3,
+      bg: 'linear-gradient(to right, #fefefe 0%,#fae4cc 17%,#f6ccbb 55.5%, #f5c09f 100%)',
+
       label: 'VIP艙',
       color: 'text-[#0099e6]',
     },
     2: {
       text: '#63367B',
       icon: vip2,
-      bg: bg2,
+      bg: 'linear-gradient(to right, #fefefe 0%,#cfeafc 17%,#c5e5fc 55.5%, #bbe8fd 100%)',
+
       label: '鑽石艙',
       color: 'text-[#ca4e3a]',
     },
@@ -105,42 +109,44 @@ onMounted(() => {
 <template>
   <div class="body h-full">
     <div class="w-full">
-      <span class="display-block w-full text-center text-[24px] line-height-[64px] text-assist3">交易</span>
+      <span class="top-box relative display-block w-full py-[20px] text-center text-[24px] line-height-[64px] text-[#fff]">交易</span>
       <div
         class="w-full"
       >
         <div class="top-box mx-[0px] border-white border-solid">
           <TotalBalance />
         </div>
-        <div class="title-txt">
-          交易倉選擇
-        </div>
-        <div class="mt-[20px] w-full">
+        <div class="absolute left-0 right-0 top-160px m-auto mt-[20px] w-[90%] w-full rounded-5 bg-white">
+          <div class="px-[10px] py-[10px] py-[15px] text-base">
+            交易倉選擇
+          </div>
           <div class="list flex-col-center">
             <div
               v-for="room in rooms" :key="room.id"
               class="row position-relative mb-[6px] h-[110px] w-[92%] overflow-hidden"
-              :style="{ backgroundImage: `url(${room.bg})` } "
+              :style="{ background: room.bg } "
               @click="toPage(room)"
             >
-              <span
-                class="absolute right-[15px] top-[10px] h-[45px] w-[45px] bg-cover"
-              ></span>
-              <div class="ul-box mt-[15px] px-[10px]">
-                <div class="mt-[10px] w-[33%] flex-col-center">
-                  <span class="text-base text-[#fff]"> {{ room.min_bet.toFixed(2) }}</span>
-                  <span class="mt-[10px] text-[#fff] text-primary">單筆認購（¥）</span>
-                </div>
-                <div class="mt-[20px] w-[33%] flex-col-center">
-                  <span class="text-base text-[#fff]">{{ room.min_enter.toFixed(2) }}</span>
-                  <span class="mt-[10px] text-[#fff] text-primary">入倉貨幣 </span>
+              <div class="px-[20px] py-[10px] text-[#748cb0]" :class="room.color">
+                {{ room.title }}
+              </div>
+              <div class="ul-box px-[20px]">
+                <div class="flex-col-center">
+                  <span class="w-full text-left text-base font-bold text-[#748cb0]"> {{ room.min_bet.toFixed(2) }}</span>
+                  <span class="mt-[10px] text-[#748cb0] text-primary">單筆認購（¥）</span>
                 </div>
                 <div class="w-[33%] flex-col-center">
-                  <div class="cang mb-[10px] mt[10px]" :class="room.color">
-                    {{ room.title }}
-                  </div>
-                  <randomTradeCount :room="room" />
+                  <span class="text-base text-[#748cb0]">{{ room.min_enter.toFixed(2) }}</span>
+                  <span class="mt-[10px] text-[#748cb0] text-primary">入倉貨幣 </span>
                 </div>
+                <!--                <div class="w-[33%] flex-col-center"> -->
+                <!--                  <div class="cang mb-[10px] mt[10px]" :class="room.color"> -->
+                <!--                    {{ room.title }} -->
+                <!--                  </div> -->
+                <!--                </div> -->
+              </div>
+              <div class="px-[20px] py-[10px]">
+                <randomTradeCount :room="room" />
               </div>
             </div>
           </div>
@@ -170,28 +176,8 @@ onMounted(() => {
   }
 }
 
-.cang {
-  font-size: 16px;
-  //color: #333333;
-  letter-spacing: 0;
-  text-align: center;
-  line-height: 16px;
-  font-weight: 600;
-}
-
-.title-txt {
-  padding-top: 20px;
-  text-indent: 15px;
-  font-size: 22px;
-  color: #222222;
-  letter-spacing: 0.46px;
-  line-height: 22px;
-  font-weight: 600;
-}
-
-.text-assist3, .top-box {
-  width: 100%;
-  background-image: linear-gradient(to right, #E8DABF 0%, #FDFCFA 50%, #E8DABF 100%);
+.top-box {
+  background-image: linear-gradient(to right, #ff796b 0%, #ff5040 100%);
 }
 
 .ul-box {

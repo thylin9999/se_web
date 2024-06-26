@@ -1,11 +1,13 @@
 <script setup lang="ts">
 import { showSuccessToast } from 'vant'
 import walletNav from './walletNav.vue'
-import edit from '~/assets/images/icons/icon_edit.png'
+
+// import edit from '~/assets/images/icons/icon_edit.png'
 import setting from '~/assets/images/icons/icon_setting.png'
 
 // import message from '~/assets/images/icons/icon_messages.png'
-import infoBg from '~/assets/images/auth/info_bg.png'
+// import infoBg from '~/assets/images/auth/info_bg.png'
+const infoBg = 'to right, #ff5947 5%, #ff5f43 57%,#ff8c3e 100%'
 
 const { fetchGlobalUserInfo } = useGlobalData()
 const user = useUserStore()
@@ -27,15 +29,12 @@ async function afterRead(file: any) {
 </script>
 
 <template>
-  <div
-    class="h-[285px] w-full bg-center-cover px-[15px] py-[20px]"
-    :style="{ backgroundImage: `url(${infoBg})`, backgroundPosition: 'center' }"
-  >
+  <div class="h-[285px] w-full px-[15px] py-[20px]" :style="{ background: `linear-gradient(${infoBg})` }">
     <div class="flex-between-center">
       <!--      <img :src="message" class="w-[24px] mr-[16px]" alt="" @click="toPage('/my/msgManage')"/> -->
       <img :src="setting" class="w-[24px]" alt="" @click="toPage('/my/setting')" />
     </div>
-    <div class="mt-[0px] w-full flex-col-start flex">
+    <div class="flex-col-start mt-[0px] w-full flex">
       <van-uploader :after-read="afterRead">
         <UserAvatar
           round
@@ -43,26 +42,26 @@ async function afterRead(file: any) {
           :src="user.userInfo.url_img"
         />
       </van-uploader>
-      <div @click="toPage('/my/userCenter')" class="mt-[20px]">
-        <span class="mx-[6px] max-w-[120px] text-nowrap-ellipsis text-lg text-assist3">{{ user.userInfo.username
-        }}</span>
-        <img :src="edit" alt="" class="w-[16px]" />
+      <div class="mt-[20px]" @click="toPage('/my/userCenter')">
+        <span class="mx-[6px] max-w-[120px] text-nowrap-ellipsis text-lg text-[#fff]">{{ user.userInfo.username }}</span>
+        <!--        <img :src="edit" alt="" class="w-[16px]" /> -->
       </div>
     </div>
-    <div class="info-box mt-[20px] flex-col">
+    <walletNav no-bg />
+    <div class="info-box mt-[20px] flex-col py-[20px]">
       <div class="info-top h-[60px] w-full flex-between-center">
         <div class="w-[50%] flex-col-center">
-          <span class="mb-[4px] text-[22px] font-500 text-[#fff]">{{ formatAmount(user.balance, 2) }}</span>
-          <span class="text-[#fff]">持倉賬戶</span>
+          <span class="mb-[4px] text-[22px] font-500 text-[#000]">{{ formatAmount(user.balance, 2) }}</span>
+          <span class="text-[#333]">持倉賬戶</span>
         </div>
         <div class="w-[50%] flex-col-center">
-          <span class="mb-[6px] text-[22px] font-500 text-[#fff]">{{ formatAmount(user.userInfo.profit, 2) }}</span>
-          <span class="text-[#fff]">今日盈虧</span>
+          <span class="mb-[6px] text-[22px] font-500 text-[#999]">{{ formatAmount(user.userInfo.profit, 2) }}</span>
+          <span class="text-[#333]">今日盈虧</span>
         </div>
       </div>
 
       <div class="card relative">
-        <walletNav no-bg />
+        <!--        <walletNav no-bg /> -->
       </div>
     </div>
   </div>
@@ -70,15 +69,9 @@ async function afterRead(file: any) {
 
 <style lang="scss" scoped>
 .info-box {
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.40) 0%, #FFFFFF 100%);
-  border: 1px solid #FFFFFF;
+  background-image: linear-gradient(180deg, #ffffff 0%, #fff3eb 100%);
   box-shadow: 0 2px 24px 0 rgba(0, 0, 0, 0.06);
   border-radius: 10px;
-}
-
-.info-top {
-  border-radius: 15px 15px 0 0 ;
-  background-image: linear-gradient(0deg, #B38324 5%, #CCB17A 100%);
 }
 
 .flex-between-center{
