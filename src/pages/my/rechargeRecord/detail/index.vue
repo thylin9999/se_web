@@ -37,15 +37,15 @@ onMounted(() => {
       <div class="w-full bg-white p-[20px]">
         <div v-if="state.detail?.status === 1" class="w-full flex-col-center">
           <img :src="trade_success" class="w-full" alt="" />
-          <span class="my-[14px] text-xxl font-500 text-assist3"> {{ handleMoneySymbol(state.detail?.money) }}</span>
+          <span class="my-[14px] text-xxl font-500 text-[#f8544a]"> {{ handleMoneySymbol(state.detail?.money) }}</span>
         </div>
         <div v-if="state.detail?.status === 2" class="w-full flex-col-center">
           <img :src="trade_error" class="w-full" alt="" />
-          <span class="my-[14px] text-xxl font-500 text-assist3"> {{ handleMoneySymbol(state.detail?.money) }}</span>
+          <span class="my-[14px] text-xxl font-500 text-[#f8544a]"> {{ handleMoneySymbol(state.detail?.money) }}</span>
         </div>
         <div v-if="state.detail?.status === 3" class="w-full flex-col-center">
           <img class="w-[75px]" :src="loading_gif" alt="" />
-          <span class="my-[14px] font-500 text-assist3">等待付款</span>
+          <span class="my-[14px] font-500 text-[#f8544a]">等待付款</span>
         </div>
       </div>
 

@@ -42,7 +42,7 @@ onMounted(() => {
       <div class="w-full bg-white p-[20px]">
         <div class="w-full flex-col-center">
           <img :src="trade_success" class="w-full" alt="" />
-          <span class="my-[14px] text-xxl font-500 text-assist3">+ {{ state.detail?.balance }}</span>
+          <span class="my-[14px] text-xxl font-500 text-[#f8544a]">+ {{ state.detail?.balance }}</span>
         </div>
       </div>
 

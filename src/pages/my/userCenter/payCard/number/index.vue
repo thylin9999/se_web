@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { showSuccessToast } from 'vant'
-import numberCard from '~/assets/images/user/number_active.png'
+// import numberCard from '~/assets/images/user/number_active.png'
 
 const router = useRouter()
 const { fetchGlobalUserInfo } = useGlobalData()
@@ -37,7 +37,7 @@ function setStyle(style: string) {
 
 <template>
   <div class="h-full w-full">
-    <NavBar title="添加數字錢包11" />
+    <NavBar title="添加數字錢包" />
     <div class="w-full">
       <van-form @submit="onSubmit">
         <van-cell-group>
@@ -62,17 +62,13 @@ function setStyle(style: string) {
               </van-radio-group> -->
               <div class="style flex-center">
                 <span
-                  class="w-[64px] border-1 border-[#333] rounded-[8px] border-solid py-[3px] text-center text-[15px] text-assist3"
-                  :style="{
-                    backgroundImage: state.style === 'TRC20' ? `url(${numberCard})` : '',
-                  }"
+                  class="w-[64px] border-1 rounded-[8px] border-solid py-[3px] text-center text-[15px] "
+                  :class="{'border-[#ff4549] text-[#ff4549]':state.style === 'TRC20'}"
                   @click="setStyle('TRC20')"
                 >TRC20</span>
                 <span
-                  class="ml-[10px] w-[64px] border-1 border-[#333] rounded-[8px] border-solid py-[3px] text-center text-[15px] text-assist3"
-                  :style="{
-                    backgroundImage: state.style === 'ERC20' ? `url(${numberCard})` : '',
-                  }"
+                  class="ml-[10px] w-[64px] border-1 rounded-[8px] border-solid py-[3px] text-center text-[15px]"
+                  :class="{'border-[#ff4549] text-[#ff4549]':state.style === 'ERC20'}"
                   @click="setStyle('ERC20')"
                 >ERC20</span>
               </div>

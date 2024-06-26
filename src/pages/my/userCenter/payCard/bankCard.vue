@@ -45,7 +45,7 @@ onMounted(() => {
     <van-skeleton v-if="loading" title :row="3" />
     <div v-if="cardList.length === 0 && !loading" class="w-full flex-col-center">
       <div class="w-full flex-col-center">
-        <img :src="noBankCard" class="w-full" alt="" />
+        <img :src="noBankCard" class="w-[40%] m-auto" alt="" />
         <p class="mt-[20px] text-assist7">
           暫無中國銀聯
         </p>
@@ -74,7 +74,7 @@ onMounted(() => {
     <div v-else class="w-full pt-[20px]">
       <div
         v-for="(item, index) in cardList" :key="index"
-        class="card-bg h-[147px] w-full flex-start-center bg-center-cover p-[20px]"
+        class="h-[147px] w-[96%] m-auto rounded-5 flex-start-center bg-center-cover p-[20px] main-bg"
       >
         <div class="h-[42px] w-[42px] flex-center rounded-[50%] bg-white">
           <img :src="icon_bank_card" class="w-[32px]" alt="" />
@@ -96,12 +96,6 @@ onMounted(() => {
 </template>
 
 <style scoped lang="scss">
-.card-bg{
-  width: 96%;
-  margin: auto;
-  border-radius: 15px;
-  background: linear-gradient(-77deg, #B38324 0%, #CCA352 96%);
-}
 </style>
 
 <route lang="yaml">

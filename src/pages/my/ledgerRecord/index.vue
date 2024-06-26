@@ -208,15 +208,15 @@ watch(() => [state.start_date, state.statusValue, state.orderValue], (newValue, 
       <div v-for="(item, index) in state.recordList" :key="index" class="mt-[8px] w-full border-b-solid border-light bg-white p-[20px]" @click="toPage(`/my/ledgerRecord/detail?id=${item.id}`)">
         <div class="flex-between-center">
           <div class="mr-[6px]">
-            <img :src="icon_record_usdt" class="w-[36px]" alt="" />
+<!--            <img :src="icon_record_usdt" class="w-[36px]" alt="" />-->
           </div>
           <div class="flex-col-center-start flex-auto">
-            <span class="mb-[6px]">{{ billStatusType[item.type] }}</span>
             <span class="text-sm text-assist8">{{ item.created_at }}</span>
+            <span class="mt-[10px] relative type-after">{{ billStatusType[item.type] }}</span>
           </div>
           <div class="mr-[10px] flex-col-center-end">
-            <span class="mb-[6px] text-[#f8544a]">{{ handleMoneySymbol(item.balance) }}</span>
             <span class="text-sm text-assist8">{{ item.order_number }}</span>
+            <span class="mt-[10px] text-[#f8544a]">¥ {{ handleMoneySymbol(item.balance) }}</span>
           </div>
           <div i-carbon:chevron-right class="text-lg text-assist8"></div>
         </div>

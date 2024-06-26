@@ -232,13 +232,13 @@ function handleCopy(val: string) {
             </p>
           </div>
         </div>
-        <div class="mt-[20px] flex-center text-sm">
+        <div class="mt-[20px] flex-center text-sm text-[在線客服]">
           存入遇到問題？請聯繫
           <a
             :href="common.config.kefu_link"
             target="_blank"
             rel="noopener noreferrer"
-            class="text-assist3"
+            class="main-color"
           >在線客服</a>
         </div>
       </div>

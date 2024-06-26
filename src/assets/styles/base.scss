@@ -151,3 +151,21 @@ table {
 .bg-linear1 {
   //background-image: linear-gradient(180deg, #FFF5F5 6%, #FECCCC 100%);
 }
+
+.main-bg{
+  background-image: linear-gradient(to right,#ff7567  0%,#ff6065 43%,#ff5464 100%);;
+}
+
+
+.type-after:after{
+  position: absolute;
+  left: -10px;
+  width: 6px;
+  height: 100%;
+  content: "";
+  background-color: #f8544a;
+}
+
+.main-color{
+  color: $main-c;
+}

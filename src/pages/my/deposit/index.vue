@@ -52,7 +52,7 @@ function toCr() {
 <template>
   <div class="w-full">
     <NavBar title="存入方式">
-      <img class="w-[24px]" :src="iconCr" alt="" @click="toCr" />
+<!--      <img class="w-[24px]" :src="iconCr" alt="" @click="toCr" />-->
     </NavBar>
     <div class="w-full flex-col-center p-[20px]">
       <div

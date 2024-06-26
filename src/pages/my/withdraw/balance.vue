@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import tradeBalance from '~/assets/images/user/trade_balance_bg.png'
+import tradeBalance from '~/assets/images/user/img_wallet.png'
 
 const user = useUserStore()
 </script>
@@ -20,7 +20,7 @@ const user = useUserStore()
 <style scoped lang="scss">
 .balance-box{
   background-position: top right;
-  background-size: 40% ;
+  background-size: 30% ;
   background-repeat: no-repeat;
   background-image: linear-gradient(180deg, #F5F5F5 0%, #FFFFFF 100%);
   box-shadow: 0 2px 4px 0 rgba(102,72,10,0.40);

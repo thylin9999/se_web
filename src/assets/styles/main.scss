@@ -40,7 +40,7 @@ body,
   .van-button {
     height: 40px;
     &.van-dialog__confirm {
-      background-image: linear-gradient(-66deg, #B38324 0%, #CCA352 96%);
+      background-image: $main-bg;
       color: #fff!important;
       border: none;
     }

@@ -45,7 +45,7 @@ onMounted(() => {
     <van-skeleton v-if="loading" title :row="3" />
     <div v-if="cardList.length === 0 && !loading" class="w-full flex-col-center">
       <div class="w-full flex-col-center">
-        <img :src="noBankCard" class="w-full" alt="" />
+        <img :src="noBankCard" class="w-[40%] m-auto" alt="" />
         <p class="mt-[20px] text-assist7">
           暫無香港帳戶
         </p>

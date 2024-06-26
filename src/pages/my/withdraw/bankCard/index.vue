@@ -102,7 +102,7 @@ async function onSubmit(values: any) {
           2.贖回過程中如果出現什麼問題，請及時聯繫
           <a
             href="http://" target="_blank" rel="noopener noreferrer"
-            class="font-600 text-[#333] decoration-underline"
+            class="font-600 main-color decoration-underline"
           >在線客服</a>
         </p>
       </div>
