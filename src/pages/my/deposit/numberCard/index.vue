@@ -3,7 +3,7 @@ import { showFailToast, showSuccessToast } from 'vant'
 import QrcodeVue from 'qrcode.vue'
 import copy from 'copy-to-clipboard'
 import icon_number_card from '~/assets/images/icons/icon_number_card.png'
-import card_active from '~/assets/images/user/card_active.png'
+// import card_active from '~/assets/images/user/card_active.png'
 
 const amountList = [
   '500',
@@ -85,15 +85,15 @@ function handleCopy(val: string) {
     <van-form @submit="onSubmit">
       <div v-if="!state.isNext" class="w-full p-[20px]">
         <h2 class="mb-[15px] text-md">
-          存入類型
+          虛擬幣協定
         </h2>
 
         <div class="flex-between-center border-b-solid border-light pb-[20px]">
           <div
             v-for="(item, index) in usdtList"
             :key="index"
-            class="relative h-[78px] w-[162px] flex-center border-[1px] border-[#333333] rounded-[8px] border-solid"
-
+            :class="{card_active:state.currentUsdt === item}"
+            class="relative h-[78px] w-[162px] flex-center border-[1px] border-[#ccc] rounded-[8px] border-solid"
             @click="handleUstd(item)"
           >
             <img :src="icon_number_card" class="w-[56px]" alt="" />
@@ -103,12 +103,12 @@ function handleCopy(val: string) {
               </p>
               <p>{{ item }}</p>
             </div>
-            <img
-              v-if="state.currentUsdt === item"
-              :src="card_active"
-              class="absolute bottom-0 right-0 w-[24px]"
-              alt=""
-            />
+<!--            <img-->
+<!--              v-if="state.currentUsdt === item"-->
+<!--              :src="card_active"-->
+<!--              class="absolute bottom-0 right-0 w-[24px]"-->
+<!--              alt=""-->
+<!--            />-->
           </div>
         </div>
         <div class="flex-start-center-warp py-[20px]">
@@ -121,7 +121,7 @@ function handleCopy(val: string) {
             <div
               class="h-[30px] w-[72px] flex-center rounded-[8px] shadow-base"
               :class="
-                state.currentAmount === item && 'bg-[#C9A04E] text-assist3'
+                state.currentAmount === item && 'bg-[#fff1f1] border-[1px] border-solid border-[#f8544a] text-[#f8544a]'
               "
             >
               {{ formatAmount(item, 0) }}
@@ -156,7 +156,7 @@ function handleCopy(val: string) {
           <p class="mb-[4px]">
             存入金额：
             <span>{{ state.money }}USDT ≈ </span>
-            <span class="text-primary">{{
+            <span class="text-[#f8544a]">{{
               `${(
                 Number(state.money) * Number(common.config.usdt_rate)
               ).toFixed(4)}`
@@ -166,7 +166,7 @@ function handleCopy(val: string) {
         </div>
         <div class="mt-[30px] w-full flex-center">
           <div class="w-[300px]">
-            <van-button color="#CD8801" round block @click="toNext">
+            <van-button color="#f8544a" round block @click="toNext">
               下一步
             </van-button>
           </div>
@@ -174,14 +174,14 @@ function handleCopy(val: string) {
 
         <div class="mt-[30px] flex-center text-sm">
           <span>點擊下一步獲取地址錢包，存入遇到問題，請聯繫</span>
-          <a :href="common.config.kefu_link" class="text-primary">在線客服</a>。
+          <a :href="common.config.kefu_link" class="text-[#f8544a]">在線客服</a>。
         </div>
       </div>
       <div v-else class="w-full p-[20px]">
         <p class="mb-[4px] text-md">
           USDT錢包地址
         </p>
-        <p>下方產生錢包地址掃描QR碼或者<span class="text-primary">複製</span></p>
+        <p>下方產生錢包地址掃描QR碼或者<span class="text-[#f8544a]">複製</span></p>
         <div class="mt-[40px] flex-between-center">
           <QrcodeVue
             :value="state.ustd_link"
@@ -193,7 +193,7 @@ function handleCopy(val: string) {
               {{ state.ustd_link }}
             </div>
             <div
-              class="mt-[20px] rounded-[4px] bg-[#C9A04E] px-[12px] py-[6px] text-[#fff]"
+              class="mt-[20px] rounded-[4px] bg-[#f8544a] px-[12px] py-[6px] text-[#fff]"
               @click="handleCopy(state.ustd_link)"
             >
               複製
@@ -202,7 +202,7 @@ function handleCopy(val: string) {
         </div>
         <div class="mb-[20px] mt-[60px] w-full flex-center">
           <div class="w-[300px]">
-            <van-button round block color="#CD8801" native-type="submit">
+            <van-button round block color="#f8544a" native-type="submit">
               請完成支付後，提交訂單
             </van-button>
           </div>
@@ -213,7 +213,7 @@ function handleCopy(val: string) {
               <p>存入金額：</p>
               <span>{{ state.money }}USDT</span>
               <span class="mx-[4px]">≈</span>
-              <span class="text-[#CD8801]">{{
+              <span class="text-[#f8544a]">{{
                 `${(
                   Number(state.money) * Number(common.config.usdt_rate)
                 ).toFixed(2)}`
@@ -221,13 +221,13 @@ function handleCopy(val: string) {
             </div>
             <div class="mb-[14px] flex-start-center">
               <p>實際金額：</p>
-              <span class="text-[#CD8801]">{{
+              <span class="text-[#f8544a]">{{
                 `${(
                   Number(state.money) * Number(common.config.usdt_rate)
                 ).toFixed(2)}`
               }}</span>
             </div>
-            <p class="text-[#CD8801]">
+            <p class="text-[#f8544a]">
               交易所可能會收取手續費，交易所可能會收取手續費，交易所可能會收取手續費
             </p>
           </div>
@@ -258,6 +258,10 @@ function handleCopy(val: string) {
     .van-field__label {
         width: auto;
     }
+}
+.card_active{
+  background-color: #fff1f1;
+  border: 2px solid #f8544a;
 }
 </style>
 

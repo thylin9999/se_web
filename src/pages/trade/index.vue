@@ -133,11 +133,11 @@ onMounted(() => {
               <div class="ul-box px-[20px]">
                 <div class="flex-col-center">
                   <span class="w-full text-left text-base font-bold text-[#748cb0]"> {{ room.min_bet.toFixed(2) }}</span>
-                  <span class="mt-[10px] text-[#748cb0] text-primary">單筆認購（¥）</span>
+                  <span class="mt-[10px] text-[#748cb0] text-[#f8544a]">單筆認購（¥）</span>
                 </div>
                 <div class="w-[33%] flex-col-center">
                   <span class="text-base text-[#748cb0]">{{ room.min_enter.toFixed(2) }}</span>
-                  <span class="mt-[10px] text-[#748cb0] text-primary">入倉貨幣 </span>
+                  <span class="mt-[10px] text-[#748cb0] text-[#f8544a]">入倉貨幣 </span>
                 </div>
                 <!--                <div class="w-[33%] flex-col-center"> -->
                 <!--                  <div class="cang mb-[10px] mt[10px]" :class="room.color"> -->

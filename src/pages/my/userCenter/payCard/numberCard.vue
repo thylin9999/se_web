@@ -61,7 +61,7 @@ onMounted(() => {
 
       <div class="mt-[40px] w-full flex-center">
         <div class="w-[300px]">
-          <van-button round block color="#CD8801" native-type="submit" @click="toPage('/my/userCenter/payCard/number')">
+          <van-button round block color="#f8544a" native-type="submit" @click="toPage('/my/userCenter/payCard/number')">
             <div class="flex-center">
               <div i-carbon:add class="mr-[2px] text-lg"></div>
               <span>暫無虛擬卡</span>
@@ -73,7 +73,7 @@ onMounted(() => {
         <img :src="warn" class="mr-[6px] w-[20px]" alt="" />
         <p class="text-sm lh-[16px]">
           為了您的資金安全，成功贖回會自動鎖定，無法刪除和修改，如果需要修改或者刪除，請聯繫
-          <a href="http://" target="_blank" rel="noopener noreferrer" class="text-primary">在線客服</a>
+          <a href="http://" target="_blank" rel="noopener noreferrer" class="text-[#f8544a]">在線客服</a>
         </p>
       </div>
     </div>

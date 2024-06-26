@@ -122,7 +122,7 @@ function handleCaptchaLink() {
                   <div
                     v-for="(item, index) in countryCode" :key="index" class="mb-[14px] flex-start-center text-sm"
                     :class="item.tel === state.currentCountryCode
-                      && 'text-primary'
+                      && 'text-[#f8544a]'
                     " @click="handleCountryCode(item)"
                   >
                     <img :src="images[index]" alt="" class="w-[24px]" />

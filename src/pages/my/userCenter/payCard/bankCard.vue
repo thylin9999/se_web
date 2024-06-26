@@ -67,7 +67,7 @@ onMounted(() => {
       <!-- <div class="flex-center p-[10px]">
         <img :src="warn" class="mr-[6px] w-[20px]" alt="" />
         <p class="text-sm lh-[16px]">
-          最多添加 <span class="text-primary">3张</span>银行卡
+          最多添加 <span class="text-[#f8544a]">3张</span>银行卡
         </p>
       </div> -->
     </div>
