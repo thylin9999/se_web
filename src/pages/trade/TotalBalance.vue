@@ -1,6 +1,9 @@
 <script lang="ts" setup>
 import userBalance from '~/assets/images/user/img_wallet.png'
 
+const props = defineProps({
+  noimg: String,
+})
 const { fetchGetUserBalance } = useGlobalData()
 const user = useUserStore()
 
@@ -20,14 +23,12 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div
-    class="box ba-[#fff3eb] m-auto h-[98px] w-[100%] bg-cover pl-[15px] pt-[10px]"
-  >
+  <div class="box ba-[#fff3eb] m-auto h-[98px] w-[100%] bg-cover pl-[15px] pt-[10px]">
     <div class="flex flex-col">
-      <span class="text-sm font-medium line-height-[15px] text-[#fff]">資產總額（¥）</span>
-      <span class="mt-[15px] text-[22px] font-500 text-[#fff]">{{ formatAmount(user.balance, 2) }}</span>
+      <span class="text-sm font-medium line-height-[15px]" :class="noimg ? 'text-[#999]' : 'text-[#fff]'">資產總額（¥）</span>
+      <span class="mt-[15px] text-2xl font-500" :class="noimg ? 'text-[#333]' : 'text-[#fff]'">{{ formatAmount(user.balance, 2) }}</span>
     </div>
-    <img :src="userBalance" alt="" class="absolute right-0 top-30px w-[145px]" />
+    <img v-if="!noimg" :src="userBalance" alt="" class="absolute right-0 top-30px w-[145px]" />
   </div>
 </template>
 

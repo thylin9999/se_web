@@ -162,7 +162,7 @@ function formatter(value: string) {
                 :rules="[{ message: '請輸入開戶支行' }]"
               />
             </div>
-            <div class="text-[15px] lh-[50px] text-[#f8544a]">
+            <div class="text-[15px] lh-[50px] text-[#323233]">
               <p>存款人信息</p>
               <div>
                 <span class="mr-[14px] display-inline-block w-[75px]">存款金額</span>

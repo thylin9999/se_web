@@ -5,8 +5,10 @@ import lineChart from '../../market/lineChart.vue'
 import TotalBalance from '../TotalBalance.vue'
 import Issues from './Issues.vue'
 import { getStorage } from '~/utils/storage'
+import back from '~/assets/images/home/arrow-right.png'
 
 const route = useRoute()
+const router = useRouter()
 const title = computed(() => route.query.label)
 const id = computed(() => route.query.id)
 const ways = ref([])
@@ -60,6 +62,10 @@ const tabs = [
 function changeTab(tab) {
   activeTab.value = tab.id
   showList.value = activeTab.value === 1 ? dynaicWays.value.play_ways : edgeWays.value.play_ways
+}
+
+const goBack = function () {
+  router.go(-1)
 }
 
 function reset() {
@@ -137,17 +143,29 @@ onBeforeMount(() => {
 
 <template>
   <div>
-    <NavBar :title="title" />
-    <div
-      class="w-full bg-[#FAFAFA] pt-[60px]"
-    >
-      <div class="nums mx-[15px] rounded-[10px]">
-        <TotalBalance />
+    <!--    <NavBar :bg="'main-bg'" :title="title" /> -->
+    <div class="main-bg h-[48px] flex items-center justify-between">
+      <div class="w-[30%]">
+        <img :src="back" alt="" class="ml-[18px]" @click="goBack" />
       </div>
-      <div class="mt-[10px] h-[80px] bg-white">
+      <div class="flex-1 text-center text-lg text-[#fff]">
+        {{ title }}
+      </div>
+      <div class="w-[30%]"></div>
+    </div>
+    <div class="main-bg relative h-[110px]">
+      <div class="nums absolute top-[30px] mx-[15px] w-[92%] rounded-5 bg-[#fff3eb]">
+        <TotalBalance :noimg="true" />
+      </div>
+    </div>
+
+    <div
+      class="w-full bg-[#FAFAFA] pt-[10px]"
+    >
+      <div class="m-auto h-[100px] w-[92%]">
         <Issues :id="id" @change-status="changeStatus" />
       </div>
-      <div class="bg-white pl-[15px] pr-[15px]">
+      <div class="mt-[30px] bg-[#fffaf6] pl-[15px] pr-[15px]">
         <div
           class="w-full" :class="{
             'not-allowed': isClosing,
@@ -159,8 +177,7 @@ onBeforeMount(() => {
                 <li
                   v-for="tab in tabs" :key="tab.id" :class="{
                     'is-active': tab.id === activeTab,
-
-                  }" class="flex-1 text-center lh-[40px] tab text-[#fff]" @click="changeTab(tab)"
+                  }" class="flex-1 text-center lh-[40px] text-[#333] tab" @click="changeTab(tab)"
                 >
                   {{ tab.tab }}
                 </li>
@@ -173,13 +190,13 @@ onBeforeMount(() => {
                 >
                   <div class="flex flex-center">
                     <div
-                      class="label h-[40px] w-[80px] flex-between-center flex-shrink-0 bg-[#CCB88F] pl-[5px] pr-[5px] font-500 lh-[44px]"
+                      class="label h-[40px] w-[80px] flex-between-center flex-shrink-0 bg-[#fff1f1] pl-[5px] pr-[5px] font-500 lh-[44px]"
                     >
-                      <span class="text-[#fff]">{{ item.name }}</span>
-                      <span class="text-[#fff]">1:{{ item.rate }}</span>
+                      <span class="text-[#333]">{{ item.name }}</span>
+                      <span class="text-[#333]">1:{{ item.rate }}</span>
                     </div>
                     <div
-                      class="input" :class="{
+                      class="input bg-[#fff]" :class="{
                         'is-active': item.value - roomInfo.min_bet >= 0 && item.value - roomInfo.max_bet <= 0,
                       }"
                     >
@@ -233,29 +250,19 @@ onBeforeMount(() => {
 
 <style lang="scss" scoped>
 .nums {
-  background-image: linear-gradient(180deg, #f4e2e2, #dba3a3);
+  background-image: linear-gradient( #fff, #fff3eb);
 }
 .tab.is-active {
   position: relative;
-
-  &:after {
-    content: '';
-    position: absolute;
-    width: 20px;
-    border-radius: 3px;
-    height: 4px;
-    left: 50%;
-    bottom: 2px;
-    background-color: #fff;
-    transform: translateX(-50%);
-  }
+    color: #fff;
+    background: url("../../../../src/assets/images/trade/title_bg.png") no-repeat;
+    background-size: 100% 100%;
 }
 
 .tables {
   box-shadow: 0 2px 6px 0 rgba(0, 0, 0, .1);
 
   .input {
-    background-color: #f5f5f5;
 
     &.is-active {
       background-color: rgba(240, 233, 237, 0.8);
@@ -295,10 +302,5 @@ onBeforeMount(() => {
   .row {
     border-bottom: 1px solid #eee;
   }
-}
-
-.tabs {
-  background-image: linear-gradient(180deg, #BE9139 9%, #BE9139 100%);
-  border-radius: 10px 10px 0 0;
 }
 </style>

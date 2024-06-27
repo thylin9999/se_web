@@ -3,6 +3,7 @@ import { showFailToast, showSuccessToast } from 'vant'
 import QrcodeVue from 'qrcode.vue'
 import copy from 'copy-to-clipboard'
 import icon_number_card from '~/assets/images/icons/icon_number_card.png'
+
 // import card_active from '~/assets/images/user/card_active.png'
 
 const amountList = [
@@ -92,7 +93,7 @@ function handleCopy(val: string) {
           <div
             v-for="(item, index) in usdtList"
             :key="index"
-            :class="{card_active:state.currentUsdt === item}"
+            :class="{ card_active: state.currentUsdt === item }"
             class="relative h-[78px] w-[162px] flex-center border-[1px] border-[#ccc] rounded-[8px] border-solid"
             @click="handleUstd(item)"
           >
@@ -103,12 +104,12 @@ function handleCopy(val: string) {
               </p>
               <p>{{ item }}</p>
             </div>
-<!--            <img-->
-<!--              v-if="state.currentUsdt === item"-->
-<!--              :src="card_active"-->
-<!--              class="absolute bottom-0 right-0 w-[24px]"-->
-<!--              alt=""-->
-<!--            />-->
+            <!--            <img -->
+            <!--              v-if="state.currentUsdt === item" -->
+            <!--              :src="card_active" -->
+            <!--              class="absolute bottom-0 right-0 w-[24px]" -->
+            <!--              alt="" -->
+            <!--            /> -->
           </div>
         </div>
         <div class="flex-start-center-warp py-[20px]">
@@ -178,25 +179,26 @@ function handleCopy(val: string) {
         </div>
       </div>
       <div v-else class="w-full p-[20px]">
-        <p class="mb-[4px] text-md">
-          USDT錢包地址
-        </p>
-        <p>下方產生錢包地址掃描QR碼或者<span class="text-[#f8544a]">複製</span></p>
-        <div class="mt-[40px] flex-between-center">
+        <div class="w-full flex justify-center">
           <QrcodeVue
             :value="state.ustd_link"
             level="H"
             class="!h-[130px] !w-[130px]"
           />
-          <div class="w-[180px] flex-col-center">
-            <div class="break-all bg-assist9 p-[10px]">
+        </div>
+        <p class="w-full pb-[40px] pt-[20px] text-center text-[#99A3B2]">
+          下方產生錢包地址掃描QR碼或者<span class="text-[#f8544a]">複製</span>
+        </p>
+        <p class="mb-[4px] px-[24px] text-md text-[#99A3B2]">
+          USDT錢包地址
+        </p>
+        <div class="mt-[10px] flex-between-center">
+          <div class="w-full pl-[24px]">
+            <div class="w-full break-all bg-assist9 p-[20px]">
               {{ state.ustd_link }}
-            </div>
-            <div
-              class="mt-[20px] rounded-[4px] bg-[#f8544a] px-[12px] py-[6px] text-[#fff]"
-              @click="handleCopy(state.ustd_link)"
-            >
-              複製
+              <div class="float-right w-[80px] rounded-[4px] bg-[#f8544a] px-[12px] py-[6px] text-center text-[#fff]" @click="handleCopy(state.ustd_link)">
+                Copy
+              </div>
             </div>
           </div>
         </div>

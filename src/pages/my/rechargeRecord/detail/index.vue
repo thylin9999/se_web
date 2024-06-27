@@ -36,8 +36,8 @@ onMounted(() => {
     <div class="w-full">
       <div class="w-full bg-white p-[20px]">
         <div v-if="state.detail?.status === 1" class="w-full flex-col-center">
-          <img :src="trade_success" class="w-full" alt="" />
-          <span class="my-[14px] text-xxl font-500 text-[#f8544a]"> {{ handleMoneySymbol(state.detail?.money) }}</span>
+          <img :src="trade_success" class="m-auto w-[20%]" alt="" />
+          <span class="my-[14px] text-xxl font-500 text-[#414655]"> {{ handleMoneySymbol(state.detail?.money) }}</span>
         </div>
         <div v-if="state.detail?.status === 2" class="w-full flex-col-center">
           <img :src="trade_error" class="w-full" alt="" />

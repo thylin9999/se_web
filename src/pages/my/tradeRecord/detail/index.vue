@@ -25,10 +25,10 @@ onMounted(() => {
 <template>
   <div class="w-full">
     <NavBar title="交易記錄詳情" />
-    <div class="w-full" v-if="state.detail.change_money">
+    <div v-if="state.detail.change_money" class="w-full">
       <div class="w-full flex-col-center bg-white p-[20px]">
-        <img :src="state.detail.change_money > 0 ? tradeSuccess : tradeError" class="w-full" alt="" />
-        <span class="my-[14px] text-xxl font-500 text-[#f8544a]">{{ handleMoneySymbol(state.detail.change_money) }}</span>
+        <img :src="state.detail.change_money > 0 ? tradeSuccess : tradeError" class="m-auto w-[20%]" alt="" />
+        <span class="my-[14px] text-xxl font-500 text-[#414655]">{{ handleMoneySymbol(state.detail.change_money) }}</span>
       </div>
 
       <div class="mt-[8px] w-full bg-white">

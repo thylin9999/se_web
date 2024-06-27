@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import dayjs from 'dayjs'
-import icon_record_usdt from '~/assets/images/icons/icon_record_usdt.png'
 
 const state = reactive({
   orderValue: 1,
@@ -208,15 +207,15 @@ watch(() => [state.start_date, state.statusValue, state.orderValue], (newValue, 
       <div v-for="(item, index) in state.recordList" :key="index" class="mt-[8px] w-full border-b-solid border-light bg-white p-[20px]" @click="toPage(`/my/ledgerRecord/detail?id=${item.id}`)">
         <div class="flex-between-center">
           <div class="mr-[6px]">
-<!--            <img :src="icon_record_usdt" class="w-[36px]" alt="" />-->
+            <!--            <img :src="icon_record_usdt" class="w-[36px]" alt="" /> -->
           </div>
           <div class="flex-col-center-start flex-auto">
             <span class="text-sm text-assist8">{{ item.created_at }}</span>
-            <span class="mt-[10px] relative type-after">{{ billStatusType[item.type] }}</span>
+            <span class="type-after relative mt-[10px]">{{ billStatusType[item.type] }}</span>
           </div>
           <div class="mr-[10px] flex-col-center-end">
             <span class="text-sm text-assist8">{{ item.order_number }}</span>
-            <span class="mt-[10px] text-[#f8544a]">¥ {{ handleMoneySymbol(item.balance) }}</span>
+            <span class="mt-[10px] text-[#f8544a]" :class="item.balance > 0 ? 'text-[#00c608]' : 'main-color'">¥ {{ handleMoneySymbol(item.balance) }}</span>
           </div>
           <div i-carbon:chevron-right class="text-lg text-assist8"></div>
         </div>

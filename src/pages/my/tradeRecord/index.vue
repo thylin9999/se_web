@@ -201,7 +201,7 @@ watch(() => [state.binValue, state.timeValue], (newValue, oldValue) => {
             <span class="text-sm text-assist8">{{ item.created_at }}</span>
           </div>
           <div class="mr-[10px] flex-col-center-end">
-            <span class="mb-[6px] text-[#f8544a]">{{ item.status === 3 ? '匹配中' : item.change_money }}</span>
+            <span class="mb-[6px] text-[#f8544a]" :class="item.change_money > 0 ? 'text-[#00c608]' : ''">{{ item.status === 3 ? '匹配中' : item.change_money }}</span>
             <span class="text-sm text-assist8">{{ item.issue }}</span>
           </div>
           <div i-carbon:chevron-right class="text-lg text-assist8"></div>
@@ -215,6 +215,6 @@ watch(() => [state.binValue, state.timeValue], (newValue, oldValue) => {
 <style scoped></style>
 
 <route lang="yaml">
-  meta:
-    layout: user
+meta:
+  layout: user
   </route>
