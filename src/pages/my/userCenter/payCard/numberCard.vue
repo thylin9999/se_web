@@ -28,7 +28,7 @@ function toPage(path: string) {
       message: '您還未設置交易密碼',
       className: 'app-dialog',
       confirmButtonText: '確定',
-    }).then((result) => {
+    }).then(() => {
       router.push('/my/userCenter/tradePassword')
     })
   }
