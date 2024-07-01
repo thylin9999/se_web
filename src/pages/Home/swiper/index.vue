@@ -1,7 +1,9 @@
 <script setup lang="ts">
+// const common = useCommonStore()
+import active from '~/assets/images/home/avtive.png'
+
 const carouselList = ref<any>([])
 const router = useRouter()
-const common = useCommonStore()
 
 function toPage(path: string) {
   router.push(path)
@@ -27,15 +29,18 @@ onMounted(() => {
           查看更多 >
         </div>
       </div>
-      <van-swipe class="m-auto h-[120px] w-[94%] rounded-[8px]" :autoplay="3000" indicator-color="#f8544a">
-        <van-swipe-item v-for="(item, index) in carouselList" :key="index" class="rounded-[8px] bg-primary">
-          <van-image
-            class="img-cover rounded-[8px]"
-            :src="`${common.config.img_url}${item.image}`"
-          />
-          <span>{{ item.image }}</span>
-        </van-swipe-item>
-      </van-swipe>
+      <div class="m-auto h-[120px] w-full rounded-[8px]">
+        <img class="h-full w-full" :src="active" alt="" @click="toPage('/market')" />
+      </div>
+      <!--      <van-swipe class="m-auto h-[120px] w-[94%] rounded-[8px]" :autoplay="3000" indicator-color="#f8544a"> -->
+      <!--        <van-swipe-item v-for="(item, index) in carouselList" :key="index" class="rounded-[8px] bg-primary"> -->
+      <!--          <van-image -->
+      <!--            class="img-cover rounded-[8px]" -->
+      <!--            :src="`${common.config.img_url}${item.image}`" -->
+      <!--          /> -->
+      <!--          <span>{{ item.image }}</span> -->
+      <!--        </van-swipe-item> -->
+      <!--      </van-swipe> -->
     </div>
   </div>
 </template>
