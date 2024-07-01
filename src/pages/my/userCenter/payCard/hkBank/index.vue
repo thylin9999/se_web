@@ -19,7 +19,6 @@ function toPage(path: string) {
   router.push(path)
 }
 async function onSubmit(values: any) {
-  console.log('submit', values)
   const res = await addCard({
     card_name: values.card_name,
     card_number: values.card_number,
@@ -29,7 +28,7 @@ async function onSubmit(values: any) {
     // city: values.city,
     // branch_name: values.branch_name,
     trade_password: values.trade_password,
-    type:2
+    type: 2,
   })
   if (res.code === 200) {
     showSuccessToast(res.msg)
@@ -60,9 +59,9 @@ async function onSubmit(values: any) {
             v-model="state.email" name="email" label="轉數快" placeholder="請輸入轉數快"
             :rules="[{ required: false, message: '請輸入轉數快' }]"
           />
-<!--          <van-field v-model="state.province" name="province" label="開戶省份" placeholder="請輸入開戶省份" />-->
-<!--          <van-field v-model="state.city" name="city" label="開戶城市" placeholder="請輸入開戶城市" />-->
-<!--          <van-field v-model="state.branch_name" name="branch_name" label="支行名稱" placeholder="如:湖北武漢市工商銀行某某支行" />-->
+          <!--          <van-field v-model="state.province" name="province" label="開戶省份" placeholder="請輸入開戶省份" /> -->
+          <!--          <van-field v-model="state.city" name="city" label="開戶城市" placeholder="請輸入開戶城市" /> -->
+          <!--          <van-field v-model="state.branch_name" name="branch_name" label="支行名稱" placeholder="如:湖北武漢市工商銀行某某支行" /> -->
           <van-field
             v-model="state.trade_password" :right-icon="!state.passwordStatus ? 'closed-eye' : 'eye-o'"
             :type="!state.passwordStatus ? 'password' : 'text'" name="trade_password" label="交易密碼" required

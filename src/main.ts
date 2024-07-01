@@ -11,10 +11,6 @@ import './assets/styles/main.scss'
 
 const routes = setupLayouts(generatedRoutes)
 
-// 在生产环境中禁用 console
-// if (process.env.NODE_ENV === 'production') {
-//     console.log = function () {};
-// }
 export const createApp = ViteSSG(
   App,
   { routes, base: import.meta.env.BASE_URL },

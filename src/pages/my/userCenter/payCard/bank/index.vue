@@ -18,7 +18,6 @@ function toPage(path: string) {
   router.push(path)
 }
 async function onSubmit(values: any) {
-  console.log('submit', values)
   const res = await addCard({
     card_name: values.card_name,
     card_number: values.card_number,
@@ -27,7 +26,7 @@ async function onSubmit(values: any) {
     city: values.city,
     branch_name: values.branch_name,
     trade_password: values.trade_password,
-    type:1
+    type: 1,
   })
   if (res.code === 200) {
     showSuccessToast(res.msg)

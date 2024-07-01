@@ -76,7 +76,6 @@ async function getTotalRooms() {
       })
       return all
     }, [])
-    console.log(rooms.value, 'res')
   }
 }
 
@@ -86,7 +85,6 @@ const router = useRouter()
 function toPage(room: any) {
   setStorage('room', room)
   const userStore = useUserStore()
-  console.log(userStore.balance, 'asdf')
   if (room.min_enter - userStore.balance > 0) {
     showToast(`進入房間最小點數${room.min_enter}`)
     return

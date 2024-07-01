@@ -20,26 +20,28 @@ function toPage(path: string) {
 }
 
 watch(active, (newValue) => {
-  if (newValue === 0  || newValue === 2) {
+  if (newValue === 0 || newValue === 2) {
     getCard().then((res) => {
-      let bolCard =  false  //普通卡
-      let bolHKB =  false  //香港帳戶
+      let bolCard = false // 普通卡
+      let bolHKB = false // 香港帳戶
       if (res.code === 200) {
-        res.data?.data.forEach(item => {
-          if(item.type == 1) bolCard = true
-          if(item.type == 2) bolHKB = true
+        res.data?.data.forEach((item) => {
+          if (item.type == 1)
+            bolCard = true
+          if (item.type == 2)
+            bolHKB = true
         })
-        if((newValue === 0 && !bolCard) || (newValue === 2 && !bolHKB)){
-          console.log( newValue,bolHKB, bolCard)
+        if ((newValue === 0 && !bolCard) || (newValue === 2 && !bolHKB)) {
           showConfirmDialog({
             title: '溫馨提示',
-            message:newValue === 2 ? '您還沒有綁定香港帳戶，確定去綁定嗎？' : '您還沒有綁定中國銀聯，確定去綁定嗎？',
+            message: newValue === 2 ? '您還沒有綁定香港帳戶，確定去綁定嗎？' : '您還沒有綁定中國銀聯，確定去綁定嗎？',
             className: 'app-dialog',
             confirmButtonText: '去綁定',
           }).then((_) => {
             router.push(`/my/userCenter/payCard?id=${newValue}`)
           })
-        }else{
+        }
+        else {
           state.wallet_id = res.data?.data[0]?.id
         }
       }

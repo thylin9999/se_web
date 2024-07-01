@@ -5,7 +5,6 @@ const props = defineProps({
     default: () => ({}),
   },
 })
-console.log(props.room, 'asdf')
 
 function randomCount() {
   const num = Math.floor(Math.random() * 19 + 1)

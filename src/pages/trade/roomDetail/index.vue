@@ -69,7 +69,6 @@ const goBack = function () {
 }
 
 function reset() {
-  console.log('rest')
   showList.value.forEach(x => x.value = null)
 }
 
@@ -103,7 +102,6 @@ async function submit() {
   const { code, data: issueData } = await getIssues(apiParams.value)
   if (code === 200) {
     const firtRow = issueData.data[0]
-    console.log(firtRow)
     const bet = buyList.value.reduce((all: any, item: any) => {
       all[item.name] = item.value
       return all
@@ -223,7 +221,7 @@ onBeforeMount(() => {
       title="訂購明細(請確認認購單)"
     >
       <div class="w-full table pl-[15px] pr-[15px] text-center text-[14px] lh-[40px]">
-        <div class="header row flex flex-center">
+        <div class="row header flex flex-center">
           <span class="flex-1">選項</span>
           <span class="flex-1">槓桿倍率</span>
           <span class="flex-1">金額</span>
