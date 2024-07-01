@@ -37,9 +37,9 @@ async function onSubmit(values: any) {
   })
   if (res.code === 200)
     state.money = ''
-    state.formatMoney = ''
-    state.trade_password = ''
-    showSuccessToast(res.msg)
+  state.formatMoney = ''
+  state.trade_password = ''
+  showSuccessToast(res.msg)
 }
 </script>
 
@@ -91,8 +91,8 @@ async function onSubmit(values: any) {
           <p class="mb-[4px]">
             預計到賬：
             <span class="text-[#f8544a]">{{
-                formatAmount(`${(Number(state.money) / Number(common.config.xgcard_rate)).toFixed(4)}`, 4)
-              }}</span>
+              formatAmount(`${(Number(state.money) / Number(common.config.xgcard_rate)).toFixed(4)}`, 4)
+            }}</span>
             HKD
           </p>
           <p>參考匯率為1HKD ≈ {{ `${common.config.xgcard_rate}` }}CNY</p>
@@ -107,14 +107,14 @@ async function onSubmit(values: any) {
       </van-form>
       <div class="light-[16px] mt-[40px] w-full lh-[18px] text-assist8">
         <p>溫馨提醒</p>
-        <p class="lh-[24px]">
+        <p class="mt-[8px]">
           1.每日贖回不受時間，額度，次數的限制
         </p>
-        <p class="lh-[24px]">
+        <p class="mt-[8px]">
           2.贖回過程中如果出現什麼問題，請及時聯繫
           <a
-            href="http://" target="_blank" rel="noopener noreferrer"
-            class="font-600 main-color decoration-underline"
+            :href="common.config.kefu_link" target="_blank" rel="noopener noreferrer"
+            class="main-color font-600 decoration-underline"
           >在線客服</a>
         </p>
       </div>

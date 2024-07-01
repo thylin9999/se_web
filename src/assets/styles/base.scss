@@ -156,7 +156,9 @@ table {
   background-image: linear-gradient(to right,#ff7567  0%,#ff6065 43%,#ff5464 100%)!important;
 }
 
-
+.type-after{
+  position: relative;
+}
 .type-after:after{
   position: absolute;
   left: -10px;

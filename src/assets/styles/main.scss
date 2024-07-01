@@ -69,6 +69,9 @@ body,
 .van-dialog {
   background-image: linear-gradient(to bottom,#fff1f1 0,#ffffff 40%)!important;
 }
+.notice-dialog{
+  background: transparent!important;
+}
 .van-toast{
   background-color:  var(--van-toast-background) !important;
 }

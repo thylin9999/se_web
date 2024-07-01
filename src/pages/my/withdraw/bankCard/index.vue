@@ -31,11 +31,11 @@ async function onSubmit(values: any) {
     trade_password: values.trade_password,
     card_id: props.card_id,
   })
-  if (res.code === 200){
-      state.money = ''
-      state.formatMoney = ''
-      state.trade_password = ''
-      showSuccessToast(res.msg)
+  if (res.code === 200) {
+    state.money = ''
+    state.formatMoney = ''
+    state.trade_password = ''
+    showSuccessToast(res.msg)
   }
 }
 </script>
@@ -95,14 +95,14 @@ async function onSubmit(values: any) {
       </van-form>
       <div class="light-[16px] mt-[40px] w-full lh-[18px] text-assist8">
         <p>溫馨提醒</p>
-        <p class="lh-[24px]">
+        <p class="mt-[8px]">
           1.每日贖回不受時間，額度，次數的限制
         </p>
-        <p class="lh-[24px]">
+        <p class="mt-[8px]">
           2.贖回過程中如果出現什麼問題，請及時聯繫
           <a
-            href="http://" target="_blank" rel="noopener noreferrer"
-            class="font-600 main-color decoration-underline"
+            :href="common.config.kefu_link" target="_blank" rel="noopener noreferrer"
+            class="main-color font-600 decoration-underline"
           >在線客服</a>
         </p>
       </div>

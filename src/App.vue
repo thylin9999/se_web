@@ -27,7 +27,6 @@ useHead({
 })
 
 function setInitTime() {
-  console.log( 'test' ) 
   let countTime = 0
   if (isIOS() && initLoad) {
     const time = setInterval(() => {
@@ -67,7 +66,7 @@ onMounted(() => {
   userToken.getToken() && fetchGlobalUserInfo()
   fetchGlobalConfigs()
 })
-watch(initLoad, (newValue, oldValue) => {
+watch(initLoad, (newValue) => {
   if (newValue)
     setInitTime()
 })

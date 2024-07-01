@@ -14,7 +14,9 @@
       }
     ],
     "no-console": "off",
-    "@typescript-eslint/ban-types": "off"
+    "@typescript-eslint/ban-types": "off",
+    "vue/prop-name-casing": "off",  // 忽略检查大小写
+    "eqeqeq": "off" // 关闭==和===的检查规则
   }
 }
 //后面补,去掉

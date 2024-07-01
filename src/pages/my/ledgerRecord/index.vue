@@ -211,7 +211,7 @@ watch(() => [state.start_date, state.statusValue, state.orderValue], (newValue, 
           </div>
           <div class="flex-col-center-start flex-auto">
             <span class="text-sm text-assist8">{{ item.created_at }}</span>
-            <span class="type-after relative mt-[10px]">{{ billStatusType[item.type] }}</span>
+            <span class="type-after mt-[6px]">{{ billStatusType[item.type] }}</span>
           </div>
           <div class="mr-[10px] flex-col-center-end">
             <span class="text-sm text-assist8">{{ item.order_number }}</span>

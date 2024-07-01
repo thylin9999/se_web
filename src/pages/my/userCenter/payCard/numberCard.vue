@@ -2,11 +2,13 @@
 import { showConfirmDialog } from 'vant'
 import noBankCard from '~/assets/images/user/no_bank_card.png'
 import warn from '~/assets/images/icons/icon_user_warn.png'
-import number_card_bg from '~/assets/images/user/number_card_bg.png'
+
+// import number_card_bg from '~/assets/images/user/number_card_bg.png'
 import icon_number_card from '~/assets/images/icons/icon_number_card.png'
 
 const router = useRouter()
 const user = useUserStore()
+const common = useCommonStore()
 const loading = ref(true)
 const cardList = ref<any[]>([])
 function toPage(path: string) {
@@ -16,7 +18,7 @@ function toPage(path: string) {
       message: '您還未完善個人資料',
       className: 'app-dialog',
       confirmButtonText: '確定',
-    }).then((result) => {
+    }).then(() => {
       router.push('/my/userCenter/baseInfo')
     })
   }
@@ -53,7 +55,7 @@ onMounted(() => {
 
     <div v-if="cardList.length === 0 && !loading" class="w-full flex-col-center">
       <div class="w-full flex-col-center">
-        <img :src="noBankCard" class="w-[40%] m-auto" alt="" />
+        <img :src="noBankCard" class="m-auto w-[40%]" alt="" />
         <p class="mt-[20px] text-assist7">
           暫無虛擬卡
         </p>
@@ -73,7 +75,7 @@ onMounted(() => {
         <img :src="warn" class="mr-[6px] w-[20px]" alt="" />
         <p class="text-sm lh-[16px]">
           為了您的資金安全，成功贖回會自動鎖定，無法刪除和修改，如果需要修改或者刪除，請聯繫
-          <a href="http://" target="_blank" rel="noopener noreferrer" class="text-[#f8544a]">在線客服</a>
+          <a :href="common.config.kefu_link" target="_blank" rel="noopener noreferrer" class="text-[#f8544a]">在線客服</a>
         </p>
       </div>
     </div>

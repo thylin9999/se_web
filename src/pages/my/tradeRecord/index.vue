@@ -1,15 +1,10 @@
 <script setup lang="ts">
-import icon_bin_zs from '~/assets/images/icons/icon_bin_zs.png'
-import icon_bin_vip from '~/assets/images/icons/icon_bin_vip.png'
-import icon_bin_gb from '~/assets/images/icons/icon_bin_gb.png'
-import icon_bin_pt from '~/assets/images/icons/icon_bin_pt.png'
-
-const roomImageType: Record<number, string> = {
-  5: icon_bin_pt,
-  4: icon_bin_gb,
-  3: icon_bin_vip,
-  2: icon_bin_zs,
-}
+// const roomImageType: Record<number, string> = {
+//   5: icon_bin_pt,
+//   4: icon_bin_gb,
+//   3: icon_bin_vip,
+//   2: icon_bin_zs,
+// }
 
 const state = reactive({
   recordValue: 1,
@@ -194,11 +189,11 @@ watch(() => [state.binValue, state.timeValue], (newValue, oldValue) => {
       >
         <div class="flex-between-center">
           <div class="mr-[6px]">
-            <img :src="roomImageType[item.room_id]" class="w-[36px]" alt="" />
+            <!--            <img :src="roomImageType[item.room_id]" class="w-[36px]" alt="" /> -->
           </div>
           <div class="flex-col-center-start flex-auto">
-            <span class="mb-[6px]">{{ roomType[item.room_id] }}</span>
             <span class="text-sm text-assist8">{{ item.created_at }}</span>
+            <span class="type-after mt-[6px]">{{ roomType[item.room_id] }}</span>
           </div>
           <div class="mr-[10px] flex-col-center-end">
             <span class="mb-[6px] text-[#f8544a]" :class="item.change_money > 0 ? 'text-[#00c608]' : ''">{{ item.status === 3 ? '匹配中' : item.change_money }}</span>
