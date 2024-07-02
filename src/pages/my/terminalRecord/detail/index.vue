@@ -48,7 +48,7 @@ onMounted(() => {
 
       <div class="mt-[8px] w-full bg-white">
         <van-cell-group>
-          <van-cell title="用戶名" value="存入" />
+          <!--          <van-cell title="用戶名" value="存入" /> -->
           <van-cell title="轉入狀態" :value="terminalStatusType[state.detail?.type]" />
           <van-cell title="轉入金額" :value="state.detail?.balance" />
           <van-cell title="預計收益" :value="state.detail?.estimate" />
