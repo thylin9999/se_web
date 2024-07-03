@@ -61,13 +61,13 @@ function toPage(path: string) {
 </script>
 
 <template>
-  <div class="mt-[55px] w-full">
+  <div class="mt-[95px] w-full">
     <div class="w-full flex-start-center p-[20px]">
       <!-- <div class="mr-[4px] h-[16px] w-[5px] rounded-[5px] bg-primary"></div> -->
       <span class="txt-title text-lg font-500 text-assist6">常用功能</span>
     </div>
     <div class="mt-[8px] w-full flex-start-center-warp">
-      <div v-for="(item, index) in navList" :key="index" class="mb-[18px] w-[25%] flex-col-center" @click="toPage(item.path)">
+      <div v-for="(item, index) in navList" :key="index" class="mb-[28px] w-[25%] flex-col-center" @click="toPage(item.path)">
         <img :src="item.icon" alt="" class="mb-[5px] w-[28px]" />
         <span class="text-sm font-400 text-[#333]">{{ item.name }}</span>
       </div>

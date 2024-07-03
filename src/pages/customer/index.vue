@@ -33,7 +33,7 @@ function switchChat(show: boolean) {
 
 <style lang="scss" scoped>
 .page {
-  background-image: url('../../assets/images/user/img_bg_custom.png');
+  background-image: url('../../assets/images/app/init_page_bg.jpg');
   background-position: center;
   background-repeat: no-repeat;
   background-size: 100% 100%;

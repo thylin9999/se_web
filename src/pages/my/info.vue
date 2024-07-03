@@ -34,7 +34,7 @@ async function afterRead(file: any) {
       <!--      <img :src="message" class="w-[24px] mr-[16px]" alt="" @click="toPage('/my/msgManage')"/> -->
       <img :src="setting" class="w-[24px]" alt="" @click="toPage('/my/setting')" />
     </div>
-    <div class="flex-col-start mt-[0px] w-full flex">
+    <div class="flex-col-start mt-[0px] mt-[20px] w-full flex">
       <van-uploader :after-read="afterRead">
         <UserAvatar
           round
@@ -42,13 +42,14 @@ async function afterRead(file: any) {
           :src="user.userInfo.url_img"
         />
       </van-uploader>
-      <div class="mt-[20px]" @click="toPage('/my/userCenter')">
+      <div class="mt-[20px] flex flex-col" @click="toPage('/my/userCenter')">
         <span class="mx-[6px] max-w-[120px] text-nowrap-ellipsis text-lg text-[#fff]">{{ user.userInfo.username }}</span>
+        <span class="mx-[6px] mt-[6px] max-w-[120px] text-nowrap-ellipsis text-base text-[#fff]">ID:{{ user.userInfo.id }}</span>
         <!--        <img :src="edit" alt="" class="w-[16px]" /> -->
       </div>
     </div>
     <walletNav no-bg />
-    <div class="info-box mt-[20px] flex-col py-[20px]">
+    <div class="info-box mt-[20px] flex-col py-[30px]">
       <div class="info-top h-[60px] w-full flex-between-center">
         <div class="w-[50%] flex-col-center">
           <span class="mb-[4px] text-[22px] font-500 text-[#000]">{{ formatAmount(user.balance, 2) }}</span>
