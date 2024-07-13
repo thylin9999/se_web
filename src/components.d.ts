@@ -38,5 +38,6 @@ declare module '@vue/runtime-core' {
     VanTab: typeof import('vant/es')['Tab']
     VanTabs: typeof import('vant/es')['Tabs']
     VanUploader: typeof import('vant/es')['Uploader']
+    Verify: typeof import('./components/Verify.vue')['default']
   }
 }

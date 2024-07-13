@@ -6,6 +6,7 @@ export const useCommonStore = defineStore('commmon', {
     config: getStorage('config') || {},
     initLoad: getStorage('initLoad') ?? true,
     showAnnounceDialog: false,
+    verify: false,
   }),
   actions: {
     setConfig(value: any) {
@@ -18,6 +19,9 @@ export const useCommonStore = defineStore('commmon', {
     },
     setNoticeDialog(value: boolean) {
       this.showAnnounceDialog = value
+    },
+    setVerify(value: boolean) {
+      this.verify = true
     },
   },
 })

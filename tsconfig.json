@@ -1,5 +1,15 @@
 {
   "compilerOptions": {
+    "typeRoots": [
+      "./node_modules/@types",
+      "./src"
+    ],
+    "include": [
+      "src/**/*.ts",
+      "src/**/*.d.ts",
+      "src/**/*.tsx",
+      "src/**/*.vue"
+    ],
     "baseUrl": ".",
     "module": "ESNext",
     "target": "ESNext",
