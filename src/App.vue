@@ -78,7 +78,6 @@ watch(initLoad, (newValue) => {
 })
 watch(common, (newValue) => {
     if (newValue) {
-        console.log(newValue.verify)
         if (newValue.verify) {
             verify = true
             setInitTime()
@@ -89,7 +88,7 @@ watch(common, (newValue) => {
 
 <template>
     <div v-if="initLoad" class="relative h-full w-full overflow-hidden">
-        <div v-if="!verify" class="absolute h-full w-full">
+        <div v-if="!verify" class="absolute h-full w-full bg-[#fff]">
             <Verify />
         </div>
         <img :src="initPage" class="w-full" alt="" />
