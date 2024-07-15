@@ -23,9 +23,9 @@ const onSuccess = () => {
         <Vcode :show="isShow" @success="onSuccess" @close="onClose"/>
         <div class="flex flex-col justify-between h-[65px] w-[60%]">
             <div class="text-center">
-                人机身份验证，请完成验证操作
+                人機身份驗證，請完成驗證操作
             </div>
-            <button class="p-[5px]"  @click="onShow">点击开始验证>>></button>
+            <button class="p-[5px]"  @click="onShow">點擊開始驗證>>></button>
         </div>
     </div>
 </template>
