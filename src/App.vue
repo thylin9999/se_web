@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import initPage from '~/assets/images/app/init_page_bg.jpg'
+import Verify from '~/components/Verify.vue'
 
 const common = useCommonStore()
 const initLoad = computed(() => common.initLoad)
@@ -7,6 +8,7 @@ const { fetchGlobalUserInfo, fetchGlobalConfigs } = useGlobalData()
 const state = reactive({
   progress: '0%',
 })
+let verify = localStorage.getItem('verify') || common.verify
 
 useHead({
   title: ADMIN_NAME,
@@ -27,6 +29,8 @@ useHead({
 })
 
 function setInitTime() {
+  if (!verify)
+    return
   let countTime = 0
   if (isIOS() && initLoad) {
     const time = setInterval(() => {
@@ -70,10 +74,22 @@ watch(initLoad, (newValue) => {
   if (newValue)
     setInitTime()
 })
+watch(common, (newValue) => {
+  if (newValue) {
+    console.log(newValue.verify)
+    if (newValue.verify) {
+      verify = true
+      setInitTime()
+    }
+  }
+})
 </script>
 
 <template>
   <div v-if="initLoad" class="relative h-full w-full overflow-hidden">
+    <div v-if="!verify" class="absolute h-full w-full bg-[#fff]">
+      <Verify />
+    </div>
     <img :src="initPage" class="w-full" alt="" />
     <span class="bottom-[20px] text-white absolute-row-center">{{
       state.progress
