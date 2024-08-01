@@ -7,7 +7,8 @@ import setting from '~/assets/images/icons/icon_setting.png'
 
 // import message from '~/assets/images/icons/icon_messages.png'
 // import infoBg from '~/assets/images/auth/info_bg.png'
-const infoBg = 'to right, #ff5947 5%, #ff5f43 57%,#ff8c3e 100%'
+// const infoBg = 'to right, #ff5947 5%, #ff5f43 57%,#ff8c3e 100%'
+import infoBg from '~/assets/images/user/user-bg.png'
 
 const { fetchGlobalUserInfo } = useGlobalData()
 const user = useUserStore()
@@ -29,12 +30,12 @@ async function afterRead(file: any) {
 </script>
 
 <template>
-  <div class="h-[285px] w-full px-[15px] py-[20px]" :style="{ background: `linear-gradient(${infoBg})` }">
+  <div class="h-[285px] w-full px-[15px] py-[20px]" :style="{ background: `url(${infoBg})`, backgroundSize: '100% 100%' }">
     <div class="flex-between-center">
       <!--      <img :src="message" class="w-[24px] mr-[16px]" alt="" @click="toPage('/my/msgManage')"/> -->
       <img :src="setting" class="w-[24px]" alt="" @click="toPage('/my/setting')" />
     </div>
-    <div class="flex-col-start mt-[0px] mt-[20px] w-full flex">
+    <div class="flex-col-start mt-[0px] mt-[0px] w-full flex items-center">
       <van-uploader :after-read="afterRead">
         <UserAvatar
           round
@@ -47,6 +48,9 @@ async function afterRead(file: any) {
         <span class="mx-[6px] mt-[6px] max-w-[120px] text-nowrap-ellipsis text-base text-[#fff]">ID:{{ user.userInfo.id }}</span>
         <!--        <img :src="edit" alt="" class="w-[16px]" /> -->
       </div>
+      <!--      <div class="flex-1 flex items-center justify-end"> -->
+      <!--        <img :src="headerTitle" class="w-[50%]" alt=""> -->
+      <!--      </div> -->
     </div>
     <walletNav no-bg />
     <div class="info-box mt-[20px] flex-col py-[30px]">
@@ -70,7 +74,7 @@ async function afterRead(file: any) {
 
 <style lang="scss" scoped>
 .info-box {
-  background-image: linear-gradient(180deg, #ffffff 0%, #fff3eb 100%);
+  background-image: linear-gradient(180deg, #ffffff 0%, #FF7431 100%);
   box-shadow: 0 2px 24px 0 rgba(0, 0, 0, 0.06);
   border-radius: 10px;
 }

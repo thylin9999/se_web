@@ -23,11 +23,11 @@ onMounted(() => {
 
 <template>
   <div class="w-full bg-white">
-    <NavBar title="活動資訊詳情" />
+    <NavBar :title="newsDetail?.title" />
     <div class="w-full p-[20px]">
-      <div class="mb-[20px] text-center text-md font-500">
-        {{ newsDetail?.title }}
-      </div>
+      <!--      <div class="mb-[20px] text-center text-md font-500"> -->
+      <!--        {{ newsDetail?.title }} -->
+      <!--      </div> -->
       <div class="news-content" v-html="newsDetail?.content"></div>
     </div>
   </div>
