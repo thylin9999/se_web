@@ -32,14 +32,16 @@ async function getTotalRooms() {
     5: {
       text: '#323232',
       icon: vip5,
-      bg: 'linear-gradient(to right, #c2d3ed 0%,#dbe5ef 5%,#d2deea 55.5%, #c2d3ed 100%)',
+      // bg: 'linear-gradient(to right, #c2d3ed 0%,#dbe5ef 5%,#d2deea 55.5%, #c2d3ed 100%)',
+      bg: '#c2d3ed',
       label: '普通艙',
       color: 'text-[#333]',
     },
     4: {
       text: '#927950',
       icon: vip4,
-      bg: 'linear-gradient(to right, #f8cf65 0%,#fae9a1 5%,#f5d16b 55.5%, #f8cf65 100%)',
+      // bg: 'linear-gradient(to right, #f8cf65 0%,#fae9a1 5%,#f5d16b 55.5%, #f8cf65 100%)',
+      bg: '#f8cf65',
 
       label: '貴賓艙',
       color: 'text-[#CA823A]',
@@ -47,16 +49,16 @@ async function getTotalRooms() {
     3: {
       text: '#373580',
       icon: vip3,
-      bg: 'linear-gradient(to right, #f5c09f 0%,#fae4cc 5%,#f6ccbb 55.5%, #f5c09f 100%)',
-
+      // bg: 'linear-gradient(to right, #f5c09f 0%,#fae4cc 5%,#f6ccbb 55.5%, #f5c09f 100%)',
+      bg: '#f5c09f',
       label: 'VIP艙',
       color: 'text-[#0099e6]',
     },
     2: {
       text: '#63367B',
       icon: vip2,
-      bg: 'linear-gradient(to right, #bbe8fd 0%,#cfeafc 5%,#c5e5fc 55.5%, #bbe8fd 100%)',
-
+      // bg: 'linear-gradient(to right, #bbe8fd 0%,#cfeafc 5%,#c5e5fc 55.5%, #bbe8fd 100%)',
+      bg: '#bbe8fd',
       label: '鑽石艙',
       color: 'text-[#ca4e3a]',
     },

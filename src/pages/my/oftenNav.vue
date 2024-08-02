@@ -61,7 +61,7 @@ function toPage(path: string) {
 </script>
 
 <template>
-  <div class="mt-[95px] w-full bg-[#fff3eb]">
+  <div class="mt-[85px] w-full bg-[#fff3eb]">
     <div class="w-full flex-start-center p-[20px]">
       <!-- <div class="mr-[4px] h-[16px] w-[5px] rounded-[5px] bg-primary"></div> -->
       <span class="txt-title text-lg font-500 text-assist6">常用功能</span>
