@@ -1,19 +1,20 @@
 <script setup lang="ts">
 import authKf from '~/assets/images/icons/icon_auth_kf.png'
 import logoAuth from '~/assets/images/auth/logo_auth.png'
-
+// const bg = "background: linear-gradient(to bottom,#46D200 100%,#0473EA 100%);"
 const common = useCommonStore()
 const router = useRouter()
 
 function goHome() {
   router.push('/')
 }
+
 </script>
 
 <template>
   <div class="h-full w-full text-base text-dzPrimary">
     <div class="bg-main min-h-full w-full overflow-auto">
-      <div class="box w-full bg-[#0C77B9] pt-[50px]">
+      <div class="box w-full bg-[#008945] pt-[50px]">
         <div
           class="fixed left-0 right-0 top-0 z-[9] h-[50px] w-full flex-between-center pl-[6px] pr-[10px] text-white"
         >
@@ -33,7 +34,7 @@ function goHome() {
             >聯繫客服</a>
           </div>
         </div>
-        <div class="top-img h-[120px]">
+        <div class="top-img flex h-[80px] bg-[#fff]">
           <img :src="logoAuth" class="img-logo w-[141px]" alt="" />
         </div>
         <div class="box-form">
@@ -55,7 +56,7 @@ function goHome() {
   margin: auto;
 }
 .top-img{
-  margin: 30px auto 0;
+  margin: 30px auto 30px;
   width: 242px;
   border-radius: 8px 8px 0 0;
   .p1{

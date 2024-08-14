@@ -121,7 +121,7 @@ function handleCopy(val: string) {
             <div
               class="h-[30px] w-[72px] flex-center rounded-[8px] shadow-base"
               :class="
-                state.currentAmount === item && 'bg-[#0C77B9] text-assist4'
+                state.currentAmount === item && 'bg-[#008945] text-assist4'
               "
             >
               {{ formatAmount(item, 0) }}
@@ -166,7 +166,7 @@ function handleCopy(val: string) {
         </div>
         <div class="mt-[30px] w-full flex-center">
           <div class="w-[300px]">
-            <van-button color="#0C77B9" round block @click="toNext">
+            <van-button color="#008945" round block @click="toNext">
               下一步
             </van-button>
           </div>
@@ -193,7 +193,7 @@ function handleCopy(val: string) {
               {{ state.ustd_link }}
             </div>
             <div
-              class="mt-[20px] rounded-[4px] bg-[#0C77B9] px-[12px] py-[6px] text-[#fff]"
+              class="mt-[20px] rounded-[4px] bg-[#008945] px-[12px] py-[6px] text-[#fff]"
               @click="handleCopy(state.ustd_link)"
             >
               複製
@@ -202,7 +202,7 @@ function handleCopy(val: string) {
         </div>
         <div class="mb-[20px] mt-[60px] w-full flex-center">
           <div class="w-[300px]">
-            <van-button round block color="#0C77B9" native-type="submit">
+            <van-button round block color="#008945" native-type="submit">
               請完成支付後，提交訂單
             </van-button>
           </div>

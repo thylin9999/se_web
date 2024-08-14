@@ -47,7 +47,7 @@ function toNext() {
   }
 }
 
-function toPage(path: string) {
+function toPage() {
   // router.push(path)  内嵌客服页面暂停使用
   toNewWindow(common.config.kefu_link) // 改为外链
 }
@@ -121,7 +121,7 @@ function formatter(value: string) {
               <div
                 class="h-[30px] w-[72px] flex-center rounded-[8px] shadow-base"
                 :class="
-                  state.currentAmount === item && 'bg-[#0C77B9] text-assist4'
+                  state.currentAmount === item && 'bg-[#008945] text-assist4'
                 "
               >
                 {{ formatMoney1(`${item}`) }}
@@ -137,7 +137,7 @@ function formatter(value: string) {
 
           <div class="mt-[30px] w-full flex-center">
             <div class="w-[300px]">
-              <van-button color="#0C77B9" native-type="submit" round block @click="toNext">
+              <van-button color="#008945" native-type="submit" round block @click="toNext">
                 提交
               </van-button>
             </div>

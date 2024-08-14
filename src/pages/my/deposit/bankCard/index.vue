@@ -47,8 +47,8 @@ function toNext() {
   }
 }
 
-function toPage(path: string) {
-  // router.push(path)  内嵌客服页面暂停使用
+function toPage() {
+  // router.push(path)  //内嵌客服页面暂停使用
   toNewWindow(common.config.kefu_link) // 改为外链
 }
 async function onSubmit() {
@@ -120,7 +120,7 @@ function formatter(value: string) {
             >
               <div
                 class="h-[30px] w-[72px] flex-center rounded-[8px] shadow-base"
-                :class="state.currentAmount === item && 'bg-[#0C77B9] text-assist4'
+                :class="state.currentAmount === item && 'bg-[#008945] text-assist4'
                 "
               >
                 {{ formatMoney1(`${item}`) }}
@@ -136,7 +136,7 @@ function formatter(value: string) {
 
           <div class="mt-[30px] w-full flex-center">
             <div class="w-[300px]">
-              <van-button color="#0C77B9" round block native-type="submit" @click="toNext">
+              <van-button color="#008945" round block native-type="submit" @click="toNext">
                 提交
               </van-button>
             </div>
@@ -175,7 +175,7 @@ function formatter(value: string) {
             </div>
             <div class="mt-[30px] w-full flex-center">
               <div class="w-[300px]">
-                <van-button color="#0C77B9" round block class="!text-[15px]" native-type="submit">
+                <van-button color="#008945" round block class="!text-[15px]" native-type="submit">
                   請完成支付後 提交訂單
                 </van-button>
               </div>

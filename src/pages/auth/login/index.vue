@@ -129,7 +129,7 @@ function handleCaptchaLink() {
 
         <div class="mb-[20px] mt-[80px]">
           <van-button
-            block color="#0C77B9"
+            block color="#008945"
             native-type="submit"
           >
             立即登錄
@@ -157,7 +157,7 @@ function handleCaptchaLink() {
   content: '';
   height: 4px;
   width: 80%;
-  background-color: #0C77B9;
+  background-color: #008945;
   bottom: -6px;
   left: 10%;
   border-radius: 3px;
@@ -167,7 +167,7 @@ function handleCaptchaLink() {
   content: '';
   height: 12px;
   width: 12px;
-  background-color: #0C77B9;
+  background-color: #008945;
   bottom: -6px;
   right: 10px;
   opacity: 0.8;

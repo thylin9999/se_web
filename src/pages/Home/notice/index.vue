@@ -43,7 +43,7 @@ onMounted(() => {
 
 :deep(.van-notice-bar) {
   border-radius: 0 0 8px 8px;
-  background:  #0C77B9;
+  background:  #008945;
 }
 
 .box{

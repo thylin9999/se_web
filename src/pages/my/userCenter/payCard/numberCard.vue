@@ -60,7 +60,7 @@ onMounted(() => {
 
       <div class="mt-[40px] w-full flex-center">
         <div class="w-[300px]">
-          <van-button round block color="#0C77B9" native-type="submit" @click="toPage('/my/userCenter/payCard/number')">
+          <van-button round block color="#008945" native-type="submit" @click="toPage('/my/userCenter/payCard/number')">
             <div class="flex-center">
               <div i-carbon:add class="mr-[2px] text-lg"></div>
               <span>暫無虛擬卡</span>

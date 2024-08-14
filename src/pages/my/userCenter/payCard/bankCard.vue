@@ -16,7 +16,7 @@ function toPage(path: string) {
       message: '您还未完善个人资料',
       className: 'app-dialog',
       confirmButtonText: '确定',
-    }).then((result) => {
+    }).then(() => {
       router.push('/my/userCenter/baseInfo')
     })
   }
@@ -54,7 +54,7 @@ onMounted(() => {
       <div class="mt-[40px] w-full flex-center">
         <div class="w-[300px]">
           <van-button
-            round block color="#0C77B9" class="!text-[15px]" native-type="submit"
+            round block color="#008945" class="!text-[15px]" native-type="submit"
             @click="toPage('/my/userCenter/payCard/bank')"
           >
             <div class="flex-center">
