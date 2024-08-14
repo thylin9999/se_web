@@ -5,7 +5,6 @@ import lineChart from '../../market/lineChart.vue'
 import TotalBalance from '../TotalBalance.vue'
 import Issues from './Issues.vue'
 import { getStorage } from '~/utils/storage'
-import tabsBg from '~/assets/images/trade/tabs_bg.png'
 
 const route = useRoute()
 const title = computed(() => route.query.label)
@@ -159,10 +158,7 @@ onBeforeMount(() => {
           <div class="text-center">
             <div class="text-center">
               <ul
-                class="tabs flex flex-center bg-cover bg-no-repeat"
-                :style="{
-                  backgroundImage: `url(${tabsBg})`,
-                }"
+                class="tabs flex flex-center bg-[#008945] bg-cover bg-no-repeat"
               >
                 <li
                   v-for="tab in tabs" :key="tab.id" :class="{
@@ -181,7 +177,7 @@ onBeforeMount(() => {
                 >
                   <div class="flex flex-center">
                     <div
-                      class="label h-[40px] w-[80px] flex-between-center flex-shrink-0 bg-[#4D8099] pl-[5px] pr-[5px] font-500 lh-[44px]"
+                      class="label h-[40px] w-[80px] flex-between-center flex-shrink-0 bg-[#4D9973] pl-[5px] pr-[5px] font-500 lh-[44px]"
                     >
                       <span class="text-[#fff]">{{ item.name }}</span>
                       <span class="text-[#fff]">1:{{ item.rate }}</span>
@@ -214,7 +210,7 @@ onBeforeMount(() => {
       title="訂購明細(請確認認購單)"
     >
       <div class="w-full table pl-[15px] pr-[15px] text-center text-[14px] lh-[40px]">
-        <div class="row header flex flex-center">
+        <div class="header row flex flex-center">
           <span class="flex-1">選項</span>
           <span class="flex-1">槓桿倍率</span>
           <span class="flex-1">金額</span>

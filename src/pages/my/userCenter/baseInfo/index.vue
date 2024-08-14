@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import {showConfirmDialog, showSuccessToast} from 'vant'
+import { showConfirmDialog, showSuccessToast } from 'vant'
 
 const user = useUserStore()
-const {fetchGlobalUserInfo} = useGlobalData()
+const { fetchGlobalUserInfo } = useGlobalData()
 const router = useRouter()
 const userInfo = reactive({
   real_name: user.userInfo.real_name,
@@ -42,10 +42,11 @@ async function onSubmit(values: any) {
         message: '您還未設置交易密碼',
         className: 'app-dialog',
         confirmButtonText: '確定',
-      }).then((result) => {
+      }).then(() => {
         router.push('/my/userCenter/tradePassword')
       })
-    } else {
+    }
+    else {
       toPage('/my/userCenter/payCard')
     }
   }
@@ -53,12 +54,12 @@ async function onSubmit(values: any) {
 </script>
 
 <template>
-  <div class="h-full w-full">
-    <NavBar title="基本資料"/>
+  <div class="h-full w-full pt-[46px]">
+    <NavBar title="基本資料" />
     <div class="w-full bg-white pb-[40px]">
       <div class="w-full flex-col-center pt-[20px]">
         <van-uploader :after-read="afterRead">
-          <UserAvatar round class="h-[64px] w-[64px]" :src="user.userInfo.url_img"/>
+          <UserAvatar round class="h-[64px] w-[64px]" :src="user.userInfo.url_img" />
         </van-uploader>
 
         <span class="mb-[16px] mt-[8px] font-500">完善基本資料</span>
@@ -78,7 +79,7 @@ async function onSubmit(values: any) {
             v-model="userInfo.mobile" name="mobile" label="手機號碼" placeholder="請填寫手機號碼"
             :rules="[{ pattern: /^\d*$/, message: '請填寫數字' }, { required: true, message: '請填寫手機號碼' }]"
           />
-          <van-field v-model="userInfo.email" name="email" disabled label="用戶郵箱"/>
+          <van-field v-model="userInfo.email" name="email" disabled label="用戶郵箱" />
         </van-cell-group>
         <div class="mt-[20px] w-full flex-center">
           <div class="w-[300px]">
@@ -96,5 +97,5 @@ async function onSubmit(values: any) {
 
 <route lang="yaml">
 meta:
-layout: user
+  layout: user
 </route>
