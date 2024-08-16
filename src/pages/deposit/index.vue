@@ -103,7 +103,7 @@ onMounted(() => {
 <template>
   <div class="body h-full">
     <div class="content w-full">
-      <div class="des-box bg-primary">
+      <div class="des-box bg-header">
         <span class="title-top-dingqi display-block w-full text-center text-[24px] line-height-[54px]">
           <img class="back" :src="back" alt="" @click="goBack" />
           <span class="mr-[46px]">定期</span>

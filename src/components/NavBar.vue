@@ -16,6 +16,7 @@ function goBack() {
       left-arrow
       fixed
       :right-text="rightText"
+      style="background: transparent"
       @click-left="goBack"
     >
       <template #right>

@@ -5,6 +5,7 @@ import edit from '~/assets/images/icons/icon_edit.png'
 import setting from '~/assets/images/icons/icon_setting.png'
 import kf from '~/assets/images/icons/kf.png'
 
+const common = useCommonStore()
 // import message from '~/assets/images/icons/icon_messages.png'
 // import headerBg from '~/assets/images/trade/header_bg.png'
 
@@ -13,7 +14,10 @@ const user = useUserStore()
 const router = useRouter()
 
 function toPage(path: string) {
-  router.push(path)
+  if (path && path === '/customer')
+    window.location.href = common.config.kefu_link2
+  else
+    router.push(path)
 }
 
 async function afterRead(file: any) {
@@ -29,7 +33,7 @@ async function afterRead(file: any) {
 
 <template>
   <div
-    class="h-[205px] w-full bg-primary bg-center-cover px-[15px] py-[20px]"
+    class="bg-header h-[205px] w-full px-[15px] py-[20px]"
   >
     <div class="flex-between-center">
       <img :src="kf" class="w-[24px]" alt="" @click="toPage('/customer')" />
@@ -70,7 +74,7 @@ async function afterRead(file: any) {
 <style lang="scss" scoped>
 .info-box {
   border-radius: 10px;
-  background-image: linear-gradient(180deg, rgba(255,255,255,0.60) 0%, rgba(255,255,255,0.20) 100%);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.60) 0%, rgba(255, 255, 255, 0.20) 100%);
   box-shadow: inset 0 -1px 0 0 #917350;
 }
 
@@ -79,7 +83,7 @@ async function afterRead(file: any) {
   border-radius: 0 0 8px 8px;
 }
 
-.flex-between-center{
+.flex-between-center {
   justify-content: flex-end;
 }
 </style>

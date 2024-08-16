@@ -9,6 +9,7 @@ import icon2 from '~/assets/images/trade/icon2.png'
 import icon3 from '~/assets/images/trade/icon3.png'
 import icon4 from '~/assets/images/trade/icon4.png'
 
+// import headerBg from '~/assets/images/trade/header_bg.png'
 // 各種艙
 interface IKeyObject {
   [key: string]: {
@@ -103,7 +104,7 @@ onMounted(() => {
   <div class="body h-full">
     <div class="w-full">
       <div
-        class="h-[240px] bg-[#008945]"
+        class="bg-header h-[240px] bg-[#008945]"
       >
         <span class="display-block w-full text-center text-[24px] line-height-[64px] text-white">交易</span>
         <TotalBalance />

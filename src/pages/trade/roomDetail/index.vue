@@ -140,7 +140,7 @@ onBeforeMount(() => {
     <div
       class="w-full"
     >
-      <div class="room-box bg-primary">
+      <div class="bg-header room-box">
         <NavBar class="h-[50px]" :title="title" />
         <div class="nums mx-[15px] rounded-[10px]">
           <TotalBalance />
@@ -210,7 +210,7 @@ onBeforeMount(() => {
       title="訂購明細(請確認認購單)"
     >
       <div class="w-full table pl-[15px] pr-[15px] text-center text-[14px] lh-[40px]">
-        <div class="header row flex flex-center">
+        <div class="row header flex flex-center">
           <span class="flex-1">選項</span>
           <span class="flex-1">槓桿倍率</span>
           <span class="flex-1">金額</span>

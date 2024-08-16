@@ -163,3 +163,12 @@ table {
 .text-assist4{
   color: #fff!important;
 }
+
+.bg-header{
+  background-image: url("~/assets/images/trade/header_bg.png");
+  background-size: 100% 100%;
+}
+.bg-header-w{
+  background-image: url("~/assets/images/trade/header_bg.png");
+  background-size: 100% auto;
+}

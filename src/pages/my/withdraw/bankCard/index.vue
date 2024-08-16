@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { showFailToast, showSuccessToast } from 'vant'
+
 // import balance from '../balance.vue'
-import TotalBalance from '~/pages/trade/TotalBalance.vue';
+import TotalBalance from '~/pages/trade/TotalBalance.vue'
 
 const props = defineProps({
   card_id: String,
@@ -43,10 +44,10 @@ async function onSubmit(values: any) {
 
 <template>
   <div class="w-full">
-    <div class="bg-primary pt-[20px] pb-[40px]">
+    <div class="bg-header-w bg-primary pb-[40px] pt-[20px]">
       <TotalBalance />
     </div>
-    <div class="bank-box w-full relative z-2 mt-[-20px]">
+    <div class="bank-box relative z-2 mt-[-20px] w-full">
       <div class="w-full p-[20px]">
         <h2 class="mb-[10px] text-md">
           贖回金額
