@@ -2,6 +2,7 @@
 import { showConfirmDialog } from 'vant'
 import bankCard from '~/assets/images/icons/icon_bank_card.png'
 import hkCard from '~/assets/images/icons/icon_hk_card.png'
+import metalCard from '~/assets/images/icons/icon_metal_card.png'
 import numberCard from '~/assets/images/icons/icon_number_card.png'
 
 const router = useRouter()
@@ -18,6 +19,12 @@ const cardNavList = [
     cardName: '香港帳戶存入',
     des: `單筆 ${common.config.depost_min}  -  ${common.config.depost_max}`,
     path: '/my/deposit/hkBankCard',
+  },
+  {
+    icon: metalCard,
+    cardName: '貴金屬存入',
+    des: `單筆 ${common.config.depost_min}  -  ${common.config.depost_max}`,
+    path: '/my/deposit/metalCard',
   },
   {
     icon: numberCard,
