@@ -6,6 +6,7 @@ export const rechargeType: Record<number, string> = {
   4: 'USDT儲值',
   5: 'USDT儲值',
   6: '香港帳戶儲值',
+  7: '貴金屬存入',
 }
 
 export const rechargeStatusType: Record<number, string> = {
