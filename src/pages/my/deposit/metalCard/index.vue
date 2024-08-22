@@ -24,7 +24,7 @@ function toNext() {
     return
   }
   if (!state.money) {
-    showFailToast('請輸入充值金額')
+    showFailToast('請輸入充值克数')
     return
   }
 
@@ -74,14 +74,14 @@ function formatter(value: string) {
     <NavBar title="貴金屬存入" />
     <div class="w-full p-[20px]">
       <h2 v-if="!state.isNext" class="mb-[10px] text-md">
-        存款金額
+        存款克数
       </h2>
       <van-form @submit="onSubmit">
         <template v-if="!state.isNext">
           <van-field
             v-model="state.money" :formatter="formatter" format-trigger="onChange" class="app-money"
-            name="money" label="" placeholder="請輸入存款金額" :rules="[
-              { required: true, message: '請輸入存款金額' },
+            name="money" label="" placeholder="請輸入存款克数" :rules="[
+              { required: true, message: '請輸入存款克数' },
               {
                 validator: (value) => {
                   const val = formatToNumber(value)
@@ -111,7 +111,7 @@ function formatter(value: string) {
             </span>
           </div>
           <h2 class="my-[20px] text-md">
-            選擇金額
+            選擇克数
           </h2>
           <div class="flex-start-center-warp">
             <div
@@ -146,18 +146,18 @@ function formatter(value: string) {
         <template v-else>
           <div class="">
             <div @click="toPage('/customer')">
-              <van-field
-                name="card_name" label="收款銀行" required placeholder="請聯繫在線客服獲取收款銀行"
-                :rules="[{ message: '請輸入收款銀行' }]"
-              />
-              <van-field
-                name="card_name" label="收款戶名" required placeholder="請聯繫在線客服獲取收款戶名"
-                :rules="[{ message: '請輸入收款戶名' }]"
-              />
-              <van-field
-                name="card_name" label="收款賬號" required placeholder="請聯繫在線客服獲取收款賬號"
-                :rules="[{ message: '請輸入收款賬號' }]"
-              />
+              <!--              <van-field -->
+              <!--                name="card_name" label="收款銀行" required placeholder="請聯繫在線客服獲取收款銀行" -->
+              <!--                :rules="[{ message: '請輸入收款銀行' }]" -->
+              <!--              /> -->
+              <!--              <van-field -->
+              <!--                name="card_name" label="收款戶名" required placeholder="請聯繫在線客服獲取收款戶名" -->
+              <!--                :rules="[{ message: '請輸入收款戶名' }]" -->
+              <!--              /> -->
+              <!--              <van-field -->
+              <!--                name="card_name" label="收款賬號" required placeholder="請聯繫在線客服獲取收款賬號" -->
+              <!--                :rules="[{ message: '請輸入收款賬號' }]" -->
+              <!--              /> -->
               <!--              <van-field -->
               <!--                name="card_name" label="開戶支行" required placeholder="請聯繫在線客服獲取開戶支行" -->
               <!--                :rules="[{ message: '請輸入開戶支行' }]" -->
@@ -166,7 +166,7 @@ function formatter(value: string) {
             <div class="text-[15px] lh-[50px] text-[#323233]">
               <p>存款人信息</p>
               <div>
-                <span class="mr-[14px] display-inline-block w-[75px]">存款金額</span>
+                <span class="mr-[14px] display-inline-block w-[75px]">存款克数</span>
                 <span>{{ state.money }}</span>
               </div>
               <div>
@@ -186,15 +186,15 @@ function formatter(value: string) {
       </van-form>
       <div v-if="state.money" class="my-[14px] w-full text-assist5">
         <p class="mb-[4px]">
-          存入金额：
-          <span>{{ state.money }}G ≈ </span>
+          存入克数：
+          <span>{{ state.money }}g ≈ </span>
           <span class="text-[#f8544a]">{{
             `${(
               Number(formatToNumber(state.money)) * Number(common.config.gold_price)
             ).toFixed(4)}`
           }}CNY</span>
         </p>
-        <p>参考汇率为1G ≈ {{ `${common.config.gold_price}` }}CNY</p>
+        <p>参考汇率为1g ≈ {{ `${common.config.gold_price}` }}CNY</p>
       </div>
       <div class="light-[16px] mt-[40px] w-full lh-[18px] text-assist8">
         <p>溫馨提醒</p>
@@ -202,20 +202,20 @@ function formatter(value: string) {
           <span class="text-[#f8544a]">為確保您的款項及時到賬，</span>
           <span>請您留意以下內容</span>
         </p>
+        <!--        <p class="mt-[8px]"> -->
+        <!--          1.公司入款賬號不定時更換，每次付款之前請認真核對賬號再付款，避免造成不必要的損失； -->
+        <!--        </p> -->
         <p class="mt-[8px]">
-          1.公司入款賬號不定時更換，每次付款之前請認真核對賬號再付款，避免造成不必要的損失；
+          1.完成轉賬後請聯繫在線客服提供用戶名幫你確認是否到賬；
         </p>
         <p class="mt-[8px]">
-          2.完成轉賬後請聯繫在線客服提供用戶名幫你確認是否到賬；
+          2.請如實填寫大概存入時間；
         </p>
         <p class="mt-[8px]">
-          3.請如實填寫大概存入時間；
+          3.請勿存入非整數克数（如存1000.32），以便財務查收；
         </p>
         <p class="mt-[8px]">
-          4.請勿存入非整數金額（如存1000.32），以便財務查收；
-        </p>
-        <p class="mt-[8px]">
-          5.轉賬完成後請保留單據為核對證明
+          4.轉賬完成後請保留單據為核對證明
         </p>
       </div>
     </div>
