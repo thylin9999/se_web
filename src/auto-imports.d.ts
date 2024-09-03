@@ -58,6 +58,7 @@ declare global {
   const formatMoney: typeof import('./utils/tools')['formatMoney']
   const formatMoney1: typeof import('./utils/tools')['formatMoney1']
   const formatToNumber: typeof import('./utils/tools')['formatToNumber']
+  const generateRandomString: typeof import('./utils/tools')['generateRandomString']
   const getAppAdvertizement: typeof import('./api/home')['getAppAdvertizement']
   const getCard: typeof import('./api/user')['getCard']
   const getCarousels: typeof import('./api/home')['getCarousels']
@@ -96,6 +97,7 @@ declare global {
   const ignorableWatch: typeof import('@vueuse/core')['ignorableWatch']
   const inject: typeof import('vue')['inject']
   const injectLocal: typeof import('@vueuse/core')['injectLocal']
+  const insertRandomStringIntoURL: typeof import('./utils/tools')['insertRandomStringIntoURL']
   const is12Hours: typeof import('./utils/validate')['is12Hours']
   const is24Hours: typeof import('./utils/validate')['is24Hours']
   const isAmount: typeof import('./utils/validate')['isAmount']
@@ -472,6 +474,7 @@ declare module 'vue' {
     readonly formatMoney1: UnwrapRef<typeof import('./utils/tools')['formatMoney1']>
     readonly formatMoney: UnwrapRef<typeof import('./utils/tools')['formatMoney']>
     readonly formatToNumber: UnwrapRef<typeof import('./utils/tools')['formatToNumber']>
+    readonly generateRandomString: UnwrapRef<typeof import('./utils/tools')['generateRandomString']>
     readonly getAppAdvertizement: UnwrapRef<typeof import('./api/home')['getAppAdvertizement']>
     readonly getCard: UnwrapRef<typeof import('./api/user')['getCard']>
     readonly getCarousels: UnwrapRef<typeof import('./api/home')['getCarousels']>
@@ -509,6 +512,7 @@ declare module 'vue' {
     readonly idNumber: UnwrapRef<typeof import('./utils/validate')['idNumber']>
     readonly ignorableWatch: UnwrapRef<typeof import('@vueuse/core')['ignorableWatch']>
     readonly inject: UnwrapRef<typeof import('vue')['inject']>
+    readonly insertRandomStringIntoURL: UnwrapRef<typeof import('./utils/tools')['insertRandomStringIntoURL']>
     readonly is12Hours: UnwrapRef<typeof import('./utils/validate')['is12Hours']>
     readonly is24Hours: UnwrapRef<typeof import('./utils/validate')['is24Hours']>
     readonly isAmount: UnwrapRef<typeof import('./utils/validate')['isAmount']>
@@ -877,6 +881,7 @@ declare module '@vue/runtime-core' {
     readonly formatMoney1: UnwrapRef<typeof import('./utils/tools')['formatMoney1']>
     readonly formatMoney: UnwrapRef<typeof import('./utils/tools')['formatMoney']>
     readonly formatToNumber: UnwrapRef<typeof import('./utils/tools')['formatToNumber']>
+    readonly generateRandomString: UnwrapRef<typeof import('./utils/tools')['generateRandomString']>
     readonly getAppAdvertizement: UnwrapRef<typeof import('./api/home')['getAppAdvertizement']>
     readonly getCard: UnwrapRef<typeof import('./api/user')['getCard']>
     readonly getCarousels: UnwrapRef<typeof import('./api/home')['getCarousels']>
@@ -914,6 +919,7 @@ declare module '@vue/runtime-core' {
     readonly idNumber: UnwrapRef<typeof import('./utils/validate')['idNumber']>
     readonly ignorableWatch: UnwrapRef<typeof import('@vueuse/core')['ignorableWatch']>
     readonly inject: UnwrapRef<typeof import('vue')['inject']>
+    readonly insertRandomStringIntoURL: UnwrapRef<typeof import('./utils/tools')['insertRandomStringIntoURL']>
     readonly is12Hours: UnwrapRef<typeof import('./utils/validate')['is12Hours']>
     readonly is24Hours: UnwrapRef<typeof import('./utils/validate')['is24Hours']>
     readonly isAmount: UnwrapRef<typeof import('./utils/validate')['isAmount']>

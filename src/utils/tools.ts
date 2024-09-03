@@ -418,3 +418,19 @@ export function randomName(randomLength = 6) {
   const replaced = name.replace(regex, '*'.repeat(len - 2))
   return replaced
 }
+
+// 二级域名随机生成
+export function generateRandomString(length) { // 随机生成十个字母
+  const characters = 'abcdefghijklmnopqrstuvwxyz'
+  let result = ''
+  for (let i = 0; i < length; i++) {
+    const randomIndex = Math.floor(Math.random() * characters.length)
+    result += characters[randomIndex]
+  }
+  return result
+}
+
+export function insertRandomStringIntoURL(url, randomString) { // https://******.test.com
+  const parts = url.split('//')
+  return `${parts[0]}//${randomString}.${parts[1]}`
+}
