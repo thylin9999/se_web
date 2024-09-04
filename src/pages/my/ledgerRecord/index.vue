@@ -10,6 +10,7 @@ import icon_record_ljzs from '~/assets/images/icons/icon_record_ljzs.png'
 import icon_tzjsye_zb from '~/assets/images/icons/icon_tzjsye_zb.png'
 import icon_szqb_zb from '~/assets/images/icons/icon_szqb_zb.png'
 import icon_dqzc_zb from '~/assets/images/icons/icon_dqzc_zb.png'
+
 const state = reactive({
   orderValue: 1,
   statusValue: 0,
@@ -88,39 +89,51 @@ const statusList = [
     label: '調整添加餘額',
     value: 6,
     iconId: 6,
-    icon: icon_record_tztjye
+    icon: icon_record_tztjye,
+  },
+
+  {
+    label: '調整減少餘額',
+    value: 8,
+    iconId: 8,
+    icon: icon_tzjsye_zb,
+  },
+  {
+    label: '餘額寶轉入15天',
+    value: 9,
+    icon: icon_record_tztjye,
   },
   {
     label: '禮金贈送',
     value: 7,
     iconId: 7,
-    icon: icon_record_ljzs
+    icon: icon_record_ljzs,
   },
-  {
-    label: '調整減少餘額',
-    value: 8,
-    iconId: 8,
-    icon: icon_tzjsye_zb
-  },
-  {
-    label: '餘額寶轉入15天',
-    value: 9,
-    icon: icon_record_tztjye
-  },
-  {
-    label: '定期轉出',
-    value: 10,
-    icon: icon_dqzc_zb
-  },
+
   {
     label: '餘額寶轉入30天',
     value: 11,
-    icon: icon_record_tztjye
+    icon: icon_record_tztjye,
   },
   {
     label: '數字錢包',
     value: 12,
-    icon: icon_szqb_zb
+    icon: icon_szqb_zb,
+  },
+  {
+    label: '餘額寶轉入180天',
+    value: 15,
+    icon: icon_record_tztjye,
+  },
+  {
+    label: '定期轉出',
+    value: 10,
+    icon: icon_dqzc_zb,
+  },
+  {
+    label: '餘額寶轉入365天',
+    value: 16,
+    icon: icon_record_tztjye,
   },
 ]
 
@@ -168,11 +181,11 @@ async function fetchGetUserBillRecord() {
   })
   if (res.code === 200) {
     state.loading = false
-    const _data = res.data.data.reduce((all, item) => {
-      const statusInfo = statusList[item.type]
+    const _data = res.data.data.reduce((all: any, item: any) => {
+      const statusInfo = statusList.find(item1 => item1.value === item.type)
       all.push({
         ...item,
-        statusInfo: statusInfo
+        statusInfo,
       })
       return all
     }, [])

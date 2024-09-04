@@ -35,18 +35,45 @@ const rateMap = {
     rate: commonStore.config.fifteen_day_rate,
     limit: commonStore.config.fifteen_day_limit,
   },
+  halfYear: {
+    rate: commonStore.config.half_year_rate,
+    limit: commonStore.config.half_year_limit,
+  },
+  oneYear: {
+    rate: commonStore.config.one_year_rate,
+    limit: commonStore.config.one_year_limit,
+  },
 }
 
 // 定期存入
 const isValidate = ref(true)
 const oneday = ref(null)
 const fifteen = ref(null)
+const halfYear = ref(null)
+const oneYear = ref(null)
 const onedayIncome = computed(() => oneday.value ? (oneday.value * rateMap.oneDay.rate / 100).toFixed(2) : '0.00')
 const fifteenIncome = computed(() => fifteen.value ? (fifteen.value * rateMap.fifteen.rate / 100).toFixed(2) : '0.00')
+const halfYearIncome = computed(() => halfYear.value ? (halfYear.value * rateMap.halfYear.rate / 100).toFixed(2) : '0.00')
+const oneYearIncome = computed(() => oneYear.value ? (oneYear.value * rateMap.oneYear.rate / 100).toFixed(2) : '0.00')
 
 function validate(type: string) {
-  const rate = type === 'oneday' ? rateMap.oneDay : rateMap.fifteen
-  const value = (type === 'oneday' ? oneday.value : fifteen.value) || 0
+  let rate: any, value: any
+  if (type === 'oneday') {
+    rate = rateMap.oneDay
+    value = oneday.value
+  }
+  if (type === 'fifteen') {
+    rate = rateMap.fifteen
+    value = fifteen.value
+  }
+  if (type === 'halfYear') {
+    rate = rateMap.halfYear
+    value = halfYear.value
+  }
+  if (type === 'oneYear') {
+    rate = rateMap.oneYear
+    value = oneYear.value
+  }
   isValidate.value = value - rate.limit >= 0
   if (!isValidate.value)
     showFailToast(`該套餐最低存入${rate.limit}`)
@@ -70,12 +97,20 @@ const depositType = ref(1)
 
 // 转入
 async function moveIn() {
-  const money = depositType.value === 1 ? oneday.value : fifteen.value
+  let money: any
+  if (depositType.value === 1)
+    money = oneday.value
+  if (depositType.value === 2)
+    money = fifteen.value
+  if (depositType.value === 3)
+    money = halfYear.value
+  if (depositType.value === 4)
+    money = oneYear.value
   if (!money) {
     showFailToast('请输入金额')
     return
   }
-  validate(depositType.value === 1 ? 'oneday' : 'fifteen')
+  validate(['', 'oneday', 'fifteen', 'halfYear', 'oneYear'][depositType.value])
   if (!isValidate.value)
     return
 
@@ -84,7 +119,7 @@ async function moveIn() {
     msg,
   } = await depositIn({
     money,
-    duration: depositType.value === 1 ? investInfo.value.one_day : investInfo.value.fifteen_day,
+    duration: ['', investInfo.value.one_day, investInfo.value.fifteen_day, investInfo.value.half_year, investInfo.value.one_year][depositType.value],
   })
   if (code === 200) {
     showSuccessToast(msg)
@@ -101,7 +136,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="body h-full">
+  <div class="body mb-[70px] h-full">
     <div class="content w-full">
       <div class="des-box bg-header">
         <span class="title-top-dingqi display-block w-full text-center text-[24px] line-height-[54px]">
@@ -183,6 +218,56 @@ onMounted(() => {
               <div class="flex flex-col text-center">
                 <span class="text-[14px]">收益</span>
                 <span class="mt-[10px] text-[18px] font-semibold text-[#0F9954]">{{ fifteenIncome
+                }}</span>
+              </div>
+            </div>
+          </div>
+          <div class="mb-[20px] mt-[20px] h-[1px] w-full bg-[#F1F1F1]"></div>
+          <div
+            class="row" :class="{
+              'opacity-[0.5]': depositType !== 3,
+            }" @click="depositType = 3"
+          >
+            <div class="title">
+              <span class="text-[16px] font-500">定{{ investInfo && investInfo.half_year }}天</span>
+              <span class="ml-[20px] text-[14px] text-[#0F9954]">+{{ rateMap.halfYear.rate }}%</span>
+            </div>
+
+            <div class="mt-[20px] h-[40px] flex flex-between-center">
+              <div class="w-[225px] bg-[#f5f5f5]">
+                <van-field
+                  v-model="halfYear" placeholder="请输入金額" label-width="40" type="number"
+                  label="金額:"
+                />
+              </div>
+              <div class="flex flex-col text-center">
+                <span class="text-[14px]">收益</span>
+                <span class="mt-[10px] text-[18px] font-semibold text-[#0F9954]">{{ halfYearIncome
+                }}</span>
+              </div>
+            </div>
+          </div>
+          <div class="mb-[20px] mt-[20px] h-[1px] w-full bg-[#F1F1F1]"></div>
+          <div
+            class="row" :class="{
+              'opacity-[0.5]': depositType !== 4,
+            }" @click="depositType = 4"
+          >
+            <div class="title">
+              <span class="text-[16px] font-500">定{{ investInfo && investInfo.one_year }}天</span>
+              <span class="ml-[20px] text-[14px] text-[#0F9954]">+{{ rateMap.oneYear.rate }}%</span>
+            </div>
+
+            <div class="mt-[20px] h-[40px] flex flex-between-center">
+              <div class="w-[225px] bg-[#f5f5f5]">
+                <van-field
+                  v-model="oneYear" placeholder="请输入金額" label-width="40" type="number"
+                  label="金額:"
+                />
+              </div>
+              <div class="flex flex-col text-center">
+                <span class="text-[14px]">收益</span>
+                <span class="mt-[10px] text-[18px] font-semibold text-[#0F9954]">{{ oneYearIncome
                 }}</span>
               </div>
             </div>
