@@ -4,7 +4,6 @@ import tradeNav from './tradeNav.vue'
 import detailBtnVue from './detailBtn.vue'
 import walletNav from './walletNav.vue'
 
-// import bgVideo from '~/assets/images/home/bg.gif'
 import bgVideo from '~/assets/images/user/user-bg.png'
 </script>
 

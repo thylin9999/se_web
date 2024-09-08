@@ -25,7 +25,7 @@ export default defineConfig({
       assist7: '#afafaf',
       assist8: '#9f9f9f',
       assist9: '#f5f5f5',
-      dzPrimary: '#331313',
+      dzPrimary: '#19308D',
     },
     fontSize: {
       xxl: '24px',

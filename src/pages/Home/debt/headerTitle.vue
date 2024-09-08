@@ -10,12 +10,12 @@ import headerTitle from '~/assets/images/home/header_title.png'
   <div class="z-10 flex-between-center px-[10px] py-[20px]" :class="{ 'py-[20px]': userToken.getToken() }">
     <div class="flex-col-center">
       <img :src="headerTitle" class="w-[100px]" alt="" />
-      <div v-if="!userToken.getToken()" class="fs-[12px] mt-[10px] h-[30px] rounded-5 bg-[#FFDDA9] pl-[10px] pr-[10px] lh-[30px] text-[#DD3929]">
-        <router-link to="/auth/login" class="mx-[4px] text-base lh-[20px] text-[#DD3929] text-[#f8544a] no-underline">
+      <div v-if="!userToken.getToken()" class="fs-[12px] mt-[10px] h-[30px] rounded-5 bg-[#D60110] pl-[10px] pr-[10px] lh-[30px] text-[#fff]">
+        <router-link to="/auth/login" class="mx-[4px] text-base lh-[20px] text-[#f8544a] text-[#fff] no-underline">
           登錄
         </router-link>
         <span>/</span>
-        <router-link to="/auth/register" class="mx-[4px] text-base text-[#DD3929] text-[#f8544a] no-underline">
+        <router-link to="/auth/register" class="mx-[4px] text-base text-[#DD3929] text-[#fff] no-underline">
           註冊
         </router-link>
       </div>

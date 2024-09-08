@@ -20,11 +20,11 @@ onMounted(() => {
 <template>
   <div class="relative mt-[60px] w-full flex-col px-[15px]">
     <div class="hangqing-box w-full rounded-3 bg-white p-b-[10px]">
-      <div class="flex-between-center p-b-[10px] p-t-[10px]">
+      <div class="flex-between-center bg-white p-b-[10px] p-t-[10px]">
         <div class="p-l-[6px]">
           行情聚焦
         </div>
-        <div class="more-text bg-[#fd3e31] p-[4px] text-xs text-[#fff]" @click="toPage('/market')">
+        <div class="more-text bg-[#19308D] p-[4px] text-xs text-[#FFF]" @click="toPage('/market')">
           查看更多 >
         </div>
       </div>
@@ -49,7 +49,7 @@ onMounted(() => {
    border-radius: 8px;
 }
 .hangqing-box{
-  border-top-right-radius: 0;
+  overflow:hidden;
   background: linear-gradient(#edeefd 0%, #f1f1fe 7.25%, #f7f6fd 12.46%, #fff 19.26%, #fff 100%);
 
 }

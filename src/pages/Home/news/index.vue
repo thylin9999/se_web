@@ -34,7 +34,7 @@ onMounted(() => {
 
 <template>
   <div class="mt-[10px] mt-[10px] w-full flex-col-top-center px-[15px]">
-    <div class="hot-recommend-box w-full flex-col-top-center rounded-3 bg-white">
+    <div class="w-full flex-col-top-center rounded-3 bg-white">
       <div class="item mb-[14px] w-full">
         <div class="p-[10px] text-[#755820]">
           熱門推薦
@@ -65,9 +65,5 @@ onMounted(() => {
       line-height: 18px;
     }
   }
-}
-
-.hot-recommend-box {
-  background: linear-gradient(#fdf3ea 0%, #fdf7f0 7.25%, #fcfaf7 12.46%, #fff 19.26%, #fff 100%);
 }
 </style>
