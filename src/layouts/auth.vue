@@ -14,9 +14,9 @@ function goHome() {
 <template>
   <div class="h-full w-full text-base text-dzPrimary">
     <div class="min-h-full w-full overflow-auto bg-white">
-      <div class="h-[200px] w-full bg-top">
+      <div class="h-[200px] w-full bg-[#19308D]">
         <div
-          class="left-0 right-0 top-0 z-[9] h-[50px] w-full flex-between-center bg-[#fe4d4e] pl-[6px] pr-[10px] text-white"
+          class="left-0 right-0 top-0 z-[9] h-[50px] w-full flex-between-center bg-[#19308D] pl-[6px] pr-[10px] text-white"
         >
           <div class="flex-center" @click="goHome">
             <div i-carbon:chevron-left class="text-xl font-500 text-[#fff]"></div>
@@ -37,7 +37,7 @@ function goHome() {
         <div class="mt-[25px] w-full">
           <img :src="logoAuth" class="img-logo m-auto block w-[60px]" alt="" />
           <p class="mt-[10px] text-center text-lg text-[#fcd9a2]">
-            滙豐
+            南商
           </p>
         </div>
       </div>
@@ -50,8 +50,8 @@ function goHome() {
 
 <style lang="scss" scoped>
 .bg-top {
-  background-image: linear-gradient(29.38deg, #ff8c3e 0%, #ff5545 43%, #fe4d4e 100%);
+  //background-image: linear-gradient(29.38deg, #ff8c3e 0%, #ff5545 43%, #19308D 100%);
   //background: linear-gradient(to bottom, #f0c, #f0c 50%, #cc0 50%);
-  border-radius: 50% / 15%;
+  //border-radius: 50% / 15%;
 }
 </style>

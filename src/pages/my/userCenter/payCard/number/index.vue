@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { showSuccessToast } from 'vant'
+
 // import numberCard from '~/assets/images/user/number_active.png'
 
 const router = useRouter()
@@ -62,13 +63,13 @@ function setStyle(style: string) {
               </van-radio-group> -->
               <div class="style flex-center">
                 <span
-                  class="w-[64px] border-1 rounded-[8px] border-solid py-[3px] text-center text-[15px] "
-                  :class="{'border-[#ff4549] text-[#ff4549]':state.style === 'TRC20'}"
+                  class="w-[64px] border-1 rounded-[8px] border-solid py-[3px] text-center text-[15px]"
+                  :class="{ 'border-[#ff4549] text-[#ff4549]': state.style === 'TRC20' }"
                   @click="setStyle('TRC20')"
                 >TRC20</span>
                 <span
                   class="ml-[10px] w-[64px] border-1 rounded-[8px] border-solid py-[3px] text-center text-[15px]"
-                  :class="{'border-[#ff4549] text-[#ff4549]':state.style === 'ERC20'}"
+                  :class="{ 'border-[#ff4549] text-[#ff4549]': state.style === 'ERC20' }"
                   @click="setStyle('ERC20')"
                 >ERC20</span>
               </div>
@@ -98,7 +99,7 @@ function setStyle(style: string) {
         </van-cell-group>
         <div class="mt-[20px] w-full flex-center">
           <div class="w-[300px]">
-            <van-button round block color="#f8544a" native-type="submit">
+            <van-button round block color="#19308D" native-type="submit">
               提交
             </van-button>
           </div>

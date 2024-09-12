@@ -158,7 +158,7 @@ watch(() => [state.start_date, state.statusValue, state.orderValue], (newValue, 
           v-for="(item, index) in orderTypeList"
           :key="index"
           class="mr-[15px] h-[30px] flex-center rounded-[15px] bg-assist9 px-[18px]"
-          :class="state.orderValue === item.value ? 'text-[#f8544a]' : ''"
+          :class="state.orderValue === item.value ? 'text-[#19308D]' : ''"
           @click="changeOrderType(item.value)"
         >
           {{ item.label }}
@@ -173,7 +173,7 @@ watch(() => [state.start_date, state.statusValue, state.orderValue], (newValue, 
           v-for="(item, index) in statusList"
           :key="index"
           class="mb-[10px] mr-[10px] h-[28px] flex-center rounded-[14px] bg-assist9 px-[18px]"
-          :class="state.statusValue === item.value ? 'text-[#f8544a]' : ''"
+          :class="state.statusValue === item.value ? 'text-[#19308D]' : ''"
           @click="changeStatusType(item.value)"
         >
           {{ item.label }}
@@ -215,7 +215,7 @@ watch(() => [state.start_date, state.statusValue, state.orderValue], (newValue, 
           </div>
           <div class="mr-[10px] flex-col-center-end">
             <span class="text-sm text-assist8">{{ item.order_number }}</span>
-            <span class="mt-[10px] text-[#f8544a]" :class="item.balance > 0 ? 'text-[#00c608]' : 'main-color'">¥ {{ handleMoneySymbol(item.balance) }}</span>
+            <span class="mt-[10px] text-[#19308D]" :class="item.balance > 0 ? 'text-[#00c608]' : 'main-color'">¥ {{ handleMoneySymbol(item.balance) }}</span>
           </div>
           <div i-carbon:chevron-right class="text-lg text-assist8"></div>
         </div>

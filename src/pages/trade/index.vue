@@ -8,6 +8,10 @@ import vip2 from '~/assets/images/trade/vip2.png'
 import vip3 from '~/assets/images/trade/vip3.png'
 import vip4 from '~/assets/images/trade/vip4.png'
 import vip5 from '~/assets/images/trade/vip5.png'
+import trade_card1 from '~/assets/images/trade/trade_card1.png'
+import trade_card2 from '~/assets/images/trade/trade_card2.png'
+import trade_card3 from '~/assets/images/trade/trade_card3.png'
+import trade_card4 from '~/assets/images/trade/trade_card4.png'
 
 // import bg5 from '~/assets/images/trade/bg5.png'
 // import bg4 from '~/assets/images/trade/bg4.png'
@@ -33,7 +37,8 @@ async function getTotalRooms() {
       text: '#323232',
       icon: vip5,
       // bg: 'linear-gradient(to right, #c2d3ed 0%,#dbe5ef 5%,#d2deea 55.5%, #c2d3ed 100%)',
-      bg: '#c2d3ed',
+      // bg: '#c2d3ed',
+      bg: `url("${trade_card1}")`,
       label: '普通艙',
       color: 'text-[#333]',
     },
@@ -41,8 +46,8 @@ async function getTotalRooms() {
       text: '#927950',
       icon: vip4,
       // bg: 'linear-gradient(to right, #f8cf65 0%,#fae9a1 5%,#f5d16b 55.5%, #f8cf65 100%)',
-      bg: '#f8cf65',
-
+      // bg: '#f8cf65',
+      bg: `url("${trade_card2}")`,
       label: '貴賓艙',
       color: 'text-[#CA823A]',
     },
@@ -50,7 +55,8 @@ async function getTotalRooms() {
       text: '#373580',
       icon: vip3,
       // bg: 'linear-gradient(to right, #f5c09f 0%,#fae4cc 5%,#f6ccbb 55.5%, #f5c09f 100%)',
-      bg: '#f5c09f',
+      // bg: '#f5c09f',
+      bg: `url("${trade_card3}")`,
       label: 'VIP艙',
       color: 'text-[#0099e6]',
     },
@@ -58,7 +64,8 @@ async function getTotalRooms() {
       text: '#63367B',
       icon: vip2,
       // bg: 'linear-gradient(to right, #bbe8fd 0%,#cfeafc 5%,#c5e5fc 55.5%, #bbe8fd 100%)',
-      bg: '#bbe8fd',
+      // bg: '#bbe8fd',
+      bg: `url("${trade_card4}")`,
       label: '鑽石艙',
       color: 'text-[#ca4e3a]',
     },
@@ -109,14 +116,16 @@ onMounted(() => {
 <template>
   <div class="body h-full">
     <div class="w-full">
-      <span class="top-box relative display-block w-full py-[20px] text-center text-[24px] line-height-[64px] text-[#fff]">交易</span>
-      <div
-        class="w-full"
-      >
-        <div class="top-box mx-[0px] border-white border-solid">
+      <div class="top-box p-[10px]">
+        <span
+          class="relative display-block w-full py-[20px] pl-[10px] text-[24px] line-height-[64px] text-[#fff]"
+        >產品</span>
+        <div class="mx-[0px] border-white">
           <TotalBalance />
         </div>
-        <div class="absolute left-0 right-0 top-160px m-auto mt-[20px] w-[90%] w-full rounded-5 bg-white">
+      </div>
+      <div class="w-full">
+        <div class="absolute left-0 right-0 top-170px m-auto mt-[20px] w-[90%] w-full rounded-5 bg-white">
           <div class="px-[10px] py-[10px] py-[15px] text-base">
             交易倉選擇
           </div>
@@ -127,17 +136,17 @@ onMounted(() => {
               :style="{ background: room.bg } "
               @click="toPage(room)"
             >
-              <div class="px-[20px] py-[10px] text-[#748cb0]" :class="room.color">
+              <div class="px-[20px] py-[10px] text-[#000]">
                 {{ room.title }}
               </div>
               <div class="ul-box px-[20px]">
                 <div class="flex-col-center">
-                  <span class="w-full text-left text-base font-bold text-[#748cb0]"> {{ room.min_bet.toFixed(2) }}</span>
-                  <span class="mt-[10px] text-[#748cb0] text-[#f8544a]">單筆認購（¥）</span>
+                  <span class="w-full text-left text-base font-bold text-[#d92f20]"> {{ room.min_bet.toFixed(2) }}</span>
+                  <span class="mt-[10px] text-[#000]">單筆認購（¥）</span>
                 </div>
                 <div class="w-[33%] flex-col-center">
-                  <span class="text-base text-[#748cb0]">{{ room.min_enter.toFixed(2) }}</span>
-                  <span class="mt-[10px] text-[#748cb0] text-[#f8544a]">入倉貨幣 </span>
+                  <span class="text-base text-[#d92f20]">{{ room.min_enter.toFixed(2) }}</span>
+                  <span class="mt-[10px] text-[#000]">入倉貨幣 </span>
                 </div>
                 <!--                <div class="w-[33%] flex-col-center"> -->
                 <!--                  <div class="cang mb-[10px] mt[10px]" :class="room.color"> -->
@@ -158,35 +167,38 @@ onMounted(() => {
 
 <style lang="scss" scoped>
 .position-relative {
-  background-size: cover;
-  background-position: center center;
-  background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
 }
 
 .body {
-  min-height: calc(100vh - 55px);
+    min-height: calc(100vh - 55px);
 
-  .row {
-    background-size: 100% 100% !important;
-    border-radius: 15px;
+    .row {
+        background-size: 100% 100% !important;
+        border-radius: 15px;
 
-    .trade-count {
-      border-radius: 5px 0 5px 0;
+        .trade-count {
+            border-radius: 5px 0 5px 0;
+        }
     }
-  }
 }
 
 .top-box {
-  background-image: linear-gradient(to right, #ff796b 0%, #ff5040 100%);
+    background-image: url("../../assets/images/trade/trade-bg.png");
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    //background-image: linear-gradient(to right, #ff796b 0%, #ff5040 100%);
 }
 
 .ul-box {
-  display: flex;
-  justify-content: space-between;
+    display: flex;
+    justify-content: space-between;
 }
 
 .text-xl {
-  font-size: 14px;
-  color: #333;
+    font-size: 14px;
+    color: #333;
 }
 </style>

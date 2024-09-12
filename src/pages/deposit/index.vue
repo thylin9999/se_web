@@ -157,7 +157,7 @@ onMounted(() => {
               </div>
               <div class="flex flex-col text-center">
                 <span class="text-[14px]">收益</span>
-                <span class="mt-[10px] text-[18px] font-semibold text-[#f8544a]">{{ onedayIncome
+                <span class="mt-[10px] text-[18px] font-semibold text-[#19308D]">{{ onedayIncome
                 }}</span>
               </div>
             </div>
@@ -182,7 +182,7 @@ onMounted(() => {
               </div>
               <div class="flex flex-col text-center">
                 <span class="text-[14px]">收益</span>
-                <span class="mt-[10px] text-[18px] font-semibold text-[#f8544a]">{{ fifteenIncome
+                <span class="mt-[10px] text-[18px] font-semibold text-[#19308D]">{{ fifteenIncome
                 }}</span>
               </div>
             </div>
@@ -190,11 +190,11 @@ onMounted(() => {
           <div class="mb-[20px] mt-[20px] h-[1px] w-full bg-[#F1F1F1]"></div>
           <div class="btns flex flex-center text-center">
             <div class="box h-[44px] w-[148px]" @click="toDepositRecord">
-              <span class="is-active lh-[40px] text-[#f8544a]">轉出</span>
+              <span class="is-active lh-[40px] text-[#19308D]">轉出</span>
             </div>
             <div class="box ml-[20px] h-[44px] w-[148px]">
               <span
-                class="border-1px border-[#f8544a] border-solid lh-[40px] text-[#fff]"
+                class="border-1px border-[#19308D] border-solid lh-[40px] text-[#fff]"
                 @click="moveIn"
               >轉入</span>
             </div>
@@ -244,7 +244,7 @@ onMounted(() => {
             height: 40px;
             display: inline-block;
             position: relative;
-            background-color: #f8544a;
+            background-color: #19308D;
             margin-top: 1px;
             box-sizing: border-box;
 

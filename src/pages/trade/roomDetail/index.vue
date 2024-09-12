@@ -280,7 +280,7 @@ onBeforeMount(() => {
     border: 1px solid #cc8800;
 
     &.active {
-      background: #f8544a;
+      background: #19308D;
       color: #fff;
     }
   }

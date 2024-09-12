@@ -31,7 +31,7 @@ onMounted(() => {
       <!--      <div class="m-auto h-[120px] w-full rounded-[8px]"> -->
       <!--        <img class="h-full w-full" :src="active" alt="" @click="toPage('/market')" /> -->
       <!--      </div> -->
-      <van-swipe class="m-auto h-[120px] w-[94%] rounded-[8px]" :autoplay="3000" indicator-color="#f8544a">
+      <van-swipe class="m-auto h-[120px] w-[94%] rounded-[8px]" :autoplay="3000" indicator-color="#19308D">
         <van-swipe-item v-for="(item, index) in carouselList" :key="index" class="rounded-[8px] bg-primary">
           <van-image
             class="img-cover rounded-[8px]"

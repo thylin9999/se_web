@@ -143,7 +143,7 @@ watch(() => [state.binValue, state.timeValue], (newValue, oldValue) => {
           v-for="(item, index) in recordTypeList"
           :key="index"
           class="mr-[15px] h-[30px] flex-center rounded-[15px] bg-assist9 px-[18px]"
-          :class="state.recordValue === item.value ? 'text-[#f8544a]' : ''"
+          :class="state.recordValue === item.value ? 'text-[#19308D]' : ''"
           @click="changeRecordType(item.value)"
         >
           {{ item.label }}
@@ -158,7 +158,7 @@ watch(() => [state.binValue, state.timeValue], (newValue, oldValue) => {
           v-for="(item, index) in state.binTypeList"
           :key="index"
           class="mb-[10px] mr-[10px] h-[28px] flex-center rounded-[14px] bg-assist9 px-[18px]"
-          :class="state.binValue === item.value ? 'text-[#f8544a]' : ''"
+          :class="state.binValue === item.value ? 'text-[#19308D]' : ''"
           @click="changeBinType(item.value)"
         >
           {{ item.label }}
@@ -169,7 +169,7 @@ watch(() => [state.binValue, state.timeValue], (newValue, oldValue) => {
           v-for="(item, index) in timeTypeList"
           :key="index"
           class="mb-[10px] mr-[10px] h-[28px] flex-center rounded-[14px] bg-assist9 px-[18px]"
-          :class="state.timeValue === item.value ? 'text-[#f8544a]' : ''"
+          :class="state.timeValue === item.value ? 'text-[#19308D]' : ''"
           @click="changeTimeType(item.value)"
         >
           {{ item.label }}
@@ -196,7 +196,7 @@ watch(() => [state.binValue, state.timeValue], (newValue, oldValue) => {
             <span class="type-after mt-[6px]">{{ roomType[item.room_id] }}</span>
           </div>
           <div class="mr-[10px] flex-col-center-end">
-            <span class="mb-[6px] text-[#f8544a]" :class="item.change_money > 0 ? 'text-[#00c608]' : ''">{{ item.status === 3 ? '匹配中' : item.change_money }}</span>
+            <span class="mb-[6px] text-[#19308D]" :class="item.change_money > 0 ? 'text-[#00c608]' : ''">{{ item.status === 3 ? '匹配中' : item.change_money }}</span>
             <span class="text-sm text-assist8">{{ item.issue }}</span>
           </div>
           <div i-carbon:chevron-right class="text-lg text-assist8"></div>

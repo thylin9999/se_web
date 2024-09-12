@@ -11,7 +11,7 @@ import headerTitle from '~/assets/images/home/header_title.png'
     <div class="flex-col-center">
       <img :src="headerTitle" class="w-[100px]" alt="" />
       <div v-if="!userToken.getToken()" class="fs-[12px] mt-[10px] h-[30px] rounded-5 bg-[#D60110] pl-[10px] pr-[10px] lh-[30px] text-[#fff]">
-        <router-link to="/auth/login" class="mx-[4px] text-base lh-[20px] text-[#f8544a] text-[#fff] no-underline">
+        <router-link to="/auth/login" class="mx-[4px] text-base lh-[20px] text-[#19308D] text-[#fff] no-underline">
           登錄
         </router-link>
         <span>/</span>
@@ -22,14 +22,14 @@ import headerTitle from '~/assets/images/home/header_title.png'
     </div>
     <div>
       <div v-if="userToken.getToken()" class="flex-center">
-        <!--        <span class="mr-[4px] text-md text-[#fafafa] text-[#f8544a]">{{ user.userInfo.username }}</span> -->
+        <!--        <span class="mr-[4px] text-md text-[#fafafa] text-[#19308D]">{{ user.userInfo.username }}</span> -->
         <!--        <UserAvatar -->
         <!--          round -->
         <!--          class="h-[30px] w-[30px] flex-1" -->
         <!--          :src="user.userInfo.url_img" -->
         <!--        /> -->
       </div>
-      <div v-else class="flex-center rounded-[16px] p-[8px] text-[#f8544a]">
+      <div v-else class="flex-center rounded-[16px] p-[8px] text-[#19308D]">
         <!--        <img :src="logoicon" class="w-[100px]" alt="" /> -->
       </div>
     </div>

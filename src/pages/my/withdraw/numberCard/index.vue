@@ -39,11 +39,12 @@ async function onSubmit(values: any) {
     trade_password: values.trade_password,
     wallet_id: props.wallet_id,
   })
-  if (res.code === 200)
-    state.money = '',
-    state.formatMoney = '',
-    state.trade_password = '',
+  if (res.code === 200) {
+    state.money = ''
+    state.formatMoney = ''
+    state.trade_password = ''
     showSuccessToast(res.msg)
+  }
 }
 
 onMounted(() => {
@@ -91,7 +92,7 @@ function formatter(value: string) {
         />
         <div class="w-full flex-start-center py-[10px] text-sm">
           <span class="text-assist7">單筆贖回範圍 </span>
-          <span class="text-[#f8544a]">{{ formatMoney1(common.config.withdraw_min) }} -
+          <span class="text-[#19308D]">{{ formatMoney1(common.config.withdraw_min) }} -
             {{ formatMoney1(common.config.withdraw_max) }}</span>
         </div>
         <div class="mt-[10px] w-full border-b-solid border-light">
@@ -107,7 +108,7 @@ function formatter(value: string) {
         <div v-if="state.money" class="my-[14px] w-full text-assist5">
           <p class="mb-[4px]">
             預計到賬：
-            <span class="text-[#f8544a]">{{
+            <span class="text-[#19308D]">{{
               formatAmount(`${(Number(state.money) / Number(common.config.usdt_rate)).toFixed(4)}`, 4)
             }}</span>
             USDT
@@ -132,7 +133,7 @@ function formatter(value: string) {
           2.贖回過程中如果出現什麼問題，請及時聯繫
           <a
             :href="common.config.kefu_link" target="_blank" rel="noopener noreferrer"
-            class="font-600 main-color decoration-underline"
+            class="main-color font-600 decoration-underline"
           >在線客服</a>
         </p>
       </div>
