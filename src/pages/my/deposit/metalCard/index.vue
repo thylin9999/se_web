@@ -25,12 +25,11 @@ function toNext() {
   }
   if (!state.money) {
     showFailToast('請輸入充值克数')
-    return
   }
 
-  if (!isPositiveInteger.test(state.money)) {
-    showFailToast('請輸入正整數')
-  }
+  // if (!isPositiveInteger.test(state.money)) {
+  //   showFailToast('請輸入正整數')
+  // }
   else if (
     !(
       +common.config.depost_min <= +state.money
@@ -74,7 +73,7 @@ function formatter(value: string) {
     <NavBar title="貴金屬存入" />
     <div class="w-full p-[20px]">
       <h2 v-if="!state.isNext" class="mb-[10px] text-md">
-        存款克数
+        存入克数
       </h2>
       <van-form @submit="onSubmit">
         <template v-if="!state.isNext">
@@ -166,7 +165,7 @@ function formatter(value: string) {
             <div class="text-[15px] lh-[50px] text-[#323233]">
               <p>存款人信息</p>
               <div>
-                <span class="mr-[14px] display-inline-block w-[75px]">存款克数</span>
+                <span class="mr-[14px] display-inline-block w-[75px]">存入克数</span>
                 <span>{{ state.money }}</span>
               </div>
               <div>
@@ -211,11 +210,11 @@ function formatter(value: string) {
         <p class="mt-[8px]">
           2.請如實填寫大概存入時間；
         </p>
+        <!--        <p class="mt-[8px]"> -->
+        <!--          3.請勿存入非整數克数（如存1000.32），以便財務查收； -->
+        <!--        </p> -->
         <p class="mt-[8px]">
-          3.請勿存入非整數克数（如存1000.32），以便財務查收；
-        </p>
-        <p class="mt-[8px]">
-          4.轉賬完成後請保留單據為核對證明
+          3.轉賬完成後請保留單據為核對證明
         </p>
       </div>
     </div>
