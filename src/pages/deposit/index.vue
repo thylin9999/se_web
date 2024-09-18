@@ -207,18 +207,18 @@ onMounted(() => {
 
 <style lang="scss" scoped>
 .box-1, .title-top-dingqi {
-    background: linear-gradient(30.23deg, #ff5947 0%, #ff5f43 0%, #ff8c3e 100%);
+    background: linear-gradient(30.23deg, #100171 0%, #2D409F 0%, #4C82D1 100%);
 }
 
 .box-deposit {
     width: 90%;
     margin: auto;
     border-radius: 15px 15px 0 0;
-    background: linear-gradient(18.52deg, #ffffff 0%, #fff3eb 100%);
+    background: linear-gradient(18.52deg, #ffffff 0%, #fff 100%);
 }
 
 .profit {
-    background: linear-gradient(18.52deg, #ffffff 0%, #fff3eb 100%);
+    background: linear-gradient(18.52deg, #ffffff 0%, #fff 100%);
 }
 
 .back {
@@ -249,7 +249,7 @@ onMounted(() => {
             box-sizing: border-box;
 
             &.is-active {
-                background-color: #fff1f1;
+                background-color: #efefef;
                 //background-image: linear-gradient(-66deg, #B38324 0%, #CCA352 96%);
             }
 
