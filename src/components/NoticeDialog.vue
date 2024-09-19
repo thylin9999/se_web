@@ -10,6 +10,7 @@ watch(() => commonStore.$state.showAnnounceDialog,
   () => {
     // console.log(commonStore.$state.showAnnounceDialog, 'commonStore.$state.showAnnounceDialog')
     show.value = commonStore.$state.showAnnounceDialog
+    console.log(show.value)
   }, {
     immediate: true,
     deep: true,
