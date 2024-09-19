@@ -122,7 +122,7 @@ function handleCopy(val: string) {
             <div
               class="h-[30px] w-[72px] flex-center rounded-[8px] shadow-base"
               :class="
-                state.currentAmount === item && 'bg-[#fff1f1] border-[1px] border-solid border-[#19308D] text-[#19308D]'
+                state.currentAmount === item && 'bg-[#fff] border-[1px] border-solid border-[#19308D] text-[#19308D]'
               "
             >
               {{ formatAmount(item, 0) }}
@@ -262,7 +262,7 @@ function handleCopy(val: string) {
     }
 }
 .card_active{
-  background-color: #fff1f1;
+  background-color: #fff;
   border: 2px solid #19308D;
 }
 </style>

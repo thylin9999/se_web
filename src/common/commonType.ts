@@ -34,6 +34,8 @@ export const billStatusType: Record<number, string> = {
   10: '定期轉出',
   11: '定期轉入30天',
   12: '數字錢包',
+  15: '定期轉入180天',
+  16: '定期轉入365天',
 }
 
 export const terminalStatusType: Record<number, string> = {

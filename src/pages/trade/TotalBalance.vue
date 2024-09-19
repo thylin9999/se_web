@@ -1,9 +1,9 @@
 <script lang="ts" setup>
 // import userBalance from '~/assets/images/user/img_wallet.png'
 
-// const props = defineProps({
-//   noimg: String,
-// })
+const props = defineProps({
+  noimg: String,
+})
 const { fetchGetUserBalance } = useGlobalData()
 const user = useUserStore()
 

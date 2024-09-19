@@ -120,7 +120,7 @@ function formatter(value: string) {
             >
               <div
                 class="h-[30px] w-[72px] flex-center rounded-[8px] shadow-base"
-                :class="state.currentAmount === item && 'bg-[#fff1f1] border-[1px] border-solid border-[#19308D] text-[#19308D]'
+                :class="state.currentAmount === item && 'bg-[#fff] border-[1px] border-solid border-[#19308D] text-[#19308D]'
                 "
               >
                 {{ formatMoney1(`${item}`) }}

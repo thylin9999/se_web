@@ -63,13 +63,13 @@ function setStyle(style: string) {
               </van-radio-group> -->
               <div class="style flex-center">
                 <span
-                  class="w-[64px] border-1 rounded-[8px] border-solid py-[3px] text-center text-[15px]"
-                  :class="{ 'border-[#ff4549] text-[#ff4549]': state.style === 'TRC20' }"
+                  class="w-[64px] border-1 rounded-[8px] border-solid py-[3px] text-center text-[15px] font-bold"
+                  :class="{ 'border-[#19308D] text-[#19308D]': state.style === 'TRC20' }"
                   @click="setStyle('TRC20')"
                 >TRC20</span>
                 <span
-                  class="ml-[10px] w-[64px] border-1 rounded-[8px] border-solid py-[3px] text-center text-[15px]"
-                  :class="{ 'border-[#ff4549] text-[#ff4549]': state.style === 'ERC20' }"
+                  class="ml-[10px] w-[64px] border-1 rounded-[8px] border-solid py-[3px] text-center text-[15px] font-bold"
+                  :class="{ 'border-[#19308D] text-[#19308D]': state.style === 'ERC20' }"
                   @click="setStyle('ERC20')"
                 >ERC20</span>
               </div>

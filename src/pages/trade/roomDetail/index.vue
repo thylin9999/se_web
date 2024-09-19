@@ -152,7 +152,7 @@ onBeforeMount(() => {
       <div class="w-[30%]"></div>
     </div>
     <div class="main-bg relative h-[110px]">
-      <div class="nums absolute top-[30px] mx-[15px] w-[92%] rounded-5 bg-[#fff3eb]">
+      <div class="nums absolute top-[30px] mx-[15px] w-[92%] rounded-5">
         <TotalBalance :noimg="true" />
       </div>
     </div>
@@ -160,10 +160,10 @@ onBeforeMount(() => {
     <div
       class="w-full bg-[#FAFAFA] pt-[10px]"
     >
-      <div class="m-auto h-[100px] w-[92%]">
+      <div class="m-auto h-[100px] w-[92%] pt-[20px]">
         <Issues :id="id" @change-status="changeStatus" />
       </div>
-      <div class="mt-[30px] bg-[#fffaf6] pl-[15px] pr-[15px]">
+      <div class="mt-[30px] bg-[#F2F3F9] pl-[15px] pr-[15px]">
         <div
           class="w-full" :class="{
             'not-allowed': isClosing,
@@ -188,7 +188,8 @@ onBeforeMount(() => {
                 >
                   <div class="flex flex-center">
                     <div
-                      class="label h-[40px] w-[80px] flex-between-center flex-shrink-0 bg-[#fff1f1] pl-[5px] pr-[5px] font-500 lh-[44px]"
+                      class="label h-[40px] w-[80px] flex-between-center flex-shrink-0 pl-[5px] pr-[5px] font-500 lh-[44px]"
+                      :class="['bg-[#F9EFE3]', 'bg-[#DFF4E4]', 'bg-[#FFF2F1]', 'bg-[#F5E4E6]'][index % 3]"
                     >
                       <span class="text-[#333]">{{ item.name }}</span>
                       <span class="text-[#333]">1:{{ item.rate }}</span>
@@ -248,7 +249,8 @@ onBeforeMount(() => {
 
 <style lang="scss" scoped>
 .nums {
-  background-image: linear-gradient( #fff, #fff3eb);
+    background: url("../../../assets/images/home/top_bg.png") no-repeat;
+    background-size: 100% auto;
 }
 .tab.is-active {
   position: relative;
@@ -277,7 +279,7 @@ onBeforeMount(() => {
 .btns {
   span {
     border-radius: 20px;
-    border: 1px solid #cc8800;
+    border: 1px solid #000;
 
     &.active {
       background: #19308D;
