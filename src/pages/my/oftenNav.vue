@@ -61,7 +61,7 @@ function toPage(path: string) {
 </script>
 
 <template>
-  <div class="mt-[85px] w-full bg-[#fff]">
+  <div class="box mt-[85px] w-full">
     <div class="w-full flex-start-center p-[20px]">
       <!-- <div class="mr-[4px] h-[16px] w-[5px] rounded-[5px] bg-primary"></div> -->
       <span class="txt-title text-lg font-500 text-assist6">常用功能</span>
@@ -79,6 +79,10 @@ function toPage(path: string) {
 .txt-title{
   display: block;
   position: relative;
+}
+.box{
+    border-radius: 8px;
+    background-image: linear-gradient(180deg, #D6E4F9 0%, #FCFEFF 100%);
 }
 //.txt-title::after{
 //  content:'';

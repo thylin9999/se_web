@@ -77,7 +77,9 @@ async function afterRead(file: any) {
 
 <style lang="scss" scoped>
 .info-box {
-  background-image: linear-gradient(180deg, #fff 0%, #fff 100%);
+  //background-image: linear-gradient(180deg, #D6E4F9 0%, #FCFEFF 100%);
+  background-image: url("../../assets/images/home/top_bg.png");
+  background-size: 100% auto;
   box-shadow: 0 2px 24px 0 rgba(0, 0, 0, 0.06);
   border-radius: 10px;
 }
