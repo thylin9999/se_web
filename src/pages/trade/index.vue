@@ -13,11 +13,6 @@ import trade_card2 from '~/assets/images/trade/trade_card2.png'
 import trade_card3 from '~/assets/images/trade/trade_card3.png'
 import trade_card4 from '~/assets/images/trade/trade_card4.png'
 
-// import bg5 from '~/assets/images/trade/bg5.png'
-// import bg4 from '~/assets/images/trade/bg4.png'
-// import bg3 from '~/assets/images/trade/bg3.png'
-// import bg2 from '~/assets/images/trade/bg2.png'
-
 // 各種艙
 interface IKeyObject {
   [key: string]: {

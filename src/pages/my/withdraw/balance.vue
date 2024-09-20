@@ -1,12 +1,15 @@
 <script setup lang="ts">
-import tradeBalance from '~/assets/images/user/img_wallet.png'
+import tradeBalance from '~/assets/images/home/top_bg.png'
 
 const user = useUserStore()
 </script>
 
 <template>
-  <div class="relative mt-[20px] h-[120px] w-full bg-white">
-    <div :style="{ backgroundImage: `url(${tradeBalance})` }" class="balance-box bottom-[18px] z-[10] h-[100px] w-[90%] p-[20px] shadow-base absolute-row-center">
+  <div
+    class="balance-box relative m-auto mt-[20px] h-[120px] w-[90%] shadow-base"
+    :style="{ backgroundImage: `url(${tradeBalance})` }"
+  >
+    <div class="balance bottom-[18px] z-[10] h-[100px] w-[100%] p-[20px] absolute-row-center">
       <p class="text-md">
         資產總額(¥)
       </p>
@@ -18,12 +21,10 @@ const user = useUserStore()
 </template>
 
 <style scoped lang="scss">
-.balance-box{
-  background-position: top right;
-  background-size: 30% ;
+.balance-box {
+  background-size: 100% 100%;
   background-repeat: no-repeat;
-  background-image: linear-gradient(180deg, #F5F5F5 0%, #FFFFFF 100%);
-  box-shadow: 0 2px 4px 0 rgba(102,72,10,0.40);
+  box-shadow: 0 2px 4px 0 rgba(102, 72, 10, 0.40);
   border-radius: 10px;
 }
 </style>
