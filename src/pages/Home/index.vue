@@ -22,9 +22,8 @@ onMounted(() => {
 
 <template>
   <dabt />
-  <news />
   <swiper />
-
+  <news />
   <!--  <notice /> -->
 
   <NoticeDialog />

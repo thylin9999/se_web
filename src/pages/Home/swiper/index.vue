@@ -18,7 +18,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="relative mt-[10px] w-full flex-col px-[15px]">
+  <div class="relative mt-[60px] w-full flex-col px-[15px]">
     <div class="hangqing-box w-full rounded-3 bg-white p-b-[10px]">
       <div class="flex-between-center bg-white p-b-[10px] p-t-[10px]">
         <div class="p-l-[6px]">
