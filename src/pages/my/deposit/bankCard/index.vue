@@ -12,7 +12,24 @@ const state = reactive({
   formatMoney: '',
   name: '',
   isNext: false,
+  usaMoney:'',
+  usaName:'',
+  ifUsaAccount:false  //是否是美元账户跳过来的
 })
+
+function initAccount(){
+  const route = useRoute()
+  state.ifUsaAccount = route.query.type === 'usaAccount'
+  state.usaMoney = <string>route.query.money
+  state.usaName = <string>route.query.name
+  // usaMoney:'',
+  //   usaName:'',
+  if(state.ifUsaAccount){
+    state.isNext = true
+  }
+}
+
+initAccount()
 function handleAmount(val: string) {
   state.currentAmount = val
   state.formatMoney = val
@@ -53,9 +70,9 @@ function toPage() {
 }
 async function onSubmit() {
   const res = await userRecharge({
-    name: state.name,
-    money: state.money,
-    style: 1,
+    name: state.ifUsaAccount ? state.usaName : state.name,
+    money: state.ifUsaAccount ? state.usaMoney : state.money,
+    style: state.ifUsaAccount ? 2 : 1,
   })
   if (res.code === 200) {
     showSuccessToast(res.msg)
@@ -71,7 +88,7 @@ function formatter(value: string) {
 
 <template>
   <div class="h-full w-full bg-white">
-    <NavBar title="中國銀聯存入" />
+    <NavBar :title="state.ifUsaAccount ? '美元帳戶存入' : '中國銀聯存入'" />
     <div class="w-full p-[20px]">
       <h2 v-if="!state.isNext" class="mb-[10px] text-md">
         存款金額
@@ -158,21 +175,38 @@ function formatter(value: string) {
                 :rules="[{ message: '請輸入收款賬號' }]"
               />
               <van-field
+                v-if="!state.ifUsaAccount"
                 name="card_name" label="開戶支行" required placeholder="請聯繫在線客服獲取開戶支行"
                 :rules="[{ message: '請輸入開戶支行' }]"
               />
             </div>
-            <div class="text-[15px] lh-[50px] text-assist3">
-              <p>存款人信息</p>
-              <div>
-                <span class="mr-[14px] display-inline-block w-[75px]">存款金額</span>
-                <span>{{ state.money }}</span>
+            <template v-if="state.ifUsaAccount">
+              <div class="text-[15px] lh-[50px] text-assist3">
+                <p>存款人信息</p>
+                <div>
+                  <span class="mr-[14px] display-inline-block w-[75px]">存款金額</span>
+                  <span>{{ state.usaMoney }}</span>
+                </div>
+                <div>
+                  <span class="mr-[14px] display-inline-block w-[75px]">存款人姓名</span>
+                  <span>{{ state.usaName }}</span>
+                </div>
               </div>
-              <div>
-                <span class="mr-[14px] display-inline-block w-[75px]">存款人姓名</span>
-                <span>{{ state.name }}</span>
+
+            </template>
+            <template v-else>
+              <div class="text-[15px] lh-[50px] text-assist3">
+                <p>存款人信息</p>
+                <div>
+                  <span class="mr-[14px] display-inline-block w-[75px]">存款金額</span>
+                  <span>{{ state.money }}</span>
+                </div>
+                <div>
+                  <span class="mr-[14px] display-inline-block w-[75px]">存款人姓名</span>
+                  <span>{{ state.name }}</span>
+                </div>
               </div>
-            </div>
+            </template>
             <div class="mt-[30px] w-full flex-center">
               <div class="w-[300px]">
                 <van-button color="#008945" round block class="!text-[15px]" native-type="submit">
@@ -198,12 +232,19 @@ function formatter(value: string) {
         <p class="mt-[8px]">
           3.請如實填寫大概存入時間；
         </p>
-        <p class="mt-[8px]">
-          4.請勿存入非整數金額（如存1000.32），以便財務查收；
-        </p>
-        <p class="mt-[8px]">
-          5.轉賬完成後請保留單據為核對證明
-        </p>
+        <template v-if="state.ifUsaAccount">
+          <p class="mt-[8px]">
+            4.轉賬完成後請保留單據為核對證明
+          </p>
+        </template>
+        <template>
+          <p class="mt-[8px]">
+            4.請勿存入非整數金額（如存1000.32），以便財務查收；
+          </p>
+          <p class="mt-[8px]">
+            5.轉賬完成後請保留單據為核對證明
+          </p>
+        </template>
       </div>
     </div>
   </div>

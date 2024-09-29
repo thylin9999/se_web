@@ -15,7 +15,7 @@ const amountList = [
   '200000',
   '500000',
 ]
-const usdtList = ['TRC20', 'ERC20']
+const usdtList = ['TRC20', 'ERC20','美元帳戶']
 const user = useUserStore()
 const common = useCommonStore()
 const router = useRouter()
@@ -23,6 +23,7 @@ const state = reactive({
   currentAmount: '',
   currentUsdt: 'TRC20',
   money: '',
+  name: '',
   isNext: false,
   ustd_link: common.config.usdt_trc20,
 })
@@ -55,9 +56,15 @@ function toNext() {
     return
   }
 
-  if (!isPositiveInteger.test(state.money)) {
-    showFailToast('請填寫正整數')
+  if(state.currentUsdt === '美元帳戶'){
+    let money = (Number(state.money) * Number(common.config.usdt_rate)).toFixed(2)
+    router.push({path:'/my/deposit/bankCard',query:{type:'usaAccount',name:state.name,money}})
+    return;
   }
+
+  // if (!isPositiveInteger.test(state.money)) {
+  //   showFailToast('請填寫正整數')
+  // }
   else if (
     !(
       +common.config.depost_min <= +state.money
@@ -88,17 +95,16 @@ function handleCopy(val: string) {
           存入類型
         </h2>
 
-        <div class="flex-between-center border-b-solid border-light pb-[20px]">
+        <div class="flex-between-center border-b-solid border-light pb-[20px]" style="flex-wrap: wrap">
           <div
             v-for="(item, index) in usdtList"
             :key="index"
-            class="relative h-[78px] w-[162px] flex-center border-[1px] border-[#333333] rounded-[8px] border-solid"
-
+            class="relative h-[78px] w-[162px] mt-[5px] flex-center border-[1px] border-[#333333] rounded-[8px] border-solid"
             @click="handleUstd(item)"
           >
             <img :src="icon_number_card" class="w-[56px]" alt="" />
             <div class="ml-[6px]">
-              <p class="mb-[4px]">
+              <p class="mb-[4px]" v-if="index !== 2">
                 USDT
               </p>
               <p>{{ item }}</p>
@@ -135,7 +141,6 @@ function handleCopy(val: string) {
           placeholder="請填寫存入金額"
           :rules="[
             { required: true, message: '請填寫存入金額' },
-            { pattern: isPositiveInteger, message: '請填寫正整數' },
             {
               validator: (val) => {
                 return (
@@ -147,22 +152,34 @@ function handleCopy(val: string) {
               message: `單筆存入範圍：${common.config.depost_min} - ${common.config.depost_max}`,
             },
           ]"
-          @update:model-value="(value:any) => {
-            state.money = value.replace(/\D/g, '')
-            state.currentAmount = value
-          }"
         />
+        <van-field
+          v-if="state.currentUsdt === '美元帳戶'"
+          v-model="state.name"
+          name="name"
+          label="存入姓名"
+          placeholder="請填寫存款人姓名"
+          :rules="[
+            { required: true, message: '請填寫存款人姓名' },
+          ]"
+        />
+        <!---->
+        <!--          @update:model-value="(value:any) => {-->
+        <!--            state.money = value.replace(/\D/g, '')-->
+        <!--            state.currentAmount = value-->
+        <!--          }"-->
+        <!--        />-->
         <div v-if="state.money" class="my-[14px] w-full text-assist5">
           <p class="mb-[4px]">
             存入金额：
-            <span>{{ state.money }}USDT ≈ </span>
+            <span>{{ state.money }}USDT/美元 ≈ </span>
             <span class="text-primary">{{
               `${(
                 Number(state.money) * Number(common.config.usdt_rate)
               ).toFixed(4)}`
             }}CNY</span>
           </p>
-          <p>参考汇率为1USDT ≈ {{ `${common.config.usdt_rate}` }}CNY</p>
+          <p>参考汇率为1USDT/美元 ≈ {{ `${common.config.usdt_rate}` }}CNY</p>
         </div>
         <div class="mt-[30px] w-full flex-center">
           <div class="w-[300px]">
