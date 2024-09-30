@@ -3,6 +3,8 @@ import { showFailToast, showSuccessToast } from 'vant'
 import QrcodeVue from 'qrcode.vue'
 import copy from 'copy-to-clipboard'
 import icon_number_card from '~/assets/images/icons/icon_number_card.png'
+import icon_usa_card from '~/assets/images/icons/icon_usa_account.png'
+
 
 // import card_active from '~/assets/images/user/card_active.png'
 
@@ -16,7 +18,7 @@ const amountList = [
   '200000',
   '500000',
 ]
-const usdtList = ['TRC20', 'ERC20']
+const usdtList = ['TRC20', 'ERC20','美元帳戶']
 const user = useUserStore()
 const common = useCommonStore()
 const router = useRouter()
@@ -24,6 +26,7 @@ const state = reactive({
   currentAmount: '',
   currentUsdt: 'TRC20',
   money: '',
+  name: '',
   isNext: false,
   ustd_link: common.config.usdt_trc20,
 })
@@ -56,9 +59,14 @@ function toNext() {
     return
   }
 
-  if (!isPositiveInteger.test(state.money)) {
-    showFailToast('請填寫正整數')
+  // if (!isPositiveInteger.test(state.money)) {
+  //   showFailToast('請填寫正整數')
+  // }
+  if(state.currentUsdt === '美元帳戶') {
+    router.push({ path: '/my/deposit/bankCard', query: { type: 'usaAccount', name: state.name, money: state.money } })
+    return;
   }
+
   else if (
     !(
       +common.config.depost_min <= +state.money
@@ -89,17 +97,17 @@ function handleCopy(val: string) {
           虛擬幣協定
         </h2>
 
-        <div class="flex-between-center border-b-solid border-light pb-[20px]">
+        <div class="flex-between-center border-b-solid border-light pb-[20px]" style="flex-wrap: wrap">
           <div
             v-for="(item, index) in usdtList"
             :key="index"
             :class="{ card_active: state.currentUsdt === item }"
-            class="relative h-[78px] w-[162px] flex-center border-[1px] border-[#ccc] rounded-[8px] border-solid"
+            class="relative h-[78px] w-[162px] mt-[5px] flex-center border-[1px] border-[#ccc] rounded-[8px] border-solid"
             @click="handleUstd(item)"
           >
-            <img :src="icon_number_card" class="w-[56px]" alt="" />
+            <img :src="index === 2 ? icon_usa_card : icon_number_card" class="w-[56px]" alt="" />
             <div class="ml-[6px]">
-              <p class="mb-[4px]">
+              <p v-if="index !== 2" class="mb-[4px]">
                 USDT
               </p>
               <p>{{ item }}</p>
@@ -136,7 +144,6 @@ function handleCopy(val: string) {
           placeholder="請填寫存入金額"
           :rules="[
             { required: true, message: '請填寫存入金額' },
-            { pattern: isPositiveInteger, message: '請填寫正整數' },
             {
               validator: (val) => {
                 return (
@@ -148,22 +155,28 @@ function handleCopy(val: string) {
               message: `單筆存入範圍：${common.config.depost_min} - ${common.config.depost_max}`,
             },
           ]"
-          @update:model-value="(value:any) => {
-            state.money = value.replace(/\D/g, '')
-            state.currentAmount = value
-          }"
+        />
+        <van-field
+          v-if="state.currentUsdt === '美元帳戶'"
+          v-model="state.name"
+          name="name"
+          label="存入姓名"
+          placeholder="請填寫存款人姓名"
+          :rules="[
+            { required: true, message: '請填寫存款人姓名' },
+          ]"
         />
         <div v-if="state.money" class="my-[14px] w-full text-assist5">
           <p class="mb-[4px]">
             存入金额：
-            <span>{{ state.money }}USDT ≈ </span>
+            <span>{{ state.money }}USDT/美元 ≈ </span>
             <span class="text-[#19308D]">{{
               `${(
                 Number(state.money) * Number(common.config.usdt_rate)
               ).toFixed(4)}`
             }}CNY</span>
           </p>
-          <p>参考汇率为1USDT ≈ {{ `${common.config.usdt_rate}` }}CNY</p>
+          <p>参考汇率为1USDT/美元 ≈ {{ `${common.config.usdt_rate}` }}CNY</p>
         </div>
         <div class="mt-[30px] w-full flex-center">
           <div class="w-[300px]">
@@ -173,7 +186,7 @@ function handleCopy(val: string) {
           </div>
         </div>
 
-        <div class="mt-[30px] flex-center text-sm">
+        <div v-if="state.currentUsdt !== '美元帳戶'" class="mt-[30px] flex-center text-sm">
           <span>點擊下一步獲取地址錢包，存入遇到問題，請聯繫</span>
           <a :href="common.config.kefu_link" class="text-[#19308D]">在線客服</a>。
         </div>
