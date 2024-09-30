@@ -3,6 +3,7 @@ import { showFailToast, showSuccessToast } from 'vant'
 import QrcodeVue from 'qrcode.vue'
 import copy from 'copy-to-clipboard'
 import icon_number_card from '~/assets/images/icons/icon_number_card.png'
+import icon_usa_card from '~/assets/images/icons/icon_usa_account.png'
 import card_active from '~/assets/images/user/card_active.png'
 
 const amountList = [
@@ -15,7 +16,7 @@ const amountList = [
   '200000',
   '500000',
 ]
-const usdtList = ['TRC20', 'ERC20','美元帳戶']
+const usdtList = ['TRC20', 'ERC20', '美元帳戶']
 const user = useUserStore()
 const common = useCommonStore()
 const router = useRouter()
@@ -56,10 +57,9 @@ function toNext() {
     return
   }
 
-  if(state.currentUsdt === '美元帳戶'){
-    let money = (Number(state.money) * Number(common.config.usdt_rate)).toFixed(2)
-    router.push({path:'/my/deposit/bankCard',query:{type:'usaAccount',name:state.name,money}})
-    return;
+  if (state.currentUsdt === '美元帳戶') {
+    // let money = (Number(state.money) * Number(common.config.usdt_rate)).toFixed(2)
+    router.push({ path: '/my/deposit/bankCard', query: { type: 'usaAccount', name: state.name, money: state.money } })
   }
 
   // if (!isPositiveInteger.test(state.money)) {
@@ -99,12 +99,12 @@ function handleCopy(val: string) {
           <div
             v-for="(item, index) in usdtList"
             :key="index"
-            class="relative h-[78px] w-[162px] mt-[5px] flex-center border-[1px] border-[#333333] rounded-[8px] border-solid"
+            class="relative mt-[5px] h-[78px] w-[162px] flex-center border-[1px] border-[#333333] rounded-[8px] border-solid"
             @click="handleUstd(item)"
           >
-            <img :src="icon_number_card" class="w-[56px]" alt="" />
+            <img :src="index === 2 ? icon_usa_card : icon_number_card" class="w-[56px]" alt="" />
             <div class="ml-[6px]">
-              <p class="mb-[4px]" v-if="index !== 2">
+              <p v-if="index !== 2" class="mb-[4px]">
                 USDT
               </p>
               <p>{{ item }}</p>
@@ -164,11 +164,11 @@ function handleCopy(val: string) {
           ]"
         />
         <!---->
-        <!--          @update:model-value="(value:any) => {-->
-        <!--            state.money = value.replace(/\D/g, '')-->
-        <!--            state.currentAmount = value-->
-        <!--          }"-->
-        <!--        />-->
+        <!--          @update:model-value="(value:any) => { -->
+        <!--            state.money = value.replace(/\D/g, '') -->
+        <!--            state.currentAmount = value -->
+        <!--          }" -->
+        <!--        /> -->
         <div v-if="state.money" class="my-[14px] w-full text-assist5">
           <p class="mb-[4px]">
             存入金额：
@@ -189,7 +189,7 @@ function handleCopy(val: string) {
           </div>
         </div>
 
-        <div class="mt-[30px] flex-center text-sm">
+        <div v-if="state.currentUsdt !== '美元帳戶'" class="mt-[30px] flex-center text-sm">
           <span>點擊下一步獲取地址錢包，存入遇到問題，請聯繫</span>
           <a :href="common.config.kefu_link" class="text-primary">在線客服</a>。
         </div>
