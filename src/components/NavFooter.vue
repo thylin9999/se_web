@@ -49,12 +49,12 @@ const navList = [
   },
 ]
 function toPage(path: string, type?: string) {
-  if (path && path === '/customer')
-    // toNewWindow(path)
-    // window.location.href = 'https://vue.livehelp100servicestandby.com/chatwindow.aspx?siteId=5001171&planId=53020000-0000-0000-0000-008e004c4fd3'
-    window.location.href = common.config.kefu_link2
-  else router.push(path)
+  router.push(path)
 }
+//   if (path && path === '/customer')
+//     window.location.href = common.config.kefu_link2
+//   else router.push(path)
+// }
 </script>
 
 <template>
