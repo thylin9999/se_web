@@ -11,7 +11,8 @@ export function useGlobalData() {
   async function fetchGlobalConfigs() {
     const res = await getConfigs()
     if (res.code === 200)
-      common.setConfig(res.data)
+      localStorage.setItem('config_noEncode', JSON.stringify(res.data))
+    common.setConfig(res.data)
   }
 
   async function fetchGetUserBalance() {

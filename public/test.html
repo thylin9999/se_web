@@ -1,38 +1,53 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <title>Document</title>
-  </head>
-  <body>
-    <div id="onlinehelp-button-53020000-0000-0000-0000-008e004c4fd3"></div>
-    <script type="text/javascript">
-      var OnlineHelpAPI = OnlineHelpAPI || {};
-      (function (t) {
-        function e(e) {
-          var a = document.createElement("script"),
-            c = document.getElementsByTagName("script")[0];
-          (a.type = "text/javascript"),
-            (a.async = !0),
-            (a.src = e + t.site_id),
-            c.parentNode.insertBefore(a, c);
-        }
-        (t.chat_buttons = t.chat_buttons || []),
-          t.chat_buttons.push({
-            code_plan: "53020000-0000-0000-0000-008e004c4fd3",
-            div_id: "onlinehelp-button-53020000-0000-0000-0000-008e004c4fd3"
-          }),
-          (t.site_id = 5001171),
-          (t.main_code_plan = "53020000-0000-0000-0000-008e004c4fd3"),
-          e("https://sewiow.0k5y5a98.com/livechat.ashx?siteId="),
-          setTimeout(function () {
-            t.loaded ||
-              e(
-                "https://vue.livehelp100servicestandby.com/livechat.ashx?siteId="
-              );
-          }, 1000);
-      })(OnlineHelpAPI || {});
-    </script>
-  </body>
+</head>
+<body>
+<!--<div id="onlinehelp-button-53020000-0000-0000-0000-008e004c4fd3"></div>-->
+<!--<script type="text/javascript">-->
+<!--    console.log('&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;')-->
+<!--    var OnlineHelpAPI = OnlineHelpAPI || {};-->
+<!--    (function (t) {-->
+<!--        function e(e) {-->
+<!--            var a = document.createElement("script"), c = document.getElementsByTagName("script")[0];-->
+<!--            a.type = "text/javascript", a.async = !0, a.src = e + t.site_id, c.parentNode.insertBefore(a, c)-->
+<!--        }-->
+
+<!--        t.chat_buttons = t.chat_buttons || [], t.chat_buttons.push({-->
+<!--            code_plan: "53020000-0000-0000-0000-008e004c4fd3",-->
+<!--            div_id: "onlinehelp-button-53020000-0000-0000-0000-008e004c4fd3"-->
+<!--        }), t.site_id = 5001171, t.main_code_plan = "53020000-0000-0000-0000-008e004c4fd3", e("https://3n6zmzreds.wsm5o90e.com/livechat.ashx?siteId="), setTimeout(function () {-->
+<!--            t.loaded || e("https://3n6zmzreds.wsm5o90e.com/livechat.ashx?siteId=")-->
+<!--        }, 5e3)-->
+<!--    })(OnlineHelpAPI || {})-->
+<!--</script>-->
+<script>
+    const kf =JSON.parse(localStorage.getItem("config_noEncode")).kefu_code
+    const dynamicContent = `
+       ${kf}
+  `;
+
+    // 插入 HTML 部分
+    const div = document.createElement('div');
+    div.innerHTML = dynamicContent;
+
+    // 将非 script 部分插入到 body 中
+    document.body.appendChild(div);
+
+    // 提取并执行 script 部分
+    const scripts = div.getElementsByTagName('script');
+    for (let i = 0; i < scripts.length; i++) {
+        const scriptContent = scripts[i].innerHTML;
+
+        const newScript = document.createElement('script');
+        newScript.type = 'text/javascript';
+        newScript.innerHTML = scriptContent;  // 动态创建 script 并插入其内容
+        document.body.appendChild(newScript); // 将新的 script 插入到 body 中
+    }
+</script>
+
+</body>
 </html>
