@@ -81,8 +81,11 @@ function toPage(path: string) {
   position: relative;
 }
 .box{
-    border-radius: 8px;
-    background-image: linear-gradient(180deg, #D6E4F9 0%, #FCFEFF 100%);
+    //border-radius: 8px;
+    //background-image: linear-gradient(180deg, #D6E4F9 0%, #FCFEFF 100%);
+    background-image: url("../../assets/images/user/bg-t.png");
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
 }
 //.txt-title::after{
 //  content:'';

@@ -4,6 +4,9 @@ import homeActive from '~/assets/images/icons/icon_home_active.png'
 import market from '~/assets/images/icons/icon_market.png'
 import marketActive from '~/assets/images/icons/icon_market_active.png'
 
+import trade from '~/assets/images/icons/icon_trade.png'
+import tradeActive from '~/assets/images/icons/icon_trade_active.png'
+
 // import trade from '~/assets/images/icons/icon_trade.png'
 import customer from '~/assets/images/icons/icon_customer.png'
 import customerActive from '~/assets/images/icons/icon_customer_active.png'
@@ -27,12 +30,12 @@ const navList = [
     icon: market,
     activeIcon: marketActive,
   },
-  // {
-  //   name: '',
-  //   path: '/trade',
-  //   icon: '',
-  //   activeIcon: trade,
-  // },
+  {
+    name: '行情',
+    path: '/market',
+    icon: trade,
+    activeIcon: tradeActive,
+  },
   {
     name: '客服',
     path: '/customer',
@@ -68,8 +71,7 @@ function toPage(path: string, type?: string) {
         @click="toPage(item.path, item.type)"
       >
         <div
-          v-if="item.path !== '/market'"
-          class="h-full w-[80px] flex-col-center"
+          class="h-full w-[70px] flex-col-center"
         >
           <img
             :src="route.path === item.path ? item.activeIcon : item.icon"
@@ -80,13 +82,13 @@ function toPage(path: string, type?: string) {
             :class="route.path === item.path ? 'text-[#19308D]' : 'text-[#8A7C7C]'"
           >{{ item.name }}</span>
         </div>
-        <div v-else class="mx-[20px] flex-center">
-          <div
-            class="absolute top-[-15px] h-[60px] w-[60px] flex-center rounded-[50%] bg-white"
-          >
-            <img :src="item.activeIcon" alt="" class="w-[45px]" />
-          </div>
-        </div>
+        <!--        <div v-else class="mx-[20px] flex-center"> -->
+        <!--          <div -->
+        <!--            class="absolute top-[-15px] h-[60px] w-[60px] flex-center rounded-[50%] bg-white" -->
+        <!--          > -->
+        <!--            <img :src="item.activeIcon" alt="" class="w-[45px]" /> -->
+        <!--          </div> -->
+        <!--        </div> -->
       </div>
     </div>
   </div>

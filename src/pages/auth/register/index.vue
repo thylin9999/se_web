@@ -82,7 +82,7 @@ function handleCaptchaLink() {
 </script>
 
 <template>
-  <div class="form-box m-auto mt-[0px] w-[90%] rounded-tl-[60px] bg-white p-[30px]">
+  <div class="form-box m-auto mt-[0px] w-[100%] rounded-5 bg-white p-[30px] py-[10px]">
     <!--    <div class="h-40px] m-auto w-[60%] flex-start-center rounded-5 bg-[#ffeeee] text-center text-lg text-[#ff4348]"> -->
     <!--      <div -->
     <!--        v-for="(item, index) in navList" :key="index" class="h-full w-[50%] rounded-5 lh-[40px]" -->
@@ -210,7 +210,7 @@ function handleCaptchaLink() {
           </div>
         </van-cell-group>
 
-        <div class="mb-[20px] mt-[80px]" @click="toPage('/auth/login')">
+        <div class="mb-[20px] mt-[40px]" @click="toPage('/auth/login')">
           <van-button
             block
             native-type="submit"

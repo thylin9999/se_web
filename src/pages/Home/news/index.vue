@@ -33,7 +33,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="mt-[10px] mt-[10px] w-full flex-col-top-center px-[15px]">
+  <div class="mt-[10px] mt-[70px] w-full flex-col-top-center px-[15px]">
     <div class="w-full flex-col-top-center rounded-3 bg-white">
       <div class="item mb-[14px] w-full">
         <div class="p-[10px] text-[#755820]">
