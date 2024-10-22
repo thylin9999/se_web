@@ -7,7 +7,7 @@ import headerTitle from '~/assets/images/home/header_title.png'
 </script>
 
 <template>
-  <div class="z-10 flex-between-center px-[10px] py-[40px]" :class="{ 'py-[20px]': userToken.getToken() }">
+  <div class="z-10 flex-between-center px-[10px] py-[20px]" :class="{ 'py-[20px]': userToken.getToken() }">
     <div class="flex-col-center">
       <img :src="headerTitle" class="w-[100px]" alt="" />
       <div v-if="!userToken.getToken()" class="fs-[12px] mt-[10px] h-[30px] rounded-5 bg-[#D60110] pl-[10px] pr-[10px] lh-[30px] text-[#fff]">

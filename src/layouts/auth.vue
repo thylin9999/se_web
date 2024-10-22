@@ -15,7 +15,7 @@ function goHome() {
 <template>
   <div class="h-full w-full text-base text-dzPrimary">
     <div class="relative min-h-full w-full overflow-auto bg-white">
-      <div class="bg1 h-[400px] w-full">
+      <div class="bg1 w-full">
         <div
           class="left-0 right-0 top-0 z-[9] h-[50px] w-full flex-between-center bg-[#19308D] pl-[6px] pr-[10px] text-white"
         >
@@ -35,14 +35,14 @@ function goHome() {
           <!--            >聯繫客服</a> -->
           <!--          </div> -->
         </div>
-        <div class="w-full pt-[40px]">
+        <div class="w-full pt-[10px]">
           <img :src="logoAuth" class="img-logo m-auto block w-[110px]" alt="" />
           <!--          <p class="mt-[10px] text-center text-lg text-[#fcd9a2]"> -->
           <!--            南商 -->
           <!--          </p> -->
         </div>
       </div>
-      <div class="absolute top-220px">
+      <div class="absolute top-240px ml-[1%] w-[98%]">
         <RouterView />
       </div>
     </div>
@@ -58,8 +58,9 @@ function goHome() {
 }
 
 .bg1{
-  background-image: url("../assets/images/user/my-bg.png");
-  background-repeat: no-repeat;
+  height: 100vh;
+  background-image: url("../assets/images/user/login-bg-full.png");
+  background-repeat: repeat;
   background-size: 100% 100%;
 }
 </style>

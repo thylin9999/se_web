@@ -18,16 +18,16 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="relative mt-[60px] w-full flex-col px-[15px]">
-    <div class="hangqing-box w-full rounded-3 bg-white p-b-[10px]">
-      <div class="flex-between-center bg-white p-b-[10px] p-t-[10px]">
-        <div class="p-l-[6px]">
-          行情聚焦
-        </div>
-        <div class="more-text bg-[#19308D] p-[4px] text-xs text-[#FFF]" @click="toPage('/market')">
-          查看更多 >
-        </div>
-      </div>
+  <div class="relative mt-[50px] w-full flex-col px-[15px]">
+    <div class="hangqing-box w-full rounded-3 bg-white py-[10px]">
+      <!--      <div class="flex-between-center bg-white p-b-[10px] p-t-[10px]"> -->
+      <!--        <div class="p-l-[6px]"> -->
+      <!--          行情聚焦 -->
+      <!--        </div> -->
+      <!--        <div class="more-text bg-[#19308D] p-[4px] text-xs text-[#FFF]" @click="toPage('/market')"> -->
+      <!--          查看更多 > -->
+      <!--        </div> -->
+      <!--      </div> -->
       <!--      <div class="m-auto h-[120px] w-full rounded-[8px]"> -->
       <!--        <img class="h-full w-full" :src="active" alt="" @click="toPage('/market')" /> -->
       <!--      </div> -->

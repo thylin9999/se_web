@@ -23,7 +23,7 @@ onUnmounted(() => {
 <template>
   <div>
     <info />
-    <div class="relative w-full px-[15px] py-[20px]">
+    <div class="relative mt-[-70px] w-full px-[15px]">
       <!-- <walletNav /> -->
       <oftenNav />
     </div>

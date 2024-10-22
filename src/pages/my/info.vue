@@ -8,7 +8,7 @@ import setting from '~/assets/images/icons/icon_setting.png'
 // import message from '~/assets/images/icons/icon_messages.png'
 // import infoBg from '~/assets/images/auth/info_bg.png'
 // const infoBg = 'to right, #ff5947 5%, #ff5f43 57%,#ff8c3e 100%'
-import infoBg from '~/assets/images/user/user-bg.png'
+import infoBg from '~/assets/images/user/my-bg.png'
 
 const { fetchGlobalUserInfo } = useGlobalData()
 const user = useUserStore()
@@ -30,7 +30,7 @@ async function afterRead(file: any) {
 </script>
 
 <template>
-  <div class="h-[285px] w-full px-[15px] py-[20px]" :style="{ background: `url(${infoBg})`, backgroundSize: '100% 100%' }">
+  <div class="h-[485px] w-full px-[15px] py-[20px]" :style="{ background: `url(${infoBg})`, backgroundSize: '100% 100%' }">
     <div class="flex-between-center">
       <!--      <img :src="message" class="w-[24px] mr-[16px]" alt="" @click="toPage('/my/msgManage')"/> -->
       <img :src="setting" class="w-[24px]" alt="" @click="toPage('/my/setting')" />
@@ -53,7 +53,7 @@ async function afterRead(file: any) {
       <!--      </div> -->
     </div>
     <walletNav no-bg />
-    <div class="info-box mt-[20px] flex-col py-[30px]">
+    <div class="info-box mt-[60px] flex-col py-[30px]">
       <!--      <div class="text-left pl-[30px]"> -->
       <!--        資產（元） -->
       <!--      </div> -->

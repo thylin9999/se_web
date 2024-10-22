@@ -3,9 +3,11 @@ import dabt from './debt/index.vue'
 
 // import notice from './notice/index.vue'
 import news from './news/index.vue'
+import swiper from './swiper/index.vue'
 import NoticeDialog from '~/components/NoticeDialog.vue'
 
 const router = useRouter()
+
 function goVerify() {
   const hNow = new Date().getHours() // 当前小时
   const hLoc = localStorage.getItem('verifyTime') || -1 // 存入小时
@@ -21,7 +23,7 @@ onMounted(() => {
 
 <template>
   <dabt />
-  <!--  <swiper /> -->
+  <swiper />
   <news />
   <!--  <notice /> -->
 
