@@ -27,7 +27,7 @@ onMounted(() => {
       <img :src="arrow" alt="" />
     </div>
     <van-notice-bar
-      color="#fff"
+      color="#000"
       :text="notice"
       :left-icon="noticeTitle"
     />
@@ -43,7 +43,7 @@ onMounted(() => {
 
 :deep(.van-notice-bar) {
   border-radius: 0 0 8px 8px;
-  background:  #008945;
+  background:  #fff;
 }
 
 .box{

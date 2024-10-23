@@ -73,7 +73,7 @@ async function onSubmit(values: any) {
         </van-cell-group>
         <div class="mt-[20px] w-full flex-center">
           <div class="w-[300px]">
-            <van-button color="#008945" round block class="!text-[15px]" native-type="submit">
+            <van-button color="#FF0000" round block class="!text-[15px]" native-type="submit">
               提交
             </van-button>
           </div>

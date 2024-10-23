@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import ljcr from '~/assets/images/icons/icon_ljcr.png'
 import wysh from '~/assets/images/icons/icon_wysh.png'
+import logo from '~/assets/images/icons/icon_logo.png'
 import wyjy from '~/assets/images/icons/icon_wyjy.png'
 import wyzb from '~/assets/images/icons/icon_wyzb.png'
 
@@ -15,6 +16,11 @@ const navList = [
     name: '我要贖回',
     path: '/my/withdraw',
     icon: wysh,
+  },
+  {
+    name: '星展理財',
+    path: '/my/withdraw',
+    icon: logo,
   },
   {
     name: '交易記錄',
@@ -36,16 +42,13 @@ function toPage(path: string) {
 </script>
 
 <template>
-  <div class=" flex-center m-auto p-t[20px]">
-    <div v-for="(item, index) in navList" :key="index" class=" flex-col-center py-[8px] mx-[4px] w-[80px] b-rd-[10px] item" @click="toPage(item.path)">
+  <div class=" flex-center m-auto">
+    <div v-for="(item, index) in navList" :key="index" class="flex-col-center py-[8px] mx-[4px] w-[80px]" @click="toPage(item.path)">
       <img :src="item.icon" alt="" class="mb-[6px] w-[36px]" />
-      <span class="text-base text-[#919199]">{{ item.name }}</span>
+      <span class="text-base text-[#fff]">{{ item.name }}</span>
     </div>
   </div>
 </template>
 
 <style scoped>
-.item {
-  background-image: linear-gradient(180deg, #CFDEE6 0%, #FFFFFF 100%);
-}
 </style>

@@ -104,7 +104,7 @@ onMounted(() => {
   <div class="body h-full">
     <div class="w-full">
       <div
-        class="bg-header h-[240px] bg-[#008945]"
+        class="bg-header h-[240px] bg-[#FF0000]"
       >
         <span class="display-block w-full text-center text-[24px] line-height-[64px] text-white">交易</span>
         <TotalBalance />

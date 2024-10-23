@@ -121,7 +121,7 @@ function formatter(value: string) {
               <div
                 class="h-[30px] w-[72px] flex-center rounded-[8px] shadow-base"
                 :class="
-                  state.currentAmount === item && 'bg-[#008945] text-assist4'
+                  state.currentAmount === item && 'bg-[#FF0000] text-assist4'
                 "
               >
                 {{ formatMoney1(`${item}`) }}
@@ -137,7 +137,7 @@ function formatter(value: string) {
 
           <div class="mt-[30px] w-full flex-center">
             <div class="w-[300px]">
-              <van-button color="#008945" native-type="submit" round block @click="toNext">
+              <van-button color="#FF0000" native-type="submit" round block @click="toNext">
                 提交
               </van-button>
             </div>

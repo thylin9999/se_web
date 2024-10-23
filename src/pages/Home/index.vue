@@ -21,10 +21,14 @@ onMounted(() => {
 </script>
 
 <template>
+  <!--上方整体板块  -->
   <dabt />
-  <swiper />
-  <walletNav />
+  <!--最新行情-->
   <notice />
+  <!--钱包管理-->
+  <walletNav />
+  <swiper />
+  <!--最新咨询-->
   <news />
   <NoticeDialog />
 </template>

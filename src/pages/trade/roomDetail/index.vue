@@ -158,7 +158,7 @@ onBeforeMount(() => {
           <div class="text-center">
             <div class="text-center">
               <ul
-                class="tabs flex flex-center bg-[#008945] bg-cover bg-no-repeat"
+                class="tabs flex flex-center bg-[#FF0000] bg-cover bg-no-repeat"
               >
                 <li
                   v-for="tab in tabs" :key="tab.id" :class="{

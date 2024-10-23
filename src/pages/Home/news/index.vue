@@ -35,16 +35,16 @@ onMounted(() => {
 <template>
   <div class=" box px-[10px] b-rd-[10px] py-[15px] mx-[10px]">
     <p class="text-md text-assist1 line-height-[18px] text-left mb-[10px] font-500">最新資訊</p>
-    <div class="w-full flex-col-top-center bg-white">
+    <div class="w-full bg-white">
       <div class="item mb-[14px] w-full"
       >
-        <div class="w-full ">
-          <div class="mb-[9px]">
-            <img :src="bannerList[0]" alt="" class="img-cover w-[100%] rounded-[8px]" @click="toPage(`/home/news/detail?id=${newsList[0].id}`)"/>
+        <div class="w-full flex justify-between">
+          <div class="w-[50%]">
+            <img :src="bannerList[0]" alt="" class="w-[100%] h-[100%] rounded-[8px]" @click="toPage(`/home/news/detail?id=${newsList[0].id}`)"/>
           </div>
-          <div class="flex">
-            <img :src="bannerList[1]" alt="" class="img-cover mr-[9px] rounded-[8px] w-[163px] h-[50%]" @click="toPage(`/home/news/detail?id=${newsList[1].id}`)"/>
-            <img :src="bannerList[2]" alt="" class="img-cover rounded-[8px] w-[163px] h-[50%]" @click="toPage(`/home/news/detail?id=${newsList[2].id}`)"/>
+          <div class="flex flex-col justify-between w-[49%]">
+            <img :src="bannerList[1]" alt="" class="w-[100%] h-[100%] mr-[9px] rounded-[8px] w-[163px] h-[49%]" @click="toPage(`/home/news/detail?id=${newsList[1].id}`)"/>
+            <img :src="bannerList[2]" alt="" class="w-[100%] h-[100%] rounded-[8px] w-[163px] h-[49%]" @click="toPage(`/home/news/detail?id=${newsList[2].id}`)"/>
           </div>
         </div>
       </div>

@@ -213,7 +213,7 @@ function handleCaptchaLink() {
           <van-button
             block
             native-type="submit"
-            color="#008945"
+            color="#FF0000"
           >
             立即註冊
           </van-button>
@@ -240,7 +240,7 @@ function handleCaptchaLink() {
   content: '';
   height: 4px;
   width: 80%;
-  background-color: #008945;
+  background-color: #FF0000;
   bottom: -6px;
   left: 10%;
   border-radius: 3px;
@@ -250,7 +250,7 @@ function handleCaptchaLink() {
   content: '';
   height: 12px;
   width: 12px;
-  background-color: #008945;
+  background-color: #FF0000;
   bottom: -6px;
   right: 10px;
   opacity: 0.8;

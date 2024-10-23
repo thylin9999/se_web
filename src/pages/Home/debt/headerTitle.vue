@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import headerTitle from '~/assets/images/auth/logo_home_auth.png'
+// import headerTitle from '~/assets/images/auth/logo_home_auth.png'
 
 const user = useUserStore()
 </script>
@@ -7,7 +7,7 @@ const user = useUserStore()
 <template>
   <div class="flex-between-center px-[10px] py-[14px]">
     <div class="flex-col-center text-lg text-[#917350]">
-      <img :src="headerTitle" class="h-[40px]" alt="" />
+<!--      <img :src="headerTitle" class="h-[40px]" alt="" />-->
     </div>
     <div>
       <div v-if="userToken.getToken()" class="flex-center">
@@ -19,11 +19,11 @@ const user = useUserStore()
         />
       </div>
       <div v-else class="flex-center rounded-[16px] bg-white p-[8px] text-primary">
-        <router-link to="/auth/login" class="mx-[4px] text-base text-[#7e5400] text-primary no-underline">
+        <router-link to="/auth/login" class="mx-[4px] text-base text-[#FF0000] text-primary no-underline">
           登錄
         </router-link>
         <span>/</span>
-        <router-link to="/auth/register" class="mx-[4px] text-base text-[#7e5400] text-primary no-underline">
+        <router-link to="/auth/register" class="mx-[4px] text-base text-[#FF0000] text-primary no-underline">
           註冊
         </router-link>
       </div>
