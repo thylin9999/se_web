@@ -68,25 +68,26 @@ function toPage(path: string) {
     </div>
     <div class="info-list mt-[8px] w-full flex-start-center-warp">
       <div
-        v-for="(item, index) in navList" :key="index" class="info-item m-auto mb-[18px] w-[90%]"
-        @click="toPage(item.path)"
-      >
+        v-for="(item, index) in navList" :key="index" class="flex-col info-item m-auto mb-[18px] w-[25%]"
+        @click="toPage(item.path)">
         <img :src="item.icon" alt="" class="mb-[5px] w-[48px]" />
         <span class="text-sm font-400 text-assist3">{{ item.name }}</span>
       </div>
+      <div class="flex-col info-item m-auto mb-[18px] w-[25%]"></div>
     </div>
   </div>
 </template>
 
 <style scoped lang="scss">
 .info-list {
-    flex-direction: column;
     .info-item{
         display: flex;
         line-height: 50px;
         border-bottom: 1px solid #eee;
+        align-items:center;
+        text-align: center;
         .text-assist3{
-            line-height: 50px;
+            line-height: 20px;
             color: #222;
             text-indent: 4px;
         }
@@ -104,7 +105,7 @@ function toPage(path: string) {
     width: 5px;
     height: 100%;
     position: absolute;
-    background: #00344D;
+    background: #FE7272;
     border-radius: 5px;
 }
 </style>

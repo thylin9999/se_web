@@ -158,7 +158,7 @@ onBeforeMount(() => {
           <div class="text-center">
             <div class="text-center">
               <ul
-                class="tabs flex flex-center bg-[#FF0000] bg-cover bg-no-repeat"
+                class="tabs flex flex-center bg-[#FB5D5D] bg-cover bg-no-repeat"
               >
                 <li
                   v-for="tab in tabs" :key="tab.id" :class="{
@@ -299,7 +299,7 @@ onBeforeMount(() => {
 }
 
 .tabs {
-  // background-image: linear-gradient(180deg, #00344D 0%, #006799 100%);
+  // background-image: linear-gradient(180deg, #FE7272 0%, #006799 100%);
   border-radius: 10px 10px 0 0;
 }
 

@@ -53,7 +53,7 @@ onMounted(() => {
 
       <div class="mt-[40px] w-full flex-center">
         <div class="w-[300px]">
-          <van-button round block color="#FF0000" class="!text-[15px]" native-type="submit"
+          <van-button round block color="#FB5D5D" class="!text-[15px]" native-type="submit"
             @click="toPage('/my/userCenter/payCard/hkBank')">
             <div class="flex-center">
               <div i-carbon:add class="mr-[2px] text-lg"></div>

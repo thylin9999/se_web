@@ -44,7 +44,7 @@ async function onSubmit(values: any) {
 
 <template>
   <div class="w-full">
-    <div class="bg-header-w bg-primary pb-[40px] pt-[20px]">
+    <div class="pb-[40px] pt-[20px]">
       <TotalBalance />
     </div>
     <div class="bank-box relative z-2 mt-[-20px] w-full">
@@ -92,7 +92,7 @@ async function onSubmit(values: any) {
 
           <div class="mt-[30px] w-full flex-center">
             <div class="w-[300px]">
-              <van-button round block color="#FF0000" class="!text-[15px]" native-type="submit">
+              <van-button round block color="#FB5D5D" class="!text-[15px]" native-type="submit">
                 提交
               </van-button>
             </div>

@@ -153,11 +153,11 @@ table {
 }
 
 .text-primary{
-  color: #FF0000;
+  color: #FB5D5D;
 }
 
 .van-field__label--required:before {
-  color: #0F9954!important;
+  color: #990F0F!important;
 }
 
 .text-assist4{
@@ -175,4 +175,12 @@ table {
 .bg-header-home{
   background-image: url("~/assets/images/trade/header_bg_home.png");
   background-size: 100% 100%;
+}
+.bg-header-liner{
+  background-image: linear-gradient(180deg, #FCDFDF 0%, #FFFFFF 100%);
+}
+
+.bg-primary{
+  background-image: linear-gradient(270deg, #F62D2D 1%, #FE7272 99%);
+  border-radius: 25px;
 }

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { showFailToast, showSuccessToast } from 'vant'
+import {showFailToast, showSuccessToast} from 'vant'
 import TotalBalance from '../trade/TotalBalance.vue'
 import back from '~/assets/images/home/arrow-right.png'
 
@@ -138,32 +138,32 @@ onMounted(() => {
 <template>
   <div class="body mb-[70px] h-full">
     <div class="content w-full">
-      <div class="des-box bg-header">
+      <div class="des-box">
         <span class="title-top-dingqi display-block w-full text-center text-[24px] line-height-[54px]">
-          <img class="back" :src="back" alt="" @click="goBack" />
+          <img class="back" :src="back" alt="" @click="goBack"/>
           <span class="mr-[46px]">定期</span>
         </span>
         <div class="box-1">
           <div
             class="box-deposit m-auto h-[100px] flex bg-contain bg-no-repeat"
           >
-            <TotalBalance />
+            <TotalBalance/>
           </div>
         </div>
-        <div class="box-prof relative z-2 m-auto w-[100%] flex flex-center pb-[20px] pt-[20px]">
+        <div class="box-prof relative z-2 m-auto mt-[10px] w-[90%] flex flex-center pb-[20px] pt-[20px]">
           <div class="flex flex-1 flex-col text-center">
-            <span class="text-base text-[#fff]">總收益</span>
-            <span class="mt-[10px] text-xl text-[#FFA900]">{{ investInfo ? formatAmount(investInfo.total_income)
+            <span class="text-base text-[#000]">總收益</span>
+            <span class="mt-[10px] text-xl text-[#000]">{{ investInfo ? formatAmount(investInfo.total_income)
               : '0.00'
-            }}</span>
+              }}</span>
           </div>
           <div class="flex flex-1 flex-col text-center">
-            <span class="text-base text-[#fff]">昨日收益</span>
+            <span class="text-base text-[#000]">昨日收益</span>
             <span
-              class="mt-[10px] text-xl text-[#fff]"
+              class="mt-[10px] text-xl text-[#000]"
             >{{ investInfo ? formatAmount(investInfo.yesterday_income)
               : '0.00'
-            }}</span>
+              }}</span>
           </div>
         </div>
       </div>
@@ -180,7 +180,7 @@ onMounted(() => {
           >
             <div class="title">
               <span class="text-[16px] font-500">定{{ investInfo && investInfo.one_day }}天</span>
-              <span class="ml-[20px] text-[14px] text-[#0F9954]">+{{ rateMap.oneDay.rate }}%</span>
+              <span class="ml-[20px] text-[14px] text-[#990F0F]">+{{ rateMap.oneDay.rate }}%</span>
             </div>
             <div class="mt-[20px] h-[40px] flex flex-between-center">
               <div class="w-[220px] bg-[#🌬️飞枫]">
@@ -192,8 +192,8 @@ onMounted(() => {
               </div>
               <div class="flex flex-col text-center">
                 <span class="text-[14px]">收益</span>
-                <span class="mt-[10px] text-[18px] font-semibold text-[#0F9954]">{{ onedayIncome
-                }}</span>
+                <span class="mt-[10px] text-[18px] font-semibold text-[#990F0F]">{{ onedayIncome
+                  }}</span>
               </div>
             </div>
           </div>
@@ -205,7 +205,7 @@ onMounted(() => {
           >
             <div class="title">
               <span class="text-[16px] font-500">定{{ investInfo && investInfo.fifteen_day }}天</span>
-              <span class="ml-[20px] text-[14px] text-[#0F9954]">+{{ rateMap.fifteen.rate }}%</span>
+              <span class="ml-[20px] text-[14px] text-[#990F0F]">+{{ rateMap.fifteen.rate }}%</span>
             </div>
 
             <div class="mt-[20px] h-[40px] flex flex-between-center">
@@ -217,8 +217,8 @@ onMounted(() => {
               </div>
               <div class="flex flex-col text-center">
                 <span class="text-[14px]">收益</span>
-                <span class="mt-[10px] text-[18px] font-semibold text-[#0F9954]">{{ fifteenIncome
-                }}</span>
+                <span class="mt-[10px] text-[18px] font-semibold text-[#990F0F]">{{ fifteenIncome
+                  }}</span>
               </div>
             </div>
           </div>
@@ -230,7 +230,7 @@ onMounted(() => {
           >
             <div class="title">
               <span class="text-[16px] font-500">定{{ investInfo && investInfo.half_year }}天</span>
-              <span class="ml-[20px] text-[14px] text-[#0F9954]">+{{ rateMap.halfYear.rate }}%</span>
+              <span class="ml-[20px] text-[14px] text-[#990F0F]">+{{ rateMap.halfYear.rate }}%</span>
             </div>
 
             <div class="mt-[20px] h-[40px] flex flex-between-center">
@@ -242,8 +242,8 @@ onMounted(() => {
               </div>
               <div class="flex flex-col text-center">
                 <span class="text-[14px]">收益</span>
-                <span class="mt-[10px] text-[18px] font-semibold text-[#0F9954]">{{ halfYearIncome
-                }}</span>
+                <span class="mt-[10px] text-[18px] font-semibold text-[#990F0F]">{{ halfYearIncome
+                  }}</span>
               </div>
             </div>
           </div>
@@ -255,7 +255,7 @@ onMounted(() => {
           >
             <div class="title">
               <span class="text-[16px] font-500">定{{ investInfo && investInfo.one_year }}天</span>
-              <span class="ml-[20px] text-[14px] text-[#0F9954]">+{{ rateMap.oneYear.rate }}%</span>
+              <span class="ml-[20px] text-[14px] text-[#990F0F]">+{{ rateMap.oneYear.rate }}%</span>
             </div>
 
             <div class="mt-[20px] h-[40px] flex flex-between-center">
@@ -267,19 +267,19 @@ onMounted(() => {
               </div>
               <div class="flex flex-col text-center">
                 <span class="text-[14px]">收益</span>
-                <span class="mt-[10px] text-[18px] font-semibold text-[#0F9954]">{{ oneYearIncome
-                }}</span>
+                <span class="mt-[10px] text-[18px] font-semibold text-[#990F0F]">{{ oneYearIncome
+                  }}</span>
               </div>
             </div>
           </div>
           <div class="mb-[20px] mt-[20px] h-[1px] w-full bg-[#F1F1F1]"></div>
           <div class="btns flex flex-center text-center">
             <div class="box h-[44px] w-[148px]" @click="toDepositRecord">
-              <span class="border-[#00344D border-1px border-solid lh-[40px] text-[#00344D]">轉出</span>
+              <span class="border-[#FE7272 border-1px border-solid lh-[40px] text-[#FE7272]">轉出</span>
             </div>
             <div class="box is-active ml-[20px] h-[44px] w-[148px]">
               <span
-                class="border-1px border-[#00344D] border-solid bg-primary lh-[40px] text-[#fff]"
+                class="border-1px border-[#FE7272] border-solid bg-primary lh-[40px] text-[#fff]"
                 @click="moveIn"
               >轉入</span>
             </div>
@@ -291,76 +291,75 @@ onMounted(() => {
 </template>
 
 <style lang="scss" scoped>
-.des-box{
-    background-repeat: no-repeat;
-    background-size: 100% 100%;
+.des-box {
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
 }
 
 .box-1, .title-top-dingqi {
-    color: #fff;
-    //margin-top: -1px;
-    //background-image: linear-gradient(to right, #002131 0%, #163C4E 100%);
+  color: #fff;
 }
 
 .box-deposit {
-    width: 90%;
-    margin: auto;
-    border-radius: 15px 15px 0 0;
+  width: 90%;
+  margin: auto;
+  border-radius: 15px 15px 0 0;
 }
 
 .back {
-    float: left;
-    margin: 14px 20px;
-    width: 12px;
-    transform: rotate(180deg);
+  float: left;
+  margin: 14px 20px;
+  width: 12px;
+  transform: rotate(180deg);
 }
 
 .body {
 
-    min-height: calc(100vh - 55px);
+  min-height: calc(100vh - 55px);
 
-    .invest-section {
-        background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.50) 0%, #FFFFFF 99%);
-        border: 2px solid #FFFFFF;
-        border-radius: 10px;
+  .invest-section {
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.50) 0%, #FFFFFF 99%);
+    border: 2px solid #FFFFFF;
+    border-radius: 10px;
+  }
+
+  .btns {
+    span {
+      border-radius: 23px;
+      font-size: 18px;
+      width: 144px;
+      height: 40px;
+      display: inline-block;
+      position: relative;
+      margin-top: 1px;
+      box-sizing: border-box;
+
+      &.is-active {
+        color: #fff;
+        border-radius: 25px;
+        // background-image: linear-gradient(180deg, #FE7272 0%, #006799 100%);
+      }
+
     }
-
-    .btns {
-        span {
-            border-radius: 23px;
-            font-size: 18px;
-            width: 144px;
-            height: 40px;
-            display: inline-block;
-            position: relative;
-            margin-top: 1px;
-            box-sizing: border-box;
-
-            &.is-active {
-                color: #fff;
-                border-radius: 25px;
-                // background-image: linear-gradient(180deg, #00344D 0%, #006799 100%);
-            }
-
-        }
-    }
+  }
 }
 
 .txt-title {
-    font-size: 22px;
-    color: #222222;
-    letter-spacing: 0.46px;
-    line-height: 22px;
+  font-size: 22px;
+  color: #222222;
+  letter-spacing: 0.46px;
+  line-height: 22px;
 }
 
 :deep() {
-    .van-cell {
-        background-color: transparent;
-    }
+  .van-cell {
+    background-color: transparent;
+  }
 }
 
 .box-prof {
-    color: #fff;
-    background-image: linear-gradient(180deg, rgba(14, 50, 68, .1) 90%, #fff 100%);
+  background-image: linear-gradient(180deg, #FDF3F3 0%, #FBE2E2 100%);
+  box-shadow: inset 0 2px 0 0 #FFB3B3;
+  border-radius: 10px;
 }
 </style>

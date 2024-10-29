@@ -4,7 +4,7 @@ import QrcodeVue from 'qrcode.vue'
 import copy from 'copy-to-clipboard'
 import icon_number_card from '~/assets/images/icons/icon_number_card.png'
 import icon_usa_card from '~/assets/images/icons/icon_usa_account.png'
-import card_active from '~/assets/images/user/card_active.png'
+import card_active from '~/assets/images/user/number_active.png'
 
 const amountList = [
   '500',
@@ -127,7 +127,7 @@ function handleCopy(val: string) {
             <div
               class="h-[30px] w-[72px] flex-center rounded-[8px] shadow-base"
               :class="
-                state.currentAmount === item && 'bg-[#FF0000] text-assist4'
+                state.currentAmount === item && 'bg-[#FB5D5D] text-assist4'
               "
             >
               {{ formatAmount(item, 0) }}
@@ -183,7 +183,7 @@ function handleCopy(val: string) {
         </div>
         <div class="mt-[30px] w-full flex-center">
           <div class="w-[300px]">
-            <van-button color="#FF0000" round block @click="toNext">
+            <van-button color="#FB5D5D" round block @click="toNext">
               下一步
             </van-button>
           </div>
@@ -210,7 +210,7 @@ function handleCopy(val: string) {
               {{ state.ustd_link }}
             </div>
             <div
-              class="mt-[20px] rounded-[4px] bg-[#FF0000] px-[12px] py-[6px] text-[#fff]"
+              class="mt-[20px] rounded-[4px] bg-[#FB5D5D] px-[12px] py-[6px] text-[#fff]"
               @click="handleCopy(state.ustd_link)"
             >
               複製
@@ -219,7 +219,7 @@ function handleCopy(val: string) {
         </div>
         <div class="mb-[20px] mt-[60px] w-full flex-center">
           <div class="w-[300px]">
-            <van-button round block color="#FF0000" native-type="submit">
+            <van-button round block color="#FB5D5D" native-type="submit">
               請完成支付後，提交訂單
             </van-button>
           </div>
@@ -230,7 +230,7 @@ function handleCopy(val: string) {
               <p>存入金額：</p>
               <span>{{ state.money }}USDT</span>
               <span class="mx-[4px]">≈</span>
-              <span class="text-[#00344D]">{{
+              <span class="text-[#000]">{{
                 `${(
                   Number(state.money) * Number(common.config.usdt_rate)
                 ).toFixed(2)}`
@@ -238,13 +238,13 @@ function handleCopy(val: string) {
             </div>
             <div class="mb-[14px] flex-start-center">
               <p>實際金額：</p>
-              <span class="text-[#00344D]">{{
+              <span class="text-[#000]">{{
                 `${(
                   Number(state.money) * Number(common.config.usdt_rate)
                 ).toFixed(2)}`
               }}</span>
             </div>
-            <p class="text-[#00344D]">
+            <p class="text-[#000]">
               交易所可能會收取手續費，交易所可能會收取手續費，交易所可能會收取手續費
             </p>
           </div>

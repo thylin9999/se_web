@@ -4,10 +4,14 @@ import { showToast } from 'vant'
 import TotalBalance from './TotalBalance.vue'
 import randomTradeCount from './randomTradeCount.vue'
 import { setStorage } from '~/utils/storage'
-import icon1 from '~/assets/images/trade/icon1.png'
-import icon2 from '~/assets/images/trade/icon2.png'
-import icon3 from '~/assets/images/trade/icon3.png'
-import icon4 from '~/assets/images/trade/icon4.png'
+// import icon1 from '~/assets/images/trade/icon1.png'
+// import icon2 from '~/assets/images/trade/icon2.png'
+// import icon3 from '~/assets/images/trade/icon3.png'
+// import icon4 from '~/assets/images/trade/icon4.png'
+import bg1 from '~/assets/images/icons/bg1.png'
+import bg2 from '~/assets/images/icons/bg2.png'
+import bg3 from '~/assets/images/icons/bg3.png'
+import bg4 from '~/assets/images/icons/bg4.png'
 
 // import headerBg from '~/assets/images/trade/header_bg.png'
 // 各種艙
@@ -27,28 +31,28 @@ async function getTotalRooms() {
   const colorMap: IKeyObject = {
     5: {
       text: '#323232',
-      icon: icon1,
+      icon: bg1,
       // bg: bg5,
       label: '普通艙',
       color: 'text-[#333]',
     },
     4: {
       text: '#927950',
-      icon: icon2,
+      icon: bg2,
       // bg: bg4,
       label: '貴賓艙',
       color: 'text-[#CA823A]',
     },
     3: {
       text: '#373580',
-      icon: icon3,
+      icon: bg3,
       // bg: bg3,
       label: 'VIP艙',
       color: 'text-[#0099e6]',
     },
     2: {
       text: '#63367B',
-      icon: icon4,
+      icon: bg4,
       // bg: bg2,
       label: '鑽石艙',
       color: 'text-[#ca4e3a]',
@@ -101,57 +105,50 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="body h-full">
+  <div class="body h-full bg-[#FFFAFA]">
     <div class="w-full">
       <div
-        class="bg-header h-[240px] bg-[#FF0000]"
+        class="h-[200px]"
       >
-        <span class="display-block w-full text-center text-[24px] line-height-[64px] text-white">交易</span>
+        <span class="display-block w-full text-center text-[24px] line-height-[64px]">交易</span>
         <TotalBalance />
-        <div class="mask-filter mt-[20px] h-[88px]"></div>
       </div>
-
-      <div
-        class="w-full"
-      >
-        <div class="mt-[-44px] w-full">
+      <div class="w-full flex flex-col">
+        <div class="pl-[20px]">仓位选择</div>
+        <div class="w-full">
           <div class="list flex-col-center">
+            <!--card-->
             <div
               v-for="(room, index) in rooms" :key="room.id"
-              class="row position-relative mb-[6px] w-[92%] flex-center overflow-hidden"
+              class="mb-[6px] w-[96%] mt-[10px] flex-col flex-center overflow-hidden"
               @click="toPage(room)"
             >
-              <div
-                class="left box-border w-[261px] flex-center b-rd-[10px] py-[12px]"
-                :class="[
-                  `item-${index}`,
-                ]"
-              >
-                <div class="name ml-[20px] flex-col-center">
-                  <img class="h-[40px] w-[40px]" :src="room.icon" alt="" />
-                  <span class="mt-[5px] text-md font-600 text-assist1">{{ room.label }}</span>
-                  <div class="mt-[10px] flex-col-center text-sm">
+              <div class="left box-border w-[100%] flex-center b-rd-[10px] flex-col">
+                <div :style="{backgroundImage: `url( ${room.icon})` }" class="name flex w-[100%] justify-around items-center text-[#fff]" :class="[`item-${index}`,]">
+<!--                  <img class="h-[40px] w-[40px]" :src="room.icon" alt="" />-->
+                  <span class="mt-[5px] text-md font-600">{{ room.label }}</span>
+                  <div class="mt-[10px] p-[10px] flex-col-center text-sm">
                     <randomTradeCount :room="room" />
                   </div>
                 </div>
-                <div class="divider ml-[29px] h-[90px] w-[1px] bg-[#fff]"></div>
-                <div class="w-[163px] flex-col-center">
+<!--                <div class="divider ml-[29px] h-[90px] w-[1px] bg-[#fff]"></div>-->
+                <div class="w-[100%] flex  w-[100%] justify-around justify-between bg-white">
                   <div class="flex-col-center">
                     <span class="text-md font-500 text-assist1"> {{ room.min_bet.toFixed(2) }}</span>
                     <span class="mt-[10px] text-base text-assist1">單筆認購(¥)</span>
                   </div>
-                  <div class="mt-[20px] flex-col-center">
+                  <div class="flex-col-center m-[10px]">
                     <span class="text-base text-assist1">{{ room.min_enter.toFixed(2) }}</span>
                     <span class="mt-[10px] text-[#333] text-assist1">入倉貨幣(¥)</span>
                   </div>
                 </div>
               </div>
-              <div
-                class="right h-[104px] w-[84px] flex-col-center"
-                :class="[`btn${index}`]"
-              >
-                <span class="b-rd-[12px] px-[8px] py-[6px] text-sm text-white">查看詳情</span>
-              </div>
+<!--              <div-->
+<!--                class="right h-[54px] w-[100%] flex-col-center"-->
+<!--                :class="[`btn${index}`]"-->
+<!--              >-->
+<!--                <span class="b-rd-[12px] px-[8px] py-[6px] text-sm text-white">查看詳情</span>-->
+<!--              </div>-->
             </div>
           </div>
         </div>
@@ -210,8 +207,10 @@ onMounted(() => {
   filter: blur(2px);
 }
 .item-0 {
-  background-image: linear-gradient(179deg, #FFFFFF 0%, #CCCCCC 100%);
-  box-shadow: 0 2px 0 0 #B3B3B3;
+  //background-image: linear-gradient(180deg, #5387FD 0%, #8BBCFF 100%);
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  border-radius: 8px 8px 0 0;
 }
 .btn0 {
   background-image: linear-gradient(269deg, #C1C1C1 0%, #EAEAEA 100%);
@@ -224,8 +223,10 @@ onMounted(() => {
   }
 }
 .item-1 {
-  background-image: linear-gradient(179deg, #FFFFFF 0%, #CC9C3D 100%);
-  box-shadow: 0 2px 0 0 #99701F;
+  //background-image: linear-gradient(0deg, #FFCC66 8%, #FFB366 100%);
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  border-radius: 8px 8px 0 0;
 }
 .btn1 {
   background-image: linear-gradient(90deg, #FFFFFF 0%, #CCA352 100%);
@@ -237,8 +238,10 @@ onMounted(() => {
   }
 }
 .item-2 {
-  background-image: linear-gradient(179deg, #FFFFFF 0%, #3D85CC 100%);
-  box-shadow: 0 2px 0 0 #1F5C99;
+  //background-image: linear-gradient(180deg, #11C977 0%, #03F48B 100%);
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  border-radius: 8px 8px 0 0;
 }
 .btn2 {
   background-image: linear-gradient(90deg, #FFFFFF 0%, #3D85CC 100%);
@@ -250,8 +253,10 @@ onMounted(() => {
   }
 }
 .item-3 {
-  background-image: linear-gradient(179deg, #FFFFFF 0%, #CC6D3D 100%);
-  box-shadow: 0 2px 0 0 #99471F;
+  //background-image: linear-gradient(0deg, #A7ACFF 8%, #736CFF 100%);
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  border-radius: 8px 8px 0 0;
 }
 .btn3 {
   background-image: linear-gradient(90deg, #FFFFFF 0%, #CC6D3D 100%);

@@ -32,7 +32,7 @@ body,
 }
 
 :root {
-  --van-primary-color: #00344D !important;
+  --van-primary-color: #FE7272 !important;
 }
 
 .app-dialog {
@@ -40,8 +40,8 @@ body,
   .van-button {
     height: 40px;
     &.van-dialog__confirm {
-      // background-image: linear-gradient(180deg, #00344D 0%, #006799 100%);
-      background-color: #FF0000;
+      // background-image: linear-gradient(180deg, #FE7272 0%, #006799 100%);
+      background-color: #FB5D5D;
       border-radius: 0 0 12px 0;
       color: #fff!important;
       border: none;
@@ -77,8 +77,8 @@ body,
 .van-button--primary{
   color: #fff!important;
   border: none;
-  background: #FF0000;
-  // background-image: linear-gradient(180deg, #00344D 0%, #006799 100%);
+  background: #FB5D5D;
+  // background-image: linear-gradient(180deg, #FE7272 0%, #006799 100%);
   border-radius: 8px;
 }
 

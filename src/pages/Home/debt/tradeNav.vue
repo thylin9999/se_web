@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import ljcr from '~/assets/images/icons/icon_ljcr.png'
 import wysh from '~/assets/images/icons/icon_wysh.png'
-import logo from '~/assets/images/icons/icon_logo.png'
+import logo from '~/assets/images/icons/logo-center.png'
 import wyjy from '~/assets/images/icons/icon_wyjy.png'
 import wyzb from '~/assets/images/icons/icon_wyzb.png'
 

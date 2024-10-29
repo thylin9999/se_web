@@ -19,11 +19,11 @@ const user = useUserStore()
         />
       </div>
       <div v-else class="flex-center rounded-[16px] bg-white p-[8px] text-primary">
-        <router-link to="/auth/login" class="mx-[4px] text-base text-[#FF0000] text-primary no-underline">
+        <router-link to="/auth/login" class="mx-[4px] text-base text-[#FB5D5D] text-primary no-underline">
           登錄
         </router-link>
         <span>/</span>
-        <router-link to="/auth/register" class="mx-[4px] text-base text-[#FF0000] text-primary no-underline">
+        <router-link to="/auth/register" class="mx-[4px] text-base text-[#FB5D5D] text-primary no-underline">
           註冊
         </router-link>
       </div>

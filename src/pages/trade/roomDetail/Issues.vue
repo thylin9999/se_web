@@ -88,7 +88,7 @@ onMounted(() => {
         }"
       >
         <div v-for="item in list" :key="item.id" class="flex flex-between-center pl-[10px] pr-[15px] text-dzPrimary">
-          <div class="] text-[#00344D">
+          <div class="] text-[#FE7272">
             <span>輪數：{{ item.number }}</span>
           </div>
           <div class="flex flex-center pl-[10px] pr-[10px]">
@@ -97,8 +97,8 @@ onMounted(() => {
                 v-for="(num, index) in item.nums" :key="index"
                 class="flex flex-center pb-[10px] pt-[10px] text-center lh-[20px] text-assist1"
               >
-                <span class="text-[#00344D ] circle display-block bg-[#E6E6E6]">{{ num }}</span>
-                <span v-if="index !== item.nums.length - 1" class="text-[#00344D ] pl-[5px] pr-[5px]">+</span>
+                <span class="text-[#FE7272 ] circle display-block bg-[#E6E6E6]">{{ num }}</span>
+                <span v-if="index !== item.nums.length - 1" class="text-[#FE7272 ] pl-[5px] pr-[5px]">+</span>
               </div>
               <div class="ml-[5px] flex flex-center text-center">
                 <span>=</span>

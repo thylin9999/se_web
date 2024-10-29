@@ -37,7 +37,7 @@ function setStyle(style: string) {
 
 <template>
   <div class="h-full w-full">
-    <NavBar title="添加數字錢包11" />
+    <NavBar title="添加數字錢包" />
     <div class="w-full">
       <van-form @submit="onSubmit">
         <van-cell-group>
@@ -102,7 +102,7 @@ function setStyle(style: string) {
         </van-cell-group>
         <div class="mt-[20px] w-full flex-center">
           <div class="w-[300px]">
-            <van-button round block color="#FF0000" native-type="submit">
+            <van-button round block color="#FB5D5D" native-type="submit">
               提交
             </van-button>
           </div>

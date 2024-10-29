@@ -60,7 +60,7 @@ function formatter(value: string) {
 
 <template>
   <div class="w-full">
-    <div class="bg-primary pt-[20px] pb-[40px]">
+    <div class="pt-[20px] pb-[40px]">
       <TotalBalance />
     </div>
     <div class="w-full p-[20px]">
@@ -119,7 +119,7 @@ function formatter(value: string) {
 
         <div class="mt-[30px] w-full flex-center">
           <div class="w-[300px]">
-            <van-button round block color="#FF0000" class="!text-[15px]" native-type="submit">
+            <van-button round block color="#FB5D5D" class="!text-[15px]" native-type="submit">
               提交
             </van-button>
           </div>
