@@ -195,7 +195,7 @@ onBeforeMount(() => {
             </div>
           </div>
           <div class="btns mt-[20px] flex flex-between-center">
-            <span class="flex-1 text-center lh-[40px]" @click="reset">撤銷</span>
+            <span class="flex-1 border-1 border-solid text-center lh-[40px]" @click="reset">撤銷</span>
             <span class="active ml-[30px] flex-1 bg-primary text-center lh-[40px]" @click="toBuy">認購</span>
           </div>
         </div>
@@ -210,7 +210,7 @@ onBeforeMount(() => {
       title="訂購明細(請確認認購單)"
     >
       <div class="w-full table pl-[15px] pr-[15px] text-center text-[14px] lh-[40px]">
-        <div class="header row flex flex-center">
+        <div class="row header flex flex-center">
           <span class="flex-1">選項</span>
           <span class="flex-1">槓桿倍率</span>
           <span class="flex-1">金額</span>
@@ -227,7 +227,7 @@ onBeforeMount(() => {
           </div>
         </div>
         <div class="btns mb-[15px] mt-[15px] w-full flex flex-center lh-[40px]">
-          <span class="flex-1" @click="cancel">取消</span>
+          <span class="flex-1 border-1 border-solid" @click="cancel">取消</span>
           <span class="ml-[10px] flex-1 bg-primary text-white" @click="submit">確定</span>
         </div>
       </div>
@@ -273,7 +273,6 @@ onBeforeMount(() => {
 .btns {
   span {
     border-radius: 20px;
-    border: 1px solid #002131;
 
     &.active {
       color: #fff;
