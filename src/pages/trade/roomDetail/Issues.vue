@@ -75,11 +75,11 @@ onMounted(() => {
   <div>
     <div class="box">
       <div class="header flex flex-between-center pb-[10px] pl-[10px] pr-[10px] pt-[10px]">
-        <span>當前輪數：<span class="text-[16px]">{{ firtRow.number }}</span>
+        <span class="text-[#000]">當前輪數：<span class="text-[16px]">{{ firtRow.number }}</span>
         </span>
         <div class="flex-center">
           <img class="w-[20px]" :src="pClock" alt="" />
-          <span class="ml-[5px] text-[16px] text-[#fff]">{{ leftTime }}s</span>
+          <span class="ml-[5px] text-[16px] text-[#000]">{{ leftTime }}s</span>
         </div>
       </div>
       <div
@@ -103,7 +103,7 @@ onMounted(() => {
               <div class="ml-[5px] flex flex-center text-center">
                 <span>=</span>
                 <span
-                  class="circle sum font-seimbold ml-[5px] display-block w-[30px] bg-[#4D9973] text-[14px] lh-[20px] text-white"
+                  class="circle sum font-seimbold ml-[5px] display-block w-[30px] bg-[#FB5D5D] text-[14px] lh-[20px] text-white"
                 >{{
                   item.sum }}</span>
               </div>
