@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import dabt from './debt/index.vue'
 import notice from './notice/index.vue'
-import swiper from './swiper/index.vue'
 import news from './news/index.vue'
 import walletNav from './debt/walletNav.vue'
 import NoticeDialog from '~/components/NoticeDialog.vue'
@@ -21,14 +20,14 @@ onMounted(() => {
 </script>
 
 <template>
-  <!--上方整体板块  -->
+  <!-- 上方整体板块  -->
   <dabt />
-  <!--最新行情-->
+  <!-- 最新行情 -->
   <notice />
-  <!--钱包管理-->
+  <!-- 钱包管理 -->
   <walletNav />
-  <swiper />
-  <!--最新咨询-->
+  <!--  <swiper /> -->
+  <!-- 最新咨询 -->
   <news />
   <NoticeDialog />
 </template>
