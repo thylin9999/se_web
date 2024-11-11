@@ -12,7 +12,6 @@ import infoBg from '~/assets/images/user/my-bg.png'
 
 const { fetchGlobalUserInfo } = useGlobalData()
 const user = useUserStore()
-console.log(user.userInfo)
 const router = useRouter()
 
 function toPage(path: string) {
