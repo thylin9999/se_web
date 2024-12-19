@@ -18,8 +18,8 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="relative mt-[50px] w-full flex-col px-[15px]">
-    <div class="hangqing-box w-full rounded-3 bg-white py-[10px]">
+  <div class="relative w-full flex-col px-[15px]">
+    <div class="hangqing-box w-full rounded-3">
       <!--      <div class="flex-between-center bg-white p-b-[10px] p-t-[10px]"> -->
       <!--        <div class="p-l-[6px]"> -->
       <!--          行情聚焦 -->
@@ -31,7 +31,7 @@ onMounted(() => {
       <!--      <div class="m-auto h-[120px] w-full rounded-[8px]"> -->
       <!--        <img class="h-full w-full" :src="active" alt="" @click="toPage('/market')" /> -->
       <!--      </div> -->
-      <van-swipe class="m-auto h-[120px] w-[94%] rounded-[8px]" :autoplay="3000" indicator-color="#19308D">
+      <van-swipe class="m-auto h-[120px] w-[98%] rounded-[8px]" :autoplay="3000" indicator-color="#19308D">
         <van-swipe-item v-for="(item, index) in carouselList" :key="index" class="rounded-[8px] bg-primary">
           <van-image
             class="img-cover rounded-[8px]"
@@ -50,8 +50,6 @@ onMounted(() => {
 }
 .hangqing-box{
   overflow:hidden;
-  background: linear-gradient(#edeefd 0%, #f1f1fe 7.25%, #f7f6fd 12.46%, #fff 19.26%, #fff 100%);
-
 }
 .more-text{
   border-top-left-radius: 10px;

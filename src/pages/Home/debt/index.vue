@@ -8,7 +8,7 @@ import bgVideo from '~/assets/images/user/user-bg.png'
 </script>
 
 <template>
-  <div class="header-bg top-box relative w-full flex flex-col pb-[40px]" :style="{ backgroundImage: `url(${bgVideo})` }">
+  <div class="header-bg top-box relative w-full flex flex-col pb-[10px]" :style="{ backgroundImage: `url(${bgVideo})` }">
     <!--    <video autoplay muted loop class="absolute w-full h-full" id="background-video"> -->
     <!--      <source :src="bgVideo" type="video/mp4"> -->
     <!--      Your browser does not support the video tag. -->
@@ -16,11 +16,13 @@ import bgVideo from '~/assets/images/user/user-bg.png'
     <div
       class="h-[65px] w-full bg-top-cover"
     >
-      <detailBtnVue />
+      <headerTitle />
     </div>
-    <tradeNav />
-    <headerTitle />
-    <walletNav />
+    <detailBtnVue />
+    <div class="m-auto w-[90%] rounded-3 bg-[#fff] p-[20px]">
+      <tradeNav />
+      <walletNav />
+    </div>
   </div>
 </template>
 
@@ -29,7 +31,8 @@ import bgVideo from '~/assets/images/user/user-bg.png'
   //background-image: linear-gradient(90deg, rgba(255, 140, 62, 1) 0%,rgba(255, 85, 69, 1) 43%, rgba(254, 77, 78, 1) 100%);
   //height: 90%;
   position: relative;
-  background-size: 100% 100%;
+  background-size: 100% 80%;
+  background-repeat: no-repeat;
 }
 
 .top-box {

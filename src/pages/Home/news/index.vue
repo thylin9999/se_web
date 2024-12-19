@@ -33,25 +33,29 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="mt-[10px] mt-[10px] w-full flex-col-top-center px-[15px]">
-    <div class="w-full flex-col-top-center rounded-3 bg-white">
+  <div class="mt-[10px] w-full flex-col-top-center px-[15px]">
+    <div class="w-full flex-col-top-center rounded-3 bg-[#F7DAB3]">
       <div class="item mb-[14px] w-full">
-        <div class="p-[10px] text-[#755820]">
+        <div class="p-[10px] text-[20px] text-[#755820]">
           熱門推薦
         </div>
-        <div class="h-[200px] w-full flex flex-evenly py-[5px]">
-          <img
-            :src="bannerList[0]" alt="" class="img-cover w-[30%] rounded-[8px]"
-            @click="toPage(`/home/news/detail?id=${newsList[0].id}`)"
-          />
-          <img
-            :src="bannerList[1]" alt="" class="img-cover w-[30%] rounded-[8px]"
-            @click="toPage(`/home/news/detail?id=${newsList[1].id}`)"
-          />
-          <img
-            :src="bannerList[2]" alt="" class="img-cover w-[30%] rounded-[8px]"
-            @click="toPage(`/home/news/detail?id=${newsList[2].id}`)"
-          />
+        <div class="h-[220px] w-full flex justify-around py-[5px]">
+          <div class="w-[45%]">
+            <img
+              :src="bannerList[0]" alt="" class="h-[100%] w-[100%] rounded-[6px] bg-cover"
+              @click="toPage(`/home/news/detail?id=${newsList[0].id}`)"
+            />
+          </div>
+          <div class="w-[48%] flex flex-col justify-around">
+            <img
+              :src="bannerList[1]" alt="" class="h-[48%] w-[96%] rounded-[6px]"
+              @click="toPage(`/home/news/detail?id=${newsList[1].id}`)"
+            />
+            <img
+              :src="bannerList[2]" alt="" class="h-[48%] w-[96%] rounded-[6px]"
+              @click="toPage(`/home/news/detail?id=${newsList[2].id}`)"
+            />
+          </div>
         </div>
       </div>
     </div>
