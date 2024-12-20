@@ -205,7 +205,7 @@ onMounted(() => {
               </div>
               <div class="flex flex-col text-center">
                 <span class="text-[14px]">收益</span>
-                <span class="mt-[10px] text-[18px] font-semibold text-[#19308D]">{{ onedayIncome
+                <span class="mt-[10px] text-[18px] font-semibold text-[#EAC286]">{{ onedayIncome
                 }}</span>
               </div>
             </div>
@@ -230,7 +230,7 @@ onMounted(() => {
               </div>
               <div class="flex flex-col text-center">
                 <span class="text-[14px]">收益</span>
-                <span class="mt-[10px] text-[18px] font-semibold text-[#19308D]">{{ fifteenIncome
+                <span class="mt-[10px] text-[18px] font-semibold text-[#EAC286]">{{ fifteenIncome
                 }}</span>
               </div>
             </div>
@@ -256,7 +256,7 @@ onMounted(() => {
               </div>
               <div class="flex flex-col text-center">
                 <span class="text-[14px]">收益</span>
-                <span class="mt-[10px] text-[18px] font-semibold text-[#19308D]">{{ halfYearIncome
+                <span class="mt-[10px] text-[18px] font-semibold text-[#EAC286]">{{ halfYearIncome
                 }}</span>
               </div>
             </div>
@@ -282,7 +282,7 @@ onMounted(() => {
               </div>
               <div class="flex flex-col text-center">
                 <span class="text-[14px]">收益</span>
-                <span class="mt-[10px] text-[18px] font-semibold text-[#19308D]">{{ oneYearIncome
+                <span class="mt-[10px] text-[18px] font-semibold text-[#EAC286]">{{ oneYearIncome
                 }}</span>
               </div>
             </div>
@@ -295,7 +295,7 @@ onMounted(() => {
             </div>
             <div class="box ml-[20px] h-[44px] w-[148px]">
               <span
-                class="border-1px border-[#19308D] border-solid lh-[40px] text-[#fff]"
+                class="border-1px border-[#EAC286] border-solid lh-[40px] text-[#fff]"
                 @click="moveIn"
               >轉入</span>
             </div>
@@ -349,7 +349,7 @@ onMounted(() => {
             height: 40px;
             display: inline-block;
             position: relative;
-            background-color: #19308D;
+            background-color: #EAC286;
             margin-top: 1px;
             box-sizing: border-box;
 

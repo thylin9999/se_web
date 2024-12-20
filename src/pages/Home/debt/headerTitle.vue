@@ -25,14 +25,14 @@ import headerTitle from '~/assets/images/home/header_title.png'
         </router-link>
       </div>
       <div v-if="userToken.getToken()" class="flex-center">
-        <!--        <span class="mr-[4px] text-md text-[#fafafa] text-[#19308D]">{{ user.userInfo.username }}</span> -->
+        <!--        <span class="mr-[4px] text-md text-[#fafafa] text-[#EAC286]">{{ user.userInfo.username }}</span> -->
         <!--        <UserAvatar -->
         <!--          round -->
         <!--          class="h-[30px] w-[30px] flex-1" -->
         <!--          :src="user.userInfo.url_img" -->
         <!--        /> -->
       </div>
-      <div v-else class="flex-center rounded-[16px] p-[8px] text-[#19308D]">
+      <div v-else class="flex-center rounded-[16px] p-[8px] text-[#EAC286]">
         <!--        <img :src="logoicon" class="w-[100px]" alt="" /> -->
       </div>
     </div>

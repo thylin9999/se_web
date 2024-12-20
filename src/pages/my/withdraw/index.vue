@@ -76,7 +76,7 @@ watch(active, (newValue) => {
       @click-left="goBack"
     >
       <template #right>
-        <span class="text-[#19308D]" @click="toPage('/my/withdrawRecord')">贖回記錄</span>
+        <span class="text-[#EAC286]" @click="toPage('/my/withdrawRecord')">贖回記錄</span>
       </template>
     </van-nav-bar>
     <div class="w-full">

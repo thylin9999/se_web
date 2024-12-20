@@ -82,7 +82,7 @@ function handleCaptchaLink() {
 </script>
 
 <template>
-  <div class="form-box m-auto mt-[0px] w-[100%] rounded-2 bg-white p-[30px] py-[10px]">
+  <div class="m-auto mt-[0px] w-[100%] rounded-2 p-[20px] py-[10px]">
     <!--    <div class="h-40px] m-auto w-[60%] flex-start-center rounded-5 bg-[#ffeeee] text-center text-lg text-[#ff4348]"> -->
     <!--      <div -->
     <!--        v-for="(item, index) in navList" :key="index" class="h-full w-[50%] rounded-5 lh-[40px]" -->
@@ -93,7 +93,7 @@ function handleCaptchaLink() {
     <!--    </div> -->
     <div class="mt-[0px] min-h-[362px] w-full">
       <van-form @submit="onSubmit">
-        <van-cell-group>
+        <van-cell-group class="p-[10px] rounded-2">
           <van-field
             v-model="state.params.username" name="username" placeholder="請填寫用戶名" :rules="[
               {
@@ -122,7 +122,7 @@ function handleCaptchaLink() {
                   <div
                     v-for="(item, index) in countryCode" :key="index" class="mb-[14px] flex-start-center text-sm"
                     :class="item.tel === state.currentCountryCode
-                      && 'text-[#19308D]'
+                      && 'text-[#EAC286]'
                     " @click="handleCountryCode(item)"
                   >
                     <img :src="images[index]" alt="" class="w-[24px]" />
@@ -198,10 +198,10 @@ function handleCaptchaLink() {
             </template>
           </van-field>
           <div class="relative w-full">
-            <div class="absolute left-0">
+            <div class="absolute left-0 top-4">
               <van-field name="rememberAccount">
                 <template #input>
-                  <van-checkbox v-model="state.rememberAccount" checked-color="#19308D">
+                  <van-checkbox v-model="state.rememberAccount" checked-color="#EAC286">
                     記住賬號
                   </van-checkbox>
                 </template>
@@ -210,15 +210,7 @@ function handleCaptchaLink() {
           </div>
         </van-cell-group>
 
-        <div class="mb-[20px] mt-[40px]" @click="toPage('/auth/login')">
-          <van-button
-            block
-            native-type="submit"
-          >
-            立即登錄
-          </van-button>
-        </div>
-        <div class="mb-[20px]">
+        <div class="mb-[20px] mt-[50px]">
           <van-button
             block type="primary"
             native-type="submit"
@@ -226,8 +218,11 @@ function handleCaptchaLink() {
             立即註冊
           </van-button>
         </div>
+          <div class="mb-[20px] mt-[20px] text-center"  @click="toPage('/auth/login')">
+                <span class="text-[#9E9E9E]">已有账号？</span>  <span></span> 去登錄
+          </div>
         <div class="text-right">
-          <a :href="common.config.kefu_link" target="_blank" rel="noopener noreferrer" class="text-sm text-[#19308D]">聯繫客服</a>
+          <a :href="common.config.kefu_link" target="_blank" rel="noopener noreferrer" class="text-sm text-[#EAC286]">聯繫客服</a>
         </div>
       </van-form>
     </div>
@@ -235,16 +230,11 @@ function handleCaptchaLink() {
 </template>
 
 <style scoped lang="scss">
-.form-box {
-  //background: #FFFFFF;
-  //box-shadow: 0 5px 15px 0 rgba(0, 0, 0, 0.10);
-  //border-radius: 20px 20px 20px 20px;
-}
 
 .nav-active {
   //font-size: 22px;
   color: #fff;
-  background-color: #19308D;
+  background-color: #EAC286;
 }
 
 :deep() {
@@ -264,6 +254,9 @@ function handleCaptchaLink() {
     i {
       font-size: 20px;
     }
+  }
+  .van-field{
+    background: transparent;
   }
 }
 </style>
