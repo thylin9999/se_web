@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { showSuccessToast } from 'vant'
-import walletNav from './walletNav.vue'
 
 // import edit from '~/assets/images/icons/icon_edit.png'
 import setting from '~/assets/images/icons/icon_setting.png'
@@ -30,7 +29,10 @@ async function afterRead(file: any) {
 </script>
 
 <template>
-  <div class="h-[485px] w-full px-[15px] py-[20px]" :style="{ background: `url(${infoBg})`, backgroundSize: '100% 100%' }">
+  <div
+    class="h-[255px] w-full px-[15px] py-[20px]"
+    :style="{ background: `url(${infoBg})`, backgroundSize: '100% 80%', backgroundRepeat: 'no-repeat' }"
+  >
     <div class="flex-between-center">
       <!--      <img :src="message" class="w-[24px] mr-[16px]" alt="" @click="toPage('/my/msgManage')"/> -->
       <img :src="setting" class="w-[24px]" alt="" @click="toPage('/my/setting')" />
@@ -44,16 +46,19 @@ async function afterRead(file: any) {
         />
       </van-uploader>
       <div class="flex flex-col" @click="toPage('/my/userCenter')">
-        <span class="mx-[6px] max-w-[120px] text-nowrap-ellipsis text-lg text-[#fff]">{{ user.userInfo.username }}</span>
-        <span class="mx-[6px] mt-[6px] max-w-[120px] text-nowrap-ellipsis text-base text-[#fff]">ID:{{ user.userInfo.id }}</span>
+        <span class="mx-[6px] max-w-[120px] text-nowrap-ellipsis text-lg text-[#fff]">{{ user.userInfo.username
+        }}</span>
+        <span
+          class="mx-[6px] mt-[6px] max-w-[120px] text-nowrap-ellipsis text-base text-[#fff]"
+        >ID:{{ user.userInfo.id
+        }}</span>
         <!--        <img :src="edit" alt="" class="w-[16px]" /> -->
       </div>
       <!--      <div class="flex-1 flex items-center justify-end"> -->
       <!--        <img :src="headerTitle" class="w-[50%]" alt=""> -->
       <!--      </div> -->
     </div>
-    <walletNav no-bg />
-    <div class="info-box mt-[60px] flex-col py-[30px]">
+    <div class="info-box mt-[10px] flex-col py-[30px]">
       <!--      <div class="text-left pl-[30px]"> -->
       <!--        資產（元） -->
       <!--      </div> -->
@@ -63,28 +68,30 @@ async function afterRead(file: any) {
           <span class="text-[#333]">持倉賬戶</span>
         </div>
         <div class="w-[50%] flex-col-center">
-          <span class="mb-[6px] text-[22px] font-500 text-[#000]">{{ formatAmount(user.userInfo.profit, 2) }}</span>
+          <span class="mb-[6px] text-[22px] font-500 text-[#000]">{{ formatAmount(user.userInfo.profit, 2)
+          }}</span>
           <span class="text-[#333]">今日盈虧</span>
         </div>
       </div>
 
-      <div class="card relative">
-        <!--        <walletNav no-bg /> -->
-      </div>
+      <!--            <div class="card relative"> -->
+      <!--                <walletNav no-bg/> -->
+      <!--            </div> -->
     </div>
   </div>
 </template>
 
 <style lang="scss" scoped>
 .info-box {
-  //background-image: linear-gradient(180deg, #D6E4F9 0%, #FCFEFF 100%);
-  background-image: url("../../assets/images/home/top_bg.png");
-  background-size: 100% auto;
-  box-shadow: 0 2px 24px 0 rgba(0, 0, 0, 0.06);
-  border-radius: 10px;
+    //background-image: linear-gradient(180deg, #D6E4F9 0%, #FCFEFF 100%);
+    background-image: url("../../assets/images/home/top_bg.png");
+    background-size: 100% 100%;
+    object-fit: cover;
+    box-shadow: 0 2px 24px 0 rgba(0, 0, 0, 0.06);
+    border-radius: 10px;
 }
 
-.flex-between-center{
-  justify-content: flex-end;
+.flex-between-center {
+    justify-content: flex-end;
 }
 </style>
