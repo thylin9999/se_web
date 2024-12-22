@@ -39,14 +39,14 @@ import bgVideo from '~/assets/images/user/user-bg.png'
   position: relative;
 }
 
-.top-box::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 90%;
-  //background-image: linear-gradient(90deg, rgba(255, 140, 62, 1) 0%, rgba(255, 85, 69, 1) 43%, rgba(254, 77, 78, 1) 100%);
-  //z-index: 1;
-}
+//.top-box::before {
+//  content: '';
+//  position: absolute;
+//  top: 0;
+//  left: 0;
+//  right: 0;
+//  height: 90%;
+//  //background-image: linear-gradient(90deg, rgba(255, 140, 62, 1) 0%, rgba(255, 85, 69, 1) 43%, rgba(254, 77, 78, 1) 100%);
+//  //z-index: 1;
+//}
 </style>

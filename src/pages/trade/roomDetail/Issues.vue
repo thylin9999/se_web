@@ -72,7 +72,7 @@ onMounted(() => {
 <template>
   <div>
     <div>
-      <div class="header flex flex-between-center pb-[10px] pl-[10px] pr-[10px] pt-[10px]">
+      <div class="header flex flex-between-center bg-[#FFF8F3] pb-[10px] pl-[10px] pr-[10px] pt-[10px]">
         <span class="text-[#999]">當前輪數：<span class="text-[16px] text-[#333]">{{ firtRow.number }}</span>
         </span>
         <div class="flex-center">
@@ -96,7 +96,7 @@ onMounted(() => {
                 v-for="(num, index) in item.nums" :key="index"
                 class="flex flex-center pb-[10px] pt-[10px] text-center lh-[20px]"
               >
-                <span class="circle display-block bg-[#E6E6E6] text-[#999]">{{ num }}</span>
+                <span class="circle display-block bg-[#F5F5F5] text-[#999]">{{ num }}</span>
                 <span v-if="index !== item.nums.length - 1" class="pl-[5px] pr-[5px] text-[#996600]">+</span>
               </div>
               <div class="ml-[5px] flex flex-center text-center">

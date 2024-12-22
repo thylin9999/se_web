@@ -29,40 +29,40 @@ const rooms = ref<any[]>([])
 async function getTotalRooms() {
   const colorMap: IKeyObject = {
     5: {
-      text: '#323232',
+      text: '#A4A2C0',
       icon: vip5,
       // bg: 'linear-gradient(to right, #c2d3ed 0%,#dbe5ef 5%,#d2deea 55.5%, #c2d3ed 100%)',
       // bg: '#c2d3ed',
       bg: `url("${trade_card1}")`,
       label: '普通艙',
-      color: 'text-[#333]',
+      color: 'text-[#3B3761]',
     },
     4: {
-      text: '#927950',
+      text: '#E6A15A',
       icon: vip4,
       // bg: 'linear-gradient(to right, #f8cf65 0%,#fae9a1 5%,#f5d16b 55.5%, #f8cf65 100%)',
       // bg: '#f8cf65',
       bg: `url("${trade_card2}")`,
       label: '貴賓艙',
-      color: 'text-[#CA823A]',
+      color: 'text-[#D49249]',
     },
     3: {
-      text: '#373580',
+      text: '#49ABF6',
       icon: vip3,
       // bg: 'linear-gradient(to right, #f5c09f 0%,#fae4cc 5%,#f6ccbb 55.5%, #f5c09f 100%)',
       // bg: '#f5c09f',
       bg: `url("${trade_card3}")`,
       label: 'VIP艙',
-      color: 'text-[#0099e6]',
+      color: 'text-[#48ABF6]',
     },
     2: {
-      text: '#63367B',
+      text: '#715AC5',
       icon: vip2,
       // bg: 'linear-gradient(to right, #bbe8fd 0%,#cfeafc 5%,#c5e5fc 55.5%, #bbe8fd 100%)',
       // bg: '#bbe8fd',
       bg: `url("${trade_card4}")`,
       label: '鑽石艙',
-      color: 'text-[#ca4e3a]',
+      color: 'text-[#705AC6]',
     },
   }
   const {
@@ -113,34 +113,37 @@ onMounted(() => {
     <div class="w-full">
       <div class="top-box p-[10px]">
         <span
-          class="relative display-block w-full py-[20px] pl-[10px] text-[24px] line-height-[64px] text-[#fff]"
+          class="relative display-block w-full pl-[10px] pt-[20px] text-center text-[20px] line-height-[64px] text-[#fff]"
         >產品</span>
         <div class="mx-[0px] border-white">
           <TotalBalance />
         </div>
+        <div class="absolute right-0 top-16 z-100">
+          <img class="w-[180px]" src="../../assets/images/home/top-con.png" alt="" />
+        </div>
       </div>
       <div class="w-full">
-        <div class="absolute left-0 right-0 top-170px m-auto mt-[20px] w-[90%] w-full rounded-5 bg-white">
+        <div class="absolute left-0 right-0 top-170px m-auto mt-[20px] w-[94%] w-full rounded-5 bg-white">
           <div class="px-[10px] py-[10px] py-[15px] text-base">
             交易倉選擇
           </div>
-          <div class="list flex-col-center">
+          <div class="list mb-[70px] flex-col-center">
             <div
               v-for="room in rooms" :key="room.id"
-              class="row position-relative mb-[6px] h-[110px] w-[92%] overflow-hidden"
+              class="row position-relative mb-[6px] h-[140px] w-[94%] overflow-hidden"
               :style="{ background: room.bg } "
               @click="toPage(room)"
             >
-              <div class="px-[20px] py-[10px] text-[#000]">
+              <div class="px-[20px] py-[10px] text-[18px] text-[#000]">
                 {{ room.title }}
               </div>
-              <div class="ul-box px-[20px]">
+              <div class="ul-box h-[50px] px-[20px]">
                 <div class="flex-col-center">
-                  <span class="w-full text-left text-base font-bold text-[#d92f20]"> {{ room.min_bet.toFixed(2) }}</span>
+                  <span class="w-full text-left text-[20px] text-base font-bold" :class="room.color"> {{ room.min_bet.toFixed(2) }}</span>
                   <span class="mt-[10px] text-[#000]">單筆認購（¥）</span>
                 </div>
                 <div class="w-[33%] flex-col-center">
-                  <span class="text-base text-[#d92f20]">{{ room.min_enter.toFixed(2) }}</span>
+                  <span class="text-base text-[#D28D42]">{{ room.min_enter.toFixed(2) }}</span>
                   <span class="mt-[10px] text-[#000]">入倉貨幣 </span>
                 </div>
                 <!--                <div class="w-[33%] flex-col-center"> -->
@@ -181,10 +184,10 @@ onMounted(() => {
 }
 
 .top-box {
-    background-image: url("../../assets/images/trade/trade-bg.png");
-    background-repeat: no-repeat;
-    background-size: 100% 100%;
-    //background-image: linear-gradient(to right, #ff796b 0%, #ff5040 100%);
+    //background-image: url("../../assets/images/user/user-bg.png");
+    //background-repeat: no-repeat;
+    //background-size: 100% 100%;
+    background-image: linear-gradient(to right, #F5C99C 0%, #D38D42 100%);
 }
 
 .ul-box {

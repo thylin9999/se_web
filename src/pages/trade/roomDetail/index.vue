@@ -160,10 +160,10 @@ onBeforeMount(() => {
     <div
       class="w-full bg-[#FAFAFA] pt-[10px]"
     >
-      <div class="m-auto h-[100px] w-[92%] pt-[20px]">
+      <div class="m-auto h-[100px] w-[92%] pt-[0px]">
         <Issues :id="id" @change-status="changeStatus" />
       </div>
-      <div class="mt-[30px] bg-[#F2F3F9] pl-[15px] pr-[15px]">
+      <div class="bg-[#fff] px-[15px]">
         <div
           class="w-full" :class="{
             'not-allowed': isClosing,
@@ -188,14 +188,14 @@ onBeforeMount(() => {
                 >
                   <div class="flex flex-center">
                     <div
-                      class="label h-[40px] w-[80px] flex-between-center flex-shrink-0 pl-[5px] pr-[5px] font-500 lh-[44px]"
+                      class="label h-[44px] w-[80px] flex-between-center flex-shrink-0 pl-[5px] pr-[5px] font-500 lh-[44px]"
                       :class="['bg-[#F9EFE3]', 'bg-[#DFF4E4]', 'bg-[#FFF2F1]', 'bg-[#F5E4E6]'][index % 3]"
                     >
                       <span class="text-[#333]">{{ item.name }}</span>
                       <span class="text-[#333]">1:{{ item.rate }}</span>
                     </div>
                     <div
-                      class="input bg-[#fff]" :class="{
+                      class="input bg-[#F5F5F5]" :class="{
                         'is-active': item.value - roomInfo.min_bet >= 0 && item.value - roomInfo.max_bet <= 0,
                       }"
                     >
@@ -207,7 +207,7 @@ onBeforeMount(() => {
             </div>
           </div>
           <div class="btns mt-[20px] flex flex-between-center">
-            <span class="flex-1 text-center lh-[40px]" @click="reset">撤銷</span>
+            <span class="flex-1 text-center lh-[40px] text-[#EAC286]" @click="reset">撤銷</span>
             <span class="active ml-[30px] flex-1 text-center lh-[40px]" @click="toBuy">認購</span>
           </div>
         </div>
@@ -255,7 +255,9 @@ onBeforeMount(() => {
 .tab.is-active {
   position: relative;
     color: #fff;
-    background: url("../../../../src/assets/images/trade/title_bg.png") no-repeat;
+    //background: url("../../../../src/assets/images/trade/title_bg.png") no-repeat;
+    background-color: #D38F44;
+    border-radius: 10px;
     background-size: 100% 100%;
 }
 
@@ -279,7 +281,7 @@ onBeforeMount(() => {
 .btns {
   span {
     border-radius: 20px;
-    border: 1px solid #000;
+    border: 1px solid #EAC286;
 
     &.active {
       background: #EAC286;
