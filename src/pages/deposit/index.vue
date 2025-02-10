@@ -148,7 +148,7 @@ onMounted(() => {
 
 <template>
   <div class="body mb-[20px] h-full">
-    <div class="content w-full">
+    <div class="content mb-[100px] w-full">
       <span class="title-top-dingqi display-block w-full text-center text-[24px] line-height-[54px]">
         <img class="back" :src="back" alt="" @click="goBack" />
         <span class="mr-[46px] text-[#fff]">定期</span>
@@ -333,7 +333,7 @@ onMounted(() => {
 
 .body {
 
-    min-height: calc(100vh - 55px);
+    min-height: calc(150vh - 55px);
 
     .invest-section {
         background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.50) 0%, #FFFFFF 99%);
