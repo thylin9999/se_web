@@ -4,9 +4,6 @@ import homeActive from '~/assets/images/icons/icon_home_active.png'
 import market from '~/assets/images/icons/icon_market.png'
 import marketActive from '~/assets/images/icons/icon_market_active.png'
 
-import trade from '~/assets/images/icons/icon_trade.png'
-import tradeActive from '~/assets/images/icons/icon_trade_active.png'
-
 // import trade from '~/assets/images/icons/icon_trade.png'
 import customer from '~/assets/images/icons/icon_customer.png'
 import customerActive from '~/assets/images/icons/icon_customer_active.png'
@@ -30,12 +27,12 @@ const navList = [
     icon: market,
     activeIcon: marketActive,
   },
-  {
-    name: '行情',
-    path: '/market',
-    icon: trade,
-    activeIcon: tradeActive,
-  },
+  // {
+  //   name: '行情',
+  //   path: '/market',
+  //   icon: trade,
+  //   activeIcon: tradeActive,
+  // },
   {
     name: '客服',
     path: '/customer',
@@ -79,7 +76,7 @@ function toPage(path: string, type?: string) {
             class="mb-[4px] w-[25px]"
           />
           <span
-            :class="route.path === item.path ? 'text-[#19308D]' : 'text-[#8A7C7C]'"
+            :class="route.path === item.path ? 'text-[#FF7B21]' : 'text-[#000]'"
           >{{ item.name }}</span>
         </div>
         <!--        <div v-else class="mx-[20px] flex-center"> -->

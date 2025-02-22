@@ -21,12 +21,12 @@ onMounted(() => {
 <template>
   <div class="relative mt-[80px] w-full flex-col px-[15px]">
     <div class="hangqing-box w-full rounded-3 bg-white py-[10px]">
-      <div class="flex-between-center bg-white p-b-[10px] p-t-[10px]">
+      <div class="flex-between-center bg-white p-b-[10px] p-t-[10px]" @click="toPage('/market')">
         <div class="flex items-center p-[10px] p-l-[6px]">
           <img class="h-[20px]" :src="t1" alt="" />
           最新行情如何，查看详情来看看吧！
         </div>
-        <div class="more-text p-[4px] px-[14px] text-xs text-[#000]" @click="toPage('/market')">
+        <div class="more-text p-[4px] px-[14px] text-xs text-[#000]">
           >
         </div>
       </div>
