@@ -1,5 +1,6 @@
 <script setup lang="ts">
 // const common = useCommonStore()
+import t1 from '~/assets/images/home/t1.png'
 
 const carouselList = ref<any>([])
 const router = useRouter()
@@ -18,19 +19,20 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="relative mt-[50px] w-full flex-col px-[15px]">
+  <div class="relative mt-[80px] w-full flex-col px-[15px]">
     <div class="hangqing-box w-full rounded-3 bg-white py-[10px]">
-      <!--      <div class="flex-between-center bg-white p-b-[10px] p-t-[10px]"> -->
-      <!--        <div class="p-l-[6px]"> -->
-      <!--          行情聚焦 -->
-      <!--        </div> -->
-      <!--        <div class="more-text bg-[#19308D] p-[4px] text-xs text-[#FFF]" @click="toPage('/market')"> -->
-      <!--          查看更多 > -->
-      <!--        </div> -->
-      <!--      </div> -->
-      <!--      <div class="m-auto h-[120px] w-full rounded-[8px]"> -->
-      <!--        <img class="h-full w-full" :src="active" alt="" @click="toPage('/market')" /> -->
-      <!--      </div> -->
+      <div class="flex-between-center bg-white p-b-[10px] p-t-[10px]">
+        <div class="flex items-center p-[10px] p-l-[6px]">
+          <img class="h-[20px]" :src="t1" alt="" />
+          最新行情如何，查看详情来看看吧！
+        </div>
+        <div class="more-text p-[4px] px-[14px] text-xs text-[#000]" @click="toPage('/market')">
+          >
+        </div>
+      </div>
+      <!--            <div class="m-auto h-[120px] w-full rounded-[8px]"> -->
+      <!--              <img class="h-full w-full" :src="active" alt="" @click="toPage('/market')" /> -->
+      <!--            </div> -->
       <van-swipe class="m-auto h-[120px] w-[94%] rounded-[8px]" :autoplay="3000" indicator-color="#19308D">
         <van-swipe-item v-for="(item, index) in carouselList" :key="index" class="rounded-[8px] bg-primary">
           <van-image

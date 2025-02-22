@@ -28,7 +28,8 @@ onMounted(() => {
   margin: 20px auto;
   color: #fff!important;
   overflow: hidden;
-  background-color: transparent;
+  background-image: linear-gradient(to right, #FF791F 0%, #F3C8AA 100%);
+
 }
 :deep(.van-icon__image) {
   width: 15px;
@@ -39,7 +40,7 @@ onMounted(() => {
   color:#fff;
   font-size: 12px;
   height: 30px;
-  background-color: rgba(250,250,250,.3);
+  background-color: rgba(250,250,250,0);
   //border: 1px solid #fafafa;
 }
 </style>

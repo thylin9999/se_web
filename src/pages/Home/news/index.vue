@@ -37,7 +37,7 @@ onMounted(() => {
     <div class="w-full flex-col-top-center rounded-3 bg-white">
       <div class="item mb-[14px] w-full">
         <div class="p-[10px] text-[#755820]">
-          熱門推薦
+          最新资讯
         </div>
         <div class="h-[200px] w-full flex flex-evenly py-[5px]">
           <img
