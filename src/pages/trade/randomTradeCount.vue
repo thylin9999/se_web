@@ -31,10 +31,10 @@ function startLoop() {
 </script>
 
 <template>
-  <div class="flex items-center rounded-5 bg-[#fff] text-sm text-[#7c8da7]">
+  <div class="flex items-center rounded-2 bg-[#fff] text-sm text-[#7c8da7]">
     <span class="px-[10px] line-height-[20px] text-[#7c8da7]">交易人數</span>
     <span class="flex-1 px-[20px]">{{ showValue }}</span>
-    <div class="h-[20px] w-[120px] flex-1 rounded-5 bg-[#D60110] text-center lh-[20px] text-[#fff]">
+    <div class="h-[30px] w-[120px] flex-1 rounded-2 bg-[#D60110] text-center lh-[30px] text-[#fff]">
       立即買入
     </div>
   </div>
