@@ -8,13 +8,13 @@ import walletNav from './walletNav.vue'
 </script>
 
 <template>
-  <div class="header-bg top-box relative w-full flex flex-col pb-[40px]">
+  <div class="header-bg top-box w-full flex flex-col pb-[40px]">
     <!--    <video autoplay muted loop class="absolute w-full h-full" id="background-video"> -->
     <!--      <source :src="bgVideo" type="video/mp4"> -->
     <!--      Your browser does not support the video tag. -->
     <!--    </video> -->
     <div
-      class="h-[65px] w-full bg-top-cover"
+      class="z-1000 h-[65px] w-full bg-top-cover"
     >
       <headerTitle />
     </div>

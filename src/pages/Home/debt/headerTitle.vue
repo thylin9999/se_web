@@ -25,12 +25,12 @@ import headerTitle from '~/assets/images/home/header_title.png'
       </div>
     </div>
 
-    <div v-if="!userToken.getToken()" class="fs-[12px] mt-[10px] h-[30px] rounded-5 bg-[#D60110] pl-[10px] pr-[10px] lh-[30px] text-[#fff]">
-      <router-link to="/auth/login" class="mx-[4px] text-base lh-[20px] text-[#19308D] text-[#fff] no-underline">
+    <div v-if="!userToken.getToken()" class="fs-[12px] mt-[10px] h-[30px] rounded-5 bg-[#fff] pl-[10px] pr-[10px] lh-[30px] text-[#fff]">
+      <router-link to="/auth/login" class="mx-[4px] text-base lh-[20px] text-[#FF7B21] no-underline">
         登錄
       </router-link>
-      <span>/</span>
-      <router-link to="/auth/register" class="mx-[4px] text-base text-[#DD3929] text-[#fff] no-underline">
+      <span class="text-[#FF7B21]">/</span>
+      <router-link to="/auth/register" class="mx-[4px] text-base text-[#FF7B21] no-underline">
         註冊
       </router-link>
     </div>
