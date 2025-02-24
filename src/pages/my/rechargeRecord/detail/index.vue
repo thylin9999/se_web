@@ -41,11 +41,11 @@ onMounted(() => {
         </div>
         <div v-if="state.detail?.status === 2" class="w-full flex-col-center">
           <img :src="trade_error" class="w-[20%]" alt="" />
-          <span class="my-[14px] text-xxl font-500 text-[#19308D]"> {{ handleMoneySymbol(state.detail?.money) }}</span>
+          <span class="my-[14px] text-xxl font-500 text-[#FF7B21]"> {{ handleMoneySymbol(state.detail?.money) }}</span>
         </div>
         <div v-if="state.detail?.status === 3" class="w-full flex-col-center">
           <img class="w-[75px]" :src="loading_gif" alt="" />
-          <span class="my-[14px] font-500 text-[#19308D]">等待付款</span>
+          <span class="my-[14px] font-500 text-[#FF7B21]">等待付款</span>
         </div>
       </div>
 

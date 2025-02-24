@@ -104,7 +104,7 @@ function handleCaptchaLink() {
             ]"
           >
             <template #label>
-              <img :src="authUser" class="relative top-[-4px] w-[28px]" alt="" />
+              <img :src="authUser" class="relative top-[0px] w-[20px]" alt="" />
             </template>
           </van-field>
           <van-field
@@ -114,7 +114,7 @@ function handleCaptchaLink() {
             ]"
           >
             <template #label>
-              <img :src="authMobile" class="relative top-[-4px] w-[28px]" alt="" />
+              <img :src="authMobile" class="relative top-[0] w-[20px]" alt="" />
             </template>
             <template #right-icon>
               <van-popover v-model:show="state.showPopover" placement="bottom-end">
@@ -122,7 +122,7 @@ function handleCaptchaLink() {
                   <div
                     v-for="(item, index) in countryCode" :key="index" class="mb-[14px] flex-start-center text-sm"
                     :class="item.tel === state.currentCountryCode
-                      && 'text-[#19308D]'
+                      && 'text-[#FF7B21]'
                     " @click="handleCountryCode(item)"
                   >
                     <img :src="images[index]" alt="" class="w-[24px]" />
@@ -144,7 +144,7 @@ function handleCaptchaLink() {
           </van-field>
           <van-field v-model="state.params.email" :required="false" name="email" placeholder="請填寫郵箱(非必填)">
             <template #label>
-              <img :src="authEmail" class="relative top-[-2px] w-[28px]" alt="" />
+              <img :src="authEmail" class="relative top-[2px] w-[20px]" alt="" />
             </template>
           </van-field>
           <van-field
@@ -159,7 +159,7 @@ function handleCaptchaLink() {
             ]" @click-right-icon="state.passwordStatus = !state.passwordStatus"
           >
             <template #label>
-              <img :src="authLock" class="relative top-[-4px] w-[28px]" alt="" />
+              <img :src="authLock" class="relative top-[0px] w-[20px]" alt="" />
             </template>
           </van-field>
           <van-field
@@ -181,7 +181,7 @@ function handleCaptchaLink() {
             ]" @click-right-icon="state.confirmPasswordStatus = !state.confirmPasswordStatus"
           >
             <template #label>
-              <img :src="authLock" class="relative top-[-4px] w-[28px]" alt="" />
+              <img :src="authLock" class="relative top-[0px] w-[20px]" alt="" />
             </template>
           </van-field>
           <van-field
@@ -191,7 +191,7 @@ function handleCaptchaLink() {
             ]"
           >
             <template #label>
-              <img :src="authSafe" class="relative top-0 w-[28px]" alt="" />
+              <img :src="authSafe" class="relative top-[8px] w-[20px]" alt="" />
             </template>
             <template #right-icon>
               <img :src="state.captchaLink" class="h-[28px] w-[120px]" alt="" @click="handleCaptchaLink" />
@@ -201,7 +201,7 @@ function handleCaptchaLink() {
             <div class="absolute left-0">
               <van-field name="rememberAccount">
                 <template #input>
-                  <van-checkbox v-model="state.rememberAccount" checked-color="#19308D">
+                  <van-checkbox v-model="state.rememberAccount" checked-color="#FF7B21">
                     記住賬號
                   </van-checkbox>
                 </template>
@@ -227,7 +227,7 @@ function handleCaptchaLink() {
           </van-button>
         </div>
         <div class="text-right">
-          <a :href="common.config.kefu_link" target="_blank" rel="noopener noreferrer" class="text-sm text-[#19308D]">聯繫客服</a>
+          <a :href="common.config.kefu_link" target="_blank" rel="noopener noreferrer" class="text-sm text-[#FF7B21]">聯繫客服</a>
         </div>
       </van-form>
     </div>
@@ -244,7 +244,7 @@ function handleCaptchaLink() {
 .nav-active {
   //font-size: 22px;
   color: #fff;
-  background-color: #19308D;
+  background-color: #FF7B21;
 }
 
 :deep() {

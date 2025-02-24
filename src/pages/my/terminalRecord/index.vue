@@ -57,7 +57,7 @@ onMounted(() => {
               <span class="text-sm text-assist8">{{ item.created_at }}</span>
             </div>
             <div class="mr-[10px] flex-col-center-end">
-              <span class="mb-[6px] text-[#19308D]">{{ item.balance }}</span>
+              <span class="mb-[6px] text-[#FF7B21]">{{ item.balance }}</span>
               <span class="text-sm text-assist8">{{ terminalStatusType[item.type] }}</span>
             </div>
             <div i-carbon:chevron-right class="text-lg text-assist8"></div>

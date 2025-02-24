@@ -64,12 +64,12 @@ function setStyle(style: string) {
               <div class="style flex-center">
                 <span
                   class="w-[64px] border-1 rounded-[8px] border-solid py-[3px] text-center text-[15px] font-bold"
-                  :class="{ 'border-[#19308D] text-[#19308D]': state.style === 'TRC20' }"
+                  :class="{ 'border-[#FF7B21] text-[#FF7B21]': state.style === 'TRC20' }"
                   @click="setStyle('TRC20')"
                 >TRC20</span>
                 <span
                   class="ml-[10px] w-[64px] border-1 rounded-[8px] border-solid py-[3px] text-center text-[15px] font-bold"
-                  :class="{ 'border-[#19308D] text-[#19308D]': state.style === 'ERC20' }"
+                  :class="{ 'border-[#FF7B21] text-[#FF7B21]': state.style === 'ERC20' }"
                   @click="setStyle('ERC20')"
                 >ERC20</span>
               </div>
@@ -99,7 +99,7 @@ function setStyle(style: string) {
         </van-cell-group>
         <div class="mt-[20px] w-full flex-center">
           <div class="w-[300px]">
-            <van-button round block color="#19308D" native-type="submit">
+            <van-button round block color="#FF7B21" native-type="submit">
               提交
             </van-button>
           </div>

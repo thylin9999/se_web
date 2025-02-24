@@ -84,7 +84,7 @@ function handleCaptchaLink() {
             ]"
           >
             <template #label>
-              <img :src="authUser" class="relative top-[-4px] w-[28px]" alt="" />
+              <img :src="authUser" class="relative top-[0px] w-[20px]" alt="" />
             </template>
           </van-field>
           <van-field
@@ -99,7 +99,7 @@ function handleCaptchaLink() {
             ]" @click-right-icon="state.passwordStatus = !state.passwordStatus"
           >
             <template #label>
-              <img :src="authLock" class="relative top-[-4px] w-[28px]" alt="" />
+              <img :src="authLock" class="relative top-[0px] w-[20px]" alt="" />
             </template>
           </van-field>
           <van-field
@@ -109,7 +109,7 @@ function handleCaptchaLink() {
             ]"
           >
             <template #label>
-              <img :src="authSafe" class="relative top-[-4px] w-[28px]" alt="" />
+              <img :src="authSafe" class="relative top-[8px] w-[20px]" alt="" />
             </template>
             <template #right-icon>
               <img :src="captchaLink" class="h-[28px] w-[120px]" alt="" @click="handleCaptchaLink" />
@@ -119,7 +119,7 @@ function handleCaptchaLink() {
             <div class="absolute left-0">
               <van-field name="rememberAccount">
                 <template #input>
-                  <van-checkbox v-model="state.rememberAccount" checked-color="#19308D" class="text-[#19308D]">
+                  <van-checkbox v-model="state.rememberAccount" checked-color="#FF7B21" class="text-[#FF7B21]">
                     記住賬號
                   </van-checkbox>
                 </template>
@@ -145,7 +145,7 @@ function handleCaptchaLink() {
           </van-button>
         </div>
         <div class="text-right">
-          <a :href="common.config.kefu_link" target="_blank" rel="noopener noreferrer" class="text-sm text-[#19308D]">聯繫客服</a>
+          <a :href="common.config.kefu_link" target="_blank" rel="noopener noreferrer" class="text-sm text-[#FF7B21]">聯繫客服</a>
         </div>
       </van-form>
     </div>
@@ -162,7 +162,7 @@ function handleCaptchaLink() {
 .nav-active {
   //font-size: 22px;
   color: #fff;
-  background-color: #19308D;
+  background-color: #FF7B21;
 }
 
 :deep() {
@@ -182,12 +182,6 @@ function handleCaptchaLink() {
     i {
       font-size: 20px;
     }
-  }
-}
-
-:deep(){
-  .van-checkbox__label{
-    color: #19308D;
   }
 }
 </style>
