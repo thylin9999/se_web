@@ -42,17 +42,17 @@ onMounted(() => {
         <div class="h-[200px] w-full flex flex-col py-[5px]">
           <div class="van-row--justify-space-around w-[100%] flex">
             <img
-              :src="bannerList[0]" alt="" class="h-[80px] img-cover w-[48%] rounded-[8px]"
+              :src="bannerList[0]" alt="" class="h-[80px] w-[48%] rounded-[8px]"
               @click="toPage(`/home/news/detail?id=${newsList[0].id}`)"
             />
             <img
-              :src="bannerList[1]" alt="" class="h-[80px] img-cover w-[48%] rounded-[8px]"
+              :src="bannerList[1]" alt="" class="h-[80px] w-[48%] rounded-[8px]"
               @click="toPage(`/home/news/detail?id=${newsList[1].id}`)"
             />
           </div>
           <div class="van-row--justify-space-around w-[100%] flex p-t[6px]">
             <img
-              :src="bannerList[2]" alt="" class="h-[80px] img-cover w-[98%] rounded-[8px]"
+              :src="bannerList[2]" alt="" class="h-[100px] w-[98%] rounded-[8px]"
               @click="toPage(`/home/news/detail?id=${newsList[2].id}`)"
             />
           </div>
