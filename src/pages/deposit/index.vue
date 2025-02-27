@@ -2,7 +2,6 @@
 import { showFailToast, showSuccessToast } from 'vant'
 import TotalBalance from './TotalBalance.vue'
 import back from '~/assets/images/home/arrow-right.png'
-import topBg from '~/assets/images/home/top_bg.png'
 
 const investInfo = ref<any>(null)
 
@@ -159,8 +158,7 @@ onMounted(() => {
         >
           <TotalBalance />
           <div
-            class="profit m-auto w-[90%] flex flex-center rounded-[10px] pb-[10px]"
-            :style="{ background: `url(${topBg})` }"
+            class="profit h-[60px] w-[70%] flex flex-center"
           >
             <div class="flex flex-1 flex-col text-center">
               <span class="text-base text-[#999]">總收益</span>
@@ -307,8 +305,12 @@ onMounted(() => {
 </template>
 
 <style lang="scss" scoped>
-.box-1, .title-top-dingqi {
-    background: linear-gradient(30.23deg, #4673C6 0%, #4673C6 0%, #4673C6 100%);
+.box-1 {
+    //background: linear-gradient(30.23deg, #FD7F1E 0%, #FFBF95 50%, #FFBF95 100%);
+  background-image: linear-gradient(to bottom, #FBB155 0%, #F3C8AA 50%, #F6F7FA 100%);
+}
+.title-top-dingqi{
+  background-color: #FBB155;
 }
 
 .box-deposit {

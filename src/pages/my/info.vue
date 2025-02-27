@@ -9,7 +9,6 @@ import setting from '~/assets/images/icons/icon_setting.png'
 // import infoBg from '~/assets/images/auth/info_bg.png'
 // const infoBg = 'to right, #ff5947 5%, #ff5f43 57%,#ff8c3e 100%'
 // import infoBg from '~/assets/images/user/my-bg.png'
-import icon from '~/assets/images/user/img_wallet.png'
 
 const { fetchGlobalUserInfo } = useGlobalData()
 const user = useUserStore()
@@ -59,18 +58,18 @@ async function afterRead(file: any) {
       <div class="pl-[30px] text-left">
         資產（元）
       </div>
-      <div class="info-top h-[60px] w-[96%] flex-between-center">
-        <div class="w-[50%] flex-col-center">
+      <div class="info-top h-[60px] w-[96%] flex-start-center">
+        <div class="w-[35%] flex-col-center">
           <span class="mb-[4px] text-[22px] font-500 text-[#000]">{{ formatAmount(user.balance, 2) }}</span>
           <span class="text-[#333]">持倉賬戶</span>
         </div>
-        <div class="w-[50%] flex-col-center">
+        <div class="w-[35%] flex-col-center">
           <span class="mb-[6px] text-[22px] font-500 text-[#000]">{{ formatAmount(user.userInfo.profit, 2) }}</span>
           <span class="text-[#333]">今日盈虧</span>
         </div>
-        <div>
-          <img class="w-[80px]" :src="icon" alt="" />
-        </div>
+        <!--        <div> -->
+        <!--          <img class="w-[80px]" :src="icon" alt="" /> -->
+        <!--        </div> -->
       </div>
 
       <div class="card relative">
