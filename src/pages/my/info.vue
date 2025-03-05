@@ -58,12 +58,12 @@ async function afterRead(file: any) {
       <div class="pl-[30px] text-left">
         資產（元）
       </div>
-      <div class="info-top h-[60px] w-[96%] flex-start-center">
-        <div class="w-[35%] flex-col-center">
+      <div class="info-top h-[60px] w-[96%] flex-center">
+        <div class="w-[45%] flex-col-center">
           <span class="mb-[4px] text-[22px] font-500 text-[#000]">{{ formatAmount(user.balance, 2) }}</span>
           <span class="text-[#333]">持倉賬戶</span>
         </div>
-        <div class="w-[35%] flex-col-center">
+        <div class="w-[45%] flex-col-center">
           <span class="mb-[6px] text-[22px] font-500 text-[#000]">{{ formatAmount(user.userInfo.profit, 2) }}</span>
           <span class="text-[#333]">今日盈虧</span>
         </div>

@@ -257,6 +257,7 @@ onBeforeMount(() => {
     color: #fff;
     background: url("../../../../src/assets/images/trade/title_bg.png") no-repeat;
     background-size: 100% 100%;
+    border: none;
 }
 
 .tables {
@@ -284,6 +285,7 @@ onBeforeMount(() => {
     &.active {
       background: #FF7B21;
       color: #fff;
+      border: none!important;
     }
   }
 }
