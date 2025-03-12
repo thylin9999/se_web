@@ -39,11 +39,11 @@ onMounted(() => {
     </p>
     <div class="w-full bg-white">
       <div class="item mb-[14px] w-full">
-        <div class="w-full flex justify-between">
-          <div class="w-[50%]">
-            <img :src="bannerList[0]" alt="" class="h-[100%] w-[100%] rounded-[8px]" @click="toPage(`/home/news/detail?id=${newsList[0].id}`)" />
+        <div class="w-full flex flex-col">
+          <div class="w-[100%]">
+            <img :src="bannerList[0]" alt="" class="h-[72px] w-[100%] rounded-[8px]" @click="toPage(`/home/news/detail?id=${newsList[0].id}`)" />
           </div>
-          <div class="w-[49%] flex flex-col justify-between">
+          <div class="w-[100%] flex justify-between justify-between">
             <img :src="bannerList[1]" alt="" class="mr-[9px] h-[100%] h-[49%] w-[100%] w-[163px] rounded-[8px]" @click="toPage(`/home/news/detail?id=${newsList[1].id}`)" />
             <img :src="bannerList[2]" alt="" class="h-[100%] h-[49%] w-[100%] w-[163px] rounded-[8px]" @click="toPage(`/home/news/detail?id=${newsList[2].id}`)" />
           </div>

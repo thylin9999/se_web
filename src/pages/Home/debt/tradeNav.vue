@@ -19,7 +19,7 @@ const navList = [
   },
   {
     name: '星展理財',
-    path: '/my/withdraw',
+    path: '',
     icon: logo,
   },
   {
@@ -42,9 +42,10 @@ function toPage(path: string) {
 </script>
 
 <template>
-  <div class=" flex-center m-auto">
-    <div v-for="(item, index) in navList" :key="index" class="flex-col-center py-[8px] mx-[4px] w-[80px]" @click="toPage(item.path)">
-      <img :src="item.icon" alt="" class="mb-[6px] w-[36px]" />
+  <div class="m-auto flex-center">
+    <div v-for="(item, index) in navList" :key="index" class="mx-[4px] w-[80px] flex-col-center py-[8px]" @click="toPage(item.path)">
+      <img v-if="item.path !== ''" :src="item.icon" alt="" class="mb-[6px] w-[36px]" />
+      <img v-else :src="item.icon" alt="" class="mb-[6px] w-[46px]" />
       <span class="text-base text-[#fff]">{{ item.name }}</span>
     </div>
   </div>

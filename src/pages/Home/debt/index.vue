@@ -20,6 +20,7 @@ import detailBtnVue from './detailBtn.vue'
     <tradeNav class="relative z-10" />
     <!-- <walletNav /> -->
     <Swiper class="swiper absolute" />
+    <div>12345</div>
   </div>
 </template>
 
