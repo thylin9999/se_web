@@ -1,5 +1,8 @@
 <script setup lang="ts">
 import Banner1 from '~/assets/images/home/home_bg1.png'
+import Banner2 from '~/assets/images/home/home_bg2.png'
+import Banner3 from '~/assets/images/home/home_bg3.png'
+import Banner4 from '~/assets/images/home/home_bg4.png'
 
 const carouselList = ref<any>([])
 const common = useCommonStore()
@@ -12,15 +15,15 @@ async function fetchGetCarousels() {
     {
       image: Banner1,
     },
-    // {
-    //   image: Banner3,
-    // },
-    // {
-    //   image: Banner2,
-    // },
-    // {
-    //   image: Banner4,
-    // },
+    {
+      image: Banner3,
+    },
+    {
+      image: Banner2,
+    },
+    {
+      image: Banner4,
+    },
   ]
 }
 onMounted(() => {
