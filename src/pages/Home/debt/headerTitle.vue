@@ -8,7 +8,7 @@ const user = useUserStore()
   <div class="flex-between-center px-[10px] py-[14px]">
     <div class="flex flex-center text-lg text-[#917350]">
       <img :src="headerTitle" class="h-[40px]" alt="" />
-      <div class="p-[4px] text-[24px] text-[#fff]">
+      <div class="p-[4px] text-[22px] text-[#fff]">
         星展理財
       </div>
     </div>
