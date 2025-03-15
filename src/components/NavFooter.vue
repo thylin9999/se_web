@@ -49,12 +49,13 @@ const navList = [
   },
 ]
 function toPage(path: string, type?: string) {
-  router.push(path)
+  // console.log(path)
+  if (path && path === '/customer')
+    window.location.href = common.config.kefu_link2
+  else router.push(path)
+
+  // router.push(path)
 }
-//   if (path && path === '/customer')
-//     window.location.href = common.config.kefu_link2
-//   else router.push(path)
-// }
 </script>
 
 <template>
