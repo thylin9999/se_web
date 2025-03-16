@@ -38,7 +38,7 @@ function goHome() {
         <div class="w-full pt-[10px]">
           <img :src="logoAuth" class="img-logo m-auto block w-[110px]" alt="" />
           <!--          <p class="mt-[10px] text-center text-lg text-[#fcd9a2]"> -->
-          <!--            南商 -->
+          <!--            悦秀 -->
           <!--          </p> -->
         </div>
       </div>
