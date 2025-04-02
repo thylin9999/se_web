@@ -39,7 +39,7 @@ onMounted(() => {
         <div class="p-[10px] text-[#755820]">
           最新资讯
         </div>
-        <div class="h-[200px] w-full flex flex-col py-[5px]">
+        <div class="h-[180px] w-full flex flex-col py-[5px]">
           <div class="van-row--justify-space-around w-[100%] flex">
             <img
               :src="bannerList[0]" alt="" class="h-[80px] w-[48%] rounded-[8px]"
@@ -52,7 +52,7 @@ onMounted(() => {
           </div>
           <div class="van-row--justify-space-around w-[100%] flex p-t[6px]">
             <img
-              :src="bannerList[2]" alt="" class="h-[100px] w-[98%] rounded-[8px]"
+              :src="bannerList[2]" alt="" class="h-[90px] w-[98%] rounded-[8px]"
               @click="toPage(`/home/news/detail?id=${newsList[2].id}`)"
             />
           </div>
