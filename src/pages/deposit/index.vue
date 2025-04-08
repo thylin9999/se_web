@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {showFailToast, showSuccessToast} from 'vant'
+import { showFailToast, showSuccessToast } from 'vant'
 import TotalBalance from '../trade/TotalBalance.vue'
 import back from '~/assets/images/home/arrow-right.png'
 
@@ -136,18 +136,18 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="body mb-[70px] h-full">
+  <div class="body mb-[240px] h-full">
     <div class="content w-full">
       <div class="des-box">
         <span class="title-top-dingqi display-block w-full text-center text-[24px] line-height-[54px]">
-          <img class="back" :src="back" alt="" @click="goBack"/>
+          <img class="back" :src="back" alt="" @click="goBack" />
           <span class="mr-[46px]">定期</span>
         </span>
         <div class="box-1">
           <div
             class="box-deposit m-auto h-[100px] flex bg-contain bg-no-repeat"
           >
-            <TotalBalance/>
+            <TotalBalance />
           </div>
         </div>
         <div class="box-prof relative z-2 m-auto mt-[10px] w-[90%] flex flex-center pb-[20px] pt-[20px]">
@@ -155,7 +155,7 @@ onMounted(() => {
             <span class="text-base text-[#000]">總收益</span>
             <span class="mt-[10px] text-xl text-[#000]">{{ investInfo ? formatAmount(investInfo.total_income)
               : '0.00'
-              }}</span>
+            }}</span>
           </div>
           <div class="flex flex-1 flex-col text-center">
             <span class="text-base text-[#000]">昨日收益</span>
@@ -163,7 +163,7 @@ onMounted(() => {
               class="mt-[10px] text-xl text-[#000]"
             >{{ investInfo ? formatAmount(investInfo.yesterday_income)
               : '0.00'
-              }}</span>
+            }}</span>
           </div>
         </div>
       </div>
@@ -193,7 +193,7 @@ onMounted(() => {
               <div class="flex flex-col text-center">
                 <span class="text-[14px]">收益</span>
                 <span class="mt-[10px] text-[18px] font-semibold text-[#990F0F]">{{ onedayIncome
-                  }}</span>
+                }}</span>
               </div>
             </div>
           </div>
@@ -218,7 +218,7 @@ onMounted(() => {
               <div class="flex flex-col text-center">
                 <span class="text-[14px]">收益</span>
                 <span class="mt-[10px] text-[18px] font-semibold text-[#990F0F]">{{ fifteenIncome
-                  }}</span>
+                }}</span>
               </div>
             </div>
           </div>
@@ -243,7 +243,7 @@ onMounted(() => {
               <div class="flex flex-col text-center">
                 <span class="text-[14px]">收益</span>
                 <span class="mt-[10px] text-[18px] font-semibold text-[#990F0F]">{{ halfYearIncome
-                  }}</span>
+                }}</span>
               </div>
             </div>
           </div>
@@ -268,7 +268,7 @@ onMounted(() => {
               <div class="flex flex-col text-center">
                 <span class="text-[14px]">收益</span>
                 <span class="mt-[10px] text-[18px] font-semibold text-[#990F0F]">{{ oneYearIncome
-                  }}</span>
+                }}</span>
               </div>
             </div>
           </div>
