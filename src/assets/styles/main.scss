@@ -5,7 +5,7 @@ body,
   height: 100%;
   margin: 0;
   padding: 0;
-  background: #FFFAF3;
+  background: transparent;
   //background: linear-gradient(to bottom,#E9BD7D 0%,#F9E8D3 10%,#FFFAF3 100%);
   font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica,
     Segoe UI, Arial, Roboto, "PingFang SC", "miui", "Hiragino Sans GB",
@@ -33,7 +33,7 @@ body,
 }
 
 :root {
-  --van-primary-color: #EAC286 !important;
+  --van-primary-color: #0099E6 !important;
 }
 
 .app-dialog {
@@ -77,6 +77,6 @@ body,
   background-color:  var(--van-toast-background) !important;
 }
 .van-button--primary{
-  background-image: linear-gradient(-77deg, #EAC286 0%, #EAC286 96%)!important;
+  background-image: linear-gradient(-77deg, #0099E6 0%, #0099E6 96%)!important;
   color: #fff!important;
 }

@@ -119,7 +119,7 @@ function handleCaptchaLink() {
             <div class="absolute left-0 top-4">
               <van-field name="rememberAccount">
                 <template #input>
-                  <van-checkbox v-model="state.rememberAccount" checked-color="#EAC286">
+                  <van-checkbox v-model="state.rememberAccount" checked-color="#0099E6">
                     記住賬號
                   </van-checkbox>
                 </template>
@@ -140,7 +140,7 @@ function handleCaptchaLink() {
             去註冊
         </div>
         <div class="text-right">
-          <a :href="common.config.kefu_link" target="_blank" rel="noopener noreferrer" class="text-sm text-[#EAC286]">聯繫客服</a>
+          <a :href="common.config.kefu_link" target="_blank" rel="noopener noreferrer" class="text-sm text-[#0099E6]">聯繫客服</a>
         </div>
       </van-form>
     </div>
@@ -150,7 +150,7 @@ function handleCaptchaLink() {
 <style scoped lang="scss">
 .nav-active {
   color: #fff;
-  background-color: #EAC286;
+  background-color: #0099E6;
 }
 
 :deep() {

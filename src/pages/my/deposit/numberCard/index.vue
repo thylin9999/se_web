@@ -130,7 +130,7 @@ function handleCopy(val: string) {
             <div
               class="h-[30px] w-[72px] flex-center rounded-[8px] shadow-base"
               :class="
-                state.currentAmount === item && 'bg-[#fff] border-[1px] border-solid border-[#EAC286] text-[#EAC286]'
+                state.currentAmount === item && 'bg-[#fff] border-[1px] border-solid border-[#0099E6] text-[#0099E6]'
               "
             >
               {{ formatAmount(item, 0) }}
@@ -170,7 +170,7 @@ function handleCopy(val: string) {
           <p class="mb-[4px]">
             存入金额：
             <span>{{ state.money }}USDT/美元 ≈ </span>
-            <span class="text-[#EAC286]">{{
+            <span class="text-[#0099E6]">{{
               `${(
                 Number(state.money) * Number(common.config.usdt_rate)
               ).toFixed(4)}`
@@ -180,7 +180,7 @@ function handleCopy(val: string) {
         </div>
         <div class="mt-[30px] w-full flex-center">
           <div class="w-[300px]">
-            <van-button color="#EAC286" round block @click="toNext">
+            <van-button color="#0099E6" round block @click="toNext">
               下一步
             </van-button>
           </div>
@@ -188,7 +188,7 @@ function handleCopy(val: string) {
 
         <div v-if="state.currentUsdt !== '美元帳戶'" class="mt-[30px] flex-center text-sm">
           <span>點擊下一步獲取地址錢包，存入遇到問題，請聯繫</span>
-          <a :href="common.config.kefu_link" class="text-[#EAC286]">在線客服</a>。
+          <a :href="common.config.kefu_link" class="text-[#0099E6]">在線客服</a>。
         </div>
       </div>
       <div v-else class="w-full p-[20px]">
@@ -200,7 +200,7 @@ function handleCopy(val: string) {
           />
         </div>
         <p class="w-full pb-[40px] pt-[20px] text-center text-[#99A3B2]">
-          下方產生錢包地址掃描QR碼或者<span class="text-[#EAC286]">複製</span>
+          下方產生錢包地址掃描QR碼或者<span class="text-[#0099E6]">複製</span>
         </p>
         <p class="mb-[4px] px-[24px] text-md text-[#99A3B2]">
           USDT錢包地址
@@ -209,7 +209,7 @@ function handleCopy(val: string) {
           <div class="w-full pl-[24px]">
             <div class="w-full break-all bg-assist9 p-[20px]">
               {{ state.ustd_link }}
-              <div class="float-right w-[80px] rounded-[4px] bg-[#EAC286] px-[12px] py-[6px] text-center text-[#fff]" @click="handleCopy(state.ustd_link)">
+              <div class="float-right w-[80px] rounded-[4px] bg-[#0099E6] px-[12px] py-[6px] text-center text-[#fff]" @click="handleCopy(state.ustd_link)">
                 Copy
               </div>
             </div>
@@ -217,7 +217,7 @@ function handleCopy(val: string) {
         </div>
         <div class="mb-[20px] mt-[60px] w-full flex-center">
           <div class="w-[300px]">
-            <van-button round block color="#EAC286" native-type="submit">
+            <van-button round block color="#0099E6" native-type="submit">
               請完成支付後，提交訂單
             </van-button>
           </div>
@@ -228,7 +228,7 @@ function handleCopy(val: string) {
               <p>存入金額：</p>
               <span>{{ state.money }}USDT</span>
               <span class="mx-[4px]">≈</span>
-              <span class="text-[#EAC286]">{{
+              <span class="text-[#0099E6]">{{
                 `${(
                   Number(state.money) * Number(common.config.usdt_rate)
                 ).toFixed(2)}`
@@ -236,13 +236,13 @@ function handleCopy(val: string) {
             </div>
             <div class="mb-[14px] flex-start-center">
               <p>實際金額：</p>
-              <span class="text-[#EAC286]">{{
+              <span class="text-[#0099E6]">{{
                 `${(
                   Number(state.money) * Number(common.config.usdt_rate)
                 ).toFixed(2)}`
               }}</span>
             </div>
-            <p class="text-[#EAC286]">
+            <p class="text-[#0099E6]">
               交易所可能會收取手續費，交易所可能會收取手續費，交易所可能會收取手續費
             </p>
           </div>
@@ -276,7 +276,7 @@ function handleCopy(val: string) {
 }
 .card_active{
   background-color: #fff;
-  border: 2px solid #EAC286;
+  border: 2px solid #0099E6;
 }
 </style>
 

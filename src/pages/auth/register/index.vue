@@ -122,7 +122,7 @@ function handleCaptchaLink() {
                   <div
                     v-for="(item, index) in countryCode" :key="index" class="mb-[14px] flex-start-center text-sm"
                     :class="item.tel === state.currentCountryCode
-                      && 'text-[#EAC286]'
+                      && 'text-[#0099E6]'
                     " @click="handleCountryCode(item)"
                   >
                     <img :src="images[index]" alt="" class="w-[24px]" />
@@ -201,7 +201,7 @@ function handleCaptchaLink() {
             <div class="absolute left-0 top-4">
               <van-field name="rememberAccount">
                 <template #input>
-                  <van-checkbox v-model="state.rememberAccount" checked-color="#EAC286">
+                  <van-checkbox v-model="state.rememberAccount" checked-color="#0099E6">
                     記住賬號
                   </van-checkbox>
                 </template>
@@ -222,7 +222,7 @@ function handleCaptchaLink() {
                 <span class="text-[#9E9E9E]">已有账号？</span>  <span></span> 去登錄
           </div>
         <div class="text-right">
-          <a :href="common.config.kefu_link" target="_blank" rel="noopener noreferrer" class="text-sm text-[#EAC286]">聯繫客服</a>
+          <a :href="common.config.kefu_link" target="_blank" rel="noopener noreferrer" class="text-sm text-[#0099E6]">聯繫客服</a>
         </div>
       </van-form>
     </div>
@@ -234,7 +234,7 @@ function handleCaptchaLink() {
 .nav-active {
   //font-size: 22px;
   color: #fff;
-  background-color: #EAC286;
+  background-color: #0099E6;
 }
 
 :deep() {

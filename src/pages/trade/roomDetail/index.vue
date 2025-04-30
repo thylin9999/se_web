@@ -142,16 +142,16 @@ onBeforeMount(() => {
 <template>
   <div>
     <!--    <NavBar :bg="'main-bg'" :title="title" /> -->
-    <div class="main-bg h-[48px] flex items-center justify-between">
+    <div class="h-[48px] flex items-center justify-between">
       <div class="w-[30%]">
         <img :src="back" alt="" class="ml-[18px]" @click="goBack" />
       </div>
-      <div class="flex-1 text-center text-lg text-[#fff]">
+      <div class="flex-1 text-center text-lg text-[#000]">
         {{ title }}
       </div>
       <div class="w-[30%]"></div>
     </div>
-    <div class="main-bg relative h-[110px]">
+    <div class="relative h-[110px] trade-bg">
       <div class="nums absolute top-[30px] mx-[15px] w-[92%] rounded-5">
         <TotalBalance :noimg="true" />
       </div>
@@ -189,10 +189,10 @@ onBeforeMount(() => {
                   <div class="flex flex-center">
                     <div
                       class="label h-[44px] w-[80px] flex-between-center flex-shrink-0 pl-[5px] pr-[5px] font-500 lh-[44px]"
-                      :class="['bg-[#F9EFE3]', 'bg-[#DFF4E4]', 'bg-[#FFF2F1]', 'bg-[#F5E4E6]'][index % 3]"
+                      :class="['bg-[#0099E6]', 'bg-[#0099E6]', 'bg-[#0099E6]', 'bg-[#0099E6]'][index % 3]"
                     >
-                      <span class="text-[#333]">{{ item.name }}</span>
-                      <span class="text-[#333]">1:{{ item.rate }}</span>
+                      <span class="text-[#FFF]">{{ item.name }}</span>
+                      <span class="text-[#FFF]">1:{{ item.rate }}</span>
                     </div>
                     <div
                       class="input bg-[#F5F5F5]" :class="{
@@ -207,7 +207,7 @@ onBeforeMount(() => {
             </div>
           </div>
           <div class="btns mt-[20px] flex flex-between-center">
-            <span class="flex-1 text-center lh-[40px] text-[#EAC286]" @click="reset">撤銷</span>
+            <span class="flex-1 text-center lh-[40px] text-[#0099E6]" @click="reset">撤銷</span>
             <span class="active ml-[30px] flex-1 text-center lh-[40px]" @click="toBuy">認購</span>
           </div>
         </div>
@@ -256,7 +256,7 @@ onBeforeMount(() => {
   position: relative;
     color: #fff;
     //background: url("../../../../src/assets/images/trade/title_bg.png") no-repeat;
-    background-color: #D38F44;
+    background-color: #0099E6;
     border-radius: 10px;
     background-size: 100% 100%;
 }
@@ -281,10 +281,10 @@ onBeforeMount(() => {
 .btns {
   span {
     border-radius: 20px;
-    border: 1px solid #EAC286;
+    border: 1px solid #0099E6;
 
     &.active {
-      background: #EAC286;
+      background: #0099E6;
       color: #fff;
     }
   }
@@ -304,5 +304,10 @@ onBeforeMount(() => {
   .row {
     border-bottom: 1px solid #eee;
   }
+}
+
+.trade-bg{
+  background: url("../../../assets/images/user/user-bg.png");
+  background-size: 100% 100%;
 }
 </style>

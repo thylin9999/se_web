@@ -11,6 +11,8 @@ import infoBg from '~/assets/images/user/my-bg.png'
 
 const { fetchGlobalUserInfo } = useGlobalData()
 const user = useUserStore()
+console.log('--------------------')
+console.log( user )
 const router = useRouter()
 
 function toPage(path: string) {
@@ -30,9 +32,7 @@ async function afterRead(file: any) {
 
 <template>
   <div
-    class="h-[255px] w-full px-[15px] py-[20px]"
-    :style="{ background: `url(${infoBg})`, backgroundSize: '100% 80%', backgroundRepeat: 'no-repeat' }"
-  >
+    class="h-[255px] w-full px-[15px] py-[20px]">
     <div class="flex-between-center">
       <!--      <img :src="message" class="w-[24px] mr-[16px]" alt="" @click="toPage('/my/msgManage')"/> -->
       <img :src="setting" class="w-[24px]" alt="" @click="toPage('/my/setting')" />
@@ -46,10 +46,10 @@ async function afterRead(file: any) {
         />
       </van-uploader>
       <div class="flex flex-col" @click="toPage('/my/userCenter')">
-        <span class="mx-[6px] max-w-[120px] text-nowrap-ellipsis text-lg text-[#fff]">{{ user.userInfo.username
+        <span class="mx-[6px] max-w-[120px] text-nowrap-ellipsis text-lg text-[#000]">{{ user.userInfo.username
         }}</span>
         <span
-          class="mx-[6px] mt-[6px] max-w-[120px] text-nowrap-ellipsis text-base text-[#fff]"
+          class="mx-[6px] mt-[6px] max-w-[120px] text-nowrap-ellipsis text-base text-[#000]"
         >ID:{{ user.userInfo.id
         }}</span>
         <!--        <img :src="edit" alt="" class="w-[16px]" /> -->

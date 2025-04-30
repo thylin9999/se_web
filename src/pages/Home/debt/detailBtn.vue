@@ -25,10 +25,10 @@ onMounted(() => {
 <style scoped lang="scss">
 .notice{
   width: 90%;
-  margin: 20px auto;
+  margin: 2px auto 8px;
   color: #fff!important;
   overflow: hidden;
-  background-color: transparent;
+  background-color: #fff;
 }
 :deep(.van-icon__image) {
   width: 15px;
@@ -36,7 +36,7 @@ onMounted(() => {
   margin-right: 6px;
 }
 :deep(.van-notice-bar) {
-  color:#fff;
+  color:#99734D ;
   font-size: 12px;
   height: 30px;
   background-color: rgba(250,250,250,.3);

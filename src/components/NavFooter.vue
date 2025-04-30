@@ -79,7 +79,7 @@ function toPage(path: string, type?: string) {
             class="mb-[4px] w-[25px]"
           />
           <span
-            :class="route.path === item.path ? 'text-[#EAC286]' : 'text-[#8A7C7C]'"
+            :class="route.path === item.path ? 'text-[#0099E6]' : 'text-[#8A7C7C]'"
           >{{ item.name }}</span>
         </div>
         <!--        <div v-else class="mx-[20px] flex-center"> -->

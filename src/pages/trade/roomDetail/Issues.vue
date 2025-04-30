@@ -107,7 +107,7 @@ onMounted(() => {
                   item.sum }}</span>
               </div>
             </div>
-            <span class="ml-[10px] text-[#EAC286]">{{ item.play_way.substr(-2) }}</span>
+            <span class="ml-[10px] text-[#0099E6]">{{ item.play_way.substr(-2) }}</span>
           </div>
         </div>
         <span class="position-absolute right-[5px] top-[12px]" @click="toggle">

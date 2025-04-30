@@ -33,16 +33,16 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="mt-[10px] w-full flex-col-top-center px-[15px]">
-    <div class="w-full flex-col-top-center rounded-3 bg-[#F7DAB3]">
+  <div class="w-full flex-col-top-center px-[15px]">
+    <div class="w-full flex-col-top-center rounded-3">
       <div class="item mb-[14px] w-full">
-        <div class="p-[10px] text-[20px] text-[#755820]">
-          熱門推薦
-        </div>
-        <div class="h-[220px] w-full flex justify-around py-[5px]">
+<!--        <div class="p-[10px] text-[20px] text-[#755820]">-->
+<!--          熱門推薦-->
+<!--        </div>-->
+        <div class="h-[174px] w-full flex justify-around py-[5px]">
           <div class="w-[45%]">
             <img
-              :src="bannerList[0]" alt="" class="h-[100%] w-[100%] rounded-[6px] bg-cover"
+              :src="bannerList[0]" alt="" class="h-[100%] w-[100%] rounded-[6px] bg-cover bg-[#F5F7FB]"
               @click="toPage(`/home/news/detail?id=${newsList[0].id}`)"
             />
           </div>

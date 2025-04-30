@@ -5,6 +5,7 @@ import dabt from './debt/index.vue'
 import news from './news/index.vue'
 import swiper from './swiper/index.vue'
 import NoticeDialog from '~/components/NoticeDialog.vue'
+import lineChart from '~/pages/market/lineChart.vue'
 
 const router = useRouter()
 
@@ -23,11 +24,15 @@ onMounted(() => {
 
 <template>
   <dabt />
-  <swiper />
+<!--  <swiper />-->
   <news />
   <!--  <notice /> -->
 
   <NoticeDialog />
+  <div class="mb-[15px] bg-white pl-[10px] pr-[10px]">
+    <span class="dot pl-[15px] line-height-[40px]">市場趨勢</span>
+    <lineChart />
+  </div>
 </template>
 
 <style scoped></style>

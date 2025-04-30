@@ -24,14 +24,14 @@ onMounted(() => {
       <!--        <div class="p-l-[6px]"> -->
       <!--          行情聚焦 -->
       <!--        </div> -->
-      <!--        <div class="more-text bg-[#EAC286] p-[4px] text-xs text-[#FFF]" @click="toPage('/market')"> -->
+      <!--        <div class="more-text bg-[#0099E6] p-[4px] text-xs text-[#FFF]" @click="toPage('/market')"> -->
       <!--          查看更多 > -->
       <!--        </div> -->
       <!--      </div> -->
       <!--      <div class="m-auto h-[120px] w-full rounded-[8px]"> -->
       <!--        <img class="h-full w-full" :src="active" alt="" @click="toPage('/market')" /> -->
       <!--      </div> -->
-      <van-swipe class="m-auto h-[120px] w-[98%] rounded-[8px]" :autoplay="3000" indicator-color="#EAC286">
+      <van-swipe class="m-auto h-[120px] w-[98%] rounded-[8px]" :autoplay="3000" indicator-color="#0099E6">
         <van-swipe-item v-for="(item, index) in carouselList" :key="index" class="rounded-[8px] bg-primary">
           <van-image
             class="img-cover rounded-[8px]"

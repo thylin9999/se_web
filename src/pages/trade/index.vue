@@ -113,7 +113,7 @@ onMounted(() => {
     <div class="w-full">
       <div class="top-box p-[10px]">
         <span
-          class="relative display-block w-full pl-[10px] pt-[20px] text-center text-[20px] line-height-[64px] text-[#fff]"
+          class="relative display-block w-full pl-[10px] pt-[20px] text-center text-[20px] line-height-[64px] text-[#000]"
         >產品</span>
         <div class="mx-[0px] border-white">
           <TotalBalance />
@@ -127,10 +127,10 @@ onMounted(() => {
           <div class="px-[10px] py-[10px] py-[15px] text-base">
             交易倉選擇
           </div>
-          <div class="list mb-[70px] flex-col-center">
+          <div class="list mb-[170px] flex-col-center">
             <div
               v-for="room in rooms" :key="room.id"
-              class="row position-relative mb-[6px] h-[140px] w-[94%] overflow-hidden"
+              class="row position-relative mb-[6px] h-[140px] w-[94%] overflow-hidden card"
               :style="{ background: room.bg } "
               @click="toPage(room)"
             >
@@ -184,10 +184,10 @@ onMounted(() => {
 }
 
 .top-box {
-    //background-image: url("../../assets/images/user/user-bg.png");
-    //background-repeat: no-repeat;
-    //background-size: 100% 100%;
-    background-image: linear-gradient(to right, #F5C99C 0%, #D38D42 100%);
+    background-image: url("../../assets/images/user/user-bg.png");
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    //background-image: linear-gradient(to right, #F5C99C 0%, #D38D42 100%);
 }
 
 .ul-box {
@@ -198,5 +198,9 @@ onMounted(() => {
 .text-xl {
     font-size: 14px;
     color: #333;
+}
+
+.card{
+  border-radius: 0!important;
 }
 </style>
