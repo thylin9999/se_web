@@ -149,7 +149,7 @@ onMounted(() => {
   <div class="body h-full">
     <div class="content w-full">
       <span class="title-top-dingqi display-block w-full text-center text-[24px] line-height-[54px]">
-        <img class="back" :src="back" alt="" @click="goBack" />
+        <img class="back w-[10px]" :src="back" alt="" @click="goBack" />
         <span class="mr-[46px] text-[#000]">定期</span>
       </span>
       <div class="box-1 relative h-[140px]">

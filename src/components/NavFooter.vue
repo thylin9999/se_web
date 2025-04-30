@@ -4,8 +4,10 @@ import homeActive from '~/assets/images/icons/icon_home_active.png'
 import market from '~/assets/images/icons/icon_market.png'
 import marketActive from '~/assets/images/icons/icon_market_active.png'
 
-import trade from '~/assets/images/icons/icon_trade.png'
-import tradeActive from '~/assets/images/icons/icon_trade_active.png'
+// import trade from '~/assets/images/icons/icon_trade.png'
+// import tradeActive from '~/assets/images/icons/icon_trade_active.png'
+import trade from '~/assets/images/icons/icon_zx.png'
+import tradeActive from '~/assets/images/icons/icon_zx_active.png'
 
 // import trade from '~/assets/images/icons/icon_trade.png'
 import customer from '~/assets/images/icons/icon_customer.png'
@@ -31,12 +33,6 @@ const navList = [
     activeIcon: marketActive,
   },
   {
-    name: '行情',
-    path: '/market',
-    icon: trade,
-    activeIcon: tradeActive,
-  },
-  {
     name: '客服',
     path: '/customer',
     // path: common.config.kefu_link,
@@ -44,6 +40,13 @@ const navList = [
     // type: 'link',
     activeIcon: customerActive,
   },
+  {
+    name: '資訊',
+    path: '/market',
+    icon: trade,
+    activeIcon: tradeActive,
+  },
+
   {
     name: '我的',
     path: '/my',

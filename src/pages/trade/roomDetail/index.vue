@@ -144,7 +144,7 @@ onBeforeMount(() => {
     <!--    <NavBar :bg="'main-bg'" :title="title" /> -->
     <div class="h-[48px] flex items-center justify-between">
       <div class="w-[30%]">
-        <img :src="back" alt="" class="ml-[18px]" @click="goBack" />
+        <img :src="back" alt="" class="ml-[18px] w-[10px]" @click="goBack" />
       </div>
       <div class="flex-1 text-center text-lg text-[#000]">
         {{ title }}
