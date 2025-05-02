@@ -58,8 +58,11 @@ function toPage(path: string, type?: string) {
   // console.log(path)
   if (path && path === '/customer')
     window.location.href = common.config.kefu_link2
-  else router.push(path)
 
+  else if (path && path === '/market')
+    window.location.href = common.config.zixun_link
+
+  else router.push(path)
   // router.push(path)
 }
 </script>

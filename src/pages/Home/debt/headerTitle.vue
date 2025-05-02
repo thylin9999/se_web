@@ -9,13 +9,13 @@ import headerTitle from '~/assets/images/home/header_title.png'
 <template>
   <div class="z-10 flex-between-center items-center px-[10px] py-[20px]" :class="{ 'py-[20px]': userToken.getToken() }">
     <div style="display:flex">
-      <img :src="headerTitle" class="w-[40px]" alt="" />
-      <div style="display: flex;align-items: center;padding: 0 10px;color: #fff">富邦理財</div>
+      <img :src="headerTitle" class="h-[34px]" alt="" />
+      <!--      <div style="display: flex;align-items: center;padding: 0 10px;color: #fff">富邦理財</div> -->
     </div>
     <div>
       <div
-        style="border: 1px solid #fff"
         v-if="!userToken.getToken()"
+        style="border: 1px solid #fff"
         class="fs-[12px] mt-[10px] h-[30px] rounded-5 pl-[10px] pr-[10px] lh-[30px] text-[#fff]"
       >
         <router-link to="/auth/login" class="mx-[4px] text-base lh-[20px] text-[#fff] no-underline">
