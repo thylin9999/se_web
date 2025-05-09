@@ -9,7 +9,7 @@ const time = ref()
 async function getBalance() {
   time.value = setInterval(() => {
     fetchGetUserBalance()
-  }, 3000)
+  }, 5000)
 }
 
 onMounted(() => {

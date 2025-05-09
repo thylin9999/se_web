@@ -147,7 +147,7 @@ onMounted(() => {
 
 <template>
   <div class="body h-full">
-    <div class="content w-full">
+    <div class="content h-[130%] w-full">
       <span class="title-top-dingqi display-block w-full text-center text-[24px] line-height-[54px]">
         <img class="back w-[10px]" :src="back" alt="" @click="goBack" />
         <span class="mr-[46px] text-[#000]">定期</span>
@@ -159,7 +159,7 @@ onMounted(() => {
           <img class="absolute right-2 top-0 w-[100px]" src="../../assets/images/home/top-con.png" alt="" />
           <TotalBalance />
           <div
-            class="profit m-auto w-[90%] flex flex-center rounded-[10px] pb-[10px] bg-[#fff] pt-[10px]"
+            class="profit m-auto w-[90%] flex flex-center rounded-[10px] bg-[#fff] pb-[10px] pt-[10px]"
           >
             <div class="flex flex-1 flex-col text-center">
               <span class="text-base text-[#000]">總收益</span>

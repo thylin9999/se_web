@@ -11,7 +11,7 @@ const timer = ref()
 async function getBalance() {
   timer.value = setInterval(() => {
     fetchGetUserBalance()
-  }, 3000)
+  }, 5000)
 }
 
 onMounted(() => {

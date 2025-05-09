@@ -8,7 +8,7 @@ const userInfo = reactive({
   real_name: user.userInfo.real_name,
   mobile: user.userInfo.mobile,
   nickname: user.userInfo.nickname,
-  email: user.userInfo.email
+  email: user.userInfo.email,
 })
 
 function toPage(path: string) {
@@ -30,7 +30,7 @@ async function onSubmit(values: any) {
     real_name: values.real_name,
     mobile: values.mobile,
     nickname: values.nickname,
-    email: values.email
+    email: values.email,
   })
   if (res.code === 200) {
     showSuccessToast(res.msg)
@@ -58,7 +58,7 @@ async function onSubmit(values: any) {
     <NavBar title="基本資料" />
     <div class="w-full bg-white pb-[40px]">
       <div class="w-full flex-col-center pt-[20px]">
-        <van-uploader :after-read="afterRead">
+        <van-uploader :after-read="afterRead" disabled>
           <UserAvatar round class="h-[64px] w-[64px]" :src="user.userInfo.url_img" />
         </van-uploader>
 
@@ -67,12 +67,18 @@ async function onSubmit(values: any) {
 
       <van-form class="mt-[20px]" @submit="onSubmit">
         <van-cell-group>
-          <van-field v-model="userInfo.real_name" label="真實姓名" placeholder="請填寫真實姓名" required name="real_name"
-            :rules="[{ required: true, message: '請填寫真實姓名' }]" :disabled="user.userInfo.real_name" />
-          <van-field v-model="userInfo.nickname" name="nickname" label="用戶暱稱" placeholder="請填寫用戶暱稱"
-            :rules="[{ required: true, message: '請填寫用戶暱稱' }]" />
-          <van-field v-model="userInfo.mobile" name="mobile" label="手機號碼" placeholder="請填寫手機號碼"
-            :rules="[{ pattern: /^\d*$/, message: '請填寫數字' }, { required: true, message: '請填寫手機號碼' }]" />
+          <van-field
+            v-model="userInfo.real_name" label="真實姓名" placeholder="請填寫真實姓名" required name="real_name"
+            :rules="[{ required: true, message: '請填寫真實姓名' }]" :disabled="user.userInfo.real_name"
+          />
+          <van-field
+            v-model="userInfo.nickname" name="nickname" label="用戶暱稱" placeholder="請填寫用戶暱稱"
+            :rules="[{ required: true, message: '請填寫用戶暱稱' }]"
+          />
+          <van-field
+            v-model="userInfo.mobile" name="mobile" label="手機號碼" placeholder="請填寫手機號碼"
+            :rules="[{ pattern: /^\d*$/, message: '請填寫數字' }, { required: true, message: '請填寫手機號碼' }]"
+          />
           <van-field v-model="userInfo.email" name="email" disabled label="用戶郵箱" />
         </van-cell-group>
         <div class="mt-[20px] w-full flex-center">

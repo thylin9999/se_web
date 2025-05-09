@@ -20,7 +20,7 @@ const state = reactive({
 async function getBalance() {
   time.value = setInterval(() => {
     fetchGetUserBalance()
-  }, 3000)
+  }, 5000)
 }
 function handleMoney() {
   state.money = formatToNumber(state.formatMoney)

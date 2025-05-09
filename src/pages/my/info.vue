@@ -7,12 +7,11 @@ import setting from '~/assets/images/icons/icon_setting.png'
 // import message from '~/assets/images/icons/icon_messages.png'
 // import infoBg from '~/assets/images/auth/info_bg.png'
 // const infoBg = 'to right, #ff5947 5%, #ff5f43 57%,#ff8c3e 100%'
-import infoBg from '~/assets/images/user/my-bg.png'
 
 const { fetchGlobalUserInfo } = useGlobalData()
 const user = useUserStore()
 console.log('--------------------')
-console.log( user )
+console.log(user)
 const router = useRouter()
 
 function toPage(path: string) {
@@ -32,13 +31,14 @@ async function afterRead(file: any) {
 
 <template>
   <div
-    class="h-[255px] w-full px-[15px] py-[20px]">
+    class="h-[255px] w-full px-[15px] py-[20px]"
+  >
     <div class="flex-between-center">
       <!--      <img :src="message" class="w-[24px] mr-[16px]" alt="" @click="toPage('/my/msgManage')"/> -->
       <img :src="setting" class="w-[24px]" alt="" @click="toPage('/my/setting')" />
     </div>
     <div class="flex-col-start mt-[0px] mt-[0px] w-full flex items-center">
-      <van-uploader :after-read="afterRead">
+      <van-uploader :after-read="afterRead" disabled>
         <UserAvatar
           round
           class="h-[60px] w-[60px]"
