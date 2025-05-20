@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import default_avatar from '~/assets/images/user/default_avatar.png'
+import default_avatar from '~/assets/images/app/no_text_icon.png'
 
 const props = defineProps({
   src: String,
@@ -13,7 +13,7 @@ const common = useCommonStore()
   <van-image
     :round="props.round"
     :class="props.class"
-    :src="props.src ? `${common.config.img_url}${props.src}` : default_avatar "
+    :src="props.src ? default_avatar : default_avatar "
   />
 </template>
 

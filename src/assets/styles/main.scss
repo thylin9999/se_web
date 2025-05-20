@@ -80,3 +80,7 @@ body,
   background-image: linear-gradient(-77deg, #0099E6 0%, #0099E6 96%)!important;
   color: #fff!important;
 }
+
+.van-uploader__wrapper, .van-uploader__wrapper--disabled{
+  opacity: 1!important;
+}
