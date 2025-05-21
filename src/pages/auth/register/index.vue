@@ -82,19 +82,21 @@ function handleCaptchaLink() {
 </script>
 
 <template>
-  <div class="form-box m-auto mt-[0px] w-[100%] rounded-2 bg-white p-[30px] py-[10px]">
-    <!--    <div class="h-40px] m-auto w-[60%] flex-start-center rounded-5 bg-[#ffeeee] text-center text-lg text-[#ff4348]"> -->
-    <!--      <div -->
-    <!--        v-for="(item, index) in navList" :key="index" class="h-full w-[50%] rounded-5 lh-[40px]" -->
-    <!--        :class="route.path === item.path && 'nav-active'" @click="toPage(item.path)" -->
-    <!--      > -->
-    <!--        {{ item.name }} -->
-    <!--      </div> -->
-    <!--    </div> -->
+  <div class="form-box m-auto mt-[20px] w-[100%] h-[100%] rounded-2 bg-white p-[30px] py-[10px]">
+      <div class="h-20px] w-[30%] flex-start-center text-center text-sm text-[#9CA3AF] py-[20px]">
+        <div
+          v-for="(item, index) in navList" :key="index" class="h-full w-[50%] lh-[20px]"
+          :class="route.path === item.path && 'nav-active'" @click="toPage(item.path)"
+        >
+          {{ item.name }}
+        </div>
+      </div>
     <div class="mt-[0px] min-h-[362px] w-full">
       <van-form @submit="onSubmit">
         <van-cell-group>
+          <p class="text-sm text-gray-700 p-8px">用戶名</p>
           <van-field
+            class="custom-field-border"
             v-model="state.params.username" name="username" placeholder="請填寫用戶名" :rules="[
               {
                 pattern: /^[A-Za-z0-9]{6,12}$/,
@@ -104,17 +106,19 @@ function handleCaptchaLink() {
             ]"
           >
             <template #label>
-              <img :src="authUser" class="relative top-[0px] w-[20px]" alt="" />
+<!--              <img :src="authUser" class="relative top-[0px] w-[20px]" alt="" />-->
             </template>
           </van-field>
+          <p class="text-sm text-gray-700 p-8px">手機號</p>
           <van-field
+            class="custom-field-border"
             v-model="state.params.mobile" name="mobile" placeholder="請填寫手機號" :rules="[
               { pattern: /^\d*$/, message: '請填寫數字' },
               { required: true, message: '請填寫手機號' },
             ]"
           >
             <template #label>
-              <img :src="authMobile" class="relative top-[0] w-[20px]" alt="" />
+<!--              <img :src="authMobile" class="relative top-[0] w-[20px]" alt="" />-->
             </template>
             <template #right-icon>
               <van-popover v-model:show="state.showPopover" placement="bottom-end">
@@ -122,7 +126,7 @@ function handleCaptchaLink() {
                   <div
                     v-for="(item, index) in countryCode" :key="index" class="mb-[14px] flex-start-center text-sm"
                     :class="item.tel === state.currentCountryCode
-                      && 'text-[#FF7B21]'
+                      && 'text-[#CE0058]'
                     " @click="handleCountryCode(item)"
                   >
                     <img :src="images[index]" alt="" class="w-[24px]" />
@@ -142,12 +146,15 @@ function handleCaptchaLink() {
               </van-popover>
             </template>
           </van-field>
-          <van-field v-model="state.params.email" :required="false" name="email" placeholder="請填寫郵箱(非必填)">
+          <p class="text-sm text-gray-700 p-8px">郵箱</p>
+          <van-field  class="custom-field-border" v-model="state.params.email" :required="false" name="email" placeholder="請填寫郵箱(非必填)">
             <template #label>
-              <img :src="authEmail" class="relative top-[2px] w-[20px]" alt="" />
+<!--              <img :src="authEmail" class="relative top-[2px] w-[20px]" alt="" />-->
             </template>
           </van-field>
+          <p class="text-sm text-gray-700 p-8px">密碼</p>
           <van-field
+            class="custom-field-border"
             v-model="state.params.password" :right-icon="!state.passwordStatus ? 'closed-eye' : 'eye-o'"
             :type="!state.passwordStatus ? 'password' : 'text'" name="password" placeholder="請填寫密碼" maxlength="12"
             :rules="[
@@ -159,10 +166,12 @@ function handleCaptchaLink() {
             ]" @click-right-icon="state.passwordStatus = !state.passwordStatus"
           >
             <template #label>
-              <img :src="authLock" class="relative top-[0px] w-[20px]" alt="" />
+<!--              <img :src="authLock" class="relative top-[0px] w-[20px]" alt="" />-->
             </template>
           </van-field>
+          <p class="text-sm text-gray-700 p-8px">確認密碼</p>
           <van-field
+            class="custom-field-border"
             v-model="state.params.confirm_password"
             :right-icon="!state.confirmPasswordStatus ? 'closed-eye' : 'eye-o'"
             :type="!state.confirmPasswordStatus ? 'password' : 'text'" name="confirm_password" placeholder="請填寫確認密碼"
@@ -181,17 +190,19 @@ function handleCaptchaLink() {
             ]" @click-right-icon="state.confirmPasswordStatus = !state.confirmPasswordStatus"
           >
             <template #label>
-              <img :src="authLock" class="relative top-[0px] w-[20px]" alt="" />
+<!--              <img :src="authLock" class="relative top-[0px] w-[20px]" alt="" />-->
             </template>
           </van-field>
+          <p class="text-sm text-gray-700 p-8px">驗證碼</p>
           <van-field
+            class="custom-field-border"
             v-model="state.params.captcha" name="captcha" placeholder="請填寫驗證碼" maxlength="4" :rules="[
               { pattern: /^\d{4}$/, message: '請填寫4位數字驗證碼' },
               { required: true, message: '請填寫驗證碼' },
             ]"
           >
             <template #label>
-              <img :src="authSafe" class="relative top-[8px] w-[20px]" alt="" />
+<!--              <img :src="authSafe" class="relative top-[8px] w-[20px]" alt="" />-->
             </template>
             <template #right-icon>
               <img :src="state.captchaLink" class="h-[28px] w-[120px]" alt="" @click="handleCaptchaLink" />
@@ -201,7 +212,7 @@ function handleCaptchaLink() {
             <div class="absolute left-0">
               <van-field name="rememberAccount">
                 <template #input>
-                  <van-checkbox v-model="state.rememberAccount" checked-color="#FF7B21">
+                  <van-checkbox v-model="state.rememberAccount" checked-color="#CE0058">
                     記住賬號
                   </van-checkbox>
                 </template>
@@ -210,15 +221,15 @@ function handleCaptchaLink() {
           </div>
         </van-cell-group>
 
-        <div class="mb-[20px] mt-[40px]" @click="toPage('/auth/login')">
-          <van-button
-            block
-            native-type="submit"
-          >
-            立即登錄
-          </van-button>
-        </div>
-        <div class="mb-[20px]">
+<!--        <div class="mb-[20px] mt-[40px]" @click="toPage('/auth/login')">-->
+<!--          <van-button-->
+<!--            block-->
+<!--            native-type="submit"-->
+<!--          >-->
+<!--            立即登錄-->
+<!--          </van-button>-->
+<!--        </div>-->
+        <div class="mt-[40px] pb-[240px]">
           <van-button
             block type="primary"
             native-type="submit"
@@ -227,7 +238,7 @@ function handleCaptchaLink() {
           </van-button>
         </div>
         <div class="text-right">
-          <a :href="common.config.kefu_link" target="_blank" rel="noopener noreferrer" class="text-sm text-[#FF7B21]">聯繫客服</a>
+          <a :href="common.config.kefu_link" target="_blank" rel="noopener noreferrer" class="text-sm text-[#CE0058]">聯繫客服</a>
         </div>
       </van-form>
     </div>
@@ -243,8 +254,21 @@ function handleCaptchaLink() {
 
 .nav-active {
   //font-size: 22px;
-  color: #fff;
-  background-color: #FF7B21;
+  color: #CE0058;
+  //background-color: #CE0058;
+  position: relative;
+}
+.nav-active::after {
+  position: absolute;
+  width: 50%;
+  left: 25%;
+  height: 3px;
+  bottom: -6px;
+  background-color: #CE0058;
+  content: '';
+  //font-size: 22px;
+  //color: #CE0058;
+  //background-color: #CE0058;
 }
 
 :deep() {
@@ -265,6 +289,10 @@ function handleCaptchaLink() {
       font-size: 20px;
     }
   }
+}
+.custom-field-border{
+  border: 1px solid #CBCCCE;
+  border-radius: 8px;
 }
 </style>
 

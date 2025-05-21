@@ -32,7 +32,7 @@ body,
 }
 
 :root {
-  --van-primary-color: #FF7B21 !important;
+  --van-primary-color: #CE0058 !important;
 }
 
 .app-dialog {
@@ -76,7 +76,7 @@ body,
   background-color:  var(--van-toast-background) !important;
 }
 .van-button--primary{
-  background-image: linear-gradient(-77deg, #FF7B21 0%, #FF7B21 96%)!important;
+  background-image: linear-gradient(-77deg, #CE0058 0%, #CE0058 96%)!important;
   color: #fff!important;
   border: none;
 }
@@ -84,7 +84,7 @@ body,
 //记住账户
 .van-checkbox__icon--checked{
   .van-icon {
-    background-color: #FF7B21!important;
+    background-color: #CE0058!important;
     border: none!important;
   }
 }

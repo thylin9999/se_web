@@ -74,7 +74,7 @@ async function onSubmit(values: any) {
         />
         <div class="w-full flex-start-center py-[10px] text-sm">
           <span class="text-assist7">單筆贖回範圍 </span>
-          <span class="text-[#FF7B21]">{{ formatMoney1(common.config.withdraw_min) }} - {{
+          <span class="text-[#CE0058]">{{ formatMoney1(common.config.withdraw_min) }} - {{
             formatMoney1(common.config.withdraw_max) }}</span>
         </div>
         <div class="mt-[10px] w-full border-b-solid border-light">
@@ -90,7 +90,7 @@ async function onSubmit(values: any) {
         <div v-if="state.money" class="my-[14px] w-full text-assist5">
           <p class="mb-[4px]">
             預計到賬：
-            <span class="text-[#FF7B21]">{{
+            <span class="text-[#CE0058]">{{
               formatAmount(`${(Number(state.money) / Number(common.config.xgcard_rate)).toFixed(4)}`, 4)
             }}</span>
             HKD

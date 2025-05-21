@@ -13,24 +13,24 @@ import headerTitle from '~/assets/images/home/header_title.png'
     </div>
     <div>
       <div v-if="userToken.getToken()" class="flex-center">
-        <!--        <span class="mr-[4px] text-md text-[#fafafa] text-[#FF7B21]">{{ user.userInfo.username }}</span> -->
+        <!--        <span class="mr-[4px] text-md text-[#fafafa] text-[#CE0058]">{{ user.userInfo.username }}</span> -->
         <!--        <UserAvatar -->
         <!--          round -->
         <!--          class="h-[30px] w-[30px] flex-1" -->
         <!--          :src="user.userInfo.url_img" -->
         <!--        /> -->
       </div>
-      <div v-else class="flex-center rounded-[16px] p-[8px] text-[#FF7B21]">
+      <div v-else class="flex-center rounded-[16px] p-[8px] text-[#CE0058]">
         <!--        <img :src="logoicon" class="w-[100px]" alt="" /> -->
       </div>
     </div>
 
     <div v-if="!userToken.getToken()" class="fs-[12px] mt-[10px] h-[30px] rounded-5 bg-[#fff] pl-[10px] pr-[10px] lh-[30px] text-[#fff]">
-      <router-link to="/auth/login" class="mx-[4px] text-base lh-[20px] text-[#FF7B21] no-underline">
+      <router-link to="/auth/login" class="mx-[4px] text-base lh-[20px] text-[#CE0058] no-underline">
         登錄
       </router-link>
-      <span class="text-[#FF7B21]">/</span>
-      <router-link to="/auth/register" class="mx-[4px] text-base text-[#FF7B21] no-underline">
+      <span class="text-[#CE0058]">/</span>
+      <router-link to="/auth/register" class="mx-[4px] text-base text-[#CE0058] no-underline">
         註冊
       </router-link>
     </div>

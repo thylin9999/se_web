@@ -62,19 +62,21 @@ function handleCaptchaLink() {
 </script>
 
 <template>
-  <div class="form-box m-auto mt-[40px] w-[100%] rounded-2 bg-white p-[30px] py-[10px]">
-    <!--    <div class="h-40px] m-auto w-[60%] flex-start-center rounded-5 bg-[#ffeeee] text-center text-lg text-[#ff4348]"> -->
-    <!--      <div -->
-    <!--        v-for="(item, index) in navList" :key="index" class="h-full w-[50%] rounded-5 lh-[40px]" -->
-    <!--        :class="route.path === item.path && 'nav-active'" @click="toPage(item.path)" -->
-    <!--      > -->
-    <!--        {{ item.name }} -->
-    <!--      </div> -->
-    <!--    </div> -->
+  <div class="form-box m-auto mt-[20px] w-[100%] h-[100%] rounded-2 bg-white p-[30px] py-[10px]">
+        <div class="h-20px] w-[30%] flex-start-center text-center text-sm text-[#9CA3AF] py-[20px]">
+          <div
+            v-for="(item, index) in navList" :key="index" class="h-full w-[50%] lh-[20px]"
+            :class="route.path === item.path && 'nav-active'" @click="toPage(item.path)"
+          >
+            {{ item.name }}
+          </div>
+        </div>
     <div class="mt-[0px] min-h-[362px] w-full">
       <van-form @submit="onSubmit">
         <van-cell-group>
+          <p class="text-sm text-gray-700 p-8px">用戶名</p>
           <van-field
+            class="custom-field-border"
             v-model="state.username" name="username" placeholder="請填寫用戶名" :rules="[
               {
                 pattern: /^[A-Za-z0-9]{6,12}$/,
@@ -84,10 +86,12 @@ function handleCaptchaLink() {
             ]"
           >
             <template #label>
-              <img :src="authUser" class="relative top-[0px] w-[20px]" alt="" />
+<!--              <img :src="authUser" class="relative top-[0px] w-[20px]" alt="" />-->
             </template>
           </van-field>
+          <p class="text-sm text-gray-700 p-8px">密碼</p>
           <van-field
+            class="custom-field-border"
             v-model="state.password" name="password" placeholder="請填寫密碼"
             :right-icon="!state.passwordStatus ? 'closed-eye' : 'eye-o'"
             :type="!state.passwordStatus ? 'password' : 'text'" maxlength="12" :rules="[
@@ -99,17 +103,19 @@ function handleCaptchaLink() {
             ]" @click-right-icon="state.passwordStatus = !state.passwordStatus"
           >
             <template #label>
-              <img :src="authLock" class="relative top-[0px] w-[20px]" alt="" />
+<!--              <img :src="authLock" class="relative top-[0px] w-[20px]" alt="" />-->
             </template>
           </van-field>
+          <p class="text-sm text-gray-700  p-6px">驗證碼</p>
           <van-field
+            class="custom-field-border"
             v-model="state.captcha" name="captcha" placeholder="請填寫驗證碼" :rules="[
               { pattern: /^\d{4}$/, message: '請填寫4位數字驗證碼' },
               { required: true, message: '請填寫驗證碼' },
             ]"
           >
             <template #label>
-              <img :src="authSafe" class="relative top-[8px] w-[20px]" alt="" />
+<!--              <img :src="authSafe" class="relative top-[8px] w-[20px]" alt="" />-->
             </template>
             <template #right-icon>
               <img :src="captchaLink" class="h-[28px] w-[120px]" alt="" @click="handleCaptchaLink" />
@@ -119,7 +125,7 @@ function handleCaptchaLink() {
             <div class="absolute left-0">
               <van-field name="rememberAccount">
                 <template #input>
-                  <van-checkbox v-model="state.rememberAccount" checked-color="#FF7B21" class="text-[#FF7B21]">
+                  <van-checkbox v-model="state.rememberAccount" checked-color="#CE0058" class="text-[#CE0058]">
                     記住賬號
                   </van-checkbox>
                 </template>
@@ -136,16 +142,16 @@ function handleCaptchaLink() {
             立即登錄
           </van-button>
         </div>
-        <div class="mb-[20px]" @click="toPage('/auth/register')">
-          <van-button
-            block
-            native-type="submit"
-          >
-            立即註冊
-          </van-button>
-        </div>
+<!--        <div class="mb-[20px]" @click="toPage('/auth/register')">-->
+<!--          <van-button-->
+<!--            block-->
+<!--            native-type="submit"-->
+<!--          >-->
+<!--            立即註冊-->
+<!--          </van-button>-->
+<!--        </div>-->
         <div class="text-right">
-          <a :href="common.config.kefu_link" target="_blank" rel="noopener noreferrer" class="text-sm text-[#FF7B21]">聯繫客服</a>
+          <a :href="common.config.kefu_link" target="_blank" rel="noopener noreferrer" class="text-sm text-[#CE0058]">聯繫客服</a>
         </div>
       </van-form>
     </div>
@@ -158,11 +164,23 @@ function handleCaptchaLink() {
   //box-shadow: 0 5px 15px 0 rgba(0, 0, 0, 0.10);
   //border-radius: 20px 20px 20px 20px;
 }
-
 .nav-active {
   //font-size: 22px;
-  color: #fff;
-  background-color: #FF7B21;
+  color: #CE0058;
+  //background-color: #CE0058;
+  position: relative;
+}
+.nav-active::after {
+  position: absolute;
+  width: 50%;
+  left: 25%;
+  height: 3px;
+  bottom: -6px;
+  background-color: #CE0058;
+  content: '';
+  //font-size: 22px;
+  //color: #CE0058;
+  //background-color: #CE0058;
 }
 
 :deep() {
@@ -183,6 +201,10 @@ function handleCaptchaLink() {
       font-size: 20px;
     }
   }
+}
+.custom-field-border{
+  border: 1px solid #CBCCCE;
+  border-radius: 8px;
 }
 </style>
 
