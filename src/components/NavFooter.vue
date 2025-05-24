@@ -39,7 +39,7 @@ const navList = [
   },
   {
     name: '資訊',
-    path: '/zx',
+    path: '/zixun',
     icon: trade,
     activeIcon: tradeActive,
   },
@@ -53,8 +53,6 @@ const navList = [
 function toPage(path: string, type?: string) {
   if (path && path === '/customer')
     window.location.href = common.config.kefu_link2
-  else if (path && path === '/zx')
-    window.location.href = common.config.zixun_link
   else
     router.push(path)
 }
