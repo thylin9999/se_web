@@ -185,10 +185,10 @@ onBeforeMount(() => {
                   <div class="flex flex-center">
                     <div
                       class="label h-[40px] w-[80px] flex-between-center flex-shrink-0 pl-[5px] pr-[5px] font-500 lh-[44px]"
-                      :class="['bg-[#F9EFE3]', 'bg-[#DFF4E4]', 'bg-[#FFF2F1]', 'bg-[#F5E4E6]'][index % 3]"
+                      :class="['bg-[#CE0058]', 'bg-[#CE0058]', 'bg-[#CE0058]', 'bg-[#CE0058]'][index % 3]"
                     >
-                      <span class="text-[#333]">{{ item.name }}</span>
-                      <span class="text-[#333]">1:{{ item.rate }}</span>
+                      <span class="text-[#fff]">{{ item.name }}</span>
+                      <span class="text-[#fff]">1:{{ item.rate }}</span>
                     </div>
                     <div
                       class="input bg-[#fff]" :class="{
@@ -250,8 +250,8 @@ onBeforeMount(() => {
 }
 .tab.is-active {
   position: relative;
-    color: #fff;
-    background: url("../../../../src/assets/images/trade/title_bg.png") no-repeat;
+    color: #CE0058;
+    //background: url("../../../../src/assets/images/trade/title_bg.png") no-repeat;
     background-size: 100% 100%;
     border: none;
 }
