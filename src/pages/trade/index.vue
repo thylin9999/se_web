@@ -125,9 +125,7 @@ onMounted(() => {
       <!--      </div> -->
       <van-nav-bar
         title="交易中心"
-        left-arrow
         fixed
-        @click-left="goBack"
       />
       <div class="main-bg relative mt-[40px] h-[110px]">
         <div class="nums absolute top-[30px] mx-[15px] w-[92%] rounded-2">

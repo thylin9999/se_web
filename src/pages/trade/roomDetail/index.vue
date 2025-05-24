@@ -5,7 +5,6 @@ import lineChart from '../../market/lineChart.vue'
 import TotalBalance from '../TotalBalance.vue'
 import Issues from './Issues.vue'
 import { getStorage } from '~/utils/storage'
-import back from '~/assets/images/home/arrow-right.png'
 
 const route = useRoute()
 const router = useRouter()
@@ -141,11 +140,8 @@ onBeforeMount(() => {
 
 <template>
   <div>
-    <!--    <NavBar :bg="'main-bg'" :title="title" /> -->
+    <NavBar bg="main-bg" :title="title" />
     <div class="main-bg h-[48px] flex items-center justify-between">
-      <div class="w-[30%]">
-        <img :src="back" alt="" class="ml-[18px]" @click="goBack" />
-      </div>
       <div class="flex-1 text-center text-lg text-[#fff]">
         {{ title }}
       </div>
