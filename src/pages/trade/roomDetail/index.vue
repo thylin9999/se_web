@@ -152,7 +152,7 @@ onBeforeMount(() => {
       <div class="w-[30%]"></div>
     </div>
     <div class="main-bg relative h-[110px]">
-      <div class="nums absolute top-[30px] mx-[15px] w-[92%] rounded-5">
+      <div class="nums absolute top-[30px] mx-[15px] w-[92%] rounded-2">
         <TotalBalance :noimg="true" />
       </div>
     </div>
