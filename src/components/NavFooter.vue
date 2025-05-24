@@ -4,7 +4,8 @@ import homeActive from '~/assets/images/icons/icon_home_active.png'
 import market from '~/assets/images/icons/icon_market.png'
 import marketActive from '~/assets/images/icons/icon_market_active.png'
 
-// import trade from '~/assets/images/icons/icon_trade.png'
+import trade from '~/assets/images/icons/icon_trade.png'
+import tradeActive from '~/assets/images/icons/icon_trade_active.png'
 import customer from '~/assets/images/icons/icon_customer.png'
 import customerActive from '~/assets/images/icons/icon_customer_active.png'
 import my from '~/assets/images/icons/icon_my.png'
@@ -27,12 +28,7 @@ const navList = [
     icon: market,
     activeIcon: marketActive,
   },
-  // {
-  //   name: '行情',
-  //   path: '/market',
-  //   icon: trade,
-  //   activeIcon: tradeActive,
-  // },
+
   {
     name: '客服',
     path: '/customer',
@@ -42,6 +38,12 @@ const navList = [
     activeIcon: customerActive,
   },
   {
+    name: '資訊',
+    path: '/zx',
+    icon: trade,
+    activeIcon: tradeActive,
+  },
+  {
     name: '我的',
     path: '/my',
     icon: my,
@@ -49,12 +51,12 @@ const navList = [
   },
 ]
 function toPage(path: string, type?: string) {
-  // console.log(path)
   if (path && path === '/customer')
     window.location.href = common.config.kefu_link2
-  else router.push(path)
-
-  // router.push(path)
+  else if (path && path === '/zx')
+    window.location.href = common.config.zixun_link
+  else
+    router.push(path)
 }
 </script>
 
