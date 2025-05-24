@@ -87,7 +87,7 @@ watch(common, (newValue) => {
 
 <template>
   <div v-if="initLoad" class="relative h-full w-full overflow-hidden">
-    <div v-if="!verify" class="absolute h-full w-full bg-[#fff]">
+    <div v-if="!verify" class="absolute h-full w-full bg-[#F7F7F7]">
       <Verify />
     </div>
     <img :src="initPage" class="w-full" alt="" />

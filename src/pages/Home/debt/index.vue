@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import swiper from '../swiper/index.vue'
 import headerTitle from './headerTitle.vue'
 import tradeNav from './tradeNav.vue'
 import detailBtnVue from './detailBtn.vue'
@@ -8,7 +9,7 @@ import walletNav from './walletNav.vue'
 </script>
 
 <template>
-  <div class="header-bg top-box w-full flex flex-col pb-[40px]">
+  <div class="header-bg top-box w-full flex flex-col pb-[0px]">
     <!--    <video autoplay muted loop class="absolute w-full h-full" id="background-video"> -->
     <!--      <source :src="bgVideo" type="video/mp4"> -->
     <!--      Your browser does not support the video tag. -->
@@ -19,6 +20,7 @@ import walletNav from './walletNav.vue'
       <headerTitle />
     </div>
     <detailBtnVue />
+    <swiper />
     <tradeNav />
     <walletNav />
   </div>
@@ -26,7 +28,7 @@ import walletNav from './walletNav.vue'
 
 <style lang="scss" scoped>
 .header-bg {
-  background-image: linear-gradient(to bottom, #FFA620 0%, #F3C8AA 50%, #F6F7FA 100%);
+  //background-image: linear-gradient(to bottom, #FFA620 0%, #F3C8AA 50%, #F6F7FA 100%);
   //height: 90%;
   position: relative;
   background-size: 100% 100%;

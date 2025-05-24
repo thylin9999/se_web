@@ -1,8 +1,7 @@
 <script setup lang="ts">
-// import logoAuth from '~/assets/images/app/no_text_icon.png'
-import logoAuth from '~/assets/images/home/header_title.png'
+import logoAuth from '~/assets/images/app/no_text_icon.png'
 
-// import authKf from '~/assets/images/icons/icon_auth_kf.png'
+// import logoAuth from '~/assets/images/home/header_title.png'
 
 // const common = useCommonStore()
 const router = useRouter()
@@ -14,7 +13,7 @@ function goHome() {
 
 <template>
   <div class="h-full w-full text-base text-dzPrimary">
-    <div class="relative min-h-full w-full overflow-auto bg-white overflow-hidden">
+    <div class="relative min-h-full w-full overflow-auto overflow-hidden bg-white">
       <div class="bg1 w-full">
         <div
           class="left-0 right-0 top-0 z-[9] h-[50px] w-full flex-between-center pl-[6px] pr-[10px] text-white"
@@ -35,14 +34,17 @@ function goHome() {
           <!--            >聯繫客服</a> -->
           <!--          </div> -->
         </div>
-        <div class="w-full pt-[10px]">
-          <img :src="logoAuth" class="img-logo m-auto block w-[110px]" alt="" />
-          <!--          <p class="mt-[10px] text-center text-lg text-[#fcd9a2]"> -->
-          <!--            悦秀 -->
-          <!--          </p> -->
+        <div class="w-full flex pt-[30px]">
+          <img :src="logoAuth" class="img-logo ml-[20px] block w-[40px]" alt="" />
+          <p class="mt-[10px] pl-[10px] text-center text-lg text-[#fff]">
+            大新金融，從這裡開始
+          </p>
+        </div>
+        <div class="mt-[20px] pl-[20px] text-[#eee]">
+          讓您的資產實現最大價值
         </div>
       </div>
-      <div class="absolute top-200px ml-[0%] w-[100%] h-[100%] hide-scrollbar overflow-auto">
+      <div class="hide-scrollbar absolute top-200px ml-[0%] h-[100%] w-[100%] overflow-auto">
         <RouterView />
       </div>
     </div>
@@ -72,5 +74,4 @@ function goHome() {
 .hide-scrollbar::-webkit-scrollbar {
   display: none;              /* Chrome, Safari, Edge */
 }
-
 </style>

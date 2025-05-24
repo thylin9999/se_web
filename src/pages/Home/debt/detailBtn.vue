@@ -14,7 +14,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="notice rounded-[15px]">
+  <div class="notice my-[20px] w-[100%] rounded-[0px] bg-[#FFE5EE] text-[#CE0058]">
     <van-notice-bar
       :text="notice"
       :left-icon="noticeTitle"
@@ -24,12 +24,9 @@ onMounted(() => {
 
 <style scoped lang="scss">
 .notice{
-  width: 90%;
-  margin: 20px auto;
-  color: #fff!important;
+  //color: #CE0058!important;
   overflow: hidden;
-  background-image: linear-gradient(to right, #FF791F 0%, #F3C8AA 100%);
-
+  //background-image: linear-gradient(to right, #FF791F 0%, #F3C8AA 100%);
 }
 :deep(.van-icon__image) {
   width: 15px;
@@ -37,7 +34,7 @@ onMounted(() => {
   margin-right: 6px;
 }
 :deep(.van-notice-bar) {
-  color:#fff;
+  color:#CE0058;
   font-size: 12px;
   height: 30px;
   background-color: rgba(250,250,250,0);

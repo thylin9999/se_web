@@ -3,7 +3,7 @@ import dabt from './debt/index.vue'
 
 // import notice from './notice/index.vue'
 import news from './news/index.vue'
-import swiper from './swiper/index.vue'
+
 import NoticeDialog from '~/components/NoticeDialog.vue'
 
 const router = useRouter()
@@ -23,7 +23,7 @@ onMounted(() => {
 
 <template>
   <dabt />
-  <swiper />
+
   <news />
   <!--  <notice /> -->
 
