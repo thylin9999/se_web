@@ -35,7 +35,7 @@ async function afterRead(file: any) {
       <img :src="setting" class="w-[24px]" alt="" @click="toPage('/my/setting')" />
     </div>
     <div class="flex-col-start mt-[0px] mt-[0px] w-full flex items-center">
-      <van-uploader :after-read="afterRead">
+      <van-uploader :after-read="afterRead" disabled>
         <UserAvatar
           round
           class="h-[60px] w-[60px]"
