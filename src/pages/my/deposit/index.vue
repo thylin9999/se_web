@@ -68,7 +68,7 @@ function toCr() {
         class="mb-[20px] h-[84px] w-full flex-between-center rounded-[8px] bg-white p-[10px] shadow-base"
         @click="toPage(item.path)"
       >
-        <img :src="item.icon" alt="" class="w-[60px]" />
+        <img :src="item.icon" alt="" class="w-[50px]" />
         <div class="mx-[6px] h-full flex-col-center-start flex-1">
           <span class="mb-[8px] text-md">{{ item.cardName }}</span>
           <span class="text-md text-assist8">{{ item.des }}</span>

@@ -30,10 +30,8 @@ async function afterRead(file: any) {
 </script>
 
 <template>
-  <!--  <div class="h-[485px] w-full px-[15px] py-[20px]" :style="{ background: `url(${infoBg})`, backgroundSize: '100% 100%' }"> -->
   <div class="bg h-[435px] w-full px-[15px] py-[20px]">
     <div class="flex-between-center">
-      <!--      <img :src="message" class="w-[24px] mr-[16px]" alt="" @click="toPage('/my/msgManage')"/> -->
       <img :src="setting" class="w-[24px]" alt="" @click="toPage('/my/setting')" />
     </div>
     <div class="flex-col-start mt-[0px] mt-[0px] w-full flex items-center">
@@ -45,48 +43,44 @@ async function afterRead(file: any) {
         />
       </van-uploader>
       <div class="flex flex-col" @click="toPage('/my/userCenter')">
-        <span class="mx-[6px] max-w-[120px] text-nowrap-ellipsis text-lg text-[#fff]">{{ user.userInfo.username }}</span>
-        <span class="mx-[6px] mt-[6px] max-w-[120px] text-nowrap-ellipsis text-base text-[#fff]">ID:{{ user.userInfo.id }}</span>
+        <span class="mx-[6px] max-w-[120px] text-nowrap-ellipsis text-lg text-[#000]">{{ user.userInfo.username }}</span>
+        <span class="mx-[6px] mt-[6px] max-w-[120px] text-nowrap-ellipsis text-base text-[#000]">ID:{{ user.userInfo.id }}</span>
         <!--        <img :src="edit" alt="" class="w-[16px]" /> -->
       </div>
       <!--      <div class="flex-1 flex items-center justify-end"> -->
       <!--        <img :src="headerTitle" class="w-[50%]" alt=""> -->
       <!--      </div> -->
     </div>
-    <walletNav no-bg />
     <div class="info-box mt-[0px] flex-col py-[30px]">
-      <div class="pl-[30px] text-left">
+      <div class="pl-[30px] text-left text-[#fff]">
         資產（元）
       </div>
       <div class="info-top h-[60px] w-[96%] flex-center">
         <div class="w-[45%] flex-col-center">
-          <span class="mb-[4px] text-[22px] font-500 text-[#000]">{{ formatAmount(user.balance, 2) }}</span>
-          <span class="text-[#333]">持倉賬戶</span>
+          <span class="mb-[4px] text-[22px] font-500 text-[#fff]">{{ formatAmount(user.balance, 2) }}</span>
+          <span class="text-[#fff]">持倉賬戶</span>
         </div>
         <div class="w-[45%] flex-col-center">
-          <span class="mb-[6px] text-[22px] font-500 text-[#000]">{{ formatAmount(user.userInfo.profit, 2) }}</span>
-          <span class="text-[#333]">今日盈虧</span>
+          <span class="mb-[6px] text-[22px] font-500 text-[#fff]">{{ formatAmount(user.userInfo.profit, 2) }}</span>
+          <span class="text-[#fff]">今日盈虧</span>
         </div>
-        <!--        <div> -->
-        <!--          <img class="w-[80px]" :src="icon" alt="" /> -->
-        <!--        </div> -->
       </div>
 
       <div class="card relative">
-        <!--        <walletNav no-bg /> -->
       </div>
     </div>
+    <walletNav no-bg />
   </div>
 </template>
 
 <style lang="scss" scoped>
 .bg{
-  background: linear-gradient( 60deg, #F6F7FA, #FBB86B);
+  //background: linear-gradient( 60deg, #F6F7FA, #FBB86B);
 }
 .info-box {
   //background-image: linear-gradient(180deg, #D6E4F9 0%, #FCFEFF 100%);
   background-image: url("../../assets/images/home/top_bg.png");
-  background-size: 100% auto;
+  background-size: 100% 100%;
   box-shadow: 0 2px 24px 0 rgba(0, 0, 0, 0.06);
   border-radius: 10px;
 }
