@@ -65,7 +65,7 @@ function initChart() {
             x2: 0,
             y2: 1,
             colorStops: [{
-              offset: 0, color: '#ff5a47', // 0% 处的颜色
+              offset: 0, color: '#F9DFE9', // 0% 处的颜色
             }, {
               offset: 1, color: '#FEFAF7', // 100% 处的颜色
             }],
@@ -73,7 +73,7 @@ function initChart() {
           },
         },
         lineStyle: {
-          color: '#ff5a47',
+          color: '#CF0058',
         },
       },
     ],
