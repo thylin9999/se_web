@@ -73,7 +73,7 @@ function toPage(path: string, type?: string) {
           <img
             :src="route.path === item.path ? item.activeIcon : item.icon"
             alt=""
-            class="mb-[4px] w-[25px]"
+            class="mb-[4px] w-[22px]"
           />
           <span
             :class="route.path === item.path ? 'text-[#CE0058]' : 'text-[#000]'"

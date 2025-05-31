@@ -196,7 +196,7 @@ onMounted(() => {
             <div class="title p-[10px]">
               <span class="text-[16px] font-500 text-[#000]">定{{ investInfo && investInfo.one_day
               }}天</span>
-              <span class="ml-[20px] text-[14px] text-[#DF6096]">+{{ rateMap.oneDay.rate }}%</span>
+              <span class="ml-[20px] text-[14px] text-[#CE0058]">+{{ rateMap.oneDay.rate }}%</span>
             </div>
             <div class="mt-[20px] h-[40px] flex flex-between-center">
               <div class="w-[225px] border border-1 border-color-[#ccc] rounded-2 border-solid">
@@ -221,7 +221,7 @@ onMounted(() => {
           >
             <div class="title p-[10px]">
               <span class="font-500 text-[#000]">定{{ investInfo && investInfo.fifteen_day }}天</span>
-              <span class="ml-[20px] text-[14px] text-[#DF6096]">+{{ rateMap.fifteen.rate }}%</span>
+              <span class="ml-[20px] text-[14px] text-[#CE0058]">+{{ rateMap.fifteen.rate }}%</span>
             </div>
 
             <div class="mt-[20px] h-[40px] flex flex-between-center">
@@ -247,7 +247,7 @@ onMounted(() => {
           >
             <div class="title p-[10px]">
               <span class="font-500 text-[#000]">定{{ investInfo && investInfo.half_year }}天</span>
-              <span class="ml-[20px] text-[14px] text-[#DF6096]">+{{ rateMap.halfYear.rate }}%</span>
+              <span class="ml-[20px] text-[14px] text-[#CE0058]">+{{ rateMap.halfYear.rate }}%</span>
             </div>
 
             <div class="mt-[20px] h-[40px] flex flex-between-center">
@@ -273,7 +273,7 @@ onMounted(() => {
           >
             <div class="title p-[10px]">
               <span class="font-500 text-[#000]">定{{ investInfo && investInfo.one_year }}天</span>
-              <span class="ml-[20px] text-[14px] text-[#DF6096]">+{{ rateMap.oneYear.rate }}%</span>
+              <span class="ml-[20px] text-[14px] text-[#CE0058]">+{{ rateMap.oneYear.rate }}%</span>
             </div>
 
             <div class="mt-[20px] h-[40px] flex flex-between-center">
