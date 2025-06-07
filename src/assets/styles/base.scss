@@ -156,6 +156,13 @@ table {
   //background-image: linear-gradient(to right,#F7D4B1  0%,#F7D4B1 43%,#FBB768 100%)!important;
 }
 
+/*主页背景*/
+.main-page-bg{
+  background-image: url('../../assets/images/app/main-page-bg.png');
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+
 .type-after{
   position: relative;
 }

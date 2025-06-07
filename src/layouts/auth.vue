@@ -37,7 +37,7 @@ function goHome() {
         <div class="w-full flex pt-[30px]">
           <img :src="logoAuth" class="img-logo ml-[20px] block w-[40px]" alt="" />
           <p class="mt-[10px] pl-[10px] text-center text-lg text-[#fff]">
-            大新金融，從這裡開始
+            大新財富，從這裡開始
           </p>
         </div>
         <div class="mt-[20px] pl-[20px] text-[#eee]">

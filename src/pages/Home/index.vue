@@ -22,12 +22,14 @@ onMounted(() => {
 </script>
 
 <template>
-  <dabt />
+  <div class="main-page-bg">
+    <dabt />
 
-  <news />
-  <!--  <notice /> -->
+    <news />
+    <!--  <notice /> -->
 
-  <NoticeDialog />
+    <NoticeDialog />
+  </div>
 </template>
 
 <style scoped></style>

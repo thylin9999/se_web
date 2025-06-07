@@ -21,7 +21,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div>
+  <div class="main-page-bg">
     <info />
     <div class="relative mt-[-70px] w-full px-[15px]">
       <!-- <walletNav /> -->

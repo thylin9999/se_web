@@ -20,7 +20,7 @@ onMounted(() => {
 
 <template>
   <div class="relative mt-[0px] w-full flex-col rounded-5 px-[15px]">
-    <div class="hangqing-box w-full rounded-3 bg-white py-[10px]">
+    <div class="hangqing-box w-full rounded-3 pb-[10px]">
       <!--            <div class="m-auto h-[120px] w-full rounded-[8px]"> -->
       <!--              <img class="h-full w-full" :src="active" alt="" @click="toPage('/market')" /> -->
       <!--            </div> -->
@@ -34,7 +34,7 @@ onMounted(() => {
         </van-swipe-item>
       </van-swipe>
     </div>
-    <div class="flex-between-center rounded-3 bg-white p-b-[10px]" @click="toPage('/market')">
+    <div class="flex-between-center rounded-3 bg-white" @click="toPage('/market')">
       <div class="flex items-center p-[10px] p-l-[6px]">
         <img class="mr-[4px] h-[16px]" :src="t1" alt="" />
         最新行情如何，<span class="text-[#D3297E]">查看详情</span> 来看看吧！
