@@ -134,7 +134,7 @@ function handleCaptchaLink() {
           </div>
         </van-cell-group>
 
-        <div class="mb-[20px] mt-[40px]">
+        <div class="mb-[20px] mt-[80px]">
           <van-button
             block type="primary"
             native-type="submit"
@@ -150,8 +150,8 @@ function handleCaptchaLink() {
         <!--            立即註冊 -->
         <!--          </van-button> -->
         <!--        </div> -->
-        <div class="text-right">
-          <a :href="common.config.kefu_link" target="_blank" rel="noopener noreferrer" class="text-sm text-[#CE0058]">聯繫客服</a>
+        <div class="text-center">
+          <a :href="common.config.kefu_link" target="_blank" rel="noopener noreferrer" class="text-sm text-[#333]">聯繫客服</a>
         </div>
       </van-form>
     </div>
