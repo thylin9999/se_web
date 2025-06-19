@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { showSuccessToast } from 'vant'
 import { getStorage, setStorage } from '~/utils/storage'
+import authUser from '~/assets/images/icons/icon_auth_user.png'
 import authLock from '~/assets/images/icons/icon_auth_lock.png'
 import authSafe from '~/assets/images/icons/icon_auth_safe.png'
-import authUser from '~/assets/images/icons/icon_auth_user.png'
 
 const common = useCommonStore()
 const commonStore = useCommonStore()
@@ -62,22 +62,22 @@ function handleCaptchaLink() {
 </script>
 
 <template>
-  <div class="form-box m-auto mt-[20px] w-[100%] h-[100%] rounded-2 bg-white p-[30px] py-[10px]">
-        <div class="h-20px] w-[30%] flex-start-center text-center text-sm text-[#9CA3AF] py-[20px]">
-          <div
-            v-for="(item, index) in navList" :key="index" class="h-full w-[50%] lh-[20px]"
-            :class="route.path === item.path && 'nav-active'" @click="toPage(item.path)"
-          >
-            {{ item.name }}
-          </div>
-        </div>
+  <div class="m-auto mt-[20px] h-[100%] w-[100%] rounded-2 bg-white p-[30px] py-[10px]">
+    <div class="h-20px] w-[100%] flex py-[20px] text-center text-sm text-[#9CA3AF]">
+      <div
+        v-for="(item, index) in navList" :key="index" class="h-full w-[50%] text-[20px] lh-[20px]"
+        :class="route.path === item.path && 'nav-active'" @click="toPage(item.path)"
+      >
+        {{ item.name }}
+      </div>
+    </div>
     <div class="mt-[0px] min-h-[362px] w-full">
       <van-form @submit="onSubmit">
         <van-cell-group>
-          <p class="text-sm text-gray-700 p-8px">用戶名</p>
+          <!--          <p class="text-sm text-gray-700 p-8px">用戶名</p> -->
           <van-field
-            class="custom-field-border"
-            v-model="state.username" name="username" placeholder="請填寫用戶名" :rules="[
+            v-model="state.username"
+            class="custom-field-border" name="username" placeholder="請填寫用戶名" :rules="[
               {
                 pattern: /^[A-Za-z0-9]{6,12}$/,
                 message: '請填寫6到12位字母或者數字',
@@ -86,13 +86,13 @@ function handleCaptchaLink() {
             ]"
           >
             <template #label>
-<!--              <img :src="authUser" class="relative top-[0px] w-[20px]" alt="" />-->
+              <img :src="authUser" class="relative top-[0px] ml-[10px] w-[20px]" alt="" />
             </template>
           </van-field>
-          <p class="text-sm text-gray-700 p-8px">密碼</p>
+          <!--          <p class="text-sm text-gray-700 p-8px">密碼</p> -->
           <van-field
-            class="custom-field-border"
-            v-model="state.password" name="password" placeholder="請填寫密碼"
+            v-model="state.password"
+            class="custom-field-border" name="password" placeholder="請填寫密碼"
             :right-icon="!state.passwordStatus ? 'closed-eye' : 'eye-o'"
             :type="!state.passwordStatus ? 'password' : 'text'" maxlength="12" :rules="[
               {
@@ -103,19 +103,19 @@ function handleCaptchaLink() {
             ]" @click-right-icon="state.passwordStatus = !state.passwordStatus"
           >
             <template #label>
-<!--              <img :src="authLock" class="relative top-[0px] w-[20px]" alt="" />-->
+              <img :src="authLock" class="relative top-[0px] ml-[10px] w-[20px]" alt="" />
             </template>
           </van-field>
-          <p class="text-sm text-gray-700  p-6px">驗證碼</p>
+          <!--          <p class="text-sm text-gray-700  p-6px">驗證碼</p> -->
           <van-field
-            class="custom-field-border"
-            v-model="state.captcha" name="captcha" placeholder="請填寫驗證碼" :rules="[
+            v-model="state.captcha"
+            class="custom-field-border" name="captcha" placeholder="請填寫驗證碼" :rules="[
               { pattern: /^\d{4}$/, message: '請填寫4位數字驗證碼' },
               { required: true, message: '請填寫驗證碼' },
             ]"
           >
             <template #label>
-<!--              <img :src="authSafe" class="relative top-[8px] w-[20px]" alt="" />-->
+              <img :src="authSafe" class="relative top-[8px] ml-[10px] w-[20px]" alt="" />
             </template>
             <template #right-icon>
               <img :src="captchaLink" class="h-[28px] w-[120px]" alt="" @click="handleCaptchaLink" />
@@ -142,14 +142,14 @@ function handleCaptchaLink() {
             立即登錄
           </van-button>
         </div>
-<!--        <div class="mb-[20px]" @click="toPage('/auth/register')">-->
-<!--          <van-button-->
-<!--            block-->
-<!--            native-type="submit"-->
-<!--          >-->
-<!--            立即註冊-->
-<!--          </van-button>-->
-<!--        </div>-->
+        <!--        <div class="mb-[20px]" @click="toPage('/auth/register')"> -->
+        <!--          <van-button -->
+        <!--            block -->
+        <!--            native-type="submit" -->
+        <!--          > -->
+        <!--            立即註冊 -->
+        <!--          </van-button> -->
+        <!--        </div> -->
         <div class="text-right">
           <a :href="common.config.kefu_link" target="_blank" rel="noopener noreferrer" class="text-sm text-[#CE0058]">聯繫客服</a>
         </div>
@@ -159,32 +159,26 @@ function handleCaptchaLink() {
 </template>
 
 <style scoped lang="scss">
-.form-box {
-  //background: #FFFFFF;
-  //box-shadow: 0 5px 15px 0 rgba(0, 0, 0, 0.10);
-  //border-radius: 20px 20px 20px 20px;
-}
 .nav-active {
-  //font-size: 22px;
-  color: #CE0058;
-  //background-color: #CE0058;
+  color: #333;
   position: relative;
 }
-.nav-active::after {
-  position: absolute;
-  width: 50%;
-  left: 25%;
-  height: 3px;
-  bottom: -6px;
-  background-color: #CE0058;
-  content: '';
-  //font-size: 22px;
-  //color: #CE0058;
-  //background-color: #CE0058;
-}
+//.nav-active::after {
+//  position: absolute;
+//  width: 50%;
+//  left: 25%;
+//  height: 3px;
+//  bottom: -6px;
+//  background-color: #CE0058;
+//  content: '';
+//  //font-size: 22px;
+//  //color: #CE0058;
+//  //background-color: #CE0058;
+//}
 
 :deep() {
   .van-cell {
+    margin: 20px 0;
     padding: 6px 0px;
   }
 
