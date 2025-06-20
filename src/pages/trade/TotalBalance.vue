@@ -23,12 +23,12 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div class="box ba-[#fff3eb] m-auto h-[98px] w-[100%] bg-cover pl-[15px] pt-[10px]">
+  <div class="box m-auto h-[98px] w-[94%] bg-[#fff] bg-cover pl-[15px] pt-[10px]">
     <div class="flex flex-col">
-      <span class="text-sm font-medium line-height-[15px]" :class="noimg ? 'text-[#fff]' : 'text-[#fff]'">資產總額（¥）</span>
-      <span class="mt-[15px] text-2xl font-500" :class="noimg ? 'text-[#fff]' : 'text-[#fff]'">{{ formatAmount(user.balance, 2) }}</span>
+      <span class="text-sm font-medium line-height-[15px]" :class="noimg ? 'text-[#333]' : 'text-[#333]'">資產總額（¥）</span>
+      <span class="mt-[15px] text-2xl font-500" :class="noimg ? 'text-[#996600]' : 'text-[#996600]'">{{ formatAmount(user.balance, 2) }}</span>
     </div>
-    <img v-if="!noimg" :src="userBalance" alt="" class="absolute right-2 top-30px w-[145px]" />
+    <img v-if="!noimg" :src="userBalance" alt="" class="absolute right-2 top-0px w-[115px]" />
   </div>
 </template>
 

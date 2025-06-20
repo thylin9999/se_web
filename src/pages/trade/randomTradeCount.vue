@@ -1,6 +1,4 @@
 <script lang="ts" setup>
-import person from '~/assets/images/trade/person.png'
-
 const props = defineProps({
   room: {
     type: Object,
@@ -34,10 +32,10 @@ function startLoop() {
 
 <template>
   <div class="flex items-center rounded-2 text-sm text-[#4B5563]">
-    <img class="w-[10px]" :src="person" alt="" />
-    <span class="px-[10px] line-height-[20px] text-[#4B5563]">交易人數</span>
-    <span class="flex-1 px-[20px]">{{ showValue }} ›</span>
-    <span>  </span>
+    <!--    <img class="w-[10px]" :src="person" alt="" /> -->
+    <span class="line-height-[20px] text-[#fff]">交易人數</span>
+    <span class="flex-1 text-[#fff]">{{ showValue }} </span>
+    <!--    <span>  </span> -->
     <!--    <div class="h-[30px] w-[120px] flex-1 rounded-2 bg-[#F69D03] text-center lh-[30px] text-[#fff]"> -->
     <!--      立即買入 -->
     <!--    </div> -->

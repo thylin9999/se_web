@@ -30,40 +30,40 @@ const rooms = ref<any[]>([])
 async function getTotalRooms() {
   const colorMap: IKeyObject = {
     5: {
-      text: '#000',
+      text: '#ff0000',
       icon: vip5,
       img: trade_card1,
-      bg: 'linear-gradient(to right, #F0F2FF 0%,#F0F2FF 5%,#F0F2FF 55.5%, #F0F2FF 100%)',
+      bg: 'linear-gradient(to right, #9FAACB 0%,#9FAACB 5%,#9FAACB 55.5%, #9FAACB 100%)',
       // bg: '#c2d3ed',
       // bg: `url("${trade_card1}")`,
       label: '普通艙',
       color: 'text-[#333]',
     },
     4: {
-      text: '#000',
+      text: '#ff0000',
       icon: vip4,
       img: trade_card2,
-      bg: 'linear-gradient(to right, #FFF4E5 0%,#FFF4E5 5%,#FFF4E5 55.5%, #FFF4E5 100%)',
+      bg: 'linear-gradient(to right, #C2AC98 0%,#C2AC98 5%,#C2AC98 55.5%, #C2AC98 100%)',
       // bg: '#f8cf65',
       // bg: `url("${trade_card2}")`,
       label: '貴賓艙',
       color: 'text-[#CA823A]',
     },
     3: {
-      text: '#000',
+      text: '#ff0000',
       icon: vip3,
       img: trade_card3,
-      bg: 'linear-gradient(to right, #E5F7FF 0%,#E5F7FF 5%,#E5F7FF 55.5%, #E5F7FF 100%)',
+      bg: 'linear-gradient(to right, #97C0A4 0%,#97C0A4 5%,#97C0A4 55.5%, #97C0A4 100%)',
       // bg: '#f5c09f',
       // bg: `url("${trade_card3}")`,
       label: 'VIP艙',
       color: 'text-[#0099e6]',
     },
     2: {
-      text: '#000',
+      text: '#ff0000',
       icon: vip2,
       img: trade_card4,
-      bg: 'linear-gradient(to right, #E5FFF2 0%,#E5FFF2 5%,#E5FFF2 55.5%, #E5FFF2 100%)',
+      bg: 'linear-gradient(to right, #AB90B8 0%,#AB90B8 5%,#AB90B8 55.5%, #AB90B8 100%)',
       // bg: '#bbe8fd',
       // bg: `url("${trade_card4}")`,
       label: '鑽石艙',
@@ -91,6 +91,7 @@ async function getTotalRooms() {
 
 // 进入详情页
 const router = useRouter()
+const bg = ref('background: linear-gradient(to bottom, #FFF4DD 0%, #FFFFFF 30%, #FFFFFF 100%)')
 
 function toPage(room: any) {
   setStorage('room', room)
@@ -115,7 +116,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="body h-full">
+  <div class="h-full" :style="bg">
     <div class="w-full">
       <!--      <div class="top-box p-[10px]"> -->
       <!--        <span class="relative display-block w-full py-[20px] pl-[10px] text-[24px] line-height-[64px] text-[#000]">產品</span> -->
@@ -123,40 +124,39 @@ onMounted(() => {
       <!--          <TotalBalance  /> -->
       <!--        </div> -->
       <!--      </div> -->
-      <van-nav-bar
-        title="交易中心"
-        fixed
-      />
-      <div class="main-bg relative mt-[40px] h-[110px]">
-        <div class="nums absolute top-[30px] mx-[15px] w-[92%] rounded-2">
-          <TotalBalance :noimg="true" />
+      <van-nav-bar title="交易" />
+      <div class="main-bg relative h-[110px]">
+        <div class="absolute top-[30px] mx-[15px] w-[92%] rounded-2">
+          <TotalBalance :noimg="false" />
         </div>
       </div>
       <div class="w-full">
         <div class="left-0 right-0 top-110px m-auto mt-[20px] w-[90%] w-full rounded-5">
-          <div class="px-[10px] py-[10px] py-[15px] text-base">
-            交易倉選擇
-          </div>
+          <!--          <div class="px-[10px] py-[10px] py-[15px] text-base"> -->
+          <!--            交易倉選擇 -->
+          <!--          </div> -->
           <div class="list flex-col-center">
             <div
               v-for="room in rooms" :key="room.id"
-              class="row position-relative mb-[6px] h-[130px] w-[92%] overflow-hidden"
+              class="row position-relative mb-[6px] h-[140px] w-[92%] overflow-hidden rounded-2"
               :style="{ background: room.bg } "
               @click="toPage(room)"
             >
-              <div class="flex items-center justify-between px-[20px] py-[20px] text-[#000]">
-                <img class="w-[30px]" :src="room.img" alt="" /> {{ room.title }}
+              <div class="flex items-center justify-between px-[20px] py-[10px] text-[#fff]">
+                <div class="flex items-center">
+                  <img class="mx-[4px] w-[30px]" :src="room.img" alt="" /> {{ room.title }}
+                </div>
                 <div class="px-[0px] py-[0px]">
                   <randomTradeCount :room="room" />
                 </div>
               </div>
-              <div class="ul-box px-[20px]">
+              <div class="ul-box mx-[20px] rounded-2 bg-[#fff] py-[20px]">
                 <div class="flex-col-center">
-                  <span class="text-[#4B5563]">單筆認購（¥）</span>
-                  <span class="mt-[10px] w-full text-left text-base" :style="{ color: room.text }"> {{ room.min_bet.toFixed(2) }}</span>
+                  <span class="text-[#7D8C9D]">單筆認購（¥）</span>
+                  <span class="mt-[10px] w-full text-left text-base"> {{ room.min_bet.toFixed(2) }}</span>
                 </div>
                 <div class="w-[33%] flex-col-center">
-                  <span class="text-[#4B5563]">入倉貨幣 </span>
+                  <span class="text-[#7D8C9D]">入倉貨幣 </span>
                   <span class="mt-[10px] text-base" :style="{ color: room.text }">{{ room.min_enter.toFixed(2) }}</span>
                 </div>
                 <!--                <div class="w-[33%] flex-col-center"> -->
@@ -174,41 +174,11 @@ onMounted(() => {
 </template>
 
 <style lang="scss" scoped>
-.nums {
-  background: url("../../assets/images/home/top_bg.png") no-repeat;
-  background-size: 100% auto;
-}
 .position-relative {
     background-size: cover;
     background-position: center center;
     background-repeat: no-repeat;
 }
-
-.body {
-    min-height: calc(100vh + 120px);
-
-    .row {
-        background-size: 100% 100% !important;
-        border-radius: 15px;
-
-        .trade-count {
-            border-radius: 5px 0 5px 0;
-        }
-    }
-}
-
-.top-box {
-    //background-image: url("../../assets/images/trade/trade-bg.png");
-    //background-repeat: no-repeat;
-    //background-image: linear-gradient(to right, #ff796b 0%, #ff5040 100%);
-}
-
-.body{
-  //background-image: url("../../assets/images/trade/trade-bg.png");
-  background-repeat: no-repeat;
-  background-size: 100% 100%;
-}
-
 .ul-box {
     display: flex;
     justify-content: space-evenly;
@@ -217,5 +187,9 @@ onMounted(() => {
 .text-xl {
     font-size: 14px;
     color: #333;
+}
+.van-nav-bar{
+  background: #FFF4DD;
+  border: none;
 }
 </style>
