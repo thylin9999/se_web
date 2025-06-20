@@ -16,7 +16,6 @@ const navList = [
     name: '我要贖回',
     path: '/my/withdraw',
     icon: wysh,
-
   },
 
   {
@@ -39,6 +38,9 @@ function toPage(path: string) {
 </script>
 
 <template>
+  <div class="px-[20px] pt-[20px] text-[16px] font-bold text-[#002131]">
+    快捷入口
+  </div>
   <div class="z-10 mt-[10px] flex-between-center px-[20px] pt-[0px]">
     <div v-for="(item, index) in navList" :key="index" class="flex-col-center" @click="toPage(item.path)">
       <img :src="item.icon" alt="" class="mb-[8px] w-[44px]" />

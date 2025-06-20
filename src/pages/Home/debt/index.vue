@@ -3,7 +3,10 @@ import swiper from '../swiper/index.vue'
 import headerTitle from './headerTitle.vue'
 import tradeNav from './tradeNav.vue'
 import detailBtnVue from './detailBtn.vue'
-import walletNav from './walletNav.vue'
+
+// import walletNav from './walletNav.vue'
+import news from '~/pages/Home/news/index.vue'
+import lineChart from '~/pages/market/lineChart.vue'
 
 // import bgVideo from '~/assets/images/user/user-bg.png'
 </script>
@@ -19,10 +22,16 @@ import walletNav from './walletNav.vue'
     >
       <headerTitle />
     </div>
-    <detailBtnVue />
     <swiper />
+    <detailBtnVue />
+    <news />
     <tradeNav />
-    <walletNav />
+    <!--    <walletNav /> -->
+
+    <div class="mb-[0px] bg-white pl-[10px] pr-[10px] pt-[20px]">
+      <span class="dot pl-[15px] line-height-[0px]">市場趨勢</span>
+      <lineChart />
+    </div>
   </div>
 </template>
 

@@ -19,7 +19,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="relative mt-[0px] w-full flex-col rounded-5 px-[15px]">
+  <div class="relative mt-[10px] w-full flex-col rounded-5 px-[15px]">
     <div class="hangqing-box w-full rounded-3 pb-[10px]">
       <!--            <div class="m-auto h-[120px] w-full rounded-[8px]"> -->
       <!--              <img class="h-full w-full" :src="active" alt="" @click="toPage('/market')" /> -->

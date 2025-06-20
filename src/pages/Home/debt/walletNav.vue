@@ -1,5 +1,4 @@
 <script setup lang="ts">
-// import yhk from '~/assets/images/icons/icon_yhk.png'
 import icon_dq from '~/assets/images/icons/icon_dq.png'
 import icon_yhk from '~/assets/images/icons/icon_yhk.png'
 import icon_appxz from '~/assets/images/icons/icon_appxz.png'

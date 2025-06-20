@@ -2,7 +2,7 @@
 import dabt from './debt/index.vue'
 
 // import notice from './notice/index.vue'
-import news from './news/index.vue'
+// import news from './news/index.vue'
 
 import NoticeDialog from '~/components/NoticeDialog.vue'
 
@@ -25,7 +25,7 @@ onMounted(() => {
   <div class="main-page-bg">
     <dabt />
 
-    <news />
+    <!--    <news /> -->
     <!--  <notice /> -->
 
     <NoticeDialog />
