@@ -61,7 +61,7 @@ function toPage(path: string) {
 </script>
 
 <template>
-  <div class="box w-full">
+  <div class="w-full border border-[#FBF1EA] rounded-5 border-solid bg-[#fff]">
     <div class="w-full flex-start-center p-[20px]">
       <span class="txt-title text-lg font-500 text-assist6">常用功能</span>
     </div>
@@ -82,9 +82,5 @@ function toPage(path: string) {
 .txt-title{
   display: block;
   position: relative;
-}
-.box{
-  background-color: #fff;
-  border-radius: 8px;
 }
 </style>

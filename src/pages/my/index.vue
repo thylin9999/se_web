@@ -21,9 +21,9 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div class="main-page-bg">
+  <div class="h-[100vh] bg-[#FFFCF8]">
     <info />
-    <div class="relative mt-[-70px] w-full px-[15px]">
+    <div class="w-full px-[15px]">
       <!-- <walletNav /> -->
       <oftenNav />
     </div>

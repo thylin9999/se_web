@@ -30,7 +30,7 @@ async function afterRead(file: any) {
 </script>
 
 <template>
-  <div class="bg h-[435px] w-full px-[15px] py-[20px]">
+  <div class="bg w-full px-[15px] py-[20px]">
     <div class="flex-between-center">
       <img :src="setting" class="w-[24px]" alt="" @click="toPage('/my/setting')" />
     </div>
@@ -45,46 +45,31 @@ async function afterRead(file: any) {
       <div class="flex flex-col" @click="toPage('/my/userCenter')">
         <span class="mx-[6px] max-w-[120px] text-nowrap-ellipsis text-lg text-[#000]">{{ user.userInfo.username }}</span>
         <span class="mx-[6px] mt-[6px] max-w-[120px] text-nowrap-ellipsis text-base text-[#000]">ID:{{ user.userInfo.id }}</span>
-        <!--        <img :src="edit" alt="" class="w-[16px]" /> -->
       </div>
-      <!--      <div class="flex-1 flex items-center justify-end"> -->
-      <!--        <img :src="headerTitle" class="w-[50%]" alt=""> -->
-      <!--      </div> -->
     </div>
-    <div class="info-box mt-[0px] flex-col py-[30px]">
-      <div class="pl-[30px] text-left text-[#fff]">
-        資產（元）
-      </div>
-      <div class="info-top h-[60px] w-[96%] flex-center">
-        <div class="w-[45%] flex-col-center">
-          <span class="mb-[4px] text-[22px] font-500 text-[#fff]">{{ formatAmount(user.balance, 2) }}</span>
-          <span class="text-[#fff]">持倉賬戶</span>
-        </div>
-        <div class="w-[45%] flex-col-center">
-          <span class="mb-[6px] text-[22px] font-500 text-[#fff]">{{ formatAmount(user.userInfo.profit, 2) }}</span>
-          <span class="text-[#fff]">今日盈虧</span>
-        </div>
-      </div>
 
-      <div class="card relative">
+    <div class="border border-[#FBF1EA] rounded-5 border-solid bg-[#fff]">
+      <div class="m-auto my-[10px] w-[90%] flex-col border border-1 border-[#FFFFFF] rounded-10 border-solid bg-[#DBA26B]">
+        <div class="info-top h-[50px] w-[96%] flex-center">
+          <div class="w-[45%] flex-col-center">
+            <span class="mb-[4px] text-[16px] text-[#fff]">{{ formatAmount(user.balance, 2) }}</span>
+            <span class="text-[#fff]">持倉賬戶</span>
+          </div>
+          <div class="w-[45%] flex-col-center">
+            <span class="mb-[6px] text-[16px] text-[#fff]">{{ formatAmount(user.userInfo.profit, 2) }}</span>
+            <span class="text-[#fff]">今日盈虧</span>
+          </div>
+        </div>
+
+        <div class="card relative">
+        </div>
       </div>
+      <walletNav no-bg />
     </div>
-    <walletNav no-bg />
   </div>
 </template>
 
 <style lang="scss" scoped>
-.bg{
-  //background: linear-gradient( 60deg, #F6F7FA, #FBB86B);
-}
-.info-box {
-  //background-image: linear-gradient(180deg, #D6E4F9 0%, #FCFEFF 100%);
-  background-image: url("../../assets/images/home/top_bg.png");
-  background-size: 100% 100%;
-  box-shadow: 0 2px 24px 0 rgba(0, 0, 0, 0.06);
-  border-radius: 10px;
-}
-
 .flex-between-center{
   justify-content: flex-end;
 }
