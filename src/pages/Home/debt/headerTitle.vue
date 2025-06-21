@@ -9,7 +9,7 @@ import headerTitle from '~/assets/images/auth/logo_auth.png'
 <template>
   <div class="z-10 flex-between-center px-[10px] py-[20px]" :class="{ 'py-[20px]': userToken.getToken() }">
     <div class="flex-col-center">
-      <img :src="headerTitle" class="w-[40px]" alt="" />
+      <img :src="headerTitle" class="h-[30px]" alt="" />
     </div>
     <div>
       <div v-if="userToken.getToken()" class="flex-center">

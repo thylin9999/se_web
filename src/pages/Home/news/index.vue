@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import news_banner_01 from '~/assets/images/home/news_banner_02.png'
+import news_banner_01 from '~/assets/images/home/news_banner_01.png'
 import news_banner_02 from '~/assets/images/home/news_banner_02.png'
 import news_banner_03 from '~/assets/images/home/news_banner_03.png'
 
@@ -85,11 +85,11 @@ onMounted(() => {
               @click="toPage(`/home/news/detail?id=${newsList[0].id}`)"
             />
             <img
-              :src="bannerList[1]" alt="" class="mt-[6px] h-[80px] w-[35%] rounded-[1px]"
+              :src="bannerList[1]" alt="" class="h-[80px] w-[35%] rounded-[1px]"
               @click="toPage(`/home/news/detail?id=${newsList[1].id}`)"
             />
             <img
-              :src="bannerList[2]" alt="" class="mt-[6px] h-[90px] w-[20%] rounded-[1px]"
+              :src="bannerList[2]" alt="" class="h-[80px] w-[25%] rounded-[1px]"
               @click="toPage(`/home/news/detail?id=${newsList[2].id}`)"
             />
           </div>
