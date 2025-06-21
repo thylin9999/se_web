@@ -310,14 +310,6 @@ onMounted(() => {
 </template>
 
 <style lang="scss" scoped>
-.box-1 {
-    //background: linear-gradient(30.23deg, #FD7F1E 0%, #FFBF95 50%, #FFBF95 100%);
-  //background-image: linear-gradient(to bottom, #FBB155 0%, #F3C8AA 50%, #F6F7FA 100%);
-}
-.title-top-dingqi{
-  //background-color: #FBB155;
-}
-
 .box-deposit {
     width: 90%;
     margin: auto;
@@ -328,20 +320,8 @@ onMounted(() => {
     //background: linear-gradient(18.52deg, #ffffff 0%, #fff 100%);
     //background-color: red;
 }
-
-.profit {
-    //background: linear-gradient(18.52deg, #ffffff 0%, #fff 100%);
-}
-
-.back {
-    //float: left;
-    //margin: 14px 20px;
-}
-
 .body {
-
     min-height: calc(150vh - 55px);
-
     .invest-section {
         background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.50) 0%, #FFFFFF 99%);
         border: 2px solid #FFFFFF;
@@ -386,9 +366,6 @@ onMounted(() => {
 .title {
     width: 100%;
     border-top-left-radius: 10px;
-    //background: linear-gradient(90deg, #ff8976 0%, #ff644a 100%);
-    //background: url("../../../src/assets/images/trade/title_bg.png") no-repeat;
-    //background-size: 60% 100%;
 }
 
 .row{
