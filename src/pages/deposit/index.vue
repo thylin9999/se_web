@@ -1,8 +1,12 @@
 <script setup lang="ts">
 import { showFailToast, showSuccessToast } from 'vant'
-import TotalBalance from './TotalBalance.vue'
+import TotalBalance from '~/pages/trade/TotalBalance.vue'
+
+// import TotalBalance from './TotalBalance.vue'
 
 const investInfo = ref<any>(null)
+const bgPage = ref('background: linear-gradient(to bottom, #FFF3DC 0%,  #FFF 30%, #FFFFFF 100%);')
+const bg = ref('background: linear-gradient(to bottom, #FFF3E8 0%,  #FFFFFF 100%)')
 
 async function fetchData() {
   const {
@@ -145,8 +149,8 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="body mb-[20px] h-full">
-    <div class="content mb-[100px] w-full">
+  <div class="body mb-[20px] h-full" :style="bgPage">
+    <div class="mb-[100px] w-full">
       <!--      <span class="title-top-dingqi display-block w-full text-center text-[24px] line-height-[54px]"> -->
       <!--        <img class="back w-[10px]" :src="back" alt="" @click="goBack" /> -->
       <!--        <span class="mr-[46px] text-[#000]">定期</span> -->
@@ -154,27 +158,26 @@ onMounted(() => {
       <van-nav-bar
         title="定期存款"
         left-arrow
-        fixed
         @click-left="goBack"
       />
-      <div class="box-1 mt-[50px]">
-        <div
-          class="box-deposit m-auto bg-contain bg-no-repeat"
-        >
-          <TotalBalance />
+      <TotalBalance class="mt-[10px]" :noimg="false" />
+      <div class="m-auto mt-[10px] w-[90%]">
+        <div :style="bg" class="border border-[#fff] border-solid text-[#333]">
+          <!-- 总额 -->
+          <!--          <TotalBalance /> -->
           <div
-            class="profit h-[60px] w-[70%] flex flex-center"
+            class="profit h-[60px] w-[100%] flex flex-center"
           >
             <div class="flex flex-1 flex-col text-center">
-              <span class="text-base text-[#fff]">總收益</span>
-              <span class="mt-[2px] text-base text-[#fff]">{{ investInfo ? formatAmount(investInfo.total_income)
+              <span class="text-base">總收益</span>
+              <span class="mt-[2px] text-base">{{ investInfo ? formatAmount(investInfo.total_income)
                 : '0.00'
               }}</span>
             </div>
             <div class="flex flex-1 flex-col text-center">
-              <span class="text-base text-[#fff]">昨日收益</span>
+              <span class="text-base">昨日收益</span>
               <span
-                class="mt-[2px] text-base text-[#fff]"
+                class="mt-[2px] text-base"
               >{{ investInfo ? formatAmount(investInfo.yesterday_income)
                 : '0.00'
               }}</span>
@@ -183,7 +186,7 @@ onMounted(() => {
         </div>
       </div>
 
-      <div class="invest-section relative m-auto mt-[20px] w-[100%] bg-[#f7f7f7] px-[25px] pb-[10px]">
+      <div class="invest-section relative m-auto mt-[20px] w-[100%] px-[25px] pb-[10px]">
         <div class="txt-title pt-[16px]">
           定期方案
         </div>
@@ -310,16 +313,6 @@ onMounted(() => {
 </template>
 
 <style lang="scss" scoped>
-.box-deposit {
-    width: 90%;
-    margin: auto;
-    border-radius: 15px 15px 0 0;
-    background-image: url("../../assets/images/home/top_bg_b.png");
-    background-repeat: no-repeat;
-    background-size: 100% 100%;
-    //background: linear-gradient(18.52deg, #ffffff 0%, #fff 100%);
-    //background-color: red;
-}
 .body {
     min-height: calc(150vh - 55px);
     .invest-section {
@@ -373,5 +366,9 @@ onMounted(() => {
   padding: 10px;
   border-radius: 8px;
   background-color: #fff;
+}
+
+.van-nav-bar{
+  background: #FFF3DC;
 }
 </style>

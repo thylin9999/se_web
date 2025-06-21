@@ -125,13 +125,11 @@ onMounted(() => {
       <!--        </div> -->
       <!--      </div> -->
       <van-nav-bar title="交易" />
-      <div class="main-bg relative h-[110px]">
-        <div class="absolute top-[30px] mx-[15px] w-[92%] rounded-2">
-          <TotalBalance :noimg="false" />
-        </div>
+      <div class="main-bg relative mt-[10px] h-[70px]">
+        <TotalBalance :noimg="false" />
       </div>
       <div class="w-full">
-        <div class="left-0 right-0 top-110px m-auto mt-[20px] w-[90%] w-full rounded-5">
+        <div class="left-0 right-0 m-auto mt-[20px] w-[90%] w-full rounded-5">
           <!--          <div class="px-[10px] py-[10px] py-[15px] text-base"> -->
           <!--            交易倉選擇 -->
           <!--          </div> -->
