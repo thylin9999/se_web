@@ -72,12 +72,12 @@ onMounted(() => {
 <template>
   <div>
     <div>
-      <div class="header flex flex-between-center pb-[10px] pl-[10px] pr-[10px] pt-[10px]">
-        <span class="text-[#999]">當前輪數：<span class="text-[16px] text-[#333]">{{ firtRow.number }}</span>
+      <div class="flex flex-between-center pb-[10px] pl-[10px] pr-[10px] pt-[10px]">
+        <span class="text-[#333]">當前輪數：<span class="text-[16px] text-[#333]">{{ firtRow.number }}</span>
         </span>
         <div class="flex-center">
           <!--          <img class="w-[20px]" :src="pClock" alt="" /> -->
-          <span class="text-[#999]">時間</span>
+          <span class="text-dzPrimary">時間</span>
           <span class="ml-[5px] text-[16px] text-[#333] text-dzPrimary">{{ leftTime }}s</span>
         </div>
       </div>
@@ -87,7 +87,7 @@ onMounted(() => {
         }"
       >
         <div v-for="item in list" :key="item.id" class="flex flex-between-center pl-[10px] pr-[15px] pt-[16px] text-dzPrimary">
-          <div class="text-[#999]">
+          <div class="text-[#333]">
             <span>輪數：{{ item.number }}</span>
           </div>
           <div class="flex flex-center pl-[10px] pr-[10px]">
@@ -119,11 +119,6 @@ onMounted(() => {
 </template>
 
 <style lang="scss" scoped>
-.header {
-  //background-image: linear-gradient(180deg, #F0E3C8 0%, #F0E3C8 100%);
-    background-color: #fff;
-  color: #996600;
-}
 .rows {
   z-index: 100;
   max-height: 70px;

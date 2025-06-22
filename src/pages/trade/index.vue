@@ -116,7 +116,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="h-full" :style="bg">
+  <div class="test h-full" :style="bg">
     <div class="w-full">
       <!--      <div class="top-box p-[10px]"> -->
       <!--        <span class="relative display-block w-full py-[20px] pl-[10px] text-[24px] line-height-[64px] text-[#000]">產品</span> -->

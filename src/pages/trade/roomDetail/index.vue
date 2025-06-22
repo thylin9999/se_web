@@ -140,23 +140,23 @@ onBeforeMount(() => {
 
 <template>
   <div>
-    <NavBar bg="main-bg" :title="title" />
+    <NavBar :title="title" />
     <div class="main-bg h-[48px] flex items-center justify-between">
       <div class="flex-1 text-center text-lg text-[#fff]">
         {{ title }}
       </div>
       <div class="w-[30%]"></div>
     </div>
-    <div class="main-bg relative h-[110px]">
-      <div class="nums absolute top-[30px] mx-[15px] w-[92%] rounded-2">
-        <TotalBalance :noimg="true" />
+    <div class="main-bg relative h-[90px]">
+      <div class="absolute top-[10px] mx-[15px] w-[92%] rounded-2">
+        <TotalBalance :noimg="false" />
       </div>
     </div>
 
     <div
-      class="w-full bg-[#FAFAFA] pt-[10px]"
+      class="w-full"
     >
-      <div class="m-auto h-[100px] w-[92%] pt-[20px]">
+      <div class="m-auto w-[92%]">
         <Issues :id="id" @change-status="changeStatus" />
       </div>
       <div class="mt-[30px] bg-[#F2F3F9] pl-[15px] pr-[15px]">
@@ -244,10 +244,6 @@ onBeforeMount(() => {
 </template>
 
 <style lang="scss" scoped>
-.nums {
-    background: url("../../../assets/images/home/top_bg.png") no-repeat;
-    background-size: 100% auto;
-}
 .tab.is-active {
   position: relative;
     color: #CE0058;
@@ -300,5 +296,9 @@ onBeforeMount(() => {
   .row {
     border-bottom: 1px solid #eee;
   }
+}
+
+.van-nav-bar{
+  background-color: #FFF3DC
 }
 </style>
