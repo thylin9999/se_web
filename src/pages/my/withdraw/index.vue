@@ -68,7 +68,7 @@ watch(active, (newValue) => {
 </script>
 
 <template>
-  <div class="w-full bg-white">
+  <div class="w-full bg-[#FAFAFA]">
     <van-nav-bar
       title="贖回"
       left-arrow

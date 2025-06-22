@@ -5,6 +5,7 @@
 //   3: icon_bin_vip,
 //   2: icon_bin_zs,
 // }
+import icon_record from '~/assets/images/icons/icon_record.png'
 
 const state = reactive({
   recordValue: 1,
@@ -189,11 +190,11 @@ watch(() => [state.binValue, state.timeValue], (newValue, oldValue) => {
       >
         <div class="flex-between-center">
           <div class="mr-[6px]">
-            <!--            <img :src="roomImageType[item.room_id]" class="w-[36px]" alt="" /> -->
+            <img :src="icon_record" class="w-[36px]" alt="" />
           </div>
           <div class="flex-col-center-start flex-auto">
             <span class="text-sm text-assist8">{{ item.created_at }}</span>
-            <span class="type-after mt-[6px]">{{ roomType[item.room_id] }}</span>
+            <span class="mt-[6px]">{{ roomType[item.room_id] }}</span>
           </div>
           <div class="mr-[10px] flex-col-center-end">
             <span class="mb-[6px] text-[#E62600]" :class="item.change_money > 0 ? 'text-[#00c608]' : ''">{{ item.status === 3 ? '匹配中' : item.change_money }}</span>

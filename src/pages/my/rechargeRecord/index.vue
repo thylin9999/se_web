@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import dayjs from 'dayjs'
+import icon_record_cr from '~/assets/images/icons/icon_record.png'
 
 const state = reactive({
   depositValue: 1,
@@ -179,11 +180,11 @@ watch(() => [state.start_date, state.statusValue, state.depositValue], (newValue
       >
         <div class="flex-between-center">
           <div class="mr-[6px]">
-            <!--            <img :src="icon_record_cr" class="w-[36px]" alt="" /> -->
+            <img :src="icon_record_cr" class="w-[36px]" alt="" />
           </div>
           <div class="flex-col-center-start flex-auto">
             <span class="text-sm text-assist8">{{ item.created_at }}</span>
-            <span class="type-after mt-[6px]">存入</span>
+            <span class="mt-[6px]">存入</span>
           </div>
           <div class="mr-[10px] flex-col-center-end">
             <span class="mb-[6px] text-[#E62600]">{{ handleMoneySymbol(item.money) }}</span>

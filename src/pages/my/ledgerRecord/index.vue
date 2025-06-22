@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import dayjs from 'dayjs'
+import icon_record from '~/assets/images/icons/icon_record.png'
 
 const state = reactive({
   orderValue: 1,
@@ -207,11 +208,11 @@ watch(() => [state.start_date, state.statusValue, state.orderValue], (newValue, 
       <div v-for="(item, index) in state.recordList" :key="index" class="mt-[8px] w-full border-b-solid border-light bg-white p-[20px]" @click="toPage(`/my/ledgerRecord/detail?id=${item.id}`)">
         <div class="flex-between-center">
           <div class="mr-[6px]">
-            <!--            <img :src="icon_record_usdt" class="w-[36px]" alt="" /> -->
+            <img :src="icon_record" class="w-[36px]" alt="" />
           </div>
           <div class="flex-col-center-start flex-auto">
             <span class="text-sm text-assist8">{{ item.created_at }}</span>
-            <span class="type-after mt-[6px]">{{ billStatusType[item.type] }}</span>
+            <span class="mt-[6px]">{{ billStatusType[item.type] }}</span>
           </div>
           <div class="mr-[10px] flex-col-center-end">
             <span class="text-sm text-assist8">{{ item.order_number }}</span>

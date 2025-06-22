@@ -133,7 +133,7 @@ function formatter(value: string) {
           2.贖回過程中如果出現什麼問題，請及時聯繫
           <a
             :href="common.config.kefu_link" target="_blank" rel="noopener noreferrer"
-            class="main-color font-600 decoration-underline"
+            class="text-[#333] decoration-underline"
           >在線客服</a>
         </p>
       </div>

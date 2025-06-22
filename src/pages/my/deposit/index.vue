@@ -4,6 +4,7 @@ import bankCard from '~/assets/images/icons/icon_bank_card.png'
 import hkCard from '~/assets/images/icons/icon_hk_card.png'
 import metalCard from '~/assets/images/icons/icon_metal_card.png'
 import numberCard from '~/assets/images/icons/icon_number_card.png'
+import iconCr from '~/assets/images/icons/icon_Cr.png'
 
 const router = useRouter()
 const common = useCommonStore()
@@ -58,8 +59,8 @@ function toCr() {
 <template>
   <div class="w-full">
     <NavBar title="存入方式">
-      <!--      <img class="w-[24px]" :src="iconCr" alt="" @click="toCr" /> -->
-      <span class="text-[#E62600]" @click="toCr">存入記錄</span>
+      <img class="w-[24px]" :src="iconCr" alt="" @click="toCr" />
+      <!--      <span class="text-[#E62600]" @click="toCr">存入記錄</span> -->
     </NavBar>
     <div class="w-full flex-col-center p-[20px]">
       <div

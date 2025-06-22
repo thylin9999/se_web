@@ -1,9 +1,7 @@
 <script setup lang="ts">
 import headerTitle from '~/assets/images/auth/logo_auth.png'
 
-// import logoicon from '~/assets/images/home/logoicon.png'
-
-// const user = useUserStore()
+const user = useUserStore()
 </script>
 
 <template>
@@ -13,12 +11,12 @@ import headerTitle from '~/assets/images/auth/logo_auth.png'
     </div>
     <div>
       <div v-if="userToken.getToken()" class="flex-center">
-        <!--        <span class="mr-[4px] text-md text-[#fafafa] text-[#E62600]">{{ user.userInfo.username }}</span> -->
-        <!--        <UserAvatar -->
-        <!--          round -->
-        <!--          class="h-[30px] w-[30px] flex-1" -->
-        <!--          :src="user.userInfo.url_img" -->
-        <!--        /> -->
+        <span class="mr-[4px] text-md text-[#333]">{{ user.userInfo.username }}</span>
+        <!--                <UserAvatar -->
+        <!--                  round -->
+        <!--                  class="h-[30px] w-[30px] flex-1" -->
+        <!--                  :src="user.userInfo.url_img" -->
+        <!--                /> -->
       </div>
       <div v-else class="flex-center rounded-[16px] p-[8px] text-[#E62600]">
         <!--        <img :src="logoicon" class="w-[100px]" alt="" /> -->
