@@ -49,7 +49,7 @@ async function afterRead(file: any) {
     </div>
 
     <div class="border border-[#FBF1EA] rounded-5 border-solid bg-[#fff]">
-      <div class="m-auto my-[10px] w-[90%] flex-col border border-1 border-[#FFFFFF] rounded-10 border-solid bg-[#DBA26B]">
+      <div class="m-auto my-[10px] w-[90%] flex-col border border-3 border-[#E4E2DF] rounded-10 border-solid bg-[#DBA26B]">
         <div class="info-top h-[50px] w-[96%] flex-center">
           <div class="w-[45%] flex-col-center">
             <span class="mb-[4px] text-[16px] text-[#fff]">{{ formatAmount(user.balance, 2) }}</span>

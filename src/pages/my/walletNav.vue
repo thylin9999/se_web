@@ -1,8 +1,13 @@
 <script setup lang="ts">
-import cr from '~/assets/images/icons/icon_ljcr.png'
-import sh from '~/assets/images/icons/icon_wysh.png'
-import jy from '~/assets/images/icons/icon_wyjy.png'
-import zb from '~/assets/images/icons/icon_wyzb.png'
+// import cr from '~/assets/images/icons/icon_ljcr.png'
+// import sh from '~/assets/images/icons/icon_wysh.png'
+// import jy from '~/assets/images/icons/icon_wyjy.png'
+// import zb from '~/assets/images/icons/icon_wyzb.png'
+// 这次更换了图案
+import cr from '~/assets/images/icons/cr.png'
+import sh from '~/assets/images/icons/sh.png'
+import jy from '~/assets/images/icons/jy.png'
+import zb from '~/assets/images/icons/zb.png'
 
 const props = defineProps({
   noBg: {
@@ -48,10 +53,10 @@ function toPage(path: string) {
   <div
     class="w-full flex-center"
   >
-    <div class="h-[120px] w-full flex-between-center px-[10px]">
+    <div class="h-[100px] w-full flex-between-center px-[30px]">
       <div v-for="(item, index) in navList" :key="index" class="flex-col-center" @click="toPage(item.path)">
         <img :src="item.icon" alt="" class="mb-[4px] w-[45px] rounded-[10px]" />
-        <span class="mt-[6px] text-base text-[#000]">{{ item.name }}</span>
+        <span class="mt-[6px] text-base text-[#222]">{{ item.name }}</span>
       </div>
     </div>
   </div>
