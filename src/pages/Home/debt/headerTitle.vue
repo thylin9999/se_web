@@ -13,19 +13,19 @@ import headerTitle from '~/assets/images/auth/logo_auth.png'
     </div>
     <div>
       <div v-if="userToken.getToken()" class="flex-center">
-        <!--        <span class="mr-[4px] text-md text-[#fafafa] text-[#CE0058]">{{ user.userInfo.username }}</span> -->
+        <!--        <span class="mr-[4px] text-md text-[#fafafa] text-[#E62600]">{{ user.userInfo.username }}</span> -->
         <!--        <UserAvatar -->
         <!--          round -->
         <!--          class="h-[30px] w-[30px] flex-1" -->
         <!--          :src="user.userInfo.url_img" -->
         <!--        /> -->
       </div>
-      <div v-else class="flex-center rounded-[16px] p-[8px] text-[#CE0058]">
+      <div v-else class="flex-center rounded-[16px] p-[8px] text-[#E62600]">
         <!--        <img :src="logoicon" class="w-[100px]" alt="" /> -->
       </div>
     </div>
 
-    <div v-if="!userToken.getToken()" class="fs-[12px] mt-[10px] h-[30px] rounded-5 bg-[#CE0058] pl-[10px] pr-[10px] lh-[30px] text-[#fff]">
+    <div v-if="!userToken.getToken()" class="fs-[12px] mt-[10px] h-[30px] rounded-5 bg-[#E62600] pl-[10px] pr-[10px] lh-[30px] text-[#fff]">
       <router-link to="/auth/login" class="mx-[4px] text-base lh-[20px] text-[#fff] no-underline">
         登錄
       </router-link>

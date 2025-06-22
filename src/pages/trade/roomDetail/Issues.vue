@@ -15,6 +15,7 @@ const apiParams = computed(() => {
 })
 // 倒計時
 const serverTime = ref(0)
+const bg = ref('background: linear-gradient(to bottom, #FFEFE7 0%,#FFFFFF 100%)')
 
 const list = ref([])
 const firtRow = ref({})
@@ -70,7 +71,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div>
+  <div class="rounded-1" :style="bg">
     <div>
       <div class="flex flex-between-center pb-[10px] pl-[10px] pr-[10px] pt-[10px]">
         <span class="text-[#333]">當前輪數：<span class="text-[16px] text-[#333]">{{ firtRow.number }}</span>
@@ -82,7 +83,7 @@ onMounted(() => {
         </div>
       </div>
       <div
-        class="rows position-relative bg-white" :class="{
+        class="rows position-relative" :class="{
           'is-expand': isExpand,
         }"
       >
@@ -107,7 +108,7 @@ onMounted(() => {
                   item.sum }}</span>
               </div>
             </div>
-            <span class="ml-[10px] text-[#CE0058]">{{ item.play_way.substr(-2) }}</span>
+            <span class="ml-[10px] text-[#E62600]">{{ item.play_way.substr(-2) }}</span>
           </div>
         </div>
         <span class="position-absolute right-[5px] top-[12px]" @click="toggle">

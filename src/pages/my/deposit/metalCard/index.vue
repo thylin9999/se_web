@@ -120,7 +120,7 @@ function formatter(value: string) {
               <div
                 class="h-[30px] w-[72px] flex-center rounded-[8px] shadow-base"
                 :class="
-                  state.currentAmount === item && 'bg-[#fff] border-[1px] border-solid border-[#CE0058] text-[#CE0058]'
+                  state.currentAmount === item && 'bg-[#fff] border-[1px] border-solid border-[#E62600] text-[#E62600]'
                 "
               >
                 {{ formatMoney1(`${item}`) }}
@@ -136,7 +136,7 @@ function formatter(value: string) {
 
           <div class="mt-[30px] w-full flex-center">
             <div class="w-[300px]">
-              <van-button color="#CE0058" native-type="submit" round block @click="toNext">
+              <van-button color="#E62600" native-type="submit" round block @click="toNext">
                 提交
               </van-button>
             </div>
@@ -187,7 +187,7 @@ function formatter(value: string) {
         <p class="mb-[4px]">
           存入克数：
           <span>{{ state.money }}g ≈ </span>
-          <span class="text-[#CE0058]">{{
+          <span class="text-[#E62600]">{{
             `${(
               Number(formatToNumber(state.money)) * Number(common.config.gold_price)
             ).toFixed(4)}`
@@ -198,7 +198,7 @@ function formatter(value: string) {
       <div class="light-[16px] mt-[40px] w-full lh-[18px] text-assist8">
         <p>溫馨提醒</p>
         <p class="mt-[8px]">
-          <span class="text-[#CE0058]">為確保您的款項及時到賬，</span>
+          <span class="text-[#E62600]">為確保您的款項及時到賬，</span>
           <span>請您留意以下內容</span>
         </p>
         <!--        <p class="mt-[8px]"> -->

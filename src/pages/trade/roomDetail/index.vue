@@ -153,9 +153,7 @@ onBeforeMount(() => {
       </div>
     </div>
 
-    <div
-      class="w-full"
-    >
+    <div class="w-full">
       <div class="m-auto w-[92%]">
         <Issues :id="id" @change-status="changeStatus" />
       </div>
@@ -185,7 +183,7 @@ onBeforeMount(() => {
                   <div class="flex flex-center">
                     <div
                       class="label h-[40px] w-[80px] flex-between-center flex-shrink-0 pl-[5px] pr-[5px] font-500 lh-[44px]"
-                      :class="['bg-[#CE0058]', 'bg-[#CE0058]', 'bg-[#CE0058]', 'bg-[#CE0058]'][index % 3]"
+                      :class="['bg-[#E62600]', 'bg-[#E62600]', 'bg-[#E62600]', 'bg-[#E62600]'][index % 3]"
                     >
                       <span class="text-[#fff]">{{ item.name }}</span>
                       <span class="text-[#fff]">1:{{ item.rate }}</span>
@@ -246,7 +244,7 @@ onBeforeMount(() => {
 <style lang="scss" scoped>
 .tab.is-active {
   position: relative;
-    color: #CE0058;
+    color: #E62600;
     //background: url("../../../../src/assets/images/trade/title_bg.png") no-repeat;
     background-size: 100% 100%;
     border: none;
@@ -275,7 +273,7 @@ onBeforeMount(() => {
     border: 1px solid #000;
 
     &.active {
-      background: #CE0058;
+      background: #E62600;
       color: #fff;
       border: none!important;
     }
