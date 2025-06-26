@@ -11,7 +11,7 @@ const user = useUserStore()
     </div>
     <div>
       <div v-if="userToken.getToken()" class="flex-center">
-        <span class="mr-[4px] text-md text-[#333]">{{ user.userInfo.username }}</span>
+        <!--        <span class="mr-[4px] text-md text-[#333]">{{ user.userInfo.username }}</span> -->
         <!--                <UserAvatar -->
         <!--                  round -->
         <!--                  class="h-[30px] w-[30px] flex-1" -->
