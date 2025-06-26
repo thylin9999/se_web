@@ -5,10 +5,9 @@ import walletNav from './walletNav.vue'
 // import edit from '~/assets/images/icons/icon_edit.png'
 import setting from '~/assets/images/icons/icon_setting.png'
 
-// import message from '~/assets/images/icons/icon_messages.png'
-// import infoBg from '~/assets/images/auth/info_bg.png'
+import infoBg from '~/assets/images/auth/info_bg.png'
+
 // const infoBg = 'to right, #ff5947 5%, #ff5f43 57%,#ff8c3e 100%'
-// import infoBg from '~/assets/images/user/my-bg.png'
 
 const { fetchGlobalUserInfo } = useGlobalData()
 const user = useUserStore()
@@ -30,7 +29,7 @@ async function afterRead(file: any) {
 </script>
 
 <template>
-  <div class="bg w-full px-[15px] py-[20px]">
+  <div class="bg w-full px-[15px] py-[20px]" :style="{ background: `url(${infoBg}) 80% 5% no-repeat`, backgroundSize: '30%' }">
     <div class="flex-between-center">
       <img :src="setting" class="w-[24px]" alt="" @click="toPage('/my/setting')" />
     </div>
