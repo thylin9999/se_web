@@ -19,18 +19,17 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="relative mt-[10px] w-full flex-col rounded-5 px-[15px]">
-    <div class="hangqing-box w-full rounded-3 pb-[10px]">
+  <div class="relative mt-[10px] w-full flex-col px-[15px]">
+    <div class="w-full overflow-hidden rounded-4">
       <!--            <div class="m-auto h-[120px] w-full rounded-[8px]"> -->
       <!--              <img class="h-full w-full" :src="active" alt="" @click="toPage('/market')" /> -->
       <!--            </div> -->
-      <van-swipe class="m-auto h-[120px] w-[94%] rounded-[8px]" :autoplay="3000" indicator-color="#E62600">
-        <van-swipe-item v-for="(item, index) in carouselList" :key="index" class="rounded-[8px] bg-primary">
+      <van-swipe class="m-auto h-[100%] w-[100%]" :autoplay="3000" indicator-color="#E62600">
+        <van-swipe-item v-for="(item, index) in carouselList" :key="index">
           <van-image
-            class="img-cover rounded-[8px]"
+            class="img-cover"
             :src="`${common.config.img_url}${item.image}`"
           />
-          <span>{{ item.image }}</span>
         </van-swipe-item>
       </van-swipe>
     </div>
@@ -49,11 +48,6 @@ onMounted(() => {
 <style scoped lang="scss">
 :deep(.van-image__img){
    border-radius: 8px;
-}
-.hangqing-box{
-  overflow:hidden;
-  //background: linear-gradient(#edeefd 0%, #f1f1fe 7.25%, #f7f6fd 12.46%, #fff 19.26%, #fff 100%);
-
 }
 .more-text{
   border-top-left-radius: 10px;
