@@ -182,3 +182,14 @@ table {
 .main-color{
   color: $main-c;
 }
+
+/* 隐藏滚动条但保留滚动功能 */
+.no-scroll {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE 10+ */
+  overflow: auto;
+}
+
+.no-scroll::-webkit-scrollbar {
+  display: none; /* Chrome, Safari */
+}
