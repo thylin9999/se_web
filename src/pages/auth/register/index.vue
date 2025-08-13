@@ -82,18 +82,18 @@ function handleCaptchaLink() {
 </script>
 
 <template>
-  <div class="m-auto mt-[20px] h-[100%] w-[100%] rounded-2 bg-white p-[30px] py-[10px]">
-    <div class="h-20px] w-[100%] flex py-[20px] text-center text-sm text-[#9CA3AF]">
-      <div
-        v-for="(item, index) in navList" :key="index" class="h-full w-[50%] text-[20px] lh-[20px]"
-        :class="route.path === item.path && 'nav-active'" @click="toPage(item.path)"
-      >
-        {{ item.name }}
-      </div>
-    </div>
+  <div class="m-auto mt-[0px] h-[100%] w-[100%] rounded-2 p-[30px] py-[10px]">
+    <!--    <div class="h-20px] w-[100%] flex py-[20px] text-center text-sm text-[#9CA3AF]"> -->
+    <!--      <div -->
+    <!--        v-for="(item, index) in navList" :key="index" class="h-full w-[50%] text-[20px] lh-[20px]" -->
+    <!--        :class="route.path === item.path && 'nav-active'" @click="toPage(item.path)" -->
+    <!--      > -->
+    <!--        {{ item.name }} -->
+    <!--      </div> -->
+    <!--    </div> -->
     <div class="mt-[0px] min-h-[362px] w-full">
       <van-form @submit="onSubmit">
-        <van-cell-group>
+        <van-cell-group style="background: transparent">
           <!--          <p class="text-sm text-gray-700 p-8px">用戶名</p> -->
           <van-field
             v-model="state.params.username"
@@ -212,7 +212,7 @@ function handleCaptchaLink() {
             <div class="absolute left-0">
               <van-field name="rememberAccount">
                 <template #input>
-                  <van-checkbox v-model="state.rememberAccount" checked-color="#E62600">
+                  <van-checkbox v-model="state.rememberAccount" checked-color="#ccc">
                     記住賬號
                   </van-checkbox>
                 </template>
@@ -221,15 +221,15 @@ function handleCaptchaLink() {
           </div>
         </van-cell-group>
 
-        <!--        <div class="mb-[20px] mt-[40px]" @click="toPage('/auth/login')"> -->
-        <!--          <van-button -->
-        <!--            block -->
-        <!--            native-type="submit" -->
-        <!--          > -->
-        <!--            立即登錄 -->
-        <!--          </van-button> -->
-        <!--        </div> -->
-        <div class="mt-[40px] pb-[240px]">
+        <div class="mb-[20px] mt-[80px]" @click="toPage('/auth/login')">
+          <van-button
+            block
+            native-type="submit"
+          >
+            立即登錄
+          </van-button>
+        </div>
+        <div class="mt-[10px] pb-[240px]">
           <van-button
             block type="primary"
             native-type="submit"
@@ -284,7 +284,7 @@ function handleCaptchaLink() {
   }
 }
 .custom-field-border{
-  border: 1px solid #CBCCCE;
+  //border: 1px solid #CBCCCE;
   border-radius: 8px;
 }
 </style>

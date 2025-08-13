@@ -1,6 +1,6 @@
 <script setup lang="ts">
 const router = useRouter()
-const bg = ref('background: linear-gradient(to bottom, #FFD9B3 0%, #FFFFFF 30%, #FFFFFF 100%)')
+// const bg = ref('background: linear-gradient(to bottom, #FFD9B3 0%, #FFFFFF 30%, #FFFFFF 100%)')
 
 function goHome() {
   router.push('/')
@@ -8,7 +8,7 @@ function goHome() {
 </script>
 
 <template>
-  <div class="h-full w-full text-base text-dzPrimary" :style="bg">
+  <div class="bg-login h-full w-full text-base text-dzPrimary">
     <div class="relative min-h-full w-full overflow-auto overflow-hidden">
       <div class="w-full">
         <div
@@ -35,8 +35,11 @@ function goHome() {
             Hello
           </p>
         </div>
-        <div class="mt-[20px] pl-[20px] text-[18px] text-[#333]">
-          歡迎來到信銀國際
+        <div class="mt-[20px] pl-[20px] text-[18px] text-[#3F0028]">
+          歡迎來到集友金融
+        </div>
+        <div class="mt-[10px] pl-[20px] text-[12px] text-[#3F0028]">
+          堅持小投入 實現大夢想
         </div>
       </div>
       <div class="hide-scrollbar absolute top-200px ml-[0%] h-[100%] w-[100%] overflow-auto">

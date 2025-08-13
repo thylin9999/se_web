@@ -193,3 +193,8 @@ table {
 .no-scroll::-webkit-scrollbar {
   display: none; /* Chrome, Safari */
 }
+
+.bg-login{
+  background-image: url('../../assets/images/auth/login-bg.png');
+  background-size: 100% 100%;
+}
