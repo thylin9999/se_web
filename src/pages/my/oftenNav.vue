@@ -61,15 +61,15 @@ function toPage(path: string) {
 </script>
 
 <template>
-  <div class="w-full border border-[#FBF1EA] rounded-5 border-solid bg-[#fff]">
+  <div class="w-full border border-[#FBF1EA] rounded-2 border-solid bg-[#fff]">
     <div class="w-full flex-start-center p-[20px]">
-      <span class="txt-title text-lg font-500 text-assist6">常用功能</span>
+      <span class="txt-title text-lg font-500 text-assist6">更多功能</span>
     </div>
     <div class="mt-[8px] w-full flex flex-wrap">
       <div v-for="(item, index) in navList" :key="index" class="mb-[28px] w-[25%] flex items-center" @click="toPage(item.path)">
         <div class="mb-[8px] w-[100%] flex flex-col items-center">
-          <img :src="item.icon" alt="" class="mx-[10px] mb-[5px] w-[38px]" />
-          <div class="flex-between-center flex-1 text-[14px] font-400 text-[#333]">
+          <img :src="item.icon" alt="" class="mx-[10px] mb-[5px] w-[32px]" />
+          <div class="flex-between-center flex-1 text-[12px] font-400 text-[#333]">
             <span>{{ item.name }}</span>
           </div>
         </div>

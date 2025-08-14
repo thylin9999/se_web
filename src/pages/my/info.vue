@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { showSuccessToast } from 'vant'
-import walletNav from './walletNav.vue'
+
+// import walletNav from './walletNav.vue'
 
 // import edit from '~/assets/images/icons/icon_edit.png'
 import setting from '~/assets/images/icons/icon_setting.png'
@@ -63,7 +64,6 @@ async function afterRead(file: any) {
         <div class="card relative">
         </div>
       </div>
-      <walletNav no-bg />
     </div>
   </div>
 </template>
