@@ -210,7 +210,7 @@ function handleCaptchaLink() {
           </van-field>
           <div class="relative w-full">
             <div class="absolute left-0">
-              <van-field name="rememberAccount">
+              <van-field name="rememberAccount" style="background: transparent">
                 <template #input>
                   <van-checkbox v-model="state.rememberAccount" checked-color="#ccc">
                     記住賬號
@@ -220,13 +220,15 @@ function handleCaptchaLink() {
             </div>
           </div>
         </van-cell-group>
-
+        <div class="text-center">
+          <a :href="common.config.kefu_link" target="_blank" rel="noopener noreferrer" class="text-sm text-[#E62600]">聯繫客服</a>
+        </div>
         <div class="mb-[20px] mt-[80px]" @click="toPage('/auth/login')">
           <van-button
             block
             native-type="submit"
           >
-            立即登錄
+            去登錄
           </van-button>
         </div>
         <div class="mt-[10px] pb-[240px]">
@@ -236,9 +238,6 @@ function handleCaptchaLink() {
           >
             立即註冊
           </van-button>
-        </div>
-        <div class="text-right">
-          <a :href="common.config.kefu_link" target="_blank" rel="noopener noreferrer" class="text-sm text-[#E62600]">聯繫客服</a>
         </div>
       </van-form>
     </div>
@@ -286,6 +285,9 @@ function handleCaptchaLink() {
 .custom-field-border{
   //border: 1px solid #CBCCCE;
   border-radius: 8px;
+}
+.van-cell{
+  padding-right: 10px;
 }
 </style>
 

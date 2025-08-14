@@ -44,7 +44,12 @@ const navList = [
 ]
 
 function toPage(path: string) {
-  router.push(path)
+  console.log(path)
+  if (path.includes('http'))
+    window.open(path)
+
+  else
+    router.push(path)
 }
 </script>
 

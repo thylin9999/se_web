@@ -200,6 +200,9 @@ function handleCaptchaLink() {
   //border: 1px solid #CBCCCE;
   border-radius: 8px;
 }
+.van-cell{
+  padding-right: 10px;
+}
 </style>
 
 <route lang="yaml">

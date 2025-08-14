@@ -81,11 +81,17 @@ body,
   color: #fff!important;
   border: none;
 }
+.van-button--default{
+  border-radius: 30px;
+  background-image: linear-gradient(-77deg, #fff 0%, #fff 96%)!important;
+  color: #000!important;
+  border: none;
+}
 
 //记住账户
 .van-checkbox__icon--checked{
   .van-icon {
-    background-color: #E62600!important;
+    background-color: #A0225E!important;
     border: none!important;
   }
 }
