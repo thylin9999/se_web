@@ -76,7 +76,7 @@ watch(active, (newValue) => {
       @click-left="goBack"
     >
       <template #right>
-        <span class="text-[#E62600]" @click="toPage('/my/withdrawRecord')">贖回記錄</span>
+        <span class="text-[#A0225E]" @click="toPage('/my/withdrawRecord')">贖回記錄</span>
       </template>
     </van-nav-bar>
     <div class="w-full">
@@ -95,7 +95,14 @@ watch(active, (newValue) => {
   </div>
 </template>
 
-<style scoped></style>
+<style scoped lang="scss">
+.van-tab{
+  background-color: red!important;
+}
+.van-tab--line{
+  background-color: red;
+}
+</style>
 
 <route lang="yaml">
 meta:

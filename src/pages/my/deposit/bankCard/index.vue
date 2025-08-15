@@ -135,7 +135,7 @@ function formatter(value: string) {
             >
               <div
                 class="h-[30px] w-[72px] flex-center rounded-[8px] shadow-base"
-                :class="state.currentAmount === item && 'bg-[#fff] border-[1px] border-solid border-[#E62600] text-[#E62600]'
+                :class="state.currentAmount === item && 'bg-[#fff] border-[1px] border-solid border-[#A0225E] text-[#A0225E]'
                 "
               >
                 {{ formatMoney1(`${item}`) }}
@@ -151,7 +151,7 @@ function formatter(value: string) {
 
           <div class="mt-[30px] w-full flex-center">
             <div class="w-[300px]">
-              <van-button color="#E62600" round block native-type="submit" @click="toNext">
+              <van-button color="#A0225E" round block native-type="submit" @click="toNext">
                 提交
               </van-button>
             </div>
@@ -220,7 +220,7 @@ function formatter(value: string) {
 
             <div class="mt-[30px] w-full flex-center">
               <div class="w-[300px]">
-                <van-button color="#E62600" round block class="!text-[15px]" native-type="submit">
+                <van-button color="#A0225E" round block class="!text-[15px]" native-type="submit">
                   請完成支付後 提交訂單
                 </van-button>
               </div>
@@ -231,7 +231,7 @@ function formatter(value: string) {
       <div class="light-[16px] mt-[40px] w-full lh-[18px] text-assist8">
         <p>溫馨提醒</p>
         <p class="mt-[8px]">
-          <span class="text-[#E62600]">為確保您的款項及時到賬，</span>
+          <span class="text-[#A0225E]">為確保您的款項及時到賬，</span>
           <span>請您留意以下內容</span>
         </p>
         <p class="mt-[8px]">

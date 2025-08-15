@@ -30,7 +30,8 @@ async function afterRead(file: any) {
 </script>
 
 <template>
-  <div class="bg w-full px-[15px] py-[20px]" :style="{ background: `url(${infoBg}) 80% 5% no-repeat`, backgroundSize: '30%' }">
+<!--  <div class="w-full px-[15px] py-[20px] bg-[#ccc]" :style="{ background: `url(${infoBg}) 80% 5% no-repeat`, backgroundSize: '30%' }">-->
+  <div class="w-full px-[15px] py-[20px] bg-[#ccc]">
     <div class="flex-between-center">
       <img :src="setting" class="w-[24px]" alt="" @click="toPage('/my/setting')" />
     </div>

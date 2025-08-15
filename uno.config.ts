@@ -14,10 +14,10 @@ export default defineConfig({
     colors: {
       // 添加需要使用的颜色
       white: '#fff',
-      primary: '#E62600',
+      primary: '#A0225E',
       light: '#ebedf0', // border颜色
       assist1: '#333',
-      assist2: '#E62600',
+      assist2: '#A0225E',
       assist3: '#222',
       assist4: '#666',
       assist5: '#6c6c6c',
@@ -25,7 +25,7 @@ export default defineConfig({
       assist7: '#afafaf',
       assist8: '#9f9f9f',
       assist9: '#f5f5f5',
-      dzPrimary: '#E62600',
+      dzPrimary: '#A0225E',
     },
     fontSize: {
       xxl: '24px',

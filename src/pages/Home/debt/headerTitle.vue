@@ -18,12 +18,12 @@ const user = useUserStore()
         <!--                  :src="user.userInfo.url_img" -->
         <!--                /> -->
       </div>
-      <div v-else class="flex-center rounded-[16px] p-[8px] text-[#E62600]">
+      <div v-else class="flex-center rounded-[16px] p-[8px] text-[#A0225E]">
         <!--        <img :src="logoicon" class="w-[100px]" alt="" /> -->
       </div>
     </div>
 
-    <div v-if="!userToken.getToken()" class="fs-[12px] mt-[10px] h-[30px] rounded-5 bg-[#E62600] pl-[10px] pr-[10px] lh-[30px] text-[#fff]">
+    <div v-if="!userToken.getToken()" class="fs-[12px] mt-[10px] h-[30px] rounded-5 bg-[#A0225E] pl-[10px] pr-[10px] lh-[30px] text-[#fff]">
       <router-link to="/auth/login" class="mx-[4px] text-base lh-[20px] text-[#fff] no-underline">
         登錄
       </router-link>

@@ -92,7 +92,7 @@ function formatter(value: string) {
         />
         <div class="w-full flex-start-center py-[10px] text-sm">
           <span class="text-assist7">單筆贖回範圍 </span>
-          <span class="text-[#E62600]">{{ formatMoney1(common.config.withdraw_min) }} -
+          <span class="text-[#A0225E]">{{ formatMoney1(common.config.withdraw_min) }} -
             {{ formatMoney1(common.config.withdraw_max) }}</span>
         </div>
         <div class="mt-[10px] w-full border-b-solid border-light">
@@ -108,7 +108,7 @@ function formatter(value: string) {
         <div v-if="state.money" class="my-[14px] w-full text-assist5">
           <p class="mb-[4px]">
             預計到賬：
-            <span class="text-[#E62600]">{{
+            <span class="text-[#A0225E]">{{
               formatAmount(`${(Number(state.money) / Number(common.config.usdt_rate)).toFixed(4)}`, 4)
             }}</span>
             USDT

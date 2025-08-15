@@ -60,7 +60,7 @@ function toCr() {
   <div class="w-full">
     <NavBar title="存入方式">
       <img class="w-[24px]" :src="iconCr" alt="" @click="toCr" />
-      <!--      <span class="text-[#E62600]" @click="toCr">存入記錄</span> -->
+      <!--      <span class="text-[#A0225E]" @click="toCr">存入記錄</span> -->
     </NavBar>
     <div class="w-full flex-col-center p-[20px]">
       <div

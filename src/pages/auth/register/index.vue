@@ -126,7 +126,7 @@ function handleCaptchaLink() {
                   <div
                     v-for="(item, index) in countryCode" :key="index" class="mb-[14px] flex-start-center text-sm"
                     :class="item.tel === state.currentCountryCode
-                      && 'text-[#E62600]'
+                      && 'text-[#A0225E]'
                     " @click="handleCountryCode(item)"
                   >
                     <img :src="images[index]" alt="" class="w-[24px]" />
@@ -221,7 +221,7 @@ function handleCaptchaLink() {
           </div>
         </van-cell-group>
         <div class="text-center">
-          <a :href="common.config.kefu_link" target="_blank" rel="noopener noreferrer" class="text-sm text-[#E62600]">聯繫客服</a>
+          <a :href="common.config.kefu_link" target="_blank" rel="noopener noreferrer" class="text-sm text-[#A0225E]">聯繫客服</a>
         </div>
         <div class="mb-[20px] mt-[80px]" @click="toPage('/auth/login')">
           <van-button
@@ -255,11 +255,11 @@ function handleCaptchaLink() {
 //  left: 25%;
 //  height: 3px;
 //  bottom: -6px;
-//  background-color: #E62600;
+//  background-color: #A0225E;
 //  content: '';
 //  //font-size: 22px;
-//  //color: #E62600;
-//  //background-color: #E62600;
+//  //color: #A0225E;
+//  //background-color: #A0225E;
 //}
 
 :deep() {
@@ -288,6 +288,12 @@ function handleCaptchaLink() {
 }
 .van-cell{
   padding-right: 10px;
+}
+.van-button--default{
+  border-radius: 30px;
+  background-image: linear-gradient(-77deg, #fff 0%, #fff 96%)!important;
+  color: #000!important;
+  border: none;
 }
 </style>
 

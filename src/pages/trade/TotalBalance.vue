@@ -1,12 +1,11 @@
 <script lang="ts" setup>
-import userBalance from '~/assets/images/user/img_wallet.png'
-
+// import userBalance from '~/assets/images/user/img_wallet.png'
+import bg from '~/assets/images/user/balance_bg.png'
 const props = defineProps({
   noimg: String,
 })
 const { fetchGetUserBalance } = useGlobalData()
 const user = useUserStore()
-
 const timer = ref()
 async function getBalance() {
   timer.value = setInterval(() => {
@@ -23,12 +22,12 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div class="m-auto h-[64px] w-[94%] flex items-center justify-between rounded-15 bg-[#fff] pl-[15px]">
-    <div class="flex flex-col px-[20px]">
-      <span class="text-[16px] line-height-[20px]" :class="noimg ? 'text-[#333]' : 'text-[#333]'">資產總額（¥）</span>
-      <span class="mt-[5px] text-[20px]" :class="noimg ? 'text-[#996600]' : 'text-[#996600]'">{{ formatAmount(user.balance, 2) }}</span>
+  <div class="m-auto h-[120px] w-[94%] flex items-center justify-between rounded-2" :style="{ background: `url(${bg}) no-repeat`,backgroundSize: '100%' }">
+    <div class="flex flex-col px-[20px] w-[100%]">
+      <div class="text-[16px] line-height-[20px] w-[100%] text-center text-[18px] text-[#fff]" :class="noimg ? 'text-[#333]' : 'text-[#333]'">資產總額（¥）</div>
+      <div class="mt-[5px] text-[20px]  w-[100%] text-center text-[36px] text-[#fff]" :class="noimg ? 'text-[#996600]' : 'text-[#996600]'">{{ formatAmount(user.balance, 2) }}</div>
     </div>
-    <img v-if="!noimg" :src="userBalance" alt="" class="h-[70px]" />
+<!--    <img v-if="!noimg" :src="userBalance" alt="" class="h-[70px]" />-->
   </div>
 </template>
 

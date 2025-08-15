@@ -40,7 +40,7 @@ onMounted(() => {
 
 <template>
   <div class="z-1000 flex">
-    <div class="notice w-[60%] rounded-[0px] bg-[#FFE5EE] text-[#E62600]">
+    <div class="notice w-[60%] rounded-[0px] bg-[#FFE5EE] text-[#A0225E]">
       <div class="pl-[16px] pt-[10px]">
         最新公告
       </div>
@@ -74,7 +74,7 @@ onMounted(() => {
 
 <style scoped lang="scss">
 .notice {
-  //color: #E62600!important;
+  //color: #A0225E!important;
   overflow: hidden;
   //background-image: linear-gradient(to right, #FF791F 0%, #F3C8AA 100%);
 }
@@ -86,7 +86,7 @@ onMounted(() => {
 }
 
 :deep(.van-notice-bar) {
-  color: #E62600;
+  color: #A0225E;
   font-size: 12px;
   height: 30px;
   background-color: rgba(250, 250, 250, 0);

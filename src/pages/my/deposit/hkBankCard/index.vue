@@ -121,7 +121,7 @@ function formatter(value: string) {
               <div
                 class="h-[30px] w-[72px] flex-center rounded-[8px] shadow-base"
                 :class="
-                  state.currentAmount === item && 'bg-[#fff] border-[1px] border-solid border-[#E62600] text-[#E62600]'
+                  state.currentAmount === item && 'bg-[#fff] border-[1px] border-solid border-[#A0225E] text-[#A0225E]'
                 "
               >
                 {{ formatMoney1(`${item}`) }}
@@ -137,7 +137,7 @@ function formatter(value: string) {
 
           <div class="mt-[30px] w-full flex-center">
             <div class="w-[300px]">
-              <van-button color="#E62600" native-type="submit" round block @click="toNext">
+              <van-button color="#A0225E" native-type="submit" round block @click="toNext">
                 提交
               </van-button>
             </div>
@@ -188,7 +188,7 @@ function formatter(value: string) {
         <p class="mb-[4px]">
           存入金额：
           <span>{{ state.money }}HKD ≈ </span>
-          <span class="text-[#E62600]">{{
+          <span class="text-[#A0225E]">{{
             `${(
               Number(formatToNumber(state.money)) * Number(common.config.xgcard_rate)
             ).toFixed(4)}`
@@ -199,7 +199,7 @@ function formatter(value: string) {
       <div class="light-[16px] mt-[40px] w-full lh-[18px] text-assist8">
         <p>溫馨提醒</p>
         <p class="mt-[8px]">
-          <span class="text-[#E62600]">為確保您的款項及時到賬，</span>
+          <span class="text-[#A0225E]">為確保您的款項及時到賬，</span>
           <span>請您留意以下內容</span>
         </p>
         <p class="mt-[8px]">
