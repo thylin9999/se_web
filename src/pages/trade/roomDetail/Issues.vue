@@ -97,13 +97,13 @@ onMounted(() => {
                 v-for="(num, index) in item.nums" :key="index"
                 class="flex flex-center pb-[10px] pt-[10px] text-center lh-[20px]"
               >
-                <span class="circle display-block bg-[#E6E6E6] text-[#999]">{{ num }}</span>
+                <span class="circle display-block bg-[#E6E6E6] text-[#A0225E]">{{ num }}</span>
                 <span v-if="index !== item.nums.length - 1" class="pl-[5px] pr-[5px] text-[#996600]">+</span>
               </div>
               <div class="ml-[5px] flex flex-center text-center">
                 <span>=</span>
                 <span
-                  class="circle sum font-seimbold ml-[5px] display-block w-[30px] bg-[#999] text-[14px] lh-[20px] text-white"
+                  class="circle sum font-seimbold ml-[5px] display-block w-[30px] bg-[#A0225E] text-[14px] lh-[20px] text-[#fff]"
                 >{{
                   item.sum }}</span>
               </div>
