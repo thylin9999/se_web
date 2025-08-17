@@ -6,7 +6,6 @@ import detailBtnVue from './detailBtn.vue'
 
 // import walletNav from './walletNav.vue'
 import news from '~/pages/Home/news/index.vue'
-import lineChart from '~/pages/market/lineChart.vue'
 
 // import bgVideo from '~/assets/images/user/user-bg.png'
 </script>
@@ -22,16 +21,18 @@ import lineChart from '~/pages/market/lineChart.vue'
     >
       <headerTitle />
     </div>
-    <swiper />
-    <detailBtnVue />
-    <news />
+
     <tradeNav />
+    <detailBtnVue />
+    <swiper />
+    <news />
+
     <!--    <walletNav /> -->
 
-    <div class="mb-[0px] bg-white pl-[10px] pr-[10px] pt-[20px]">
-      <span class="dot pl-[15px] line-height-[0px]">市場趨勢</span>
-      <lineChart />
-    </div>
+    <!--    <div class="mb-[0px] bg-white pl-[10px] pr-[10px] pt-[20px]"> -->
+    <!--      <span class="dot pl-[15px] line-height-[0px]">市場趨勢</span> -->
+    <!--      <lineChart /> -->
+    <!--    </div> -->
   </div>
 </template>
 

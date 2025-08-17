@@ -149,7 +149,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="body mb-[20px] h-full" :style="bgPage">
+  <div class="body mb-[20px] h-full">
     <div class="mb-[100px] w-full">
       <!--      <span class="title-top-dingqi display-block w-full text-center text-[24px] line-height-[54px]"> -->
       <!--        <img class="back w-[10px]" :src="back" alt="" @click="goBack" /> -->
@@ -366,9 +366,5 @@ onMounted(() => {
   padding: 10px;
   border-radius: 8px;
   background-color: #fff;
-}
-
-.van-nav-bar{
-  background: #FFF3DC;
 }
 </style>

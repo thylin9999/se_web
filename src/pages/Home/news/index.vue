@@ -3,95 +3,55 @@ import news_banner_01 from '~/assets/images/home/news_banner_01.png'
 import news_banner_02 from '~/assets/images/home/news_banner_02.png'
 import news_banner_03 from '~/assets/images/home/news_banner_03.png'
 
-const bannerList: Record<number, string> = {
-  0: news_banner_01,
-  1: news_banner_02,
-  2: news_banner_03,
+const options = [
+  { id: 0, label: '11111', img: news_banner_01 },
+  { id: 1, label: '22222', img: news_banner_02 },
+  { id: 2, label: '33333', img: news_banner_03 },
+]
+
+const activeIndex = ref(0) // 默认选中 11111
+
+function selectOption(index: number) {
+  activeIndex.value = index
 }
-
-const newsList = ref<any[]>([])
-
-const router = useRouter()
-
-function toPage(path: string) {
-  router.push(path)
-}
-
-async function fetchGetNews() {
-  const res = await getNews()
-  if (res.code === 200) {
-    newsList.value = res.data?.data?.map((item: any) => {
-      item.content = item.content.replace(/<p>|<\/p>|&lt;p&gt;|&lt;\/p&gt;|\r\n|/g, '')
-      return item
-    })
-  }
-}
-
-onMounted(() => {
-  fetchGetNews()
-})
 </script>
 
 <template>
-  <div class="z-100 mt-[10px] mt-[10px] w-full flex-col-top-center px-[15px]">
+  <div class="z-100 mt-[10px] w-full flex-col-top-center px-[15px]">
     <div class="w-full flex-col-top-center rounded-3">
       <div class="item w-full">
-        <!--        <div class="p-[10px] text-[#000]"> -->
-        <!--          最新资讯 -->
-        <!--        </div> -->
-        <!-- 上2  下1布局 -->
-        <!--                <div class="h-[180px] w-full flex flex-col py-[5px]"> -->
-        <!--                  <div class="van-row&#45;&#45;justify-space-around w-[100%] flex"> -->
-        <!--                    <img -->
-        <!--                      :src="bannerList[0]" alt="" class="h-[80px] w-[48%] rounded-[8px]" -->
-        <!--                      @click="toPage(`/home/news/detail?id=${newsList[0].id}`)" -->
-        <!--                    /> -->
-        <!--                    <img -->
-        <!--                      :src="bannerList[1]" alt="" class="h-[80px] w-[48%] rounded-[8px]" -->
-        <!--                      @click="toPage(`/home/news/detail?id=${newsList[1].id}`)" -->
-        <!--                    /> -->
-        <!--                  </div> -->
-        <!--                  <div class="van-row&#45;&#45;justify-space-around w-[100%] flex p-t[6px]"> -->
-        <!--                    <img -->
-        <!--                      :src="bannerList[2]" alt="" class="h-[90px] w-[98%] rounded-[8px]" -->
-        <!--                      @click="toPage(`/home/news/detail?id=${newsList[2].id}`)" -->
-        <!--                    /> -->
-        <!--                  </div> -->
-        <!--                </div> -->
+        <div class="com-shadow mt-[20px] rounded-2">
+          <p class="p-[15px] text-[16px] font-bold">
+            熱門推薦
+          </p>
+          <div class="flex">
+            <!-- 左侧选项 -->
+            <div class="com-shadow m-[10px] w-[40%] flex flex-1 flex-col">
+              <div
+                v-for="(opt, index) in options"
+                :key="opt.id"
+                class="relative flex cursor-pointer items-center justify-evenly p-[10px]"
+                :class="activeIndex === index ? 'option-active' : 'text-gray-700'"
+                @click="selectOption(index)"
+              >
+                <img class="h-[32px] w-[32px]" :src="opt.img" alt="" />
+                <span
+                  class="p-[4px] transition"
+                  :class="activeIndex === index ? 'text-[#A0225E]' : 'text-gray-700'"
+                >
+                  {{ opt.label }}
+                </span>
+              </div>
+            </div>
 
-        <!-- 纵向三列 -->
-        <!--        <div class="w-full py-[5px]"> -->
-        <!--          <div class="van-row&#45;&#45;justify-space-around w-[100%] flex-col"> -->
-        <!--            <img -->
-        <!--              :src="bannerList[0]" alt="" class="h-[80px] w-[100%] rounded-[1px]" -->
-        <!--              @click="toPage(`/home/news/detail?id=${newsList[0].id}`)" -->
-        <!--            /> -->
-        <!--            <img -->
-        <!--              :src="bannerList[1]" alt="" class="mt-[6px] h-[80px] w-[100%] rounded-[1px]" -->
-        <!--              @click="toPage(`/home/news/detail?id=${newsList[1].id}`)" -->
-        <!--            /> -->
-        <!--            <img -->
-        <!--              :src="bannerList[2]" alt="" class="mt-[6px] h-[90px] w-[100%] rounded-[1px]" -->
-        <!--              @click="toPage(`/home/news/detail?id=${newsList[2].id}`)" -->
-        <!--            /> -->
-        <!--          </div> -->
-        <!--        </div> -->
-
-        <!-- 横向三列 -->
-        <div class="w-full overflow-auto py-[5px]">
-          <div class="w-[100%] flex justify-between">
-            <img
-              :src="bannerList[0]" alt="" class="h-[80px] w-[35%] rounded-[1px]"
-              @click="toPage(`/home/news/detail?id=${newsList[0].id}`)"
-            />
-            <img
-              :src="bannerList[1]" alt="" class="h-[80px] w-[35%] rounded-[1px]"
-              @click="toPage(`/home/news/detail?id=${newsList[1].id}`)"
-            />
-            <img
-              :src="bannerList[2]" alt="" class="h-[80px] w-[25%] rounded-[1px]"
-              @click="toPage(`/home/news/detail?id=${newsList[2].id}`)"
-            />
+            <!-- 右侧图片 -->
+            <div class="flex items-center justify-center">
+              <img
+                class="h-[200px] w-[200px] border rounded-md p-[4px]"
+                :src="options[activeIndex].img"
+                alt="banner"
+              />
+            </div>
           </div>
         </div>
       </div>
@@ -100,11 +60,19 @@ onMounted(() => {
 </template>
 
 <style scoped lang="scss">
-:deep() {
-  .news-content {
-    p {
-      line-height: 18px;
-    }
-  }
+/* 整个图标 + 文字加下划线 */
+.option-active {
+  color: #A0225E;
+  position: relative;
+}
+
+.option-active::after {
+  content: "";
+  position: absolute;
+  bottom: 0; /* 下划线在最底部 */
+  left: 10%; /* 稍微缩进一点 */
+  width: 80%;
+  height: 1px;
+  background-color: #A0225E;
 }
 </style>

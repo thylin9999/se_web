@@ -36,6 +36,30 @@ const navList = [
     icon: icon_kf,
     type: 'link',
   },
+  {
+    name: '客服',
+    path: common.config.kefu_link,
+    icon: icon_kf,
+    type: 'link',
+  },
+  {
+    name: '客服',
+    path: common.config.kefu_link,
+    icon: icon_kf,
+    type: 'link',
+  },
+  {
+    name: '客服',
+    path: common.config.kefu_link,
+    icon: icon_kf,
+    type: 'link',
+  },
+  {
+    name: '客服',
+    path: common.config.kefu_link,
+    icon: icon_kf,
+    type: 'link',
+  },
   // {
   //   name: '立即存入',
   //   path: '/my/deposit',
@@ -54,12 +78,12 @@ function toPage(path: string) {
 </script>
 
 <template>
-  <div class="px-[20px] pt-[20px] text-[16px] font-bold text-[#002131]">
-    快捷入口
-  </div>
-  <div class="z-10 mt-[10px] flex-between-center px-[20px] pt-[0px]">
-    <div v-for="(item, index) in navList" :key="index" class="flex-col-center" @click="toPage(item.path)">
-      <img :src="item.icon" alt="" class="mb-[8px] w-[44px]" />
+  <!--  <div class="px-[20px] pt-[20px] text-[16px] font-bold text-[#002131]"> -->
+  <!--    快捷入口 -->
+  <!--  </div> -->
+  <div class="z-10 m-auto w-[90%] flex-between-center flex-wrap rounded-2 bg-[#fff] px-[20px] pb-[20px] pt-[10px]" style="box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);">
+    <div v-for="(item, index) in navList" :key="index" class="w-[20%] flex-col-center" @click="toPage(item.path)">
+      <img :src="item.icon" alt="" class="mb-[8px] mt-[10px] w-[44px]" />
       <span class="text-[12px] text-[#000]">{{ item.name }}</span>
     </div>
   </div>

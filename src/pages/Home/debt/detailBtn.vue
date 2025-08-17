@@ -2,6 +2,7 @@
 import icon_dq from '~/assets/images/icons/icon_dq.png'
 import icon_yhk from '~/assets/images/icons/icon_yhk.png'
 import ljcr from '~/assets/images/icons/icon_ljcr.png'
+import laba from '~/assets/images/icons/laba.png'
 
 const router = useRouter()
 const notice = ref('')
@@ -39,36 +40,34 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="z-1000 flex">
-    <div class="notice w-[60%] rounded-[0px] bg-[#FFE5EE] text-[#A0225E]">
-      <div class="pl-[16px] pt-[10px]">
-        最新公告
-      </div>
+  <div class="com-shadow z-1000 m-auto my-[10px] w-[90%] flex items-center rounded-2 px-[10px] py-[4px]">
+    <img class="h-[20px]" :src="laba" alt="" />
+    <div class="notice w-[100%] rounded-[0px] text-[#333]">
       <van-notice-bar
         class="w-[100%]"
         :text="notice"
       />
     </div>
-    <div class="w-[40%] flex items-center justify-between bg-[#FFE5EE] px-[10px]">
-      <div v-for="(item, i) in navList" :key="i" class="flex flex-col items-center justify-center" @click="toPage(item.path)">
-        <img class="w-[30px]" :src="item.icon" alt="" />
-        <p class="text-center text-[11px]">
-          {{ item.name }}
-        </p>
-      </div>
-      <!--      <div class="flex flex-col items-center justify-center"> -->
-      <!--        <img class="w-[30px]" :src="icon_yhk" alt="" /> -->
-      <!--        <p class="text-center text-[11px]"> -->
-      <!--          钱包管理 -->
-      <!--        </p> -->
-      <!--      </div> -->
-      <!--      <div class="flex flex-col items-center justify-center"> -->
-      <!--        <img class="w-[30px]" :src="ljcr" alt="" /> -->
-      <!--        <p class="text-center text-[11px]"> -->
-      <!--          存入 -->
-      <!--        </p> -->
-      <!--      </div> -->
-    </div>
+    <!--    <div class="w-[40%] flex items-center justify-between bg-[#FFE5EE] px-[10px]"> -->
+    <!--      <div v-for="(item, i) in navList" :key="i" class="flex flex-col items-center justify-center" @click="toPage(item.path)"> -->
+    <!--        <img class="w-[30px]" :src="item.icon" alt="" /> -->
+    <!--        <p class="text-center text-[11px]"> -->
+    <!--          {{ item.name }} -->
+    <!--        </p> -->
+    <!--      </div> -->
+    <!--      <div class="flex flex-col items-center justify-center"> -->
+    <!--        <img class="w-[30px]" :src="icon_yhk" alt="" /> -->
+    <!--        <p class="text-center text-[11px]"> -->
+    <!--          钱包管理 -->
+    <!--        </p> -->
+    <!--      </div> -->
+    <!--      <div class="flex flex-col items-center justify-center"> -->
+    <!--        <img class="w-[30px]" :src="ljcr" alt="" /> -->
+    <!--        <p class="text-center text-[11px]"> -->
+    <!--          存入 -->
+    <!--        </p> -->
+    <!--      </div> -->
+    <!--    </div> -->
   </div>
 </template>
 
@@ -86,7 +85,7 @@ onMounted(() => {
 }
 
 :deep(.van-notice-bar) {
-  color: #A0225E;
+  color: #333;
   font-size: 12px;
   height: 30px;
   background-color: rgba(250, 250, 250, 0);
