@@ -29,13 +29,13 @@ const navList = [
     type: 'route',
   },
   // {
-  //   name: 'APP下載',
+  //   name: '下載',
   //   path: isIOS() ? common.config.ios_download_link : common.config.android_download_link,
   //   icon: icon_appxz,
   //   type: 'link',
   // },
   {
-    name: 'APP下載',
+    name: '下載',
     path: '/maintain',
     icon: icon_appxz,
     type: 'route',

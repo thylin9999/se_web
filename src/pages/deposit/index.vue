@@ -169,13 +169,13 @@ onMounted(() => {
             class="profit h-[60px] w-[100%] flex flex-center"
           >
             <div class="flex flex-1 flex-col text-center">
-              <span class="text-base">總收益</span>
+              <span class="text-base">總獲利</span>
               <span class="mt-[2px] text-base">{{ investInfo ? formatAmount(investInfo.total_income)
                 : '0.00'
               }}</span>
             </div>
             <div class="flex flex-1 flex-col text-center">
-              <span class="text-base">昨日收益</span>
+              <span class="text-base">昨日獲利</span>
               <span
                 class="mt-[2px] text-base"
               >{{ investInfo ? formatAmount(investInfo.yesterday_income)
@@ -188,7 +188,7 @@ onMounted(() => {
 
       <div class="invest-section relative m-auto mt-[20px] w-[100%] px-[25px] pb-[10px]">
         <div class="txt-title pt-[16px]">
-          定期方案
+          方案
         </div>
         <div class="form mt-[30px]">
           <div
@@ -197,7 +197,7 @@ onMounted(() => {
             }" @click="depositType = 1"
           >
             <div class="title p-[10px]">
-              <span class="text-[16px] font-500 text-[#000]">定{{ investInfo && investInfo.one_day
+              <span class="text-[16px] font-500 text-[#000]">定期{{ investInfo && investInfo.one_day
               }}天</span>
               <span class="ml-[20px] text-[14px] text-[#A0225E]">+{{ rateMap.oneDay.rate }}%</span>
             </div>
@@ -210,7 +210,7 @@ onMounted(() => {
                 />
               </div>
               <div class="flex flex-col text-center">
-                <span class="text-[14px]">收益</span>
+                <span class="text-[14px]">獲利</span>
                 <span class="mt-[10px] text-[18px] text-[#A0225E]">{{ onedayIncome
                 }}</span>
               </div>
@@ -223,7 +223,7 @@ onMounted(() => {
             }" @click="depositType = 2"
           >
             <div class="title p-[10px]">
-              <span class="font-500 text-[#000]">定{{ investInfo && investInfo.fifteen_day }}天</span>
+              <span class="font-500 text-[#000]">定期{{ investInfo && investInfo.fifteen_day }}天</span>
               <span class="ml-[20px] text-[14px] text-[#A0225E]">+{{ rateMap.fifteen.rate }}%</span>
             </div>
 
@@ -235,7 +235,7 @@ onMounted(() => {
                 />
               </div>
               <div class="flex flex-col text-center">
-                <span class="text-[14px]">收益</span>
+                <span class="text-[14px]">獲利</span>
                 <span class="mt-[10px] text-[18px] text-[#A0225E]">{{ fifteenIncome
                 }}</span>
               </div>
@@ -249,7 +249,7 @@ onMounted(() => {
             }" @click="depositType = 3"
           >
             <div class="title p-[10px]">
-              <span class="font-500 text-[#000]">定{{ investInfo && investInfo.half_year }}天</span>
+              <span class="font-500 text-[#000]">定期{{ investInfo && investInfo.half_year }}天</span>
               <span class="ml-[20px] text-[14px] text-[#A0225E]">+{{ rateMap.halfYear.rate }}%</span>
             </div>
 
@@ -261,7 +261,7 @@ onMounted(() => {
                 />
               </div>
               <div class="flex flex-col text-center">
-                <span class="text-[14px]">收益</span>
+                <span class="text-[14px]">獲利</span>
                 <span class="mt-[10px] text-[18px] text-[#A0225E]">{{ halfYearIncome
                 }}</span>
               </div>
@@ -275,7 +275,7 @@ onMounted(() => {
             }" @click="depositType = 4"
           >
             <div class="title p-[10px]">
-              <span class="font-500 text-[#000]">定{{ investInfo && investInfo.one_year }}天</span>
+              <span class="font-500 text-[#000]">定期{{ investInfo && investInfo.one_year }}天</span>
               <span class="ml-[20px] text-[14px] text-[#A0225E]">+{{ rateMap.oneYear.rate }}%</span>
             </div>
 
@@ -287,7 +287,7 @@ onMounted(() => {
                 />
               </div>
               <div class="flex flex-col text-center">
-                <span class="text-[14px]">收益</span>
+                <span class="text-[14px]">獲利</span>
                 <span class="mt-[10px] text-[18px] text-[#A0225E]">{{ oneYearIncome
                 }}</span>
               </div>

@@ -12,22 +12,22 @@ const router = useRouter()
 const common = useCommonStore()
 const navList = [
   {
-    name: '立即存入',
+    name: '入金',
     path: '/my/deposit',
     icon: ljcr,
   },
   {
-    name: '我要贖回',
+    name: '出金',
     path: '/my/withdraw',
     icon: wysh,
   },
   {
-    name: '我要交易',
+    name: '交易',
     path: '/trade',
     icon: wyjy,
   },
   {
-    name: '我的賬變',
+    name: '賬變',
     path: '/my/ledgerRecord',
     icon: wdzb,
   },
@@ -38,7 +38,7 @@ const navList = [
     type: 'route',
   },
   {
-    name: '行情',
+    name: '走勢',
     path: '/market',
     icon: sshq,
     type: 'route',

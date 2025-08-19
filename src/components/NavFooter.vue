@@ -17,7 +17,7 @@ const route = useRoute()
 const router = useRouter()
 const navList = [
   {
-    name: '首頁',
+    name: '主頁',
     path: '/',
     icon: home,
     activeIcon: homeActive,
@@ -38,7 +38,7 @@ const navList = [
     activeIcon: customerActive,
   },
   {
-    name: '資訊',
+    name: '新聞',
     path: '/zixun',
     icon: trade,
     activeIcon: tradeActive,

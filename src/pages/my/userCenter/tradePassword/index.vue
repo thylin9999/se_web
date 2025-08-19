@@ -45,7 +45,7 @@ async function onSubmit(values: any) {
 
 <template>
   <div class="h-full w-full">
-    <NavBar title="交易密碼管理" />
+    <NavBar title="支付密碼管理" />
     <div class="w-full">
       <van-form @submit="onSubmit">
         <van-cell-group>
@@ -55,11 +55,11 @@ async function onSubmit(values: any) {
             :right-icon="!state.passwordStatus ? 'closed-eye' : 'eye-o'"
             :type="!state.passwordStatus ? 'password' : 'text'"
             name="trade_password"
-            label="舊交易密碼"
+            label="舊支付密碼"
             required
-            placeholder="请填写舊交易密碼"
+            placeholder="请填写舊支付密碼"
             maxlength="6"
-            :rules="[{ required: true, message: '请填写舊交易密碼' }, { pattern: /^\d{6}$/, message: '請填寫6位數字交易密碼' }]"
+            :rules="[{ required: true, message: '请填写舊支付密碼' }, { pattern: /^\d{6}$/, message: '請填寫6位數字支付密碼' }]"
             @click-right-icon="state.passwordStatus = !state.passwordStatus"
           />
           <van-field
@@ -67,11 +67,11 @@ async function onSubmit(values: any) {
             :right-icon="!state.newPasswordStatus ? 'closed-eye' : 'eye-o'"
             :type="!state.newPasswordStatus ? 'password' : 'text'"
             name="new_trade_password"
-            label="新交易密碼"
+            label="新支付密碼"
             required
-            placeholder="請填寫新交易密碼"
+            placeholder="請填寫新支付密碼"
             maxlength="6"
-            :rules="[{ required: true, message: '請填寫新交易密碼' }, { pattern: /^\d{6}$/, message: '請填寫6位數字交易密碼' }]"
+            :rules="[{ required: true, message: '請填寫新支付密碼' }, { pattern: /^\d{6}$/, message: '請填寫6位數字支付密碼' }]"
             @click-right-icon="state.newPasswordStatus = !state.newPasswordStatus"
           />
           <van-field

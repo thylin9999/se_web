@@ -39,7 +39,7 @@ async function onSubmit(values: any) {
     if (!user.userInfo.trade_password) {
       showConfirmDialog({
         title: '溫馨提示',
-        message: '您還未設置交易密碼',
+        message: '您還未設置支付密碼',
         className: 'app-dialog',
         confirmButtonText: '確定',
       }).then((result) => {

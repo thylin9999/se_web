@@ -119,7 +119,7 @@ onMounted(() => {
   <div class="test h-full">
     <div class="w-full">
       <!--      <div class="top-box p-[10px]"> -->
-      <!--        <span class="relative display-block w-full py-[20px] pl-[10px] text-[24px] line-height-[64px] text-[#000]">產品</span> -->
+      <!--        <span class="relative display-block w-full py-[20px] pl-[10px] text-[24px] line-height-[64px] text-[#000]">交易</span> -->
       <!--        <div class="mx-[0px] border-white"> -->
       <!--          <TotalBalance  /> -->
       <!--        </div> -->
@@ -154,11 +154,11 @@ onMounted(() => {
               </div>
               <div class="ul-box mx-[20px] rounded-2 bg-[#fff] py-[20px]">
                 <div class="flex-col-center">
-                  <span class="text-[#7D8C9D]">單筆認購(¥)</span>
+                  <span class="text-[#7D8C9D]">最低認購(¥)</span>
                   <span class="mt-[10px] w-full text-left text-[16px]"> {{ room.min_bet.toFixed(2) }}</span>
                 </div>
                 <div class="w-[33%] flex-col-center">
-                  <span class="text-[#7D8C9D]">入倉貨幣 </span>
+                  <span class="text-[#7D8C9D]">入倉金額 </span>
                   <span class="mt-[10px] text-[16px] text-[#000]">{{ room.min_enter.toFixed(2) }}</span>
                 </div>
                 <div class="w-[33%] flex-col-center">

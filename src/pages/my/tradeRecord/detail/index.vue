@@ -24,7 +24,7 @@ onMounted(() => {
 
 <template>
   <div class="w-full">
-    <NavBar title="交易記錄詳情" />
+    <NavBar title="交易詳情詳情" />
     <div v-if="state.detail.change_money" class="w-full">
       <div class="w-full flex-col-center bg-white p-[20px]">
         <img :src="state.detail.change_money > 0 ? tradeSuccess : tradeError" class="m-auto w-[20%]" alt="" />
@@ -35,7 +35,7 @@ onMounted(() => {
         <van-cell-group>
           <van-cell title="交易大廳" :value="roomType[state.detail.room_id]" />
           <van-cell title="盈虧" :value="state.detail.change_money" />
-          <van-cell title="輪數" :value="state.detail.issue" />
+          <van-cell title="期數" :value="state.detail.issue" />
           <van-cell title="內容" :value="state.detail.bet" />
           <van-cell title="貨幣" :value="state.detail.money" />
           <van-cell title="狀態" :value="tradeStatusType[state.detail.status]" />

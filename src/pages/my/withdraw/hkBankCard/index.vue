@@ -48,7 +48,7 @@ async function onSubmit(values: any) {
     <balance />
     <div class="w-full p-[20px]">
       <h2 class="mb-[10px] text-md">
-        贖回金額
+        金額
       </h2>
       <van-form @submit="onSubmit">
         <van-field
@@ -69,11 +69,11 @@ async function onSubmit(values: any) {
                   +common.config.withdraw_min <= +val && +val <= +common.config.withdraw_max
                 );
               },
-              message: `單筆贖回範圍：${formatMoney1(common.config.withdraw_min)} - ${formatMoney1(common.config.withdraw_max)}`,
+              message: `單筆出金範圍：${formatMoney1(common.config.withdraw_min)} - ${formatMoney1(common.config.withdraw_max)}`,
             }]" @change="handleMoney"
         />
         <div class="w-full flex-start-center py-[10px] text-sm">
-          <span class="text-assist7">單筆贖回範圍 </span>
+          <span class="text-assist7">單筆出金範圍 </span>
           <span class="text-[#A0225E]">{{ formatMoney1(common.config.withdraw_min) }} - {{
             formatMoney1(common.config.withdraw_max) }}</span>
         </div>
@@ -81,9 +81,9 @@ async function onSubmit(values: any) {
           <van-field
             v-model="state.trade_password" name="trade_password"
             :right-icon="!state.passwordStatus ? 'closed-eye' : 'eye-o'"
-            :type="!state.passwordStatus ? 'password' : 'text'" label="交易密碼" placeholder="請輸入交易密碼" maxlength="6" :rules="[
-              { required: true, message: '請輸入交易密碼' },
-              { pattern: /^\d{6}$/, message: '請輸入6為數字交易密碼' },
+            :type="!state.passwordStatus ? 'password' : 'text'" label="支付密碼" placeholder="請輸入支付密碼" maxlength="6" :rules="[
+              { required: true, message: '請輸入支付密碼' },
+              { pattern: /^\d{6}$/, message: '請輸入6為數字支付密碼' },
             ]" @click-right-icon="state.passwordStatus = !state.passwordStatus"
           />
         </div>

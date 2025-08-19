@@ -18,13 +18,13 @@ const props = defineProps({
 const router = useRouter()
 const navList = [
   {
-    name: '存入',
+    name: '入金',
     path: '/my/deposit',
     icon: cr,
 
   },
   {
-    name: '贖回',
+    name: '出金',
     path: '/my/withdraw',
     icon: sh,
 
@@ -37,7 +37,7 @@ const navList = [
 
   },
   {
-    name: '賬變',
+    name: '帳單',
     path: '/my/ledgerRecord',
     icon: zb,
 

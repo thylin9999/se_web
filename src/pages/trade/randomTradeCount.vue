@@ -33,7 +33,7 @@ function startLoop() {
 <template>
   <div class="flex items-center rounded-2 text-sm text-[#4B5563]">
     <!--    <img class="w-[10px]" :src="person" alt="" /> -->
-    <span class="line-height-[20px] text-[#999]">交易人數</span>
+    <span class="line-height-[20px] text-[#999]">線上人數</span>
     <span class="flex-1 text-[#999]">{{ showValue }} </span>
     <!--    <span>  </span> -->
     <!--    <div class="h-[30px] w-[120px] flex-1 rounded-2 bg-[#F69D03] text-center lh-[30px] text-[#fff]"> -->

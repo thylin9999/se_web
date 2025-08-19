@@ -23,32 +23,32 @@ const navList = [
   },
 
   {
-    name: '錢包管理',
+    name: '錢包',
     path: '/my/userCenter/payCard',
     icon: qbgl,
 
   },
   {
-    name: '交易記錄',
+    name: '交易詳情',
     path: '/my/tradeRecord',
     icon: jyjl,
 
   },
   {
-    name: '存入記錄',
+    name: '入金記錄',
     path: '/my/rechargeRecord',
     icon: crjl,
 
   },
 
   {
-    name: '賬變記錄',
+    name: '帳單記錄',
     path: '/my/ledgerRecord',
     icon: zbjl,
 
   },
   {
-    name: '定期記錄',
+    name: '定期詳情',
     path: '/my/terminalRecord',
     icon: dqjl,
 

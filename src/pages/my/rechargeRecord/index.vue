@@ -38,11 +38,11 @@ const statusList = [
     value: 0,
   },
   {
-    label: '存入成功',
+    label: '入金成功',
     value: 1,
   },
   {
-    label: '存入失敗',
+    label: '入金失敗',
     value: 2,
   },
   {
@@ -122,7 +122,7 @@ watch(() => [state.start_date, state.statusValue, state.depositValue], (newValue
 
 <template>
   <div class="w-full">
-    <NavBar title="存入記錄" />
+    <NavBar title="入金記錄" />
     <div class="w-full bg-white p-[20px]">
       <div class="flex-start-center border-b-solid border-light pb-[20px]">
         <div
@@ -134,7 +134,7 @@ watch(() => [state.start_date, state.statusValue, state.depositValue], (newValue
         </div>
       </div>
       <p class="my-[14px] text-sm">
-        當前系統支持查詢最近7天的交易記錄
+        當前系統支持查詢最近7天的交易詳情
       </p>
 
       <div v-if="state.depositValue === 1" class="w-full flex-start-center-warp">
@@ -183,7 +183,7 @@ watch(() => [state.start_date, state.statusValue, state.depositValue], (newValue
           <!--          </div> -->
           <div class="flex-col-center-start flex-auto">
             <span class="text-sm text-assist8">{{ item.created_at }}</span>
-            <span class="mt-[6px]">存入</span>
+            <span class="mt-[6px]">入金</span>
           </div>
           <div class="mr-[10px] flex-col-center-end">
             <span class="mb-[6px] text-[#A0225E]">{{ handleMoneySymbol(item.money) }}</span>

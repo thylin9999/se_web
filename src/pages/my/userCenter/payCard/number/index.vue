@@ -89,11 +89,11 @@ function setStyle(style: string) {
             :right-icon="!state.passwordStatus ? 'closed-eye' : 'eye-o'"
             :type="!state.passwordStatus ? 'password' : 'text'"
             name="trade_password"
-            label="交易密碼"
+            label="支付密碼"
             required
-            placeholder="請填寫交易密碼"
+            placeholder="請填寫支付密碼"
             maxlength="6"
-            :rules="[{ required: true, message: '請填寫交易密碼' }, { pattern: /^\d{6}$/, message: '請填寫6位數字交易密碼' }]"
+            :rules="[{ required: true, message: '請填寫支付密碼' }, { pattern: /^\d{6}$/, message: '請填寫6位數字支付密碼' }]"
             @click-right-icon="state.passwordStatus = !state.passwordStatus"
           />
         </van-cell-group>

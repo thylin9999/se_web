@@ -39,7 +39,7 @@ function toNext() {
     )
   ) {
     showFailToast(
-      `單筆存入範圍：${common.config.depost_min} - ${common.config.depost_max}`,
+      `單筆入金範圍：${common.config.depost_min} - ${common.config.depost_max}`,
     )
   }
   else {
@@ -98,7 +98,7 @@ function formatter(value: string) {
                     && +val > 0
                   )
                 },
-                message: `單筆存入範圍：${formatMoney1(common.config.depost_min)} - ${formatMoney1(common.config.depost_max)}`,
+                message: `單筆入金範圍：${formatMoney1(common.config.depost_min)} - ${formatMoney1(common.config.depost_max)}`,
               }]"
             @update:model-value="(value:any) => {
               state.currentAmount = value.replace(/\D/g, '')
@@ -186,7 +186,7 @@ function formatter(value: string) {
       </van-form>
       <div v-if="state.money" class="my-[14px] w-full text-assist5">
         <p class="mb-[4px]">
-          存入金额：
+          入金金额：
           <span>{{ state.money }}HKD ≈ </span>
           <span class="text-[#A0225E]">{{
             `${(

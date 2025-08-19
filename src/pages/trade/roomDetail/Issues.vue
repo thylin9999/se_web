@@ -74,7 +74,7 @@ onMounted(() => {
   <div class="rounded-1" :style="bg">
     <div>
       <div class="flex flex-between-center pb-[10px] pl-[10px] pr-[10px] pt-[10px]">
-        <span class="text-[#333]">當前輪數：<span class="text-[16px] text-[#333]">{{ firtRow.number }}</span>
+        <span class="text-[#333]">當前期數：<span class="text-[16px] text-[#333]">{{ firtRow.number }}</span>
         </span>
         <div class="flex-center">
           <!--          <img class="w-[20px]" :src="pClock" alt="" /> -->
@@ -89,7 +89,7 @@ onMounted(() => {
       >
         <div v-for="item in list" :key="item.id" class="flex flex-between-center pl-[10px] pr-[15px] pt-[16px] text-dzPrimary">
           <div class="text-[#333]">
-            <span>輪數：{{ item.number }}</span>
+            <span>期數：{{ item.number }}</span>
           </div>
           <div class="flex flex-center pl-[10px] pr-[10px]">
             <div class="result flex flex-start-center">

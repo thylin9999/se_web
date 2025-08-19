@@ -54,7 +54,7 @@ function toNext() {
     )
   ) {
     showFailToast(
-      `單筆存入範圍：${common.config.depost_min} - ${common.config.depost_max}`,
+      `單筆入金範圍：${common.config.depost_min} - ${common.config.depost_max}`,
     )
   }
   else {
@@ -113,7 +113,7 @@ function formatter(value: string) {
                     && +val > 0
                   )
                 },
-                message: `單筆存入範圍：${formatMoney1(common.config.depost_min)} - ${formatMoney1(common.config.depost_max)}`,
+                message: `單筆入金範圍：${formatMoney1(common.config.depost_min)} - ${formatMoney1(common.config.depost_max)}`,
               }]"
             @update:model-value="(value:any) => {
               state.currentAmount = value.replace(/\D/g, '')
@@ -241,7 +241,7 @@ function formatter(value: string) {
           2.完成轉賬後請聯繫在線客服提供用戶名幫你確認是否到賬；
         </p>
         <p class="mt-[8px]">
-          3.請如實填寫大概存入時間；
+          3.請如實填寫大概入金時間；
         </p>
         <template v-if="state.ifUsaAccount">
           <p class="mt-[8px]">

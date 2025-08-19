@@ -45,7 +45,7 @@ const statusList = [
     value: 3,
   },
   {
-    label: '贖回',
+    label: '出金',
     value: 4,
   },
   {
@@ -150,7 +150,7 @@ watch(() => [state.start_date, state.statusValue, state.orderValue], (newValue, 
 
 <template>
   <div class="w-full">
-    <NavBar title="賬變記錄" />
+    <NavBar title="帳單記錄" />
 
     <div class="w-full bg-white p-[20px]">
       <div class="flex-start-center border-b-solid border-light pb-[20px]">
@@ -165,7 +165,7 @@ watch(() => [state.start_date, state.statusValue, state.orderValue], (newValue, 
         </div>
       </div>
       <p class="my-[14px] text-sm">
-        當前系統支持查詢最近7天的交易記錄
+        當前系統支持查詢最近7天的交易詳情
       </p>
 
       <div v-if="state.orderValue === 1" class="w-full flex-start-center-warp">

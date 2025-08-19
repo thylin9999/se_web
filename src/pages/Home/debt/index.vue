@@ -30,7 +30,7 @@ import news from '~/pages/Home/news/index.vue'
     <!--    <walletNav /> -->
 
     <!--    <div class="mb-[0px] bg-white pl-[10px] pr-[10px] pt-[20px]"> -->
-    <!--      <span class="dot pl-[15px] line-height-[0px]">市場趨勢</span> -->
+    <!--      <span class="dot pl-[15px] line-height-[0px]">市場走勢</span> -->
     <!--      <lineChart /> -->
     <!--    </div> -->
   </div>

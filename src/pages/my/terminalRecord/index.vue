@@ -37,7 +37,7 @@ onMounted(() => {
 
 <template>
   <div class="w-full">
-    <NavBar title="定期記錄" />
+    <NavBar title="定期詳情" />
     <div>
       <van-list
         v-model:loading=" state.loading"

@@ -55,7 +55,7 @@ const tabs = [
   },
   {
     id: 2,
-    tab: '極值',
+    tab: '和值',
   },
 ]
 function changeTab(tab) {
@@ -207,7 +207,7 @@ onBeforeMount(() => {
         </div>
       </div>
       <div>
-        <span class="dot ml-[10px] display-block pl-[15px] line-height-[40px]">市場動態</span>
+        <span class="dot ml-[10px] display-block pl-[15px] line-height-[40px]">市場走勢</span>
         <lineChart />
       </div>
     </div>

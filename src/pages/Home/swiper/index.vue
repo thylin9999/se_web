@@ -36,7 +36,7 @@ onMounted(() => {
     <div class="flex-between-center rounded-3 bg-white" @click="toPage('/market')">
       <div class="flex items-center p-[10px] p-l-[6px]">
         <img class="mr-[4px] h-[16px]" :src="t1" alt="" />
-        最新行情如何，<span class="text-[#D3297E]">查看详情</span> 来看看吧！
+        最新走勢如何，<span class="text-[#D3297E]">查看详情</span> 来看看吧！
       </div>
       <div class="more-text p-[4px] px-[14px] text-xs text-[#000]">
         >

@@ -64,9 +64,9 @@ async function onSubmit(values: any) {
           <!--          <van-field v-model="state.branch_name" name="branch_name" label="支行名稱" placeholder="如:湖北武漢市工商銀行某某支行" /> -->
           <van-field
             v-model="state.trade_password" :right-icon="!state.passwordStatus ? 'closed-eye' : 'eye-o'"
-            :type="!state.passwordStatus ? 'password' : 'text'" name="trade_password" label="交易密碼" required
-            placeholder="請填寫交易密碼" maxlength="6"
-            :rules="[{ required: true, message: '請填寫交易密碼' }, { pattern: /^\d{6}$/, message: '請填寫6位數字交易密碼' }]"
+            :type="!state.passwordStatus ? 'password' : 'text'" name="trade_password" label="支付密碼" required
+            placeholder="請填寫支付密碼" maxlength="6"
+            :rules="[{ required: true, message: '請填寫支付密碼' }, { pattern: /^\d{6}$/, message: '請填寫6位數字支付密碼' }]"
             @click-right-icon="state.passwordStatus = !state.passwordStatus"
           />
         </van-cell-group>

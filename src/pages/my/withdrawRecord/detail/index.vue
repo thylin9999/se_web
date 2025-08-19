@@ -32,7 +32,7 @@ onMounted(() => {
 
 <template>
   <div class="w-full">
-    <NavBar title="贖回記錄詳情" />
+    <NavBar title="出金記錄詳情" />
     <div class="w-full">
       <div class="w-full bg-white p-[20px]">
         <div v-if="state.detail?.status === 1" class="w-full flex-col-center">

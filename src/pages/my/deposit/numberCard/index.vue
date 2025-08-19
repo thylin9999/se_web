@@ -140,7 +140,7 @@ function handleCopy(val: string) {
         <van-field
           v-model="state.money"
           name="money"
-          label="存入金額"
+          label="入金金額"
           placeholder="請填寫存入金額"
           :rules="[
             { required: true, message: '請填寫存入金額' },

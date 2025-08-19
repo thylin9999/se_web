@@ -32,7 +32,7 @@ onMounted(() => {
 
 <template>
   <div class="w-full">
-    <NavBar title="存入記錄詳情" />
+    <NavBar title="入金記錄詳情" />
     <div class="w-full">
       <div class="w-full bg-white p-[20px]">
         <div v-if="state.detail?.status === 1" class="w-full flex-col-center">
@@ -53,7 +53,7 @@ onMounted(() => {
         <van-cell-group>
           <van-cell title="類型" value="存入" />
           <van-cell title="存入金額" :value=" handleMoneySymbol(state.detail?.money)" />
-          <van-cell title="存入方式" :value="rechargeType[state.detail?.type]" />
+          <van-cell title="入金方式" :value="rechargeType[state.detail?.type]" />
           <van-cell title="訂單號" :value="state.detail?.order_number">
             <template #right-icon>
               <div

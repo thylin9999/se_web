@@ -15,7 +15,7 @@ const user = useUserStore()
 <!--  > -->
 <!--    <div class="balance bottom-[18px] z-[10] h-[100px] w-[100%] p-[20px] absolute-row-center"> -->
 <!--      <p class="text-md text-[#fff]"> -->
-<!--        資產總額(¥) -->
+<!--        帳戶餘額(¥) -->
 <!--      </p> -->
 <!--      <p class="mt-[12px] w-full text-nowrap-ellipsis text-xl font-500 text-[#fff]"> -->
 <!--        {{ formatAmount(user.balance) }} -->

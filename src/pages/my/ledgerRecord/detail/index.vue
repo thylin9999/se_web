@@ -22,7 +22,7 @@ onMounted(() => {
 
 <template>
   <div class="w-full">
-    <NavBar title="賬變記錄詳情" />
+    <NavBar title="帳單記錄詳情" />
     <div class="w-full">
       <div class="w-full bg-white p-[20px]">
         <div class="w-full flex-col-center">
