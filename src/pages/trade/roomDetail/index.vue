@@ -157,7 +157,7 @@ onBeforeMount(() => {
       <div class="m-auto w-[92%]">
         <Issues :id="id" @change-status="changeStatus" />
       </div>
-      <div class="mt-[30px] bg-[#F2F3F9] pl-[15px] pr-[15px]">
+      <div class="mt-[30px] bg-[#fff] pl-[15px] pr-[15px]">
         <div
           class="w-full" :class="{
             'not-allowed': isClosing,

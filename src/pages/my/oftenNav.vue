@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import dlmm from '~/assets/images/icons/icon_user_dlmm.png'
-import zfmm from '~/assets/images/icons/icon_user_zfmm.png'
-import kpgl from '~/assets/images/icons/icon_user_kpgl.png'
-import jyjl from '~/assets/images/icons/icon_user_jyjl.png'
-import crjl from '~/assets/images/icons/icon_user_crjl.png'
-import zbjl from '~/assets/images/icons/icon_user_zbjl.png'
-import dqjl from '~/assets/images/icons/icon_user_dqjl.png'
+import dlmm from '~/assets/images/user/oftenNav/dlmm.png'
+import zfmm from '~/assets/images/user/oftenNav/zfmm.png'
+import qbgl from '~/assets/images/user/oftenNav/qbgl.png'
+import jyjl from '~/assets/images/user/oftenNav/jyjl.png'
+import crjl from '~/assets/images/user/oftenNav/crjl.png'
+import zbjl from '~/assets/images/user/oftenNav/zdjl.png'
+import dqjl from '~/assets/images/user/oftenNav/dqjl.png'
 
 const router = useRouter()
 const navList = [
@@ -25,7 +25,7 @@ const navList = [
   {
     name: '錢包管理',
     path: '/my/userCenter/payCard',
-    icon: kpgl,
+    icon: qbgl,
 
   },
   {
@@ -61,7 +61,7 @@ function toPage(path: string) {
 </script>
 
 <template>
-  <div class="w-full border border-[#FBF1EA] rounded-2 border-solid bg-[#fff]">
+  <div class="com-shadow w-full border border-[#FBF1EA] rounded-2 border-solid bg-[#fff]">
     <div class="w-full flex-start-center p-[20px]">
       <span class="txt-title text-lg font-500 text-assist6">更多功能</span>
     </div>

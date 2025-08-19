@@ -84,7 +84,7 @@ body,
 .van-button--default{
   //border-radius: 30px;
   //background-image: linear-gradient(-77deg, #fff 0%, #fff 96%)!important;
-  color: #fff!important;
+  //color: #fff!important;
   border: none;
 }
 
@@ -98,4 +98,12 @@ body,
 
  .van-uploader__wrapper--disabled{
   opacity: 1!important;
+}
+
+.van-nav-bar{
+  background: transparent!important;
+}
+
+.van-hairline--bottom:after{
+  border:none!important;
 }

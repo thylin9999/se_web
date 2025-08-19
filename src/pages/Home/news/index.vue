@@ -3,10 +3,14 @@ import news_banner_01 from '~/assets/images/home/news_banner_01.png'
 import news_banner_02 from '~/assets/images/home/news_banner_02.png'
 import news_banner_03 from '~/assets/images/home/news_banner_03.png'
 
+import icon1 from '~/assets/images/home/news/icon1.png'
+import icon2 from '~/assets/images/home/news/icon2.png'
+import icon3 from '~/assets/images/home/news/icon3.png'
+
 const options = [
-  { id: 0, label: '11111', img: news_banner_01 },
-  { id: 1, label: '22222', img: news_banner_02 },
-  { id: 2, label: '33333', img: news_banner_03 },
+  { id: 0, label: '尊享奬賞', img: news_banner_01, icon: icon1 },
+  { id: 1, label: '投資風向', img: news_banner_02, icon: icon2 },
+  { id: 2, label: '財富須知', img: news_banner_03, icon: icon3 },
 ]
 
 const activeIndex = ref(0) // 默认选中 11111
@@ -18,7 +22,7 @@ function selectOption(index: number) {
 
 <template>
   <div class="z-100 mt-[10px] w-full flex-col-top-center px-[15px]">
-    <div class="w-full flex-col-top-center rounded-3">
+    <div class="w-full flex-col-top-center rounded-2" style="box-shadow: 0 0 5px rgba(255, 105, 180, 0.6);">
       <div class="item w-full">
         <div class="com-shadow mt-[20px] rounded-2">
           <p class="p-[15px] text-[16px] font-bold">
@@ -34,7 +38,7 @@ function selectOption(index: number) {
                 :class="activeIndex === index ? 'option-active' : 'text-gray-700'"
                 @click="selectOption(index)"
               >
-                <img class="h-[32px] w-[32px]" :src="opt.img" alt="" />
+                <img class="h-[32px] w-[32px]" :src="opt.icon" alt="" />
                 <span
                   class="p-[4px] transition"
                   :class="activeIndex === index ? 'text-[#A0225E]' : 'text-gray-700'"
@@ -69,7 +73,7 @@ function selectOption(index: number) {
 .option-active::after {
   content: "";
   position: absolute;
-  bottom: 0; /* 下划线在最底部 */
+  bottom: 8px; /* 下划线在最底部 */
   left: 10%; /* 稍微缩进一点 */
   width: 80%;
   height: 1px;

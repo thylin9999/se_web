@@ -6,6 +6,7 @@ import authSafe from '~/assets/images/icons/icon_auth_safe.png'
 import authUser from '~/assets/images/icons/icon_auth_user.png'
 import authMobile from '~/assets/images/icons/icon_auth_mobile.png'
 import authEmail from '~/assets/images/icons/icon_auth_email.png'
+import kf_icon from '~/assets/images/login/kf_icon.png'
 
 const common = useCommonStore()
 const commonStore = useCommonStore()
@@ -221,9 +222,11 @@ function handleCaptchaLink() {
           </div>
         </van-cell-group>
         <div class="text-center">
-          <a :href="common.config.kefu_link" target="_blank" rel="noopener noreferrer" class="text-sm text-[#A0225E]">聯繫客服</a>
+          <a :href="common.config.kefu_link" target="_blank" rel="noopener noreferrer" class="text-sm text-[#333]">
+            <img :src="kf_icon" alt="" />
+          </a>
         </div>
-        <div class="mb-[20px] mt-[80px]" @click="toPage('/auth/login')">
+        <div class="mb-[20px] mt-[20px]" @click="toPage('/auth/login')">
           <van-button
             block
             native-type="submit"

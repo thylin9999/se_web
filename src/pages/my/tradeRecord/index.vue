@@ -5,7 +5,6 @@
 //   3: icon_bin_vip,
 //   2: icon_bin_zs,
 // }
-import icon_record from '~/assets/images/icons/icon_record.png'
 
 const state = reactive({
   recordValue: 1,
@@ -189,9 +188,9 @@ watch(() => [state.binValue, state.timeValue], (newValue, oldValue) => {
         @click="toPage(`/my/tradeRecord/detail?order_id=${item.id}`)"
       >
         <div class="flex-between-center">
-          <div class="mr-[6px]">
-            <img :src="icon_record" class="w-[36px]" alt="" />
-          </div>
+          <!--          <div class="mr-[6px]"> -->
+          <!--            <img :src="icon_record" class="w-[36px]" alt="" /> -->
+          <!--          </div> -->
           <div class="flex-col-center-start flex-auto">
             <span class="text-sm text-assist8">{{ item.created_at }}</span>
             <span class="mt-[6px]">{{ roomType[item.room_id] }}</span>

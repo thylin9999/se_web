@@ -22,7 +22,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div class="h-[100vh] bg-[#FFFCF8]">
+  <div class="bg-flip-vertical h-[100vh] bg-[#fff]">
     <info />
     <div class="w-full px-[15px]">
       <walletNav class="my-[10px] w-full border border-[#FBF1EA] rounded-2 border-solid bg-[#fff] px-[15px]" />

@@ -1,7 +1,8 @@
 <script setup lang="ts">
-const router = useRouter()
 // const bg = ref('background: linear-gradient(to bottom, #FFD9B3 0%, #FFFFFF 30%, #FFFFFF 100%)')
+import logo_txt from '~/assets/images/auth/logo_auth.png'
 
+const router = useRouter()
 function goHome() {
   router.push('/')
 }
@@ -31,9 +32,7 @@ function goHome() {
           <!--          </div> -->
         </div>
         <div class="w-full flex pt-[30px]">
-          <p class="mt-[10px] pl-[20px] font-mono text-[30px] text-[#333]">
-            Hello
-          </p>
+          <img class="ml-[20px] h-[30px]" :src="logo_txt" alt="" />
         </div>
         <div class="mt-[20px] pl-[20px] text-[18px] text-[#3F0028]">
           歡迎來到集友金融

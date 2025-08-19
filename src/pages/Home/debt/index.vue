@@ -17,7 +17,7 @@ import news from '~/pages/Home/news/index.vue'
     <!--      Your browser does not support the video tag. -->
     <!--    </video> -->
     <div
-      class="z-1000 h-[65px] w-full bg-top-cover"
+      class="z-1000 h-[90px] w-full bg-top-cover"
     >
       <headerTitle />
     </div>
@@ -38,10 +38,10 @@ import news from '~/pages/Home/news/index.vue'
 
 <style lang="scss" scoped>
 .header-bg {
-  //background-image: linear-gradient(to bottom, #FFA620 0%, #F3C8AA 50%, #F6F7FA 100%);
-  //height: 90%;
+  background-image: url("../../../assets/images/home/top_bg.png");
+  background-size: 100% 35%;
   position: relative;
-  background-size: 100% 100%;
+  background-repeat: no-repeat;
 }
 
 .top-box {
@@ -55,7 +55,5 @@ import news from '~/pages/Home/news/index.vue'
   left: 0;
   right: 0;
   height: 90%;
-  //background-image: linear-gradient(90deg, rgba(255, 140, 62, 1) 0%, rgba(255, 85, 69, 1) 43%, rgba(254, 77, 78, 1) 100%);
-  //z-index: 1;
 }
 </style>

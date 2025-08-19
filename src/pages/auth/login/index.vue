@@ -4,6 +4,7 @@ import { getStorage, setStorage } from '~/utils/storage'
 import authUser from '~/assets/images/icons/icon_auth_user.png'
 import authLock from '~/assets/images/icons/icon_auth_lock.png'
 import authSafe from '~/assets/images/icons/icon_auth_safe.png'
+import kf_icon from '~/assets/images/login/kf_icon.png'
 
 const common = useCommonStore()
 const commonStore = useCommonStore()
@@ -151,7 +152,9 @@ function handleCaptchaLink() {
           </van-button>
         </div>
         <div class="text-center">
-          <a :href="common.config.kefu_link" target="_blank" rel="noopener noreferrer" class="text-sm text-[#333]">聯繫客服</a>
+          <a :href="common.config.kefu_link" target="_blank" rel="noopener noreferrer" class="text-sm text-[#333]">
+            <img :src="kf_icon" alt="" />
+          </a>
         </div>
       </van-form>
     </div>

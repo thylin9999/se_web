@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import icon_record_dq from '~/assets/images/icons/icon_record_usdt.png'
-
 const router = useRouter()
 const state = reactive({
   recordList: [] as any[],
@@ -49,9 +47,9 @@ onMounted(() => {
       >
         <div v-for="(item, index) in state.recordList" :key="index" class="mt-[8px] w-full border-b-solid border-light bg-white p-[20px]" @click="toPage(`/my/terminalRecord/detail?order_id=${item.id}`)">
           <div class="flex-between-center">
-            <div class="mr-[6px]">
-              <img :src="icon_record_dq" class="w-[36px]" alt="" />
-            </div>
+            <!--            <div class="mr-[6px]"> -->
+            <!--              <img :src="icon_record_dq" class="w-[36px]" alt="" /> -->
+            <!--            </div> -->
             <div class="flex-col-center-start flex-auto">
               <span class="mb-[6px]">转入</span>
               <span class="text-sm text-assist8">{{ item.created_at }}</span>
