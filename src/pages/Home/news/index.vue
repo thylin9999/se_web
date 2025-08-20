@@ -7,6 +7,8 @@ import icon1 from '~/assets/images/home/news/icon1.png'
 import icon2 from '~/assets/images/home/news/icon2.png'
 import icon3 from '~/assets/images/home/news/icon3.png'
 
+const newsList = ref<any[]>([])
+const router = useRouter()
 const options = [
   { id: 0, label: '尊享奬賞', img: news_banner_01, icon: icon1 },
   { id: 1, label: '投資風向', img: news_banner_02, icon: icon2 },
@@ -18,6 +20,21 @@ const activeIndex = ref(0) // 默认选中 11111
 function selectOption(index: number) {
   activeIndex.value = index
 }
+function toPage(path: string) {
+  router.push(path)
+}
+async function fetchGetNews() {
+  const res = await getNews()
+  if (res.code === 200) {
+    newsList.value = res.data?.data?.map((item: any) => {
+      item.content = item.content.replace(/<p>|<\/p>|&lt;p&gt;|&lt;\/p&gt;|\r\n|/g, '')
+      return item
+    })
+  }
+}
+onMounted(() => {
+  fetchGetNews()
+})
 </script>
 
 <template>
@@ -54,6 +71,7 @@ function selectOption(index: number) {
                 class="h-[200px] w-[200px] border rounded-md p-[4px]"
                 :src="options[activeIndex].img"
                 alt="banner"
+                @click="toPage(`/home/news/detail?id=${newsList[activeIndex].id}`)"
               />
             </div>
           </div>

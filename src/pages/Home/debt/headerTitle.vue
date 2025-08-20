@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import headerTitle from '~/assets/images/auth/logo_auth.png'
+import headerTitle from '~/assets/images/app/logo_text_white.png'
 
 const user = useUserStore()
 </script>
