@@ -2,7 +2,7 @@
 import { useRoute } from 'vue-router'
 import { showFailToast, showSuccessToast } from 'vant'
 import lineChart from '../../market/lineChart.vue'
-import TotalBalance from '../TotalBalance.vue'
+import TotalBalance from '../TotalBalance2.vue'
 import Issues from './Issues.vue'
 import { getStorage } from '~/utils/storage'
 
@@ -140,16 +140,16 @@ onBeforeMount(() => {
 
 <template>
   <div>
-    <NavBar :title="title" />
-    <div class="main-bg h-[48px] flex items-center justify-between">
-      <div class="flex-1 text-center text-lg text-[#fff]">
-        {{ title }}
-      </div>
-      <div class="w-[30%]"></div>
-    </div>
-    <div class="main-bg relative h-[140px]">
-      <div class="absolute top-[10px] mx-[15px] w-[92%] rounded-2">
-        <TotalBalance :noimg="false" />
+    <!--    <NavBar :title="title" /> -->
+    <!--    <div class="main-bg h-[48px] flex items-center justify-between"> -->
+    <!--      <div class="flex-1 text-center text-lg text-[#fff]"> -->
+    <!--        {{ title }} -->
+    <!--      </div> -->
+    <!--      <div class="w-[30%]"></div> -->
+    <!--    </div> -->
+    <div class="main-bg h-[160px]">
+      <div class="w-[100%] rounded-2">
+        <TotalBalance :title="title" :if-flag="true" :noimg="false" />
       </div>
     </div>
 

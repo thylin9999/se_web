@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { onMounted } from 'vue'
 import dayjs from 'dayjs'
 import echarts from '~/utils/charts'
 
@@ -12,51 +13,97 @@ function generateData() {
     labels: [],
     values: [],
   }
+
+  const base = 5000
+  const peak = 2000 // 波动幅度
   for (let i = 0; i < 50; i++) {
     const item = dayjs().subtract(i, 'day')
-    const value = Math.random() * 5000 + 5000
+
+    // 用 sin 曲线做趋势，叠加一点随机
+    const trend = Math.sin(i / 7) * peak
+    const noise = Math.random() * 300 - 150 // 小随机扰动
+    const value = base + trend + noise + i * 20 // 加点递增趋势
+
     data.labels.unshift(`${dayjs(item).date()}日`)
-    data.values.unshift(value)
+    data.values.unshift(Math.max(0, value)) // 避免负数
   }
   return data
 }
 const chartData = generateData()
+
 function initChart() {
   const chartDom = document.getElementById('container')
   const myChart = chartDom && echarts.init(chartDom)
-  // #ffc58c   #ffeee2
+
   const option = {
+    backgroundColor: {
+      type: 'linear',
+      x: 0,
+      y: 0,
+      x2: 0,
+      y2: 1,
+      colorStops: [
+        { offset: 0, color: '#E6F7FF' }, // 顶部淡蓝
+        { offset: 1, color: '#FFFFFF' }, // 底部白
+      ],
+    },
     dataZoom: [{
-      type: 'inside', // 1平移 缩放
-      throttle: '50', // 设置触发视图刷新的频率。单位为毫秒（ms）。
-      minValueSpan: 6, // 用于限制窗口大小的最小值,在类目轴上可以设置为 5 表示 5 个类目
-      start: 0.1, // 数据窗口范围的起始百分比 范围是：0 ~ 100。表示 0% ~ 100%。
-      end: 100, // 数据窗口范围的结束百分比。范围是：0 ~ 100。
-      zoomLock: true, // 如果设置为 true 则锁定选择区域的大小，也就是说，只能平移，不能缩放。
+      type: 'inside',
+      throttle: 50,
+      minValueSpan: 6,
+      start: 0.1,
+      end: 100,
+      zoomLock: true,
     }],
     grid: {
-      left: 0,
-      right: 0,
-      bottom: '10%',
+      left: 20,
+      right: 20,
+      bottom: '12%',
+      top: 30,
     },
     xAxis: {
       type: 'category',
       data: chartData.labels,
-
+      axisLine: {
+        lineStyle: { color: '#66BFFF', width: 2 },
+      },
+      axisTick: { show: false },
+      axisLabel: { color: '#1E90FF', fontWeight: 'bold' },
     },
     yAxis: {
       type: 'value',
-      axisLine: {
-        lineStyle: {
-          color: '#ff5a47', // 坐标轴线线的颜色。
-        },
+      axisLine: { show: false },
+      splitLine: {
+        lineStyle: { color: '#D6ECFF', type: 'dashed' },
       },
+      axisLabel: { color: '#1E90FF' },
     },
     series: [
       {
         data: chartData.values,
         type: 'line',
-        symbol: 'none',
+        smooth: true,
+        symbol: 'circle',
+        symbolSize: 8,
+        itemStyle: {
+          color: '#1E90FF',
+          shadowColor: 'rgba(30,144,255,0.6)',
+          shadowBlur: 8,
+        },
+        lineStyle: {
+          width: 4,
+          color: {
+            type: 'linear',
+            x: 0,
+            y: 0,
+            x2: 1,
+            y2: 0,
+            colorStops: [
+              { offset: 0, color: '#4FC3F7' },
+              { offset: 1, color: '#1E90FF' },
+            ],
+          },
+        },
         areaStyle: {
           color: {
             type: 'linear',
@@ -64,23 +111,52 @@ function initChart() {
             y: 0,
             x2: 0,
             y2: 1,
-            colorStops: [{
-              offset: 0, color: '#F9DFE9', // 0% 处的颜色
-            }, {
-              offset: 1, color: '#FEFAF7', // 100% 处的颜色
-            }],
-            global: false, // 缺省为 false
+            colorStops: [
+              { offset: 0, color: 'rgba(79,195,247,0.4)' },
+              { offset: 0.5, color: 'rgba(30,144,255,0.2)' },
+              { offset: 1, color: 'rgba(30,144,255,0)' },
+            ],
           },
         },
-        lineStyle: {
-          color: '#CF0058',
+        emphasis: {
+          scale: 1.4, // hover 时放大点
         },
+        animationEasing: 'cubicOut',
+        animationDuration: 2000, // 折线绘制动画
       },
     ],
+    tooltip: {
+      trigger: 'axis',
+      backgroundColor: '#FFFFFF',
+      borderColor: '#1E90FF',
+      borderWidth: 1,
+      borderRadius: 10,
+      padding: 12,
+      textStyle: { color: '#1E90FF', fontWeight: 'bold' },
+      extraCssText: 'box-shadow:0 4px 12px rgba(30,144,255,0.25);',
+      axisPointer: {
+        lineStyle: {
+          color: {
+            type: 'linear',
+            x: 0,
+            y: 0,
+            x2: 0,
+            y2: 1,
+            colorStops: [
+              { offset: 0, color: '#4FC3F7' },
+              { offset: 1, color: '#1E90FF' },
+            ],
+          },
+          width: 2,
+        },
+      },
+    },
   }
 
-  option && myChart && myChart.setOption(option)
+  if (myChart)
+    myChart.setOption(option)
 }
+
 onMounted(() => {
   initChart()
 })
@@ -88,7 +164,7 @@ onMounted(() => {
 
 <template>
   <div class="w-full">
-    <div id="container" class="h-[235px] w-full"></div>
+    <div id="container" class="h-[260px] w-full overflow-hidden rounded-2xl shadow-md"></div>
   </div>
 </template>
 

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useRouter } from 'vue-router'
 import { showToast } from 'vant'
-import TotalBalance from './TotalBalance.vue'
+import TotalBalance from './TotalBalance2.vue'
 import randomTradeCount from './randomTradeCount.vue'
 import { setStorage } from '~/utils/storage'
 import vip2 from '~/assets/images/trade/vip2.png'
@@ -124,9 +124,8 @@ onMounted(() => {
       <!--          <TotalBalance  /> -->
       <!--        </div> -->
       <!--      </div> -->
-      <van-nav-bar title="交易" />
-      <div class="main-bg relative mt-[10px]">
-        <TotalBalance :noimg="false" />
+      <div class="main-bg relative">
+        <TotalBalance :if-flag="true" title="交易" :noimg="false" />
       </div>
       <div class="mt-[10px] pl-[20px] text-[16px] font-bold">
         交易倉選擇

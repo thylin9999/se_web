@@ -1,6 +1,5 @@
 <script setup lang="ts">
 // const common = useCommonStore()
-import t1 from '~/assets/images/home/t1.png'
 
 const carouselList = ref<any>([])
 const router = useRouter()
@@ -35,8 +34,8 @@ onMounted(() => {
     </div>
     <div class="flex-between-center rounded-3 bg-white" @click="toPage('/market')">
       <div class="flex items-center p-[10px] p-l-[6px]">
-        <img class="mr-[4px] h-[16px]" :src="t1" alt="" />
-        最新走勢如何，<span class="text-[#D3297E]">查看详情</span> 来看看吧！
+        <!--        <img class="mr-[4px] h-[16px]" :src="t1" alt="" /> -->
+        ➡️️️ 欲查看最新走勢 ，<span class="text-[#000]"></span>➡️️️ 快来看看吧！
       </div>
       <div class="more-text p-[4px] px-[14px] text-xs text-[#000]">
         >

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { showFailToast, showSuccessToast } from 'vant'
-import TotalBalance from '~/pages/trade/TotalBalance.vue'
+import TotalBalance from '~/pages/trade/TotalBalance2.vue'
 
 // import TotalBalance from './TotalBalance.vue'
 
@@ -155,12 +155,12 @@ onMounted(() => {
       <!--        <img class="back w-[10px]" :src="back" alt="" @click="goBack" /> -->
       <!--        <span class="mr-[46px] text-[#000]">定期</span> -->
       <!--      </span> -->
-      <van-nav-bar
-        title="定期存款"
-        left-arrow
-        @click-left="goBack"
-      />
-      <TotalBalance class="mt-[10px]" :noimg="false" />
+      <!--      <van-nav-bar -->
+      <!--        title="定期存款" -->
+      <!--        left-arrow -->
+      <!--        @click-left="goBack" -->
+      <!--      /> -->
+      <TotalBalance :if-flag="true" title="定期存款" :noimg="false" />
       <div class="m-auto mt-[10px] w-[90%]">
         <div :style="bg" class="border border-[#fff] border-solid text-[#333]">
           <!-- 总额 -->

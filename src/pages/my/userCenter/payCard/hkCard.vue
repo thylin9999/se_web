@@ -86,7 +86,7 @@ onMounted(() => {
         v-for="(item, index) in cardList" :key="index"
         class="card-bg h-[147px] w-full flex-start-center bg-center-cover p-[20px]"
       >
-        <div class="h-[42px] w-[42px] flex-center rounded-[50%] bg-white">
+        <div class="h-[42px] w-[42px] flex-center rounded-[50%]">
           <img :src="icon_bank_card" class="w-[32px]" alt="" />
         </div>
         <div class="ml-[20px] break-all text-md text-white">

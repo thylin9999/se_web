@@ -4,10 +4,10 @@
 // import jy from '~/assets/images/icons/icon_wyjy.png'
 // import zb from '~/assets/images/icons/icon_wyzb.png'
 // 这次更换了图案
-import cr from '~/assets/images/icons/cr.png'
-import sh from '~/assets/images/icons/sh.png'
-import jy from '~/assets/images/icons/jy.png'
-import zb from '~/assets/images/icons/zb.png'
+import cr from '~/assets/images/tradeNav/ljcr.png'
+import sh from '~/assets/images/tradeNav/wysh.png'
+import jy from '~/assets/images/tradeNav/wyjy.png'
+import zb from '~/assets/images/tradeNav/wdzh.png'
 
 const props = defineProps({
   noBg: {

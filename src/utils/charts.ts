@@ -12,6 +12,7 @@ import {
   // 内置数据转换器组件 (filter, sort)
   TransformComponent,
   DataZoomInsideComponent,
+  LegendComponent, // 👈 补上 Legend
 } from 'echarts/components'
 import { LabelLayout, UniversalTransition } from 'echarts/features'
 import { CanvasRenderer } from 'echarts/renderers'
@@ -27,6 +28,7 @@ import type {
   GridComponentOption,
   DatasetComponentOption,
   DataZoomComponentOption,
+  LegendComponentOption, // 👈 补上 Legend 类型
 } from 'echarts/components'
 import type {
   ComposeOption,
@@ -41,6 +43,7 @@ export type ECOption = ComposeOption<
   | GridComponentOption
   | DatasetComponentOption
   | DataZoomComponentOption
+  | LegendComponentOption // 👈 补上 Legend
 >
 
 // 注册必须的组件
@@ -55,6 +58,7 @@ echarts.use([
   UniversalTransition,
   CanvasRenderer,
   DataZoomInsideComponent,
+  LegendComponent, // 👈 补上 Legend
 ])
 
 export default echarts

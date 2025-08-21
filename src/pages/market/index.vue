@@ -12,7 +12,7 @@ import dynaticTable from './dynaticTable.vue'
         <lineChart />
       </div>
       <div class="w-full bg-white pl-[10px] pr-[10px]">
-        <span class="dot pl-[15px] line-height-[40px]">市場走勢</span>
+        <span class="dot pl-[15px] line-height-[40px]">市場動態</span>
         <dynaticTable />
       </div>
     </div>
