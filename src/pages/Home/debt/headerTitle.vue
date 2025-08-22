@@ -1,7 +1,12 @@
 <script setup lang="ts">
 import headerTitle from '~/assets/images/app/logo_text_white.png'
+import download from '~/assets/images/app/download.png'
 
 const user = useUserStore()
+const router = useRouter()
+function downApp() {
+  router.push('/maintain')
+}
 </script>
 
 <template>
@@ -17,9 +22,9 @@ const user = useUserStore()
         <!--                  class="h-[30px] w-[30px] flex-1" -->
         <!--                  :src="user.userInfo.url_img" -->
         <!--                /> -->
+        <img class="h-[30px]" :src="download" alt="" @click="downApp" />
       </div>
       <div v-else class="flex-center rounded-[16px] p-[8px] text-[#A0225E]">
-        <!--        <img :src="logoicon" class="w-[100px]" alt="" /> -->
       </div>
     </div>
 
