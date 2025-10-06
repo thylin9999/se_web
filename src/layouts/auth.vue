@@ -35,7 +35,7 @@ function goHome() {
           <img class="ml-[20px] h-[30px]" :src="logo_txt" alt="" />
         </div>
         <div class="mt-[20px] pl-[20px] text-[18px] text-[#3F0028]">
-          歡迎來到集友金融
+          歡迎來到永隆財富
         </div>
         <div class="mt-[10px] pl-[20px] text-[12px] text-[#3F0028]">
           堅持小投入 實現大夢想
