@@ -199,7 +199,7 @@ onMounted(() => {
             <div class="title p-[10px]">
               <span class="text-[16px] font-500 text-[#000]">定期{{ investInfo && investInfo.one_day
               }}天</span>
-              <span class="ml-[20px] text-[14px] text-[#A0225E]">+{{ rateMap.oneDay.rate }}%</span>
+              <span class="ml-[20px] text-[14px] text-[#C7162E]">+{{ rateMap.oneDay.rate }}%</span>
             </div>
             <div class="mt-[20px] h-[40px] flex flex-between-center">
               <div class="w-[225px] border border-1 border-color-[#ccc] rounded-2 border-solid">
@@ -211,7 +211,7 @@ onMounted(() => {
               </div>
               <div class="flex flex-col text-center">
                 <span class="text-[14px]">獲利</span>
-                <span class="mt-[10px] text-[18px] text-[#A0225E]">{{ onedayIncome
+                <span class="mt-[10px] text-[18px] text-[#C7162E]">{{ onedayIncome
                 }}</span>
               </div>
             </div>
@@ -224,7 +224,7 @@ onMounted(() => {
           >
             <div class="title p-[10px]">
               <span class="font-500 text-[#000]">定期{{ investInfo && investInfo.fifteen_day }}天</span>
-              <span class="ml-[20px] text-[14px] text-[#A0225E]">+{{ rateMap.fifteen.rate }}%</span>
+              <span class="ml-[20px] text-[14px] text-[#C7162E]">+{{ rateMap.fifteen.rate }}%</span>
             </div>
 
             <div class="mt-[20px] h-[40px] flex flex-between-center">
@@ -236,7 +236,7 @@ onMounted(() => {
               </div>
               <div class="flex flex-col text-center">
                 <span class="text-[14px]">獲利</span>
-                <span class="mt-[10px] text-[18px] text-[#A0225E]">{{ fifteenIncome
+                <span class="mt-[10px] text-[18px] text-[#C7162E]">{{ fifteenIncome
                 }}</span>
               </div>
             </div>
@@ -250,7 +250,7 @@ onMounted(() => {
           >
             <div class="title p-[10px]">
               <span class="font-500 text-[#000]">定期{{ investInfo && investInfo.half_year }}天</span>
-              <span class="ml-[20px] text-[14px] text-[#A0225E]">+{{ rateMap.halfYear.rate }}%</span>
+              <span class="ml-[20px] text-[14px] text-[#C7162E]">+{{ rateMap.halfYear.rate }}%</span>
             </div>
 
             <div class="mt-[20px] h-[40px] flex flex-between-center">
@@ -262,7 +262,7 @@ onMounted(() => {
               </div>
               <div class="flex flex-col text-center">
                 <span class="text-[14px]">獲利</span>
-                <span class="mt-[10px] text-[18px] text-[#A0225E]">{{ halfYearIncome
+                <span class="mt-[10px] text-[18px] text-[#C7162E]">{{ halfYearIncome
                 }}</span>
               </div>
             </div>
@@ -276,7 +276,7 @@ onMounted(() => {
           >
             <div class="title p-[10px]">
               <span class="font-500 text-[#000]">定期{{ investInfo && investInfo.one_year }}天</span>
-              <span class="ml-[20px] text-[14px] text-[#A0225E]">+{{ rateMap.oneYear.rate }}%</span>
+              <span class="ml-[20px] text-[14px] text-[#C7162E]">+{{ rateMap.oneYear.rate }}%</span>
             </div>
 
             <div class="mt-[20px] h-[40px] flex flex-between-center">
@@ -288,7 +288,7 @@ onMounted(() => {
               </div>
               <div class="flex flex-col text-center">
                 <span class="text-[14px]">獲利</span>
-                <span class="mt-[10px] text-[18px] text-[#A0225E]">{{ oneYearIncome
+                <span class="mt-[10px] text-[18px] text-[#C7162E]">{{ oneYearIncome
                 }}</span>
               </div>
             </div>
@@ -301,7 +301,7 @@ onMounted(() => {
             </div>
             <div class="box ml-[20px] h-[44px] w-[148px]">
               <span
-                class="border-1px border-[#A0225E] border-solid lh-[40px] text-[#fff]"
+                class="border-1px border-[#C7162E] border-solid lh-[40px] text-[#fff]"
                 @click="moveIn"
               >轉入</span>
             </div>
@@ -329,7 +329,7 @@ onMounted(() => {
             height: 40px;
             display: inline-block;
             position: relative;
-            background-color: #A0225E;
+            background-color: #C7162E;
             margin-top: 1px;
             box-sizing: border-box;
 

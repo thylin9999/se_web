@@ -63,15 +63,15 @@ function handleCaptchaLink() {
 </script>
 
 <template>
-  <div class="m-auto mt-[20px] h-[100%] w-[100%] rounded-2 p-[30px] py-[10px]">
-    <div class="h-20px] w-[100%] flex py-[20px] text-center text-sm text-[#9CA3AF]">
+  <div class="m-auto mt-[0px] h-[100%] w-[100%] rounded-2 p-[30px] py-[10px]">
+<!--    <div class="h-20px] w-[100%] flex py-[20px] text-center text-sm text-[#9CA3AF]">-->
       <!--      <div -->
       <!--        v-for="(item, index) in navList" :key="index" class="h-full w-[50%] text-[20px] lh-[20px]" -->
       <!--        :class="route.path === item.path && 'nav-active'" @click="toPage(item.path)" -->
       <!--      > -->
       <!--        {{ item.name }} -->
       <!--      </div> -->
-    </div>
+<!--    </div>-->
     <div class="mt-[0px] min-h-[362px] w-full">
       <van-form @submit="onSubmit">
         <van-cell-group style="background: transparent">
@@ -126,7 +126,7 @@ function handleCaptchaLink() {
             <div class="absolute left-0">
               <van-field name="rememberAccount" style="background: transparent">
                 <template #input>
-                  <van-checkbox v-model="state.rememberAccount" checked-color="#A0225E" class="text-[#A0225E]">
+                  <van-checkbox v-model="state.rememberAccount" checked-color="#C7162E" class="text-[#C7162E]">
                     記住賬號
                   </van-checkbox>
                 </template>
@@ -151,10 +151,11 @@ function handleCaptchaLink() {
             去註冊
           </van-button>
         </div>
-        <div class="text-center">
+        <div class="text-center flex flex-center items-center mt-[30px]">
           <a :href="common.config.kefu_link" target="_blank" rel="noopener noreferrer" class="text-sm text-[#333]">
-            <img :src="kf_icon" alt="" />
+            <img class="w-[30px]" :src="kf_icon" alt="" />
           </a>
+          <span class="text-[#3C3764] px-[5px]">遇到问题</span>
         </div>
       </van-form>
     </div>
@@ -172,11 +173,11 @@ function handleCaptchaLink() {
 //  left: 25%;
 //  height: 3px;
 //  bottom: -6px;
-//  background-color: #A0225E;
+//  background-color: #C7162E;
 //  content: '';
 //  //font-size: 22px;
-//  //color: #A0225E;
-//  //background-color: #A0225E;
+//  //color: #C7162E;
+//  //background-color: #C7162E;
 //}
 
 :deep() {

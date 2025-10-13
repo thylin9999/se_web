@@ -92,7 +92,7 @@ function handleCaptchaLink() {
     <!--        {{ item.name }} -->
     <!--      </div> -->
     <!--    </div> -->
-    <div class="mt-[0px] min-h-[362px] w-full">
+    <div class="min-h-[362px] w-full">
       <van-form @submit="onSubmit">
         <van-cell-group style="background: transparent">
           <!--          <p class="text-sm text-gray-700 p-8px">用戶名</p> -->
@@ -127,7 +127,7 @@ function handleCaptchaLink() {
                   <div
                     v-for="(item, index) in countryCode" :key="index" class="mb-[14px] flex-start-center text-sm"
                     :class="item.tel === state.currentCountryCode
-                      && 'text-[#A0225E]'
+                      && 'text-[#C7162E]'
                     " @click="handleCountryCode(item)"
                   >
                     <img :src="images[index]" alt="" class="w-[24px]" />
@@ -221,12 +221,7 @@ function handleCaptchaLink() {
             </div>
           </div>
         </van-cell-group>
-        <div class="text-center">
-          <a :href="common.config.kefu_link" target="_blank" rel="noopener noreferrer" class="text-sm text-[#333]">
-            <img :src="kf_icon" alt="" />
-          </a>
-        </div>
-        <div class="mb-[20px] mt-[20px]" @click="toPage('/auth/login')">
+        <div class="mb-[20px] mt-[80px]" @click="toPage('/auth/login')">
           <van-button
             block
             native-type="submit"
@@ -234,13 +229,19 @@ function handleCaptchaLink() {
             去登錄
           </van-button>
         </div>
-        <div class="mt-[10px] pb-[240px]">
+        <div class="mt-[10px]">
           <van-button
             block type="primary"
             native-type="submit"
           >
             立即註冊
           </van-button>
+        </div>
+        <div class="text-center flex flex-center items-center pt-[30px] pb-[240px]">
+          <a :href="common.config.kefu_link" target="_blank" rel="noopener noreferrer" class="text-sm text-[#333]">
+            <img class="w-[30px]" :src="kf_icon" alt="" />
+          </a>
+          <span class="text-[#3C3764] px-[5px]">遇到问题</span>
         </div>
       </van-form>
     </div>
@@ -258,11 +259,11 @@ function handleCaptchaLink() {
 //  left: 25%;
 //  height: 3px;
 //  bottom: -6px;
-//  background-color: #A0225E;
+//  background-color: #C7162E;
 //  content: '';
 //  //font-size: 22px;
-//  //color: #A0225E;
-//  //background-color: #A0225E;
+//  //color: #C7162E;
+//  //background-color: #C7162E;
 //}
 
 :deep() {

@@ -40,7 +40,7 @@ onUnmounted(() => {
         <div class="w-[100%] text-center text-[16px] text-[18px] line-height-[20px] text-[#773F60]" :class="noimg ? 'text-[#773F60]' : 'text-[#773F60]'">
           帳戶餘額（¥）
         </div>
-        <div class="mt-[5px] w-[100%] text-center text-[20px] text-[36px] text-[#A0225E]" :class="noimg ? 'text-[#A0225E]' : 'text-[#A0225E]'">
+        <div class="mt-[5px] w-[100%] text-center text-[20px] text-[36px] text-[#C7162E]" :class="noimg ? 'text-[#C7162E]' : 'text-[#C7162E]'">
           {{ formatAmount(user.balance, 2) }}
         </div>
       </div>

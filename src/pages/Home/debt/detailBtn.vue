@@ -73,7 +73,7 @@ onMounted(() => {
 
 <style scoped lang="scss">
 .notice {
-  //color: #A0225E!important;
+  //color: #C7162E!important;
   overflow: hidden;
   //background-image: linear-gradient(to right, #FF791F 0%, #F3C8AA 100%);
 }

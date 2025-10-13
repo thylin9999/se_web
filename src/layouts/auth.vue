@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // const bg = ref('background: linear-gradient(to bottom, #FFD9B3 0%, #FFFFFF 30%, #FFFFFF 100%)')
-import logo_txt from '~/assets/images/auth/logo_auth.png'
+// import logo_txt from '~/assets/images/auth/logo_auth.png'
 
 const router = useRouter()
 function goHome() {
@@ -9,7 +9,7 @@ function goHome() {
 </script>
 
 <template>
-  <div class="bg-login h-full w-full text-base text-dzPrimary">
+  <div class="h-full w-full text-base text-dzPrimary">
     <div class="relative min-h-full w-full overflow-auto overflow-hidden">
       <div class="w-full">
         <div
@@ -31,17 +31,17 @@ function goHome() {
           <!--            >聯繫客服</a> -->
           <!--          </div> -->
         </div>
-        <div class="w-full flex pt-[30px]">
-          <img class="ml-[20px] h-[30px]" :src="logo_txt" alt="" />
+<!--        <div class="w-full flex pt-[30px]">-->
+<!--          <img class="ml-[20px] h-[30px]" :src="logo_txt" alt="" />-->
+<!--        </div>-->
+        <div class="mt-[40px] font-bold pl-[20px] text-[24px] text-[#292A2C]">
+          歡迎使用永隆財富
         </div>
-        <div class="mt-[20px] pl-[20px] text-[18px] text-[#3F0028]">
-          歡迎來到永隆財富
-        </div>
-        <div class="mt-[10px] pl-[20px] text-[12px] text-[#3F0028]">
-          堅持小投入 實現大夢想
+        <div class="mt-[20px] pl-[20px] text-[14px] text-[#5C5C5CE5]">
+          讓您的資產實現最大價值
         </div>
       </div>
-      <div class="hide-scrollbar absolute top-200px ml-[0%] h-[100%] w-[100%] overflow-auto">
+      <div class="hide-scrollbar absolute top-160px ml-[0%] h-[100%] w-[100%] overflow-auto">
         <RouterView />
       </div>
     </div>
