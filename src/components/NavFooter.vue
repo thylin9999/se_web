@@ -3,11 +3,10 @@ import home from '~/assets/images/icons/icon_home.png'
 import homeActive from '~/assets/images/icons/icon_home_active.png'
 import market from '~/assets/images/icons/icon_market.png'
 import marketActive from '~/assets/images/icons/icon_market_active.png'
-
 import trade from '~/assets/images/icons/icon_trade.png'
 import tradeActive from '~/assets/images/icons/icon_trade_active.png'
 import customer from '~/assets/images/icons/icon_customer.png'
-import customerActive from '~/assets/images/icons/icon_customer_active.png'
+import customerActive from '~/assets/images/icons/icon_customer.png'
 import my from '~/assets/images/icons/icon_my.png'
 import myActive from '~/assets/images/icons/icon_my_active.png'
 
@@ -30,7 +29,7 @@ const navList = [
   },
 
   {
-    name: '客服',
+    name: '',
     path: '/customer',
     // path: common.config.kefu_link,
     icon: customer,
@@ -74,6 +73,7 @@ function toPage(path: string, type?: string) {
             :src="route.path === item.path ? item.activeIcon : item.icon"
             alt=""
             class="mb-[4px] w-[22px]"
+            :class="index === 2 ? 'w-[38px]' : ''"
           />
           <span
             :class="route.path === item.path ? 'text-[#C7162E]' : 'text-[#000]'"
