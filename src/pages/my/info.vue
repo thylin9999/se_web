@@ -29,13 +29,13 @@ async function afterRead(file: any) {
 
 <template>
   <div class="header-bg w-full px-[15px] py-[10px]">
-    <div class="h-[60px] w-full flex items-center justify-center text-center text-[18px] font-bold text-[#fff]">
-      个人中心
-    </div>
-    <div class="com-shadow rounded-3 bg-[#FFF4FA] bg-[#FFF6FB] p-[10px]">
+    <div class="h-[60px] w-full flex items-center justify-between text-center text-[18px] font-bold text-[#fff]">
+      <span>我的賬戶</span>
       <div class="flex-between-center">
-        <img :src="setting" class="w-[24px]" alt="" @click="toPage('/my/setting')" />
+        <img :src="setting" class="w-[28px]" alt="" @click="toPage('/my/setting')" />
       </div>
+    </div>
+    <div class="com-shadow rounded-3 p-[10px]">
       <div class="flex-col-start mt-[0px] mt-[0px] w-full flex items-center">
         <van-uploader :after-read="afterRead" disabled>
           <UserAvatar
@@ -45,30 +45,11 @@ async function afterRead(file: any) {
           />
         </van-uploader>
         <div class="flex flex-col" @click="toPage('/my/userCenter')">
-          <span class="mx-[6px] max-w-[120px] text-nowrap-ellipsis text-lg text-[#000]">{{ user.userInfo.username
-          }}</span>
+          <span class="mx-[6px] max-w-[120px] text-nowrap-ellipsis text-lg text-[#fff]">{{ user.userInfo.username }}</span>
           <span
-            class="mx-[6px] mt-[6px] max-w-[120px] text-nowrap-ellipsis text-base text-[#000]"
+            class="mx-[6px] mt-[6px] max-w-[120px] text-nowrap-ellipsis text-base text-[#fff]"
           >ID:{{ user.userInfo.id
           }}</span>
-        </div>
-      </div>
-
-      <div>
-        <div class="m-auto my-[10px] w-[90%] flex-col">
-          <div class="info-top h-[50px] w-[96%] flex-center">
-            <div class="w-[45%] flex flex-col items-center justify-evenly">
-              <span class="text-[#989898]">帳戶餘額</span>
-              <span class="mt-[6px] text-[16px] text-[#000]">{{ formatAmount(user.balance, 2) }}</span>
-            </div>
-            <div class="w-[45%] flex flex-col items-center justify-evenly">
-              <span class="text-[#989898]">今日獲利</span>
-              <span class="mt-[6px] text-[16px] text-[#000]">{{ formatAmount(user.userInfo.profit, 2) }}</span>
-            </div>
-          </div>
-
-          <div class="card relative">
-          </div>
         </div>
       </div>
     </div>
@@ -82,7 +63,7 @@ async function afterRead(file: any) {
 
 .header-bg {
   background-image: url("../../assets/images/home/top_bg.png");
-  background-size: 100% 70%;
+  background-size: 100% 100%;
   position: relative;
   background-repeat: no-repeat;
 }

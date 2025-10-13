@@ -51,7 +51,7 @@ function toPage(path: string) {
 
 <template>
   <div
-    class="com-shadow w-full flex-center"
+    class="w-full flex-center px-[30px]"
   >
     <div class="h-[80px] w-full flex justify-between">
       <div v-for="(item, index) in navList" :key="index" class="flex-col-center" @click="toPage(item.path)">

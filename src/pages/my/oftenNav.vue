@@ -61,17 +61,20 @@ function toPage(path: string) {
 </script>
 
 <template>
-  <div class="com-shadow w-full border border-[#FBF1EA] rounded-2 border-solid bg-[#fff]">
+  <div class="m-auto w-[90%] border border-[#FBF1EA] rounded-2 border-solid bg-[#fff] pb-[140px]">
     <div class="w-full flex-start-center p-[20px]">
       <span class="txt-title text-lg font-500 text-assist6">更多功能</span>
     </div>
-    <div class="mt-[8px] w-full flex flex-wrap">
-      <div v-for="(item, index) in navList" :key="index" class="mb-[28px] w-[25%] flex items-center" @click="toPage(item.path)">
-        <div class="mb-[8px] w-[100%] flex flex-col items-center">
-          <img :src="item.icon" alt="" class="mx-[10px] mb-[5px] w-[32px]" />
-          <div class="flex-between-center flex-1 text-[12px] font-400 text-[#333]">
+    <div class="mt-[8px] w-full flex flex-col">
+      <div v-for="(item, index) in navList" :key="index" class="mb-[8px] flex items-center justify-between" @click="toPage(item.path)">
+        <div class="flex items-center p-[10px]">
+          <img :src="item.icon" alt="" class="mx-[10px] w-[30px]" />
+          <div class="flex-between-center flex-1 text-[14px] font-400 text-[#333]">
             <span>{{ item.name }}</span>
           </div>
+        </div>
+        <div>
+          <van-icon class="mr-[20px] text-[#9096A1]" name="arrow" />
         </div>
       </div>
     </div>
