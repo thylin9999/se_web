@@ -2,7 +2,7 @@
 import swiper from '../swiper/index.vue'
 import headerTitle from './headerTitle.vue'
 import tradeNav from './tradeNav.vue'
-import detailBtnVue from './detailBtn.vue'
+import tradeNav1 from './tradeNav1.vue'
 
 // import walletNav from './walletNav.vue'
 import news from '~/pages/Home/news/index.vue'
@@ -16,15 +16,14 @@ import news from '~/pages/Home/news/index.vue'
     <!--      <source :src="bgVideo" type="video/mp4"> -->
     <!--      Your browser does not support the video tag. -->
     <!--    </video> -->
-    <div
-      class="z-1000 h-[90px] w-full bg-top-cover"
-    >
+    <div class="z-1000 h-[70px] w-full bg-top-cover">
       <headerTitle />
     </div>
 
     <tradeNav />
-    <detailBtnVue />
+    <tradeNav1 />
     <swiper />
+    <!--    <detailBtnVue /> -->
     <news />
 
     <!--    <walletNav /> -->
@@ -39,7 +38,7 @@ import news from '~/pages/Home/news/index.vue'
 <style lang="scss" scoped>
 .header-bg {
   background-image: url("../../../assets/images/home/top_bg.png");
-  background-size: 100% 35%;
+  background-size: 100% 25%;
   position: relative;
   background-repeat: no-repeat;
 }
