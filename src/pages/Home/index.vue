@@ -22,7 +22,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div>
+  <div class="mb-[50px]">
     <dabt />
 
     <!--    <news /> -->
