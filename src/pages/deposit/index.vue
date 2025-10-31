@@ -6,7 +6,7 @@ import TotalBalance from '~/pages/trade/TotalBalance2.vue'
 
 const investInfo = ref<any>(null)
 const bgPage = ref('background: linear-gradient(to bottom, #FFF3DC 0%,  #FFF 30%, #FFFFFF 100%);')
-const bg = ref('background: linear-gradient(to bottom, #FFF3E8 0%,  #FFFFFF 100%)')
+const bg = ref('background: linear-gradient(to bottom, #fff 0%,  #FFFFFF 100%)')
 
 async function fetchData() {
   const {
@@ -161,12 +161,12 @@ onMounted(() => {
       <!--        @click-left="goBack" -->
       <!--      /> -->
       <TotalBalance :if-flag="true" title="定期存款" :noimg="false" />
-      <div class="m-auto mt-[10px] w-[90%]">
+      <div class="m-auto w-[90%]">
         <div :style="bg" class="border border-[#fff] border-solid text-[#333]">
           <!-- 总额 -->
           <!--          <TotalBalance /> -->
           <div
-            class="profit h-[60px] w-[100%] flex flex-center"
+            class="profit h-[40px] w-[100%] flex flex-center"
           >
             <div class="flex flex-1 flex-col text-center">
               <span class="text-base">總獲利</span>

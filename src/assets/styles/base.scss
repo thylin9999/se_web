@@ -212,3 +212,14 @@ table {
   box-shadow: 0 2px 4px 0 rgba(102, 72, 10, 0.2);
 }
 
+.bg-trade{
+  background: linear-gradient(to bottom, #FFD9CE 0%, #fff 100%);
+}
+
+//存款下面的提示区域
+.text-bg{
+  background: #F59E0B1A;
+  padding: 10px;
+  color: #F59E0B;
+  border-radius: 6px;
+}

@@ -33,7 +33,7 @@ async function getTotalRooms() {
       text: '#ff0000',
       icon: vip5,
       img: trade_card1,
-      bg: 'linear-gradient( 180deg, #FFE9F4 0%, #FFFFFF 20%)',
+      bg: 'linear-gradient( 180deg, #F0F2FF80 0%, #F0F2FF80 20%)',
       // bg: '#c2d3ed',
       // bg: `url("${trade_card1}")`,
       label: '普通艙',
@@ -43,7 +43,7 @@ async function getTotalRooms() {
       text: '#ff0000',
       icon: vip4,
       img: trade_card2,
-      bg: 'linear-gradient( 180deg, #FFEFE4 0%, #FFFFFF 20%)',
+      bg: 'linear-gradient( 180deg, #FFF4E580 0%, #FFF4E580 20%)',
       // bg: '#f8cf65',
       // bg: `url("${trade_card2}")`,
       label: '貴賓艙',
@@ -53,7 +53,7 @@ async function getTotalRooms() {
       text: '#ff0000',
       icon: vip3,
       img: trade_card3,
-      bg: 'linear-gradient( 180deg, #E4F3FF 0%, #FFFFFF 20%)',
+      bg: 'linear-gradient( 180deg, #E5F6FF80 0%, #E5F6FF80 20%)',
       // bg: '#f5c09f',
       // bg: `url("${trade_card3}")`,
       label: 'VIP艙',
@@ -63,7 +63,7 @@ async function getTotalRooms() {
       text: '#ff0000',
       icon: vip2,
       img: trade_card4,
-      bg: 'linear-gradient( 180deg, #F0EDFF 0%, #FFFFFF 20%)',
+      bg: 'linear-gradient( 180deg,#E5FFF280 0%, #E5FFF280 20%)',
       // bg: '#bbe8fd',
       // bg: `url("${trade_card4}")`,
       label: '鑽石艙',
@@ -116,14 +116,14 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="test h-full">
+  <div class="test h-full bg-[#fff] pb-[20px]">
     <div class="w-full">
-      <!--      <div class="top-box p-[10px]"> -->
-      <!--        <span class="relative display-block w-full py-[20px] pl-[10px] text-[24px] line-height-[64px] text-[#000]">交易</span> -->
-      <!--        <div class="mx-[0px] border-white"> -->
-      <!--          <TotalBalance  /> -->
-      <!--        </div> -->
-      <!--      </div> -->
+<!--            <div class="top-box p-[10px] bg-[#C7162E]">-->
+<!--              <span class="relative display-block w-full py-[10px] pl-[10px] text-[20px]  text-[#fff]">交易中心</span>-->
+<!--&lt;!&ndash;              <div class="mx-[0px] border-white">&ndash;&gt;-->
+<!--&lt;!&ndash;                <TotalBalance  />&ndash;&gt;-->
+<!--&lt;!&ndash;              </div>&ndash;&gt;-->
+<!--            </div>-->
       <div class="main-bg relative">
         <TotalBalance :if-flag="true" title="交易" :noimg="false" />
       </div>
@@ -131,19 +131,18 @@ onMounted(() => {
         交易倉選擇
       </div>
       <div class="w-full">
-        <div class="left-0 right-0 m-auto mt-[20px] w-[90%] w-full rounded-5">
+        <div class="left-0 right-0 m-auto mt-[20px] w-[100%] w-full rounded-5">
           <!--          <div class="px-[10px] py-[10px] py-[15px] text-base"> -->
           <!--            交易倉選擇 -->
           <!--          </div> -->
           <div class="list flex-col-center">
             <div
               v-for="room in rooms" :key="room.id"
-              class="row position-relative mb-[6px] h-[140px] w-[92%] overflow-hidden rounded-2"
+              class="row position-relative mb-[10px] h-[120px] w-[92%] overflow-hidden rounded-2"
               :style="{ background: room.bg } "
-              style="box-shadow: 0px 4px 4px 0px rgba(81,0,39,0.16);"
               @click="toPage(room)"
             >
-              <div class="flex items-center justify-start px-[20px] py-[10px] text-[#000]">
+              <div class="flex items-center justify-between px-[20px] py-[10px] text-[#000]">
                 <div class="mr-[10px] flex items-center">
                   <img class="mx-[4px] w-[30px]" :src="room.img" alt="" /> {{ room.title }}
                 </div>
@@ -151,20 +150,20 @@ onMounted(() => {
                   <randomTradeCount :room="room" />
                 </div>
               </div>
-              <div class="ul-box mx-[20px] rounded-2 bg-[#fff] py-[20px]">
+              <div class="ul-box mx-[0px] rounded-2 py-[20px]">
                 <div class="flex-col-center">
                   <span class="text-[#7D8C9D]">最低認購(¥)</span>
-                  <span class="mt-[10px] w-full text-left text-[16px]"> {{ room.min_bet.toFixed(2) }}</span>
+                  <span class="mt-[10px] w-full text-left text-[17px] font-bold"> {{ room.min_bet.toFixed(2) }}</span>
                 </div>
                 <div class="w-[33%] flex-col-center">
                   <span class="text-[#7D8C9D]">入倉金額 </span>
-                  <span class="mt-[10px] text-[16px] text-[#000]">{{ room.min_enter.toFixed(2) }}</span>
+                  <span class="mt-[10px] text-[17px] text-[#000] font-bold">{{ room.min_enter.toFixed(2) }}</span>
                 </div>
-                <div class="w-[33%] flex-col-center">
-                  <div class="cang mb-[10px] mt[10px] rounded-5 bg-[#C7162E] px-[10px] py-[10px] text-[#fff]">
-                    立即買入
-                  </div>
-                </div>
+<!--                <div class="w-[33%] flex-col-center">-->
+<!--                  <div class="cang mb-[10px] mt[10px] rounded-5 bg-[#C7162E] px-[10px] py-[10px] text-[#fff]">-->
+<!--                    立即買入-->
+<!--                  </div>-->
+<!--                </div>-->
               </div>
             </div>
           </div>
@@ -182,7 +181,7 @@ onMounted(() => {
 }
 .ul-box {
     display: flex;
-    justify-content: space-evenly;
+    justify-content: space-around;
 }
 
 .text-xl {

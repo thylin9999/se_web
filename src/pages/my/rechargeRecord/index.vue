@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import dayjs from 'dayjs'
-
+import icon_record_cr from '~/assets/images/icons/icon_record_cr.png'
 const state = reactive({
   depositValue: 1,
   statusValue: 0,
@@ -178,9 +178,9 @@ watch(() => [state.start_date, state.statusValue, state.depositValue], (newValue
         @click="toPage(`/my/rechargeRecord/detail?order_id=${item.order_number}`)"
       >
         <div class="flex-between-center">
-          <!--          <div class="mr-[6px]"> -->
-          <!--            <img :src="icon_record_cr" class="w-[36px]" alt="" /> -->
-          <!--          </div> -->
+                    <div class="mr-[6px]">
+                      <img :src="icon_record_cr" class="w-[36px]" alt="" />
+                    </div>
           <div class="flex-col-center-start flex-auto">
             <span class="text-sm text-assist8">{{ item.created_at }}</span>
             <span class="mt-[6px]">入金</span>

@@ -183,10 +183,10 @@ onBeforeMount(() => {
                   <div class="flex flex-center">
                     <div
                       class="label h-[40px] w-[80px] flex-between-center flex-shrink-0 pl-[5px] pr-[5px] font-500 lh-[44px]"
-                      :class="['bg-[#FFF6EA]', 'bg-[#E4FFEB]', 'bg-[#FFEDED]', 'bg-[#C7162E]'][index % 3]"
+                      :class="['bg-[#C7162E]', 'bg-[#C7162E]', 'bg-[#C7162E]', 'bg-[#C7162E]'][index % 3]"
                     >
-                      <span class="text-[#000]">{{ item.name }}</span>
-                      <span class="text-[#000]">1:{{ item.rate }}</span>
+                      <span class="text-[#fff]">{{ item.name }}</span>
+                      <span class="text-[#fff]">1:{{ item.rate }}</span>
                     </div>
                     <div
                       class="input bg-[#F8F8F8]" :class="{

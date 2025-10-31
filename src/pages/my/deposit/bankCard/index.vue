@@ -228,7 +228,7 @@ function formatter(value: string) {
           </div>
         </template>
       </van-form>
-      <div class="light-[16px] mt-[40px] w-full lh-[18px] text-assist8">
+      <div class="light-[16px] mt-[40px] w-full lh-[18px] text-assist8 text-bg">
         <p>溫馨提醒</p>
         <p class="mt-[8px]">
           <span class="text-[#C7162E]">為確保您的款項及時到賬，</span>

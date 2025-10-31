@@ -109,7 +109,7 @@ onMounted(() => {
   width: 96%;
   margin: auto;
   border-radius: 15px;
-  background: linear-gradient(to bottom, #C7162E 0%, #FF1F6B 96%);
+  background: linear-gradient(to bottom, #FF7067 0%, #FF6165 96%);
 }
 </style>
 
