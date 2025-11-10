@@ -8,8 +8,8 @@ const { fetchGlobalUserInfo, fetchGlobalConfigs } = useGlobalData()
 const state = reactive({
   progress: '0%',
 })
-let verify = localStorage.getItem('verify') || common.verify
-
+// let verify = localStorage.getItem('verify') || common.verify
+let verify = true
 useHead({
   title: ADMIN_NAME,
   meta: [
