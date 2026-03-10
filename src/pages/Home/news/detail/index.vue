@@ -1,7 +1,8 @@
 <script setup lang="ts">
+import active from '~/assets/images/banner/active.jpg'
 const newsDetail = ref<any>()
 const route = useRoute()
-
+const ac_id: any = route.query.id
 async function fetchGetNews() {
   const res = await getNewsDetail({
     info_id: route.query.id! as string,
@@ -28,7 +29,11 @@ onMounted(() => {
       <!--      <div class="mb-[20px] text-center text-md font-500"> -->
       <!--        {{ newsDetail?.title }} -->
       <!--      </div> -->
-      <div class="news-content" v-html="newsDetail?.content"></div>
+<!--      <div v-if=""></div>-->
+      <div v-if="ac_id == 12">
+        <img style="width: 100%" :src="active" alt="">
+      </div>
+      <div v-else class="news-content" v-html="newsDetail?.content"></div>
     </div>
   </div>
 </template>
