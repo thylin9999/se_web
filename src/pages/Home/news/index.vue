@@ -58,7 +58,7 @@ onMounted(() => {
                 <img class="h-[32px] w-[32px]" :src="opt.icon" alt="" />
                 <span
                   class="p-[4px] transition"
-                  :class="activeIndex === index ? 'text-[#A0225E]' : 'text-gray-700'"
+                  :class="activeIndex === index ? 'text-[#B3D2F9]' : 'text-gray-700'"
                 >
                   {{ opt.label }}
                 </span>
@@ -84,7 +84,7 @@ onMounted(() => {
 <style scoped lang="scss">
 /* 整个图标 + 文字加下划线 */
 .option-active {
-  color: #A0225E;
+  color: #B3D2F9;
   position: relative;
 }
 
@@ -95,6 +95,6 @@ onMounted(() => {
   left: 10%; /* 稍微缩进一点 */
   width: 80%;
   height: 1px;
-  background-color: #A0225E;
+  background-color: #B3D2F9;
 }
 </style>

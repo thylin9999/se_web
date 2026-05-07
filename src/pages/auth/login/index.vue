@@ -4,7 +4,7 @@ import { getStorage, setStorage } from '~/utils/storage'
 import authUser from '~/assets/images/icons/icon_auth_user.png'
 import authLock from '~/assets/images/icons/icon_auth_lock.png'
 import authSafe from '~/assets/images/icons/icon_auth_safe.png'
-import kf_icon from '~/assets/images/login/kf_icon.png'
+// import kf_icon from '~/assets/images/login/kf_icon.png'
 
 const common = useCommonStore()
 const commonStore = useCommonStore()
@@ -63,7 +63,7 @@ function handleCaptchaLink() {
 </script>
 
 <template>
-  <div class="m-auto mt-[20px] h-[100%] w-[100%] rounded-2 p-[30px] py-[10px]">
+  <div class="m-auto mt-[20px] h-[100%] w-[100%] rounded-2 p-[10px] py-[10px]">
     <div class="h-20px] w-[100%] flex py-[20px] text-center text-sm text-[#9CA3AF]">
       <!--      <div -->
       <!--        v-for="(item, index) in navList" :key="index" class="h-full w-[50%] text-[20px] lh-[20px]" -->
@@ -126,7 +126,7 @@ function handleCaptchaLink() {
             <div class="absolute left-0">
               <van-field name="rememberAccount" style="background: transparent">
                 <template #input>
-                  <van-checkbox v-model="state.rememberAccount" checked-color="#A0225E" class="text-[#A0225E]">
+                  <van-checkbox v-model="state.rememberAccount" checked-color="#B3D2F9" class="text-[#B3D2F9]">
                     記住賬號
                   </van-checkbox>
                 </template>
@@ -151,11 +151,11 @@ function handleCaptchaLink() {
             去註冊
           </van-button>
         </div>
-        <div class="text-center">
-          <a :href="common.config.kefu_link" target="_blank" rel="noopener noreferrer" class="text-sm text-[#333]">
-            <img :src="kf_icon" alt="" />
-          </a>
-        </div>
+<!--        <div class="text-center">-->
+<!--          <a :href="common.config.kefu_link" target="_blank" rel="noopener noreferrer" class="text-sm text-[#333]">-->
+<!--            <img :src="kf_icon" alt="" />-->
+<!--          </a>-->
+<!--        </div>-->
       </van-form>
     </div>
   </div>
@@ -172,11 +172,11 @@ function handleCaptchaLink() {
 //  left: 25%;
 //  height: 3px;
 //  bottom: -6px;
-//  background-color: #A0225E;
+//  background-color: #B3D2F9;
 //  content: '';
 //  //font-size: 22px;
-//  //color: #A0225E;
-//  //background-color: #A0225E;
+//  //color: #B3D2F9;
+//  //background-color: #B3D2F9;
 //}
 
 :deep() {

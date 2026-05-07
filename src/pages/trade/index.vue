@@ -161,7 +161,7 @@ onMounted(() => {
                   <span class="mt-[10px] text-[16px] text-[#000]">{{ room.min_enter.toFixed(2) }}</span>
                 </div>
                 <div class="w-[33%] flex-col-center">
-                  <div class="cang mb-[10px] mt[10px] rounded-5 bg-[#A0225E] px-[10px] py-[10px] text-[#fff]">
+                  <div class="cang mb-[10px] mt[10px] rounded-5 bg-[#B3D2F9] px-[10px] py-[10px] text-[#fff]">
                     立即買入
                   </div>
                 </div>

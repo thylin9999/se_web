@@ -33,7 +33,7 @@ const carouselList = ref([
 <template>
   <div class="relative mt-[10px] w-full flex-col px-[15px]">
     <div class="w-full overflow-hidden rounded-4">
-      <van-swipe class="m-auto h-[100%] w-[100%]" :autoplay="3000" indicator-color="#A0225E">
+      <van-swipe class="m-auto h-[100%] w-[100%]" :autoplay="3000" indicator-color="#B3D2F9">
         <van-swipe-item v-for="(item, index) in carouselList" :key="index">
           <van-image
             class="img-cover"

@@ -183,7 +183,7 @@ onBeforeMount(() => {
                   <div class="flex flex-center">
                     <div
                       class="label h-[40px] w-[80px] flex-between-center flex-shrink-0 pl-[5px] pr-[5px] font-500 lh-[44px]"
-                      :class="['bg-[#FFF6EA]', 'bg-[#E4FFEB]', 'bg-[#FFEDED]', 'bg-[#A0225E]'][index % 3]"
+                      :class="['bg-[#FFF6EA]', 'bg-[#E4FFEB]', 'bg-[#FFEDED]', 'bg-[#B3D2F9]'][index % 3]"
                     >
                       <span class="text-[#000]">{{ item.name }}</span>
                       <span class="text-[#000]">1:{{ item.rate }}</span>
@@ -246,7 +246,7 @@ onBeforeMount(() => {
   border-radius: 5px;
     position: relative;
     //background: url("../../../../src/assets/images/trade/title_bg.png") no-repeat;
-    background-color: #A0225E;
+    background-color: #B3D2F9;
     color: #fff;
     background-size: 100% 100%;
     border: none;
@@ -275,7 +275,7 @@ onBeforeMount(() => {
     border: 1px solid #000;
 
     &.active {
-      background: #A0225E;
+      background: #B3D2F9;
       color: #fff;
       border: none!important;
     }

@@ -1,47 +1,43 @@
 <script setup lang="ts">
-// const bg = ref('background: linear-gradient(to bottom, #FFD9B3 0%, #FFFFFF 30%, #FFFFFF 100%)')
-import logo_txt from '~/assets/images/auth/logo_auth.png'
-
+// 替换为设计稿中的 X 关闭按钮逻辑
 const router = useRouter()
-function goHome() {
-  router.push('/')
+function closePage() {
+  router.back() // 或者跳转到特定页面
 }
+
+// 如果背景那个巨大的 bc 是图片，可以这里引入
+// import bg_watermark from '~/assets/images/auth/bg_watermark.png'
 </script>
 
 <template>
-  <div class="bg-login h-full w-full text-base text-dzPrimary">
-    <div class="relative min-h-full w-full overflow-auto overflow-hidden">
-      <div class="w-full">
+  <div class="relative h-screen w-full overflow-hidden bg-white text-base">
+
+    <div class="absolute right-[-20px] top-[50px] z-0 select-none opacity-5">
+      <span class="text-[200px] font-bold italic">bc</span>
+    </div>
+
+    <div class="relative z-10 flex flex-col h-full">
+      <div class="h-[60px] w-full flex items-center px-[20px]">
         <div
-          class="left-0 right-0 z-[9] h-[50px] w-full flex-between-center pl-[6px] pr-[10px] text-white"
-        >
-          <div class="flex-center" @click="goHome">
-            <div i-carbon:chevron-left class="text-xl font-500 text-[#333]"></div>
-            <div class="text-[#333]">
-              返回主頁
-            </div>
-          </div>
-          <!--          <div class="flex-center"> -->
-          <!--            <img :src="authKf" class="mr-[4px] w-[28px]" alt=""/> -->
-          <!--            <a -->
-          <!--              :href="common.config.kefu_link" -->
-          <!--              target="_blank" -->
-          <!--              rel="noopener noreferrer" -->
-          <!--              class="text-sm text-dzPrimary" -->
-          <!--            >聯繫客服</a> -->
-          <!--          </div> -->
-        </div>
-        <div class="w-full flex pt-[30px]">
-          <img class="ml-[20px] h-[30px]" :src="logo_txt" alt="" />
-        </div>
-        <div class="mt-[20px] pl-[20px] text-[18px] text-[#3F0028]">
-          歡迎來到集友金融
-        </div>
-        <div class="mt-[10px] pl-[20px] text-[12px] text-[#3F0028]">
-          堅持小投入 實現大夢想
-        </div>
+          i-carbon:close
+          class="text-[28px] text-[#333] cursor-pointer"
+          @click="closePage"
+        ></div>
       </div>
-      <div class="hide-scrollbar absolute top-200px ml-[0%] h-[100%] w-[100%] overflow-auto">
+
+      <div class="px-[30px] pt-[20px]">
+        <h1 class="text-[32px] font-bold text-[#333] leading-tight">
+          您好，
+        </h1>
+        <h1 class="text-[32px] font-bold text-[#333] mt-2 leading-tight">
+          欢迎来到交银金融
+        </h1>
+        <p class="text-[14px] text-[#999] mt-4 tracking-wide">
+          让您的资产实现最大价值
+        </p>
+      </div>
+
+      <div class="flex-1 mt-[40px] px-[30px] hide-scrollbar overflow-auto">
         <RouterView />
       </div>
     </div>
@@ -49,12 +45,17 @@ function goHome() {
 </template>
 
 <style lang="scss" scoped>
+/* 保持你的隐藏滚动条样式 */
 .hide-scrollbar {
-  scrollbar-width: none;      /* Firefox */
-  -ms-overflow-style: none;   /* IE 10+ */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }
 
-.hide-scrollbar::-webkit-scrollbar {
-  display: none;              /* Chrome, Safari, Edge */
+/* 补充一个全局的输入框占位符样式（可选，如果你的 UnoCSS 没配置的话） */
+:deep(input::placeholder) {
+  color: #ccc;
 }
 </style>

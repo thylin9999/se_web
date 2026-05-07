@@ -83,7 +83,7 @@ function handleCaptchaLink() {
 </script>
 
 <template>
-  <div class="m-auto mt-[0px] h-[100%] w-[100%] rounded-2 p-[30px] py-[10px]">
+  <div class="m-auto mt-[0px] h-[100%] w-[100%] rounded-2 p-[10px] py-[10px]">
     <!--    <div class="h-20px] w-[100%] flex py-[20px] text-center text-sm text-[#9CA3AF]"> -->
     <!--      <div -->
     <!--        v-for="(item, index) in navList" :key="index" class="h-full w-[50%] text-[20px] lh-[20px]" -->
@@ -127,7 +127,7 @@ function handleCaptchaLink() {
                   <div
                     v-for="(item, index) in countryCode" :key="index" class="mb-[14px] flex-start-center text-sm"
                     :class="item.tel === state.currentCountryCode
-                      && 'text-[#A0225E]'
+                      && 'text-[#B3D2F9]'
                     " @click="handleCountryCode(item)"
                   >
                     <img :src="images[index]" alt="" class="w-[24px]" />
@@ -221,10 +221,10 @@ function handleCaptchaLink() {
             </div>
           </div>
         </van-cell-group>
-        <div class="text-center">
-          <a :href="common.config.kefu_link" target="_blank" rel="noopener noreferrer" class="text-sm text-[#333]">
-            <img :src="kf_icon" alt="" />
-          </a>
+        <div class="text-center h-[30px]">
+<!--          <a :href="common.config.kefu_link" target="_blank" rel="noopener noreferrer" class="text-sm text-[#333]">-->
+<!--            <img :src="kf_icon" alt="" />-->
+<!--          </a>-->
         </div>
         <div class="mb-[20px] mt-[20px]" @click="toPage('/auth/login')">
           <van-button
@@ -258,11 +258,11 @@ function handleCaptchaLink() {
 //  left: 25%;
 //  height: 3px;
 //  bottom: -6px;
-//  background-color: #A0225E;
+//  background-color: #B3D2F9;
 //  content: '';
 //  //font-size: 22px;
-//  //color: #A0225E;
-//  //background-color: #A0225E;
+//  //color: #B3D2F9;
+//  //background-color: #B3D2F9;
 //}
 
 :deep() {
