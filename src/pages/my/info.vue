@@ -32,7 +32,7 @@ async function afterRead(file: any) {
     <div class="h-[60px] w-full flex items-center justify-center text-center text-[18px] font-bold text-[#fff]">
       个人中心
     </div>
-    <div class="com-shadow rounded-3 bg-[#FFF4FA] bg-[#FFF6FB] p-[10px]">
+    <div class="com-shadow rounded-3 p-[10px] bg-gradient-to-b from-[#D2E3FF] to-white">
       <div class="flex-between-center">
         <img :src="setting" class="w-[24px]" alt="" @click="toPage('/my/setting')" />
       </div>
@@ -58,12 +58,12 @@ async function afterRead(file: any) {
         <div class="m-auto my-[10px] w-[90%] flex-col">
           <div class="info-top h-[50px] w-[96%] flex-center">
             <div class="w-[45%] flex flex-col items-center justify-evenly">
-              <span class="text-[#989898]">帳戶餘額</span>
+              <span class="text-[#000]">帳戶餘額</span>
               <span class="mt-[6px] text-[16px] text-[#000]">{{ formatAmount(user.balance, 2) }}</span>
             </div>
             <div class="w-[45%] flex flex-col items-center justify-evenly">
-              <span class="text-[#989898]">今日獲利</span>
-              <span class="mt-[6px] text-[16px] text-[#000]">{{ formatAmount(user.userInfo.profit, 2) }}</span>
+              <span class="text-[#000]">今日獲利</span>
+              <span class="mt-[6px] text-[16px] text-[#005EFF]">{{ formatAmount(user.userInfo.profit, 2) }}</span>
             </div>
           </div>
 

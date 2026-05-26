@@ -71,7 +71,7 @@ async function onSubmit(values: any) {
         />
         <div class="w-full flex-start-center py-[10px] text-sm">
           <span class="text-assist7">單筆出金範圍 </span>
-          <span class="text-[#B3D2F9]">{{ formatMoney1(common.config.withdraw_min) }} - {{
+          <span class="text-[#2563eb]">{{ formatMoney1(common.config.withdraw_min) }} - {{
             formatMoney1(common.config.withdraw_max) }}</span>
         </div>
         <div class="mt-[10px] w-full border-b-solid border-light">

@@ -33,7 +33,7 @@ async function getTotalRooms() {
       text: '#ff0000',
       icon: vip5,
       img: trade_card1,
-      bg: 'linear-gradient( 180deg, #FFE9F4 0%, #FFFFFF 20%)',
+      bg: 'linear-gradient( 180deg, #D3E7FF 0%, #FFFFFF 10%)',
       // bg: '#c2d3ed',
       // bg: `url("${trade_card1}")`,
       label: '普通艙',
@@ -43,7 +43,7 @@ async function getTotalRooms() {
       text: '#ff0000',
       icon: vip4,
       img: trade_card2,
-      bg: 'linear-gradient( 180deg, #FFEFE4 0%, #FFFFFF 20%)',
+      bg: 'linear-gradient( 180deg, #D3E7FF 0%, #FFFFFF 10%)',
       // bg: '#f8cf65',
       // bg: `url("${trade_card2}")`,
       label: '貴賓艙',
@@ -53,7 +53,7 @@ async function getTotalRooms() {
       text: '#ff0000',
       icon: vip3,
       img: trade_card3,
-      bg: 'linear-gradient( 180deg, #E4F3FF 0%, #FFFFFF 20%)',
+      bg: 'linear-gradient( 180deg, #D3E7FF 0%, #FFFFFF 10%)',
       // bg: '#f5c09f',
       // bg: `url("${trade_card3}")`,
       label: 'VIP艙',
@@ -63,7 +63,7 @@ async function getTotalRooms() {
       text: '#ff0000',
       icon: vip2,
       img: trade_card4,
-      bg: 'linear-gradient( 180deg, #F0EDFF 0%, #FFFFFF 20%)',
+      bg: 'linear-gradient( 180deg, #D3E7FF 0%, #FFFFFF 10%)',
       // bg: '#bbe8fd',
       // bg: `url("${trade_card4}")`,
       label: '鑽石艙',
@@ -96,10 +96,10 @@ const router = useRouter()
 function toPage(room: any) {
   setStorage('room', room)
   const userStore = useUserStore()
-  if (room.min_enter - userStore.balance > 0) {
-    showToast(`進入房間最小點數${room.min_enter}`)
-    return
-  }
+  // if (room.min_enter - userStore.balance > 0) {
+  //   showToast(`進入房間最小點數${room.min_enter}`)
+  //   return
+  // }
 
   router.push({
     path: '/trade/roomDetail',
@@ -161,7 +161,7 @@ onMounted(() => {
                   <span class="mt-[10px] text-[16px] text-[#000]">{{ room.min_enter.toFixed(2) }}</span>
                 </div>
                 <div class="w-[33%] flex-col-center">
-                  <div class="cang mb-[10px] mt[10px] rounded-5 bg-[#B3D2F9] px-[10px] py-[10px] text-[#fff]">
+                  <div class="cang mb-[10px] mt[10px] rounded-5 bg-[#2563eb] px-[10px] py-[10px] text-[#fff]">
                     立即買入
                   </div>
                 </div>

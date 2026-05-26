@@ -13,45 +13,36 @@ const navList = [
     name: '登錄密碼',
     path: '/my/userCenter/loginPassword',
     icon: dlmm,
-
   },
   {
     name: '支付密碼',
     path: '/my/userCenter/tradePassword',
     icon: zfmm,
-
   },
-
   {
     name: '錢包',
     path: '/my/userCenter/payCard',
     icon: qbgl,
-
   },
   {
     name: '交易詳情',
     path: '/my/tradeRecord',
     icon: jyjl,
-
   },
   {
     name: '入金記錄',
     path: '/my/rechargeRecord',
     icon: crjl,
-
   },
-
   {
     name: '帳單記錄',
     path: '/my/ledgerRecord',
     icon: zbjl,
-
   },
   {
     name: '定期詳情',
     path: '/my/terminalRecord',
     icon: dqjl,
-
   },
 ]
 
@@ -63,15 +54,26 @@ function toPage(path: string) {
 <template>
   <div class="com-shadow w-full border border-[#FBF1EA] rounded-2 border-solid bg-[#fff]">
     <div class="w-full flex-start-center p-[20px]">
-      <span class="txt-title text-lg font-500 text-assist6">更多功能</span>
+      <span class="txt-title text-lg font-bold text-[#333]">常用功能</span>
     </div>
-    <div class="mt-[8px] w-full flex flex-wrap">
-      <div v-for="(item, index) in navList" :key="index" class="mb-[28px] w-[25%] flex items-center" @click="toPage(item.path)">
-        <div class="mb-[8px] w-[100%] flex flex-col items-center">
-          <img :src="item.icon" alt="" class="mx-[10px] mb-[5px] w-[32px]" />
-          <div class="flex-between-center flex-1 text-[12px] font-400 text-[#333]">
-            <span>{{ item.name }}</span>
-          </div>
+
+    <div class="w-full flex flex-col px-[20px]">
+      <div
+        v-for="(item, index) in navList"
+        :key="index"
+        class="w-full flex items-center justify-between py-[16px] cursor-pointer"
+        :class="index !== navList.length - 1 ? 'border-b border-[#F5F5F5]' : ''"
+        @click="toPage(item.path)"
+      >
+        <div class="flex items-center">
+          <img :src="item.icon" alt="" class="w-[20px] h-[20px] object-contain mr-[15px]" />
+          <span class="text-[15px] font-400 text-[#333]">{{ item.name }}</span>
+        </div>
+
+        <div class="text-[#ccc]">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24">
+            <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 18l6-6l-6-6"/>
+          </svg>
         </div>
       </div>
     </div>
@@ -79,7 +81,7 @@ function toPage(path: string) {
 </template>
 
 <style scoped lang="scss">
-.txt-title{
+.txt-title {
   display: block;
   position: relative;
 }

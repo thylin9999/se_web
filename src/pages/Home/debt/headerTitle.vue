@@ -24,11 +24,11 @@ function downApp() {
         <!--                /> -->
 <!--        <img class="h-[30px]" :src="download" alt="" @click="downApp" />-->
       </div>
-      <div v-else class="flex-center rounded-[16px] p-[8px] text-[#B3D2F9]">
+      <div v-else class="flex-center rounded-[16px] p-[8px] text-[#2563eb]">
       </div>
     </div>
 
-    <div v-if="!userToken.getToken()" class="fs-[12px] mt-[10px] h-[30px] rounded-5 bg-[#B3D2F9] pl-[10px] pr-[10px] lh-[30px] text-[#fff]">
+    <div v-if="!userToken.getToken()" class="fs-[12px] mt-[10px] h-[30px] rounded-5 bg-[#2563eb] pl-[10px] pr-[10px] lh-[30px] text-[#fff]">
       <router-link to="/auth/login" class="mx-[4px] text-base lh-[20px] text-[#fff] no-underline">
         登錄
       </router-link>

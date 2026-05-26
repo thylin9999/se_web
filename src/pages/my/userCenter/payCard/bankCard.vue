@@ -70,13 +70,13 @@ onMounted(() => {
         <img :src="warn" class="mr-[6px] w-[20px]" alt="" />
         <p class="text-sm lh-[16px]">
           為了您的資金安全，成功贖回會自動鎖定，無法刪除和修改，如果需要修改或者刪除，請聯繫
-          <a :href="common.config.kefu_link" target="_blank" rel="noopener noreferrer" class="text-[#B3D2F9]">在線客服</a>
+          <a :href="common.config.kefu_link" target="_blank" rel="noopener noreferrer" class="text-[#2563eb]">在線客服</a>
         </p>
       </div>
       <!-- <div class="flex-center p-[10px]">
         <img :src="warn" class="mr-[6px] w-[20px]" alt="" />
         <p class="text-sm lh-[16px]">
-          最多添加 <span class="text-[#B3D2F9]">3张</span>银行卡
+          最多添加 <span class="text-[#2563eb]">3张</span>银行卡
         </p>
       </div> -->
     </div>
@@ -109,7 +109,7 @@ onMounted(() => {
   width: 96%;
   margin: auto;
   border-radius: 15px;
-  background: linear-gradient(to bottom, #B3D2F9 0%, #FF1F6B 96%);
+  background: linear-gradient(to bottom, #2563eb 0%, #FF1F6B 96%);
 }
 </style>
 

@@ -126,7 +126,7 @@ function handleCaptchaLink() {
             <div class="absolute left-0">
               <van-field name="rememberAccount" style="background: transparent">
                 <template #input>
-                  <van-checkbox v-model="state.rememberAccount" checked-color="#B3D2F9" class="text-[#B3D2F9]">
+                  <van-checkbox v-model="state.rememberAccount" checked-color="#2563eb" class="text-[#2563eb]">
                     記住賬號
                   </van-checkbox>
                 </template>
@@ -172,11 +172,11 @@ function handleCaptchaLink() {
 //  left: 25%;
 //  height: 3px;
 //  bottom: -6px;
-//  background-color: #B3D2F9;
+//  background-color: #2563eb;
 //  content: '';
 //  //font-size: 22px;
-//  //color: #B3D2F9;
-//  //background-color: #B3D2F9;
+//  //color: #2563eb;
+//  //background-color: #2563eb;
 //}
 
 :deep() {

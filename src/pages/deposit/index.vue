@@ -6,7 +6,7 @@ import TotalBalance from '~/pages/trade/TotalBalance2.vue'
 
 const investInfo = ref<any>(null)
 const bgPage = ref('background: linear-gradient(to bottom, #FFF3DC 0%,  #FFF 30%, #FFFFFF 100%);')
-const bg = ref('background: linear-gradient(to bottom, #FFF3E8 0%,  #FFFFFF 100%)')
+const bg = ref('background: linear-gradient(to bottom, #DAE8FF 0%,  #FFFFFF 100%)')
 
 async function fetchData() {
   const {
@@ -199,7 +199,7 @@ onMounted(() => {
             <div class="title p-[10px]">
               <span class="text-[16px] font-500 text-[#000]">定期{{ investInfo && investInfo.one_day
               }}天</span>
-              <span class="ml-[20px] text-[14px] text-[#B3D2F9]">+{{ rateMap.oneDay.rate }}%</span>
+              <span class="ml-[20px] text-[14px] text-[#2563eb]">+{{ rateMap.oneDay.rate }}%</span>
             </div>
             <div class="mt-[20px] h-[40px] flex flex-between-center">
               <div class="w-[225px] border border-1 border-color-[#ccc] rounded-2 border-solid">
@@ -211,7 +211,7 @@ onMounted(() => {
               </div>
               <div class="flex flex-col text-center">
                 <span class="text-[14px]">獲利</span>
-                <span class="mt-[10px] text-[18px] text-[#B3D2F9]">{{ onedayIncome
+                <span class="mt-[10px] text-[18px] text-[#2563eb]">{{ onedayIncome
                 }}</span>
               </div>
             </div>
@@ -224,7 +224,7 @@ onMounted(() => {
           >
             <div class="title p-[10px]">
               <span class="font-500 text-[#000]">定期{{ investInfo && investInfo.fifteen_day }}天</span>
-              <span class="ml-[20px] text-[14px] text-[#B3D2F9]">+{{ rateMap.fifteen.rate }}%</span>
+              <span class="ml-[20px] text-[14px] text-[#2563eb]">+{{ rateMap.fifteen.rate }}%</span>
             </div>
 
             <div class="mt-[20px] h-[40px] flex flex-between-center">
@@ -236,7 +236,7 @@ onMounted(() => {
               </div>
               <div class="flex flex-col text-center">
                 <span class="text-[14px]">獲利</span>
-                <span class="mt-[10px] text-[18px] text-[#B3D2F9]">{{ fifteenIncome
+                <span class="mt-[10px] text-[18px] text-[#2563eb]">{{ fifteenIncome
                 }}</span>
               </div>
             </div>
@@ -250,7 +250,7 @@ onMounted(() => {
           >
             <div class="title p-[10px]">
               <span class="font-500 text-[#000]">定期{{ investInfo && investInfo.half_year }}天</span>
-              <span class="ml-[20px] text-[14px] text-[#B3D2F9]">+{{ rateMap.halfYear.rate }}%</span>
+              <span class="ml-[20px] text-[14px] text-[#2563eb]">+{{ rateMap.halfYear.rate }}%</span>
             </div>
 
             <div class="mt-[20px] h-[40px] flex flex-between-center">
@@ -262,7 +262,7 @@ onMounted(() => {
               </div>
               <div class="flex flex-col text-center">
                 <span class="text-[14px]">獲利</span>
-                <span class="mt-[10px] text-[18px] text-[#B3D2F9]">{{ halfYearIncome
+                <span class="mt-[10px] text-[18px] text-[#2563eb]">{{ halfYearIncome
                 }}</span>
               </div>
             </div>
@@ -276,7 +276,7 @@ onMounted(() => {
           >
             <div class="title p-[10px]">
               <span class="font-500 text-[#000]">定期{{ investInfo && investInfo.one_year }}天</span>
-              <span class="ml-[20px] text-[14px] text-[#B3D2F9]">+{{ rateMap.oneYear.rate }}%</span>
+              <span class="ml-[20px] text-[14px] text-[#2563eb]">+{{ rateMap.oneYear.rate }}%</span>
             </div>
 
             <div class="mt-[20px] h-[40px] flex flex-between-center">
@@ -288,7 +288,7 @@ onMounted(() => {
               </div>
               <div class="flex flex-col text-center">
                 <span class="text-[14px]">獲利</span>
-                <span class="mt-[10px] text-[18px] text-[#B3D2F9]">{{ oneYearIncome
+                <span class="mt-[10px] text-[18px] text-[#2563eb]">{{ oneYearIncome
                 }}</span>
               </div>
             </div>
@@ -301,7 +301,7 @@ onMounted(() => {
             </div>
             <div class="box ml-[20px] h-[44px] w-[148px]">
               <span
-                class="border-1px border-[#B3D2F9] border-solid lh-[40px] text-[#fff]"
+                class="border-1px border-[#2563eb] border-solid lh-[40px] text-[#fff]"
                 @click="moveIn"
               >轉入</span>
             </div>
@@ -329,7 +329,7 @@ onMounted(() => {
             height: 40px;
             display: inline-block;
             position: relative;
-            background-color: #B3D2F9;
+            background-color: #2563eb;
             margin-top: 1px;
             box-sizing: border-box;
 

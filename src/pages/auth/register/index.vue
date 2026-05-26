@@ -127,7 +127,7 @@ function handleCaptchaLink() {
                   <div
                     v-for="(item, index) in countryCode" :key="index" class="mb-[14px] flex-start-center text-sm"
                     :class="item.tel === state.currentCountryCode
-                      && 'text-[#B3D2F9]'
+                      && 'text-[#2563eb]'
                     " @click="handleCountryCode(item)"
                   >
                     <img :src="images[index]" alt="" class="w-[24px]" />
@@ -258,11 +258,11 @@ function handleCaptchaLink() {
 //  left: 25%;
 //  height: 3px;
 //  bottom: -6px;
-//  background-color: #B3D2F9;
+//  background-color: #2563eb;
 //  content: '';
 //  //font-size: 22px;
-//  //color: #B3D2F9;
-//  //background-color: #B3D2F9;
+//  //color: #2563eb;
+//  //background-color: #2563eb;
 //}
 
 :deep() {

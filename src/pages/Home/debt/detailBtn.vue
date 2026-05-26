@@ -41,13 +41,13 @@ onMounted(() => {
 
 <template>
   <div class="com-shadow z-1000 m-auto my-[10px] w-[90%] flex items-center rounded-2 px-[10px] py-[4px]">
-    <img class="h-[20px]" :src="laba" alt="" />
-    <div class="notice w-[100%] rounded-[0px] text-[#333]">
-      <van-notice-bar
-        class="w-[100%]"
-        :text="notice"
-      />
-    </div>
+<!--    <img class="h-[20px]" :src="laba" alt="" />-->
+<!--    <div class="notice w-[100%] rounded-[0px] text-[#333]">-->
+<!--      <van-notice-bar-->
+<!--        class="w-[100%]"-->
+<!--        :text="notice"-->
+<!--      />-->
+<!--    </div>-->
     <!--    <div class="w-[40%] flex items-center justify-between bg-[#FFE5EE] px-[10px]"> -->
     <!--      <div v-for="(item, i) in navList" :key="i" class="flex flex-col items-center justify-center" @click="toPage(item.path)"> -->
     <!--        <img class="w-[30px]" :src="item.icon" alt="" /> -->
@@ -73,7 +73,7 @@ onMounted(() => {
 
 <style scoped lang="scss">
 .notice {
-  //color: #B3D2F9!important;
+  //color: #2563eb!important;
   overflow: hidden;
   //background-image: linear-gradient(to right, #FF791F 0%, #F3C8AA 100%);
 }

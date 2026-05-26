@@ -183,13 +183,13 @@ onBeforeMount(() => {
                   <div class="flex flex-center">
                     <div
                       class="label h-[40px] w-[80px] flex-between-center flex-shrink-0 pl-[5px] pr-[5px] font-500 lh-[44px]"
-                      :class="['bg-[#FFF6EA]', 'bg-[#E4FFEB]', 'bg-[#FFEDED]', 'bg-[#B3D2F9]'][index % 3]"
+                      :class="['bg-[#73A5FF]', 'bg-[#73A5FF]', 'bg-[#73A5FF]', 'bg-[#73A5FF]'][index % 3]"
                     >
-                      <span class="text-[#000]">{{ item.name }}</span>
-                      <span class="text-[#000]">1:{{ item.rate }}</span>
+                      <span class="text-[#FFF]">{{ item.name }}</span>
+                      <span class="text-[#fff]">1:{{ item.rate }}</span>
                     </div>
                     <div
-                      class="input bg-[#F8F8F8]" :class="{
+                      class="input bg-[#E5EEFF]" :class="{
                         'is-active': item.value - roomInfo.min_bet >= 0 && item.value - roomInfo.max_bet <= 0,
                       }"
                     >
@@ -246,7 +246,7 @@ onBeforeMount(() => {
   border-radius: 5px;
     position: relative;
     //background: url("../../../../src/assets/images/trade/title_bg.png") no-repeat;
-    background-color: #B3D2F9;
+    background-color: #2563eb;
     color: #fff;
     background-size: 100% 100%;
     border: none;
@@ -275,7 +275,7 @@ onBeforeMount(() => {
     border: 1px solid #000;
 
     &.active {
-      background: #B3D2F9;
+      background: #2563eb;
       color: #fff;
       border: none!important;
     }

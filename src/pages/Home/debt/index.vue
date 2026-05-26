@@ -2,6 +2,7 @@
 import swiper from '../swiper/index.vue'
 import headerTitle from './headerTitle.vue'
 import tradeNav from './tradeNav.vue'
+import tradeNav1 from './tradeNav1.vue'
 import detailBtnVue from './detailBtn.vue'
 
 // import walletNav from './walletNav.vue'
@@ -23,8 +24,10 @@ import news from '~/pages/Home/news/index.vue'
     </div>
 
     <tradeNav />
-    <detailBtnVue />
+
+<!--    <detailBtnVue />-->
     <swiper />
+    <tradeNav1 />
     <news />
 
     <!--    <walletNav /> -->
