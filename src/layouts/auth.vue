@@ -30,7 +30,7 @@ function closePage() {
           您好，
         </h1>
         <h1 class="text-[32px] font-bold text-[#333] mt-2 leading-tight">
-          欢迎来到交银金融
+          欢迎来到交銀金融
         </h1>
         <p class="text-[14px] text-[#999] mt-4 tracking-wide">
           让您的资产实现最大价值

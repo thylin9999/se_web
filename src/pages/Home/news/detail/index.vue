@@ -3,6 +3,7 @@ import active from '~/assets/images/banner/active.jpg'
 const newsDetail = ref<any>()
 const route = useRoute()
 const ac_id: any = route.query.id
+const title: any = route.query.title
 async function fetchGetNews() {
   const res = await getNewsDetail({
     info_id: route.query.id! as string,
@@ -24,7 +25,7 @@ onMounted(() => {
 
 <template>
   <div class="w-full bg-white">
-    <NavBar :title="newsDetail?.title" />
+    <NavBar :title="title" />
     <div class="w-full p-[20px]">
       <!--      <div class="mb-[20px] text-center text-md font-500"> -->
       <!--        {{ newsDetail?.title }} -->

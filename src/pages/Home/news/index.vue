@@ -13,15 +13,15 @@ const newsList = ref<any[]>([])
 // 根据设计稿调整了 options 数据结构，增加了 desc 和高亮字段
 const options = [
   {
-    id: 0,
-    title: '交通银行 回馈金活动',
+    id: 12,
+    title: '交銀金融 回馈金活动',
     desc: '限时优惠，最高回馈',
     highlight: '1.2%',
     icon: icon1,
     bgClass: 'bg-orange-50' // 图标背景色
   },
   {
-    id: 1,
+    id: 13,
     title: '投资者的提示',
     desc: '了解最新',
     highlight: '市场动态',
@@ -29,7 +29,7 @@ const options = [
     bgClass: 'bg-blue-50'
   },
   {
-    id: 2,
+    id: 16,
     title: '防诈骗提醒',
     desc: '保护您的',
     highlight: '资金安全',
@@ -81,7 +81,7 @@ onMounted(() => {
           :key="item.id"
           class="flex items-center py-[15px] cursor-pointer hover:bg-gray-50 transition-colors"
           :class="{ 'border-b border-gray-100': index !== options.length - 1 }"
-          @click="toPage(`/home/news/detail?id=${item.id}`)"
+          @click="toPage(`/home/news/detail?id=${item.id}&title=${item.title}`)"
         >
           <div
             class="w-[48px] h-[48px] rounded-xl flex items-center justify-center mr-[15px] shrink-0"
