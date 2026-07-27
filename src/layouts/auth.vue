@@ -11,33 +11,33 @@ function closePage() {
 
 <template>
   <div class="relative h-screen w-full overflow-hidden bg-white text-base">
-
     <div class="absolute right-[-20px] top-[50px] z-0 select-none opacity-5">
       <span class="text-[200px] font-bold italic">bc</span>
     </div>
 
-    <div class="relative z-10 flex flex-col h-full">
-      <div class="h-[60px] w-full flex items-center px-[20px]">
+    <div class="relative z-10 h-full flex flex-col">
+      <div class="h-[60px] w-full flex items-center justify-between px-[20px]">
         <div
           i-carbon:close
-          class="text-[28px] text-[#333] cursor-pointer"
+          class="cursor-pointer text-[28px] text-[#333]"
           @click="closePage"
         ></div>
+        <ApiLineSwitch />
       </div>
 
       <div class="px-[30px] pt-[20px]">
-        <h1 class="text-[32px] font-bold text-[#333] leading-tight">
+        <h1 class="text-[32px] font-bold leading-tight text-[#333]">
           您好，
         </h1>
-        <h1 class="text-[32px] font-bold text-[#333] mt-2 leading-tight">
+        <h1 class="mt-2 text-[32px] font-bold leading-tight text-[#333]">
           欢迎来到交銀金融
         </h1>
-        <p class="text-[14px] text-[#999] mt-4 tracking-wide">
+        <p class="mt-4 text-[14px] tracking-wide text-[#999]">
           让您的资产实现最大价值
         </p>
       </div>
 
-      <div class="flex-1 mt-[40px] px-[30px] hide-scrollbar overflow-auto">
+      <div class="hide-scrollbar mt-[40px] flex-1 overflow-auto px-[30px]">
         <RouterView />
       </div>
     </div>

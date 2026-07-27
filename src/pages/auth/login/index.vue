@@ -4,6 +4,7 @@ import { getStorage, setStorage } from '~/utils/storage'
 import authUser from '~/assets/images/icons/icon_auth_user.png'
 import authLock from '~/assets/images/icons/icon_auth_lock.png'
 import authSafe from '~/assets/images/icons/icon_auth_safe.png'
+
 // import kf_icon from '~/assets/images/login/kf_icon.png'
 
 const common = useCommonStore()
@@ -22,7 +23,7 @@ const navList = [
   },
 ]
 
-const captchaLink = ref(`${API_URL}/api/captcha?${Date.now()}`)
+const captchaLink = ref(`${getApiUrl()}/api/captcha?${Date.now()}`)
 const state = reactive({
   username: (getStorage('username') as string) ?? '',
   password: (getStorage('password') as string) ?? '',
@@ -58,7 +59,7 @@ async function onSubmit(values: any) {
 }
 
 function handleCaptchaLink() {
-  captchaLink.value = `${API_URL}/api/captcha?${Date.now()}`
+  captchaLink.value = `${getApiUrl()}/api/captcha?${Date.now()}`
 }
 </script>
 
@@ -151,11 +152,11 @@ function handleCaptchaLink() {
             去註冊
           </van-button>
         </div>
-<!--        <div class="text-center">-->
-<!--          <a :href="common.config.kefu_link" target="_blank" rel="noopener noreferrer" class="text-sm text-[#333]">-->
-<!--            <img :src="kf_icon" alt="" />-->
-<!--          </a>-->
-<!--        </div>-->
+        <!--        <div class="text-center"> -->
+        <!--          <a :href="common.config.kefu_link" target="_blank" rel="noopener noreferrer" class="text-sm text-[#333]"> -->
+        <!--            <img :src="kf_icon" alt="" /> -->
+        <!--          </a> -->
+        <!--        </div> -->
       </van-form>
     </div>
   </div>

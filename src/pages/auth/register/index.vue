@@ -6,7 +6,6 @@ import authSafe from '~/assets/images/icons/icon_auth_safe.png'
 import authUser from '~/assets/images/icons/icon_auth_user.png'
 import authMobile from '~/assets/images/icons/icon_auth_mobile.png'
 import authEmail from '~/assets/images/icons/icon_auth_email.png'
-import kf_icon from '~/assets/images/login/kf_icon.png'
 
 const common = useCommonStore()
 const commonStore = useCommonStore()
@@ -39,7 +38,7 @@ const state = reactive({
   showPopover: false,
   currentCountryCode: '86',
   currentCountryName: 'CN',
-  captchaLink: `${API_URL}/api/captcha?${Date.now()}`,
+  captchaLink: `${getApiUrl()}/api/captcha?${Date.now()}`,
   rememberAccount: true,
   passwordStatus: false,
   confirmPasswordStatus: false,
@@ -78,7 +77,7 @@ async function onSubmit(values: any) {
   }
 }
 function handleCaptchaLink() {
-  state.captchaLink = `${API_URL}/api/captcha?${Date.now()}`
+  state.captchaLink = `${getApiUrl()}/api/captcha?${Date.now()}`
 }
 </script>
 
@@ -221,10 +220,10 @@ function handleCaptchaLink() {
             </div>
           </div>
         </van-cell-group>
-        <div class="text-center h-[30px]">
-<!--          <a :href="common.config.kefu_link" target="_blank" rel="noopener noreferrer" class="text-sm text-[#333]">-->
-<!--            <img :src="kf_icon" alt="" />-->
-<!--          </a>-->
+        <div class="h-[30px] text-center">
+          <!--          <a :href="common.config.kefu_link" target="_blank" rel="noopener noreferrer" class="text-sm text-[#333]"> -->
+          <!--            <img :src="kf_icon" alt="" /> -->
+          <!--          </a> -->
         </div>
         <div class="mb-[20px] mt-[20px]" @click="toPage('/auth/login')">
           <van-button

@@ -5,6 +5,7 @@ import { checkStatus } from './axiosStatus'
 import { errorData } from './errorConfig'
 import { isString } from '~/utils/tools'
 import { ContentTypeEnum } from '~/enums/httpEnum'
+import { getApiUrl } from '~/common/apiLines'
 
 /**
  * @description:一下所有拦截器请根据自身使用场景更改
@@ -63,6 +64,9 @@ const interceptor: AxiosInterceptor = {
      * @description: 请求拦截器处理
      */
   requestInterceptors: (config) => {
+    // 每次请求使用当前选中的 API 线路
+    config.baseURL = getApiUrl()
+
     const { requestOptions } = config
     if (requestOptions?.withToken) {
       (config as Recordable).headers.token = userToken.getToken()
@@ -109,7 +113,7 @@ function createAxios(options?: Partial<CreateAxiosOptions>) {
   // eslint-disable-next-line new-cap
   return new iAxios({
     ...{
-      baseURL: API_URL,
+      baseURL: getApiUrl(),
       // 请求时间
       timeout: 16 * 1000,
       // (拦截器)数据处理方式

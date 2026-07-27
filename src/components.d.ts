@@ -9,6 +9,7 @@ export {}
 
 declare module '@vue/runtime-core' {
   export interface GlobalComponents {
+    ApiLineSwitch: typeof import('./components/ApiLineSwitch.vue')['default']
     NavBar: typeof import('./components/NavBar.vue')['default']
     NavFooter: typeof import('./components/NavFooter.vue')['default']
     NotData: typeof import('./components/NotData.vue')['default']

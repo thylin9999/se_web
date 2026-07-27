@@ -1,12 +1,6 @@
 <script setup lang="ts">
 import { showSuccessToast } from 'vant'
-
-// import walletNav from './walletNav.vue'
-
-// import edit from '~/assets/images/icons/icon_edit.png'
 import setting from '~/assets/images/icons/icon_setting.png'
-
-// const infoBg = 'to right, #ff5947 5%, #ff5f43 57%,#ff8c3e 100%'
 
 const { fetchGlobalUserInfo } = useGlobalData()
 const user = useUserStore()
@@ -29,13 +23,14 @@ async function afterRead(file: any) {
 
 <template>
   <div class="header-bg w-full px-[15px] py-[10px]">
-    <div class="h-[60px] w-full flex items-center justify-center text-center text-[18px] font-bold text-[#fff]">
+    <div class="relative h-[60px] w-full flex items-center justify-center text-center text-[18px] font-bold text-[#fff]">
       个人中心
-    </div>
-    <div class="com-shadow rounded-3 p-[10px] bg-gradient-to-b from-[#D2E3FF] to-white">
-      <div class="flex-between-center">
+      <div class="absolute right-[0] top-[50%] flex translate-y-[-50%] items-center gap-[10px]">
+        <ApiLineSwitch />
         <img :src="setting" class="w-[24px]" alt="" @click="toPage('/my/setting')" />
       </div>
+    </div>
+    <div class="com-shadow relative rounded-3 from-[#D2E3FF] to-white bg-gradient-to-b p-[10px]">
       <div class="flex-col-start mt-[0px] mt-[0px] w-full flex items-center">
         <van-uploader :after-read="afterRead" disabled>
           <UserAvatar
@@ -76,10 +71,6 @@ async function afterRead(file: any) {
 </template>
 
 <style lang="scss" scoped>
-.flex-between-center {
-  justify-content: flex-end;
-}
-
 .header-bg {
   background-image: url("../../assets/images/home/top_bg.png");
   background-size: 100% 70%;

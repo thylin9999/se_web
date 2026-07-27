@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import { Vue3SeamlessScroll } from 'vue3-seamless-scroll'
 import { randomName } from '~/utils/tools'
 

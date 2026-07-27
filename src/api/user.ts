@@ -1,5 +1,6 @@
 import axios from 'axios'
 import { deffHttp } from '~/utils/axios'
+import { getApiUrl } from '~/common/apiLines'
 
 // 后面补类型
 enum Api {
@@ -169,7 +170,7 @@ export function getUserWithdrawRecord(params: any) {
 
 export function uploadAvatar(params: any) {
   return axios({
-    baseURL: API_URL,
+    baseURL: getApiUrl(),
     url: Api.APP_UPLOAD_AVATAR,
     method: 'post',
     headers: {
