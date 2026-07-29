@@ -12,3 +12,4 @@ cypress/downloads
 *.rar
 *.zip
 *.lock
+*.auto-imports.d.ts
