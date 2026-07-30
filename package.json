@@ -56,7 +56,7 @@
     "lint-staged": "^13.2.2",
     "pnpm": "^8.5.1",
     "postcss-px-to-viewport": "^1.1.1",
-    "sass": "^1.63.3",
+    "sass": "1.63.3",
     "shiki": "^0.14.2",
     "simple-git-hooks": "^2.8.1",
     "taze": "^0.10.1",
