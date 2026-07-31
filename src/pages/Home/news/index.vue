@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 
 // 假设这些是你原有的图标导入，请根据实际情况替换为对应颜色的图标
@@ -14,11 +14,11 @@ const newsList = ref<any[]>([])
 const options = [
   {
     id: 12,
-    title: '交銀金融 回馈金活动',
-    desc: '限时优惠，最高回馈',
+    title: '富融 回饋金活動',
+    desc: '限時優惠，最高回饋',
     highlight: '1.2%',
     icon: icon1,
-    bgClass: 'bg-orange-50' // 图标背景色
+    bgClass: 'bg-orange-50', // 图标背景色
   },
   {
     id: 13,
@@ -26,7 +26,7 @@ const options = [
     desc: '了解最新',
     highlight: '市场动态',
     icon: icon2,
-    bgClass: 'bg-blue-50'
+    bgClass: 'bg-blue-50',
   },
   {
     id: 16,
@@ -34,7 +34,7 @@ const options = [
     desc: '保护您的',
     highlight: '资金安全',
     icon: icon3,
-    bgClass: 'bg-yellow-50'
+    bgClass: 'bg-yellow-50',
   },
 ]
 
@@ -59,16 +59,17 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="w-full px-[15px] mt-[10px] z-10">
-    <div class="w-full bg-white rounded-xl shadow-sm border border-gray-100 p-[15px]">
-
-      <div class="flex justify-between items-end mb-[15px]">
+  <div class="z-10 mt-[10px] w-full px-[15px]">
+    <div class="w-full border border-gray-100 rounded-xl bg-white p-[15px] shadow-sm">
+      <div class="mb-[15px] flex items-end justify-between">
         <div class="flex items-baseline gap-[8px]">
-          <h2 class="text-[20px] font-bold text-gray-900 leading-none">最新资讯</h2>
-          <span class="text-[14px] text-gray-500 leading-none">抓住好基会</span>
+          <h2 class="text-[20px] font-bold leading-none text-gray-900">
+            最新资讯
+          </h2>
+          <span class="text-[14px] leading-none text-gray-500">抓住好基会</span>
         </div>
         <span
-          class="text-[15px] text-blue-600 cursor-pointer hover:opacity-80"
+          class="cursor-pointer text-[15px] text-blue-600 hover:opacity-80"
           @click="toPage('zixun')"
         >
           更多
@@ -79,19 +80,19 @@ onMounted(() => {
         <div
           v-for="(item, index) in options"
           :key="item.id"
-          class="flex items-center py-[15px] cursor-pointer hover:bg-gray-50 transition-colors"
+          class="flex cursor-pointer items-center py-[15px] transition-colors hover:bg-gray-50"
           :class="{ 'border-b border-gray-100': index !== options.length - 1 }"
           @click="toPage(`/home/news/detail?id=${item.id}&title=${item.title}`)"
         >
           <div
-            class="w-[48px] h-[48px] rounded-xl flex items-center justify-center mr-[15px] shrink-0"
+            class="mr-[15px] h-[48px] w-[48px] flex shrink-0 items-center justify-center rounded-xl"
             :class="item.bgClass"
           >
-            <img class="w-[100%] h-[100%] object-contain" :src="item.icon" :alt="item.title" />
+            <img class="h-[100%] w-[100%] object-contain" :src="item.icon" :alt="item.title" />
           </div>
 
-          <div class="flex-1 flex flex-col justify-center">
-            <div class="text-[16px] text-gray-800 mb-[4px] font-medium">
+          <div class="flex flex-1 flex-col justify-center">
+            <div class="mb-[4px] text-[16px] font-medium text-gray-800">
               {{ item.title }}
             </div>
             <div class="text-[14px] text-gray-400">
@@ -99,14 +100,13 @@ onMounted(() => {
             </div>
           </div>
 
-          <div class="text-gray-300 ml-[10px]">
+          <div class="ml-[10px] text-gray-300">
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24">
-              <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 18l6-6l-6-6"/>
+              <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 18l6-6l-6-6" />
             </svg>
           </div>
         </div>
       </div>
-
     </div>
   </div>
 </template>
@@ -116,20 +116,20 @@ onMounted(() => {
    如需补充特定样式可在此添加 */
 </style>
 
-<!--<style scoped lang="scss">-->
-<!--/* 整个图标 + 文字加下划线 */-->
-<!--.option-active {-->
-<!--  color: #2563eb;-->
-<!--  position: relative;-->
-<!--}-->
+<!-- <style scoped lang="scss"> -->
+<!-- /* 整个图标 + 文字加下划线 */ -->
+<!-- .option-active { -->
+<!--  color: #2563eb; -->
+<!--  position: relative; -->
+<!-- } -->
 
-<!--.option-active::after {-->
-<!--  content: "";-->
-<!--  position: absolute;-->
-<!--  bottom: 8px; /* 下划线在最底部 */-->
-<!--  left: 10%; /* 稍微缩进一点 */-->
-<!--  width: 80%;-->
-<!--  height: 1px;-->
-<!--  background-color: #2563eb;-->
-<!--}-->
-<!--</style>-->
+<!-- .option-active::after { -->
+<!--  content: ""; -->
+<!--  position: absolute; -->
+<!--  bottom: 8px; /* 下划线在最底部 */ -->
+<!--  left: 10%; /* 稍微缩进一点 */ -->
+<!--  width: 80%; -->
+<!--  height: 1px; -->
+<!--  background-color: #2563eb; -->
+<!-- } -->
+<!-- </style> -->
