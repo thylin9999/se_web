@@ -53,12 +53,12 @@ const rateMap = {
 const isValidate = ref(true)
 const oneday = ref(null)
 const fifteen = ref(null)
-const halfYear = ref(null)
-const oneYear = ref(null)
+// const halfYear = ref(null)
+// const oneYear = ref(null)
 const onedayIncome = computed(() => oneday.value ? (oneday.value * rateMap.oneDay.rate / 100).toFixed(2) : '0.00')
 const fifteenIncome = computed(() => fifteen.value ? (fifteen.value * rateMap.fifteen.rate / 100).toFixed(2) : '0.00')
-const halfYearIncome = computed(() => halfYear.value ? (halfYear.value * rateMap.halfYear.rate / 100).toFixed(2) : '0.00')
-const oneYearIncome = computed(() => oneYear.value ? (oneYear.value * rateMap.oneYear.rate / 100).toFixed(2) : '0.00')
+// const halfYearIncome = computed(() => halfYear.value ? (halfYear.value * rateMap.halfYear.rate / 100).toFixed(2) : '0.00')
+// const oneYearIncome = computed(() => oneYear.value ? (oneYear.value * rateMap.oneYear.rate / 100).toFixed(2) : '0.00')
 
 function validate(type: string) {
   // const rate = type === 'oneday' ? rateMap.oneDay : rateMap.fifteen
@@ -72,14 +72,14 @@ function validate(type: string) {
     rate = rateMap.fifteen
     value = fifteen.value
   }
-  if (type === 'halfYear') {
-    rate = rateMap.halfYear
-    value = halfYear.value
-  }
-  if (type === 'oneYear') {
-    rate = rateMap.oneYear
-    value = oneYear.value
-  }
+  // if (type === 'halfYear') {
+  //   rate = rateMap.halfYear
+  //   value = halfYear.value
+  // }
+  // if (type === 'oneYear') {
+  //   rate = rateMap.oneYear
+  //   value = oneYear.value
+  // }
 
   isValidate.value = value - rate.limit >= 0
   if (!isValidate.value)
@@ -110,17 +110,18 @@ async function moveIn() {
     money = oneday.value
   if (depositType.value === 2)
     money = fifteen.value
-  if (depositType.value === 3)
-    money = halfYear.value
-  if (depositType.value === 4)
-    money = oneYear.value
+  // if (depositType.value === 3)
+  //   money = halfYear.value
+  // if (depositType.value === 4)
+  //   money = oneYear.value
 
   if (!money) {
     showFailToast('请输入金额')
     return
   }
   // validate(depositType.value === 1 ? 'oneday' : 'fifteen')
-  validate(['', 'oneday', 'fifteen', 'halfYear', 'oneYear'][depositType.value])
+  // validate(['', 'oneday', 'fifteen', 'halfYear', 'oneYear'][depositType.value])
+  validate(['', 'oneday', 'fifteen'][depositType.value])
 
   if (!isValidate.value)
     return
@@ -131,7 +132,8 @@ async function moveIn() {
   } = await depositIn({
     money,
     // duration: depositType.value === 1 ? investInfo.value.one_day : investInfo.value.fifteen_day,
-    duration: ['', investInfo.value.one_day, investInfo.value.fifteen_day, investInfo.value.half_year, investInfo.value.one_year][depositType.value],
+    // duration: ['', investInfo.value.one_day, investInfo.value.fifteen_day, investInfo.value.half_year, investInfo.value.one_year][depositType.value],
+    duration: ['', investInfo.value.one_day, investInfo.value.fifteen_day][depositType.value],
 
   })
   if (code === 200) {
@@ -243,6 +245,7 @@ onMounted(() => {
           </div>
           <div class="mb-[20px] mt-[20px] h-[1px] w-full bg-[#F1F1F1]"></div>
 
+          <!-- 暂时隐藏 180天(half_year) 与 365天(one_year) 方案
           <div
             class="row" :class="{
               'opacity-[0.5]': depositType !== 3,
@@ -294,6 +297,7 @@ onMounted(() => {
             </div>
           </div>
           <div class="mb-[20px] mt-[20px] h-[1px] w-full bg-[#F1F1F1]"></div>
+          -->
 
           <div class="btns flex flex-center text-center">
             <div class="box h-[44px] w-[148px]" @click="toDepositRecord">
