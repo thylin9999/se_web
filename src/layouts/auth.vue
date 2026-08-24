@@ -1,51 +1,104 @@
 <script setup lang="ts">
-// 替换为设计稿中的 X 关闭按钮逻辑
 const router = useRouter()
 function closePage() {
-  router.back() // 或者跳转到特定页面
+  router.back()
 }
-
-// 如果背景那个巨大的 bc 是图片，可以这里引入
-// import bg_watermark from '~/assets/images/auth/bg_watermark.png'
 </script>
 
 <template>
-  <div class="relative h-screen w-full overflow-hidden bg-white text-base">
-    <div class="absolute right-[-20px] top-[50px] z-0 select-none opacity-5">
-      <span class="text-[200px] font-bold italic">bc</span>
-    </div>
-
-    <div class="relative z-10 h-full flex flex-col">
-      <div class="h-[60px] w-full flex items-center justify-between px-[20px]">
+  <div class="auth-page">
+    <div class="auth-header">
+      <span class="auth-watermark">富</span>
+      <div class="auth-nav">
         <div
-          i-carbon:close
-          class="cursor-pointer text-[28px] text-[#333]"
+          i-carbon:chevron-left
+          class="cursor-pointer text-[24px] text-white"
           @click="closePage"
         ></div>
-        <ApiLineSwitch />
+        <ApiLineSwitch class="auth-line-switch" />
       </div>
+      <div class="auth-copy">
+        <h1>富融，從這裡開始</h1>
+        <p>讓您的資產實現最大價值</p>
+      </div>
+    </div>
 
-      <div class="px-[30px] pt-[20px]">
-        <h1 class="text-[32px] font-bold leading-tight text-[#333]">
-          您好，
-        </h1>
-        <h1 class="mt-2 text-[32px] font-bold leading-tight text-[#333]">
-          欢迎来到富融金融
-        </h1>
-        <p class="mt-4 text-[14px] tracking-wide text-[#999]">
-          让您的资产实现最大价值
-        </p>
-      </div>
-
-      <div class="hide-scrollbar mt-[40px] flex-1 overflow-auto px-[30px]">
-        <RouterView />
-      </div>
+    <div class="auth-card hide-scrollbar">
+      <RouterView />
     </div>
   </div>
 </template>
 
 <style lang="scss" scoped>
-/* 保持你的隐藏滚动条样式 */
+.auth-page {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background: #FF6600;
+  font-size: 14px;
+}
+
+.auth-header {
+  position: relative;
+  flex: 0 0 auto;
+  padding: 12px 20px 48px;
+  overflow: hidden;
+}
+
+.auth-watermark {
+  position: absolute;
+  right: -12px;
+  top: 8px;
+  color: rgba(255, 255, 255, 0.12);
+  font-size: 180px;
+  font-weight: 700;
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+.auth-nav {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 44px;
+}
+
+.auth-copy {
+  position: relative;
+  z-index: 2;
+  padding: 18px 4px 0;
+
+  h1 {
+    margin: 0;
+    color: #fff;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  p {
+    margin: 10px 0 0;
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 13px;
+  }
+}
+
+.auth-card {
+  position: relative;
+  z-index: 3;
+  flex: 1;
+  margin-top: -20px;
+  padding: 8px 24px 24px;
+  overflow: auto;
+  background: #fff;
+  border-radius: 24px 24px 0 0;
+}
+
 .hide-scrollbar {
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -54,8 +107,17 @@ function closePage() {
   }
 }
 
-/* 补充一个全局的输入框占位符样式（可选，如果你的 UnoCSS 没配置的话） */
+:deep(.auth-line-switch .switch-btn) {
+  background: rgba(255, 255, 255, 0.2);
+  box-shadow: none;
+  color: #fff;
+}
+
+:deep(.auth-line-switch .switch-icon) {
+  color: #fff;
+}
+
 :deep(input::placeholder) {
-  color: #ccc;
+  color: #c8c8c8;
 }
 </style>
