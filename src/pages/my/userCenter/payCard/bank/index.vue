@@ -36,11 +36,11 @@ async function onSubmit(values: any) {
 </script>
 
 <template>
-  <div class="h-full w-full">
+  <div class="add-page h-full w-full">
     <NavBar title="添加中國銀聯" />
-    <div class="w-full bg-white p-[15px]">
+    <div class="w-full p-[15px]">
       <van-form label-width="70" @submit="onSubmit">
-        <van-cell-group>
+        <van-cell-group class="form-group">
           <van-field
             v-model="state.card_name" name="card_name" label="姓名" required placeholder="請輸入持卡人姓名"
             :rules="[{ required: true, message: '請輸入持卡人姓名' }]"
@@ -77,9 +77,28 @@ async function onSubmit(values: any) {
 </template>
 
 <style scoped lang="scss">
+.add-page {
+  min-height: 100%;
+  background: #FFF7F0;
+}
+
+.form-group {
+  overflow: hidden;
+  border-radius: 12px;
+}
+
 :deep() {
+  .van-nav-bar .van-icon {
+    color: #FF6600 !important;
+  }
+
+  .van-nav-bar__title {
+    color: #222;
+    font-weight: 600;
+  }
+
   .van-cell {
-    padding: 16px 0px;
+    padding: 16px 12px;
   }
 
   .van-field__label {

@@ -36,7 +36,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="w-full">
+  <div class="record-page w-full">
     <NavBar title="定期詳情" />
     <div>
       <van-list
@@ -45,20 +45,17 @@ onMounted(() => {
 
         @load="handleLoadPage"
       >
-        <div v-for="(item, index) in state.recordList" :key="index" class="mt-[8px] w-full border-b-solid border-light bg-white p-[20px]" @click="toPage(`/my/terminalRecord/detail?order_id=${item.id}`)">
+        <div v-for="(item, index) in state.recordList" :key="index" class="record-card mt-[8px] w-full bg-white p-[20px]" @click="toPage(`/my/terminalRecord/detail?order_id=${item.id}`)">
           <div class="flex-between-center">
-            <!--            <div class="mr-[6px]"> -->
-            <!--              <img :src="icon_record_dq" class="w-[36px]" alt="" /> -->
-            <!--            </div> -->
             <div class="flex-col-center-start flex-auto">
               <span class="mb-[6px]">转入</span>
               <span class="text-sm text-assist8">{{ item.created_at }}</span>
             </div>
             <div class="mr-[10px] flex-col-center-end">
-              <span class="mb-[6px] text-[#2563eb]">{{ item.balance }}</span>
+              <span class="mb-[6px] text-[#FF6600]">{{ item.balance }}</span>
               <span class="text-sm text-assist8">{{ terminalStatusType[item.type] }}</span>
             </div>
-            <div i-carbon:chevron-right class="text-lg text-assist8"></div>
+            <div i-carbon:chevron-right class="text-lg text-[#FF6600]"></div>
           </div>
         </div>
       </van-list>
@@ -67,8 +64,26 @@ onMounted(() => {
   </div>
 </template>
 
-<style scoped>
+<style scoped lang="scss">
+.record-page {
+  min-height: 100%;
+  background: #FFF7F0;
+}
 
+.record-card {
+  border-bottom: 1px solid rgba(255, 102, 0, 0.08);
+}
+
+:deep() {
+  .van-nav-bar .van-icon {
+    color: #FF6600 !important;
+  }
+
+  .van-nav-bar__title {
+    color: #222;
+    font-weight: 600;
+  }
+}
 </style>
 
 <route lang="yaml">

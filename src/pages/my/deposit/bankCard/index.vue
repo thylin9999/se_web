@@ -85,7 +85,7 @@ function formatter(value: string) {
 </script>
 
 <template>
-  <div class="h-full w-full bg-white">
+  <div class="deposit-sub-page h-full w-full">
     <NavBar :title="state.ifUsaAccount ? '美元帳戶存入' : '中國銀聯存入'" />
     <div class="w-full p-[20px]">
       <h2 v-if="!state.isNext" class="mb-[10px] text-md">
@@ -134,8 +134,8 @@ function formatter(value: string) {
               @click="handleAmount(`${item}`)"
             >
               <div
-                class="h-[30px] w-[72px] flex-center rounded-[8px] shadow-base"
-                :class="state.currentAmount === item && 'bg-[#fff] border-[1px] border-solid border-[#2563eb] text-[#2563eb]'
+                class="h-[30px] w-[72px] flex-center rounded-[8px] bg-white shadow-base"
+                :class="state.currentAmount === item && 'amount-active'
                 "
               >
                 {{ formatMoney1(`${item}`) }}
@@ -151,7 +151,7 @@ function formatter(value: string) {
 
           <div class="mt-[30px] w-full flex-center">
             <div class="w-[300px]">
-              <van-button color="#2563eb" round block native-type="submit" @click="toNext">
+              <van-button color="#FF6600" round block native-type="submit" @click="toNext">
                 提交
               </van-button>
             </div>
@@ -220,7 +220,7 @@ function formatter(value: string) {
 
             <div class="mt-[30px] w-full flex-center">
               <div class="w-[300px]">
-                <van-button color="#2563eb" round block class="!text-[15px]" native-type="submit">
+                <van-button color="#FF6600" round block class="!text-[15px]" native-type="submit">
                   請完成支付後 提交訂單
                 </van-button>
               </div>
@@ -231,7 +231,7 @@ function formatter(value: string) {
       <div class="light-[16px] mt-[40px] w-full lh-[18px] text-assist8">
         <p>溫馨提醒</p>
         <p class="mt-[8px]">
-          <span class="text-[#2563eb]">為確保您的款項及時到賬，</span>
+          <span class="text-[#FF6600]">為確保您的款項及時到賬，</span>
           <span>請您留意以下內容</span>
         </p>
         <p class="mt-[8px]">
@@ -263,9 +263,30 @@ function formatter(value: string) {
 </template>
 
 <style scoped lang="scss">
+.deposit-sub-page {
+  min-height: 100%;
+  background: #FFF7F0;
+}
+
+.amount-active {
+  background: #fff !important;
+  border: 1px solid #FF6600;
+  color: #FF6600;
+}
+
 :deep() {
+  .van-nav-bar .van-icon {
+    color: #FF6600 !important;
+  }
+
+  .van-nav-bar__title {
+    color: #222;
+    font-weight: 600;
+  }
+
   .van-cell {
     padding: 16px 0px;
+    background: transparent;
   }
 
   .van-field__label {

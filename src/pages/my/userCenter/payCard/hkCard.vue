@@ -1,10 +1,8 @@
 <script setup lang="ts">
 import { showConfirmDialog } from 'vant'
-import noBankCard from '~/assets/images/user/no_bank_card.png'
-
-// import bank_card_bg from '~/assets/images/user/bank_card_bg.png'
+import noBankCard from '~/assets/images/icons/wallet/empty.png'
 import warn from '~/assets/images/icons/icon_user_warn.png'
-import icon_bank_card from '~/assets/images/icons/icon_hk_card.png'
+import icon_bank_card from '~/assets/images/icons/deposit/hk.png'
 
 const loading = ref(true)
 const user = useUserStore()
@@ -44,11 +42,11 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="w-full bg-white pb-[30px]">
+  <div class="wallet-tab w-full pb-[30px]">
     <van-skeleton v-if="loading" title :row="3" />
-    <div v-if="cardList.length === 0 && !loading" class="w-full flex-col-center">
+    <div v-if="cardList.length === 0 && !loading" class="w-full flex-col-center pt-[40px]">
       <div class="w-full flex-col-center">
-        <img :src="noBankCard" class="m-auto w-[40%]" alt="" />
+        <img :src="noBankCard" class="m-auto w-[42%]" alt="" />
         <p class="mt-[20px] text-assist7">
           暫無香港帳戶
         </p>
@@ -71,25 +69,19 @@ onMounted(() => {
         <img :src="warn" class="mr-[6px] w-[20px]" alt="" />
         <p class="text-sm lh-[16px]">
           為了您的資金安全，成功贖回會自動鎖定，無法刪除和修改，如果需要修改或者刪除，請聯繫
-          <a :href="common.config.kefu_link" target="_blank" rel="noopener noreferrer" class="text-[#2563eb]">在線客服</a>
+          <a :href="common.config.kefu_link" target="_blank" rel="noopener noreferrer" class="text-[#FF6600]">在線客服</a>
         </p>
       </div>
-      <!-- <div class="flex-center p-[10px]">
-        <img :src="warn" class="mr-[6px] w-[20px]" alt="" />
-        <p class="text-sm lh-[16px]">
-          最多添加 <span class="text-[#2563eb]">3张</span>银行卡
-        </p>
-      </div> -->
     </div>
     <div v-else class="w-full pt-[20px]">
       <div
         v-for="(item, index) in cardList" :key="index"
-        class="card-bg h-[147px] w-full flex-start-center bg-center-cover p-[20px]"
+        class="card-bg mb-[14px] min-h-[147px] w-full flex-start-center p-[20px]"
       >
-        <div class="h-[42px] w-[42px] flex-center rounded-[50%]">
-          <img :src="icon_bank_card" class="w-[32px]" alt="" />
+        <div class="icon-wrap">
+          <img :src="icon_bank_card" class="w-[42px] h-[42px] rounded-[10px]" alt="" />
         </div>
-        <div class="ml-[20px] break-all text-md text-white">
+        <div class="ml-[16px] break-all text-md text-white">
           <p class="mb-[14px] break-all">
             {{ item.start_bank }}
           </p>
@@ -106,15 +98,28 @@ onMounted(() => {
 </template>
 
 <style scoped lang="scss">
+.wallet-tab {
+  min-height: 60vh;
+  background: #FFF7F0;
+}
+
 .card-bg {
   width: 96%;
   margin: auto;
   border-radius: 15px;
-  background: linear-gradient(to right, #7A72F0 0%, #6367B0 96%);
+  background: linear-gradient(135deg, #FFB066 0%, #FF7A1A 50%, #FF6600 100%);
+  box-shadow: 0 8px 18px rgba(255, 102, 0, 0.22);
+}
+
+.icon-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  flex-shrink: 0;
 }
 </style>
-
-<route lang="yaml">
-meta:
-  layout: user
-</route>

@@ -89,7 +89,7 @@ function handleCopy(val: string) {
 </script>
 
 <template>
-  <div class="h-full w-full bg-white">
+  <div class="deposit-sub-page h-full w-full">
     <NavBar title="數字貨幣存入" />
     <van-form @submit="onSubmit">
       <div v-if="!state.isNext" class="w-full p-[20px]">
@@ -102,7 +102,7 @@ function handleCopy(val: string) {
             v-for="(item, index) in usdtList"
             :key="index"
             :class="{ card_active: state.currentUsdt === item }"
-            class="relative h-[78px] w-[162px] mt-[5px] flex-center border-[1px] border-[#ccc] rounded-[8px] border-solid"
+            class="relative h-[78px] w-[162px] mt-[5px] flex-center border-[1px] border-[#ccc] rounded-[8px] border-solid bg-white"
             @click="handleUstd(item)"
           >
             <img :src="index === 2 ? icon_usa_card : icon_number_card" class="w-[56px]" alt="" />
@@ -112,12 +112,6 @@ function handleCopy(val: string) {
               </p>
               <p>{{ item }}</p>
             </div>
-            <!--            <img -->
-            <!--              v-if="state.currentUsdt === item" -->
-            <!--              :src="card_active" -->
-            <!--              class="absolute bottom-0 right-0 w-[24px]" -->
-            <!--              alt="" -->
-            <!--            /> -->
           </div>
         </div>
         <div class="flex-start-center-warp py-[20px]">
@@ -128,9 +122,9 @@ function handleCopy(val: string) {
             @click="handleAmount(item)"
           >
             <div
-              class="h-[30px] w-[72px] flex-center rounded-[8px] shadow-base"
+              class="h-[30px] w-[72px] flex-center rounded-[8px] shadow-base bg-white"
               :class="
-                state.currentAmount === item && 'bg-[#fff] border-[1px] border-solid border-[#2563eb] text-[#2563eb]'
+                state.currentAmount === item && 'amount-active'
               "
             >
               {{ formatAmount(item, 0) }}
@@ -170,7 +164,7 @@ function handleCopy(val: string) {
           <p class="mb-[4px]">
             存入金额：
             <span>{{ state.money }}USDT/美元 ≈ </span>
-            <span class="text-[#2563eb]">{{
+            <span class="text-[#FF6600]">{{
               `${(
                 Number(state.money) * Number(common.config.usdt_rate)
               ).toFixed(4)}`
@@ -180,7 +174,7 @@ function handleCopy(val: string) {
         </div>
         <div class="mt-[30px] w-full flex-center">
           <div class="w-[300px]">
-            <van-button color="#2563eb" round block @click="toNext">
+            <van-button color="#FF6600" round block @click="toNext">
               下一步
             </van-button>
           </div>
@@ -188,7 +182,7 @@ function handleCopy(val: string) {
 
         <div v-if="state.currentUsdt !== '美元帳戶'" class="mt-[30px] flex-center text-sm">
           <span>點擊下一步獲取地址錢包，存入遇到問題，請聯繫</span>
-          <a :href="common.config.kefu_link" class="text-[#2563eb]">在線客服</a>。
+          <a :href="common.config.kefu_link" class="text-[#FF6600]">在線客服</a>。
         </div>
       </div>
       <div v-else class="w-full p-[20px]">
@@ -200,16 +194,16 @@ function handleCopy(val: string) {
           />
         </div>
         <p class="w-full pb-[40px] pt-[20px] text-center text-[#99A3B2]">
-          下方產生錢包地址掃描QR碼或者<span class="text-[#2563eb]">複製</span>
+          下方產生錢包地址掃描QR碼或者<span class="text-[#FF6600]">複製</span>
         </p>
         <p class="mb-[4px] px-[24px] text-md text-[#99A3B2]">
           USDT錢包地址
         </p>
         <div class="mt-[10px] flex-between-center">
           <div class="w-full pl-[24px]">
-            <div class="w-full break-all bg-assist9 p-[20px]">
+            <div class="w-full break-all bg-assist9 p-[20px] rounded-[8px]">
               {{ state.ustd_link }}
-              <div class="float-right w-[80px] rounded-[4px] bg-[#2563eb] px-[12px] py-[6px] text-center text-[#fff]" @click="handleCopy(state.ustd_link)">
+              <div class="float-right w-[80px] rounded-[4px] bg-[#FF6600] px-[12px] py-[6px] text-center text-[#fff]" @click="handleCopy(state.ustd_link)">
                 Copy
               </div>
             </div>
@@ -217,7 +211,7 @@ function handleCopy(val: string) {
         </div>
         <div class="mb-[20px] mt-[60px] w-full flex-center">
           <div class="w-[300px]">
-            <van-button round block color="#2563eb" native-type="submit">
+            <van-button round block color="#FF6600" native-type="submit">
               請完成支付後，提交訂單
             </van-button>
           </div>
@@ -228,7 +222,7 @@ function handleCopy(val: string) {
               <p>存入金額：</p>
               <span>{{ state.money }}USDT</span>
               <span class="mx-[4px]">≈</span>
-              <span class="text-[#2563eb]">{{
+              <span class="text-[#FF6600]">{{
                 `${(
                   Number(state.money) * Number(common.config.usdt_rate)
                 ).toFixed(2)}`
@@ -236,13 +230,13 @@ function handleCopy(val: string) {
             </div>
             <div class="mb-[14px] flex-start-center">
               <p>實際金額：</p>
-              <span class="text-[#2563eb]">{{
+              <span class="text-[#FF6600]">{{
                 `${(
                   Number(state.money) * Number(common.config.usdt_rate)
                 ).toFixed(2)}`
               }}</span>
             </div>
-            <p class="text-[#2563eb]">
+            <p class="text-[#FF6600]">
               交易所可能會收取手續費，交易所可能會收取手續費，交易所可能會收取手續費
             </p>
           </div>
@@ -262,21 +256,42 @@ function handleCopy(val: string) {
 </template>
 
 <style scoped lang="scss">
+.deposit-sub-page {
+  min-height: 100%;
+  background: #FFF7F0;
+}
+
+.amount-active {
+  background: #fff !important;
+  border: 1px solid #FF6600;
+  color: #FF6600;
+}
+
 :deep() {
-    .van-cell {
-        padding: 16px 0px;
-        border-bottom: 1px solid #ebedf0;
-    }
-    .van-cell:after {
-        border: none;
-    }
-    .van-field__label {
-        width: auto;
-    }
+  .van-nav-bar .van-icon {
+    color: #FF6600 !important;
+  }
+
+  .van-nav-bar__title {
+    color: #222;
+    font-weight: 600;
+  }
+
+  .van-cell {
+    padding: 16px 0px;
+    border-bottom: 1px solid #ebedf0;
+    background: transparent;
+  }
+  .van-cell:after {
+    border: none;
+  }
+  .van-field__label {
+    width: auto;
+  }
 }
 .card_active{
   background-color: #fff;
-  border: 2px solid #2563eb;
+  border: 2px solid #FF6600 !important;
 }
 </style>
 

@@ -149,7 +149,7 @@ watch(() => [state.start_date, state.statusValue, state.orderValue], (newValue, 
 </script>
 
 <template>
-  <div class="w-full">
+  <div class="record-page w-full">
     <NavBar title="帳單記錄" />
 
     <div class="w-full bg-white p-[20px]">
@@ -157,8 +157,8 @@ watch(() => [state.start_date, state.statusValue, state.orderValue], (newValue, 
         <div
           v-for="(item, index) in orderTypeList"
           :key="index"
-          class="mr-[15px] h-[30px] flex-center rounded-[15px] bg-assist9 px-[18px]"
-          :class="state.orderValue === item.value ? 'text-[#2563eb]' : ''"
+          class="chip mr-[15px] h-[30px] flex-center rounded-[15px] bg-assist9 px-[18px]"
+          :class="state.orderValue === item.value ? 'chip-active' : ''"
           @click="changeOrderType(item.value)"
         >
           {{ item.label }}
@@ -172,8 +172,8 @@ watch(() => [state.start_date, state.statusValue, state.orderValue], (newValue, 
         <div
           v-for="(item, index) in statusList"
           :key="index"
-          class="mb-[10px] mr-[10px] h-[28px] flex-center rounded-[14px] bg-assist9 px-[18px]"
-          :class="state.statusValue === item.value ? 'text-[#2563eb]' : ''"
+          class="chip mb-[10px] mr-[10px] h-[28px] flex-center rounded-[14px] bg-assist9 px-[18px]"
+          :class="state.statusValue === item.value ? 'chip-active' : ''"
           @click="changeStatusType(item.value)"
         >
           {{ item.label }}
@@ -204,20 +204,17 @@ watch(() => [state.start_date, state.statusValue, state.orderValue], (newValue, 
       :finished="state.finished"
       @load="handleLoadPage"
     >
-      <div v-for="(item, index) in state.recordList" :key="index" class="mt-[8px] w-full border-b-solid border-light bg-white p-[20px]" @click="toPage(`/my/ledgerRecord/detail?id=${item.id}`)">
+      <div v-for="(item, index) in state.recordList" :key="index" class="record-card mt-[8px] w-full bg-white p-[20px]" @click="toPage(`/my/ledgerRecord/detail?id=${item.id}`)">
         <div class="flex-between-center">
-          <!--          <div class="mr-[6px]"> -->
-          <!--            <img :src="icon_record" class="w-[36px]" alt="" /> -->
-          <!--          </div> -->
           <div class="flex-col-center-start flex-auto">
             <span class="text-sm text-assist8">{{ item.created_at }}</span>
             <span class="mt-[6px]">{{ billStatusType[item.type] }}</span>
           </div>
           <div class="mr-[10px] flex-col-center-end">
             <span class="text-sm text-assist8">{{ item.order_number }}</span>
-            <span class="mt-[10px] text-[#2563eb]" :class="item.balance > 0 ? 'text-[#00c608]' : 'main-color'">¥ {{ handleMoneySymbol(item.balance) }}</span>
+            <span class="mt-[10px] text-[#FF6600]" :class="item.balance > 0 ? 'text-[#00c608]' : 'main-color'">¥ {{ handleMoneySymbol(item.balance) }}</span>
           </div>
-          <div i-carbon:chevron-right class="text-lg text-assist8"></div>
+          <div i-carbon:chevron-right class="text-lg text-[#FF6600]"></div>
         </div>
       </div>
     </van-list>
@@ -225,7 +222,33 @@ watch(() => [state.start_date, state.statusValue, state.orderValue], (newValue, 
   </div>
 </template>
 
-<style scoped></style>
+<style scoped lang="scss">
+.record-page {
+  min-height: 100%;
+  background: #FFF7F0;
+}
+
+.chip-active {
+  background: #fff !important;
+  border: 1px solid #FF6600;
+  color: #FF6600;
+}
+
+.record-card {
+  border-bottom: 1px solid rgba(255, 102, 0, 0.08);
+}
+
+:deep() {
+  .van-nav-bar .van-icon {
+    color: #FF6600 !important;
+  }
+
+  .van-nav-bar__title {
+    color: #222;
+    font-weight: 600;
+  }
+}
+</style>
 
 <route lang="yaml">
 meta:

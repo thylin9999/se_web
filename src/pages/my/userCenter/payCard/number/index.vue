@@ -37,11 +37,11 @@ function setStyle(style: string) {
 </script>
 
 <template>
-  <div class="h-full w-full">
+  <div class="add-page h-full w-full">
     <NavBar title="添加數字錢包" />
-    <div class="w-full">
+    <div class="w-full p-[15px]">
       <van-form @submit="onSubmit">
-        <van-cell-group>
+        <van-cell-group class="form-group">
           <van-field
             v-model="state.remark"
             name="remark"
@@ -53,23 +53,15 @@ function setStyle(style: string) {
 
           <van-field v-model="state.style" label="虛擬幣協議" required name="style" :rules="[{ required: true, message: '請選擇虛擬幣協議' }]">
             <template #input>
-              <!-- <van-radio-group v-model="state.style" direction="horizontal">
-                <van-radio name="TRC20">
-                  TRC20
-                </van-radio>
-                <van-radio name="ERC20">
-                  ERC20
-                </van-radio>
-              </van-radio-group> -->
               <div class="style flex-center">
                 <span
                   class="w-[64px] border-1 rounded-[8px] border-solid py-[3px] text-center text-[15px] font-bold"
-                  :class="{ 'border-[#2563eb] text-[#2563eb]': state.style === 'TRC20' }"
+                  :class="{ 'border-[#FF6600] text-[#FF6600]': state.style === 'TRC20' }"
                   @click="setStyle('TRC20')"
                 >TRC20</span>
                 <span
                   class="ml-[10px] w-[64px] border-1 rounded-[8px] border-solid py-[3px] text-center text-[15px] font-bold"
-                  :class="{ 'border-[#2563eb] text-[#2563eb]': state.style === 'ERC20' }"
+                  :class="{ 'border-[#FF6600] text-[#FF6600]': state.style === 'ERC20' }"
                   @click="setStyle('ERC20')"
                 >ERC20</span>
               </div>
@@ -99,7 +91,7 @@ function setStyle(style: string) {
         </van-cell-group>
         <div class="mt-[20px] w-full flex-center">
           <div class="w-[300px]">
-            <van-button round block color="#2563eb" native-type="submit">
+            <van-button round block type="primary" native-type="submit">
               提交
             </van-button>
           </div>
@@ -110,12 +102,31 @@ function setStyle(style: string) {
 </template>
 
 <style scoped lang="scss">
+.add-page {
+  min-height: 100%;
+  background: #FFF7F0;
+}
+
+.form-group {
+  overflow: hidden;
+  border-radius: 12px;
+}
+
 :deep() {
-    .van-field__right-icon {
-        i {
-            font-size: 20px;
-        }
+  .van-nav-bar .van-icon {
+    color: #FF6600 !important;
+  }
+
+  .van-nav-bar__title {
+    color: #222;
+    font-weight: 600;
+  }
+
+  .van-field__right-icon {
+    i {
+      font-size: 20px;
     }
+  }
 }
 .style {
   span {

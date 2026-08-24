@@ -29,10 +29,10 @@ async function fetchUserLoginOut() {
 </script>
 
 <template>
-  <div class="w-full">
+  <div class="setting-page w-full">
     <NavBar title="設置" />
-    <div class="“w-full">
-      <van-cell-group>
+    <div class="w-full px-[16px] pt-[12px]">
+      <van-cell-group class="setting-group">
         <van-cell title="語言設置" value="繁體中文" />
         <van-cell
           title="清除緩存"
@@ -53,10 +53,40 @@ async function fetchUserLoginOut() {
   </div>
 </template>
 
-<style scoped>
-.withdraw-btn{
-  background-color: transparent;
-  color:#cc8800
+<style scoped lang="scss">
+.setting-page {
+  min-height: 100%;
+  background: #FFF7F0;
+}
+
+.setting-group {
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.withdraw-btn {
+  background-color: #FF6600 !important;
+  color: #fff !important;
+  border: none;
+}
+
+:deep() {
+  .van-nav-bar .van-icon {
+    color: #FF6600 !important;
+  }
+
+  .van-nav-bar__title {
+    color: #222;
+    font-weight: 600;
+  }
+
+  .van-cell__value {
+    color: #FF6600;
+  }
+
+  .van-cell__right-icon {
+    color: #FF6600;
+  }
 }
 </style>
 

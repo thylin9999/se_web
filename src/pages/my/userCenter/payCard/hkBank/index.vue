@@ -38,11 +38,11 @@ async function onSubmit(values: any) {
 </script>
 
 <template>
-  <div class="h-full w-full">
-    <NavBar title="添加中國銀聯" />
-    <div class="w-full bg-white p-[15px]">
+  <div class="add-page h-full w-full">
+    <NavBar title="添加香港帳戶" />
+    <div class="w-full p-[15px]">
       <van-form label-width="100" @submit="onSubmit">
-        <van-cell-group>
+        <van-cell-group class="form-group">
           <van-field
             v-model="state.card_name" name="card_name" label="賬戶姓名" required placeholder="請輸入賬戶姓名"
             :rules="[{ required: true, message: '請輸入賬戶姓名' }]"
@@ -59,9 +59,6 @@ async function onSubmit(values: any) {
             v-model="state.email" name="email" label="轉數快" placeholder="請輸入轉數快"
             :rules="[{ required: false, message: '請輸入轉數快' }]"
           />
-          <!--          <van-field v-model="state.province" name="province" label="開戶省份" placeholder="請輸入開戶省份" /> -->
-          <!--          <van-field v-model="state.city" name="city" label="開戶城市" placeholder="請輸入開戶城市" /> -->
-          <!--          <van-field v-model="state.branch_name" name="branch_name" label="支行名稱" placeholder="如:湖北武漢市工商銀行某某支行" /> -->
           <van-field
             v-model="state.trade_password" :right-icon="!state.passwordStatus ? 'closed-eye' : 'eye-o'"
             :type="!state.passwordStatus ? 'password' : 'text'" name="trade_password" label="支付密碼" required
@@ -83,9 +80,28 @@ async function onSubmit(values: any) {
 </template>
 
 <style scoped lang="scss">
+.add-page {
+  min-height: 100%;
+  background: #FFF7F0;
+}
+
+.form-group {
+  overflow: hidden;
+  border-radius: 12px;
+}
+
 :deep() {
+  .van-nav-bar .van-icon {
+    color: #FF6600 !important;
+  }
+
+  .van-nav-bar__title {
+    color: #222;
+    font-weight: 600;
+  }
+
   .van-cell {
-    padding: 16px 0px;
+    padding: 16px 12px;
   }
 
   .van-field__label {

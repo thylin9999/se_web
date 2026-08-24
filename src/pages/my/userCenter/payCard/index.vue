@@ -8,26 +8,53 @@ const { id } = route.query as any
 </script>
 
 <template>
-  <div class="h-full w-full">
+  <div class="wallet-page h-full w-full">
     <NavBar title="個人錢包" />
     <div class="w-full">
-      <van-tabs v-model:active="id">
+      <van-tabs v-model:active="id" color="#FF6600" title-active-color="#FF6600" line-width="28px">
         <van-tab title="中國銀聯">
           <bankCard />
         </van-tab>
         <van-tab title="數字錢包">
           <numberCard />
         </van-tab>
-        <van-tab title="香港帳戶" >
-            <hkCard/>
+        <van-tab title="香港帳戶">
+          <hkCard />
         </van-tab>
       </van-tabs>
     </div>
   </div>
 </template>
 
-<style scoped>
+<style scoped lang="scss">
+.wallet-page {
+  min-height: 100%;
+  background: #FFF7F0;
+}
 
+:deep() {
+  .van-nav-bar .van-icon {
+    color: #FF6600 !important;
+  }
+
+  .van-nav-bar__title {
+    color: #222;
+    font-weight: 600;
+  }
+
+  .van-tabs__nav {
+    background: #fff;
+  }
+
+  .van-tab {
+    color: #999;
+    font-size: 15px;
+  }
+
+  .van-tabs__line {
+    background: #FF6600 !important;
+  }
+}
 </style>
 
 <route lang="yaml">
