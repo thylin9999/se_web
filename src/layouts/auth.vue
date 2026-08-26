@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import brandLogo from '~/assets/images/app/logo_notext.png'
+
 const router = useRouter()
 function closePage() {
   router.back()
@@ -8,7 +10,7 @@ function closePage() {
 <template>
   <div class="auth-page">
     <div class="auth-header">
-      <span class="auth-watermark">富</span>
+      <img :src="brandLogo" class="auth-watermark" alt="" />
       <div class="auth-nav">
         <div
           i-carbon:chevron-left
@@ -49,12 +51,12 @@ function closePage() {
 
 .auth-watermark {
   position: absolute;
-  right: -12px;
-  top: 8px;
-  color: rgba(255, 255, 255, 0.12);
-  font-size: 180px;
-  font-weight: 700;
-  line-height: 1;
+  right: -20px;
+  top: -10px;
+  width: 180px;
+  height: 180px;
+  object-fit: contain;
+  opacity: 0.28;
   pointer-events: none;
   user-select: none;
 }
@@ -108,7 +110,8 @@ function closePage() {
 }
 
 :deep(.auth-line-switch .switch-btn) {
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.28);
   box-shadow: none;
   color: #fff;
 }

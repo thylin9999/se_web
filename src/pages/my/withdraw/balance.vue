@@ -1,34 +1,71 @@
 <script setup lang="ts">
-import TotalBalance from '~/pages/trade/TotalBalance.vue'
-
 const user = useUserStore()
 </script>
 
 <template>
-  <div class="p-[10px]">
-    <TotalBalance :noimg="false" />
+  <div class="balance-wrap">
+    <div class="balance-card">
+      <p class="balance-card__label">
+        帳戶餘額（¥）
+      </p>
+      <p class="balance-card__amount">
+        {{ formatAmount(user.balance, 2) }}
+      </p>
+    </div>
   </div>
-
-<!--  <div -->
-<!--    class="balance-box relative m-auto mt-[20px] h-[120px] w-[90%] shadow-base" -->
-<!--    :style="{ backgroundImage: `url(${tradeBalance})` }" -->
-<!--  > -->
-<!--    <div class="balance bottom-[18px] z-[10] h-[100px] w-[100%] p-[20px] absolute-row-center"> -->
-<!--      <p class="text-md text-[#fff]"> -->
-<!--        帳戶餘額(¥) -->
-<!--      </p> -->
-<!--      <p class="mt-[12px] w-full text-nowrap-ellipsis text-xl font-500 text-[#fff]"> -->
-<!--        {{ formatAmount(user.balance) }} -->
-<!--      </p> -->
-<!--    </div> -->
-<!--  </div> -->
 </template>
 
 <style scoped lang="scss">
-.balance-box {
-  background-size: 100% 100%;
-  background-repeat: no-repeat;
-  box-shadow: 0 2px 4px 0 rgba(102, 72, 10, 0.40);
-  border-radius: 10px;
+.balance-wrap {
+  padding: 16px 16px 0;
+}
+
+.balance-card {
+  position: relative;
+  overflow: hidden;
+  padding: 22px 20px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #FFB380 0%, #FF9955 48%, #FF8844 100%);
+  box-shadow: 0 6px 18px rgba(255, 136, 68, 0.2);
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+    pointer-events: none;
+  }
+
+  &::before {
+    top: -20px;
+    right: -10px;
+    width: 90px;
+    height: 90px;
+  }
+
+  &::after {
+    bottom: -30px;
+    left: -20px;
+    width: 110px;
+    height: 110px;
+  }
+
+  &__label {
+    position: relative;
+    z-index: 1;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.92);
+  }
+
+  &__amount {
+    position: relative;
+    z-index: 1;
+    margin-top: 10px;
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1;
+    color: #fff;
+  }
 }
 </style>

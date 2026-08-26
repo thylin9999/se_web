@@ -134,7 +134,7 @@ watch(() => [state.binValue, state.timeValue], (newValue, oldValue) => {
 </script>
 
 <template>
-  <div class="w-full">
+  <div class="record-page w-full">
     <NavBar title="交易詳情" />
 
     <div class="w-full bg-white p-[20px]">
@@ -142,8 +142,8 @@ watch(() => [state.binValue, state.timeValue], (newValue, oldValue) => {
         <div
           v-for="(item, index) in recordTypeList"
           :key="index"
-          class="mr-[15px] h-[30px] flex-center rounded-[15px] bg-assist9 px-[18px]"
-          :class="state.recordValue === item.value ? 'text-[#2563eb]' : ''"
+          class="chip mr-[15px] h-[30px] flex-center rounded-[15px] bg-assist9 px-[18px]"
+          :class="state.recordValue === item.value ? 'chip-active' : ''"
           @click="changeRecordType(item.value)"
         >
           {{ item.label }}
@@ -157,8 +157,8 @@ watch(() => [state.binValue, state.timeValue], (newValue, oldValue) => {
         <div
           v-for="(item, index) in state.binTypeList"
           :key="index"
-          class="mb-[10px] mr-[10px] h-[28px] flex-center rounded-[14px] bg-assist9 px-[18px]"
-          :class="state.binValue === item.value ? 'text-[#2563eb]' : ''"
+          class="chip mb-[10px] mr-[10px] h-[28px] flex-center rounded-[14px] bg-assist9 px-[18px]"
+          :class="state.binValue === item.value ? 'chip-active' : ''"
           @click="changeBinType(item.value)"
         >
           {{ item.label }}
@@ -168,8 +168,8 @@ watch(() => [state.binValue, state.timeValue], (newValue, oldValue) => {
         <div
           v-for="(item, index) in timeTypeList"
           :key="index"
-          class="mb-[10px] mr-[10px] h-[28px] flex-center rounded-[14px] bg-assist9 px-[18px]"
-          :class="state.timeValue === item.value ? 'text-[#2563eb]' : ''"
+          class="chip mb-[10px] mr-[10px] h-[28px] flex-center rounded-[14px] bg-assist9 px-[18px]"
+          :class="state.timeValue === item.value ? 'chip-active' : ''"
           @click="changeTimeType(item.value)"
         >
           {{ item.label }}
@@ -184,22 +184,19 @@ watch(() => [state.binValue, state.timeValue], (newValue, oldValue) => {
     >
       <div
         v-for="(item, index) in state.recordList" :key="index"
-        class="mt-[8px] w-full border-b-solid border-light bg-white p-[20px]"
+        class="record-card mt-[8px] w-full bg-white p-[20px]"
         @click="toPage(`/my/tradeRecord/detail?order_id=${item.id}`)"
       >
         <div class="flex-between-center">
-          <!--          <div class="mr-[6px]"> -->
-          <!--            <img :src="icon_record" class="w-[36px]" alt="" /> -->
-          <!--          </div> -->
           <div class="flex-col-center-start flex-auto">
             <span class="text-sm text-assist8">{{ item.created_at }}</span>
             <span class="mt-[6px]">{{ roomType[item.room_id] }}</span>
           </div>
           <div class="mr-[10px] flex-col-center-end">
-            <span class="mb-[6px] text-[#2563eb]" :class="item.change_money > 0 ? 'text-[#00c608]' : ''">{{ item.status === 3 ? '匹配中' : item.change_money }}</span>
+            <span class="mb-[6px] text-[#FF6600]" :class="item.change_money > 0 ? 'text-[#00c608]' : ''">{{ item.status === 3 ? '匹配中' : item.change_money }}</span>
             <span class="text-sm text-assist8">{{ item.issue }}</span>
           </div>
-          <div i-carbon:chevron-right class="text-lg text-assist8"></div>
+          <div i-carbon:chevron-right class="text-lg text-[#FF6600]"></div>
         </div>
       </div>
     </van-list>
@@ -207,7 +204,33 @@ watch(() => [state.binValue, state.timeValue], (newValue, oldValue) => {
   </div>
 </template>
 
-<style scoped></style>
+<style scoped lang="scss">
+.record-page {
+  min-height: 100%;
+  background: #FFF7F0;
+}
+
+.chip-active {
+  background: #fff !important;
+  border: 1px solid #FF6600;
+  color: #FF6600;
+}
+
+.record-card {
+  border-bottom: 1px solid rgba(255, 102, 0, 0.08);
+}
+
+:deep() {
+  .van-nav-bar .van-icon {
+    color: #FF6600 !important;
+  }
+
+  .van-nav-bar__title {
+    color: #222;
+    font-weight: 600;
+  }
+}
+</style>
 
 <route lang="yaml">
 meta:

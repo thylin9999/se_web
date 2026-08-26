@@ -25,6 +25,7 @@ function onSelect(item: ApiLineItem) {
       placement="bottom-end"
       :offset="[0, 8]"
       :show-arrow="false"
+      class="api-line-popover"
     >
       <div class="line-menu">
         <div
@@ -36,27 +37,21 @@ function onSelect(item: ApiLineItem) {
         >
           <div class="line-left">
             <span class="line-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24">
-                <path fill="currentColor" d="M4 1h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1m0 8h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1m0 8h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1M6 3v2h2V3zm0 8v2h2v-2zm0 8v2h2v-2zm4-16v2h2V3zm0 8v2h2v-2zm0 8v2h2v-2z" />
-              </svg>
+              <div i-carbon:data-center class="text-[18px]"></div>
             </span>
             <span class="line-name">{{ item.name }}</span>
           </div>
           <span class="line-arrow">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24">
-              <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 18l6-6l-6-6" />
-            </svg>
+            <div i-carbon:chevron-right class="text-[16px]"></div>
           </span>
         </div>
       </div>
       <template #reference>
         <button type="button" class="switch-btn">
           <span class="switch-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24">
-              <path fill="currentColor" d="M12 21q-.425 0-.712-.288T11 20t.288-.712T12 19t.713.288T13 20t-.288.713T12 21m-3.55-3.5L7 16.05q1.975-1.95 4.625-2.975T17 12v2q-2.2.15-4.175.987T8.45 17.5M4.9 13.9L3.5 12.45Q7.2 8.85 12 8.425T20.5 10.9l-1.45 1.45q-3.35-1.85-7.05-1.85t-7.1 1.9m-2.5-2.45L1 10Q5.55 5.5 12 5.25T23 10l-1.4 1.45Q17.5 7.5 12 7.5T2.4 11.45" />
-            </svg>
+            <div i-carbon:network-3 class="text-[14px]"></div>
           </span>
-          切换线路
+          切換線路
         </button>
       </template>
     </van-popover>
@@ -76,24 +71,30 @@ function onSelect(item: ApiLineItem) {
   gap: 4px;
   height: 28px;
   padding: 0 12px;
-  border: none;
+  border: 1px solid rgba(255, 153, 85, 0.18);
   border-radius: 14px;
   background: #fff;
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.12);
-  color: #333;
+  box-shadow: 0 2px 10px rgba(255, 136, 68, 0.12);
+  color: #555;
   font-size: 12px;
   line-height: 1;
   white-space: nowrap;
   cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:active {
+    transform: scale(0.98);
+    background: #FFFAF5;
+  }
 }
 
 .switch-icon {
   display: inline-flex;
-  color: #2563eb;
+  color: #FF9955;
 }
 
 .line-menu {
-  min-width: 148px;
+  min-width: 156px;
   padding: 6px 0;
 }
 
@@ -104,15 +105,22 @@ function onSelect(item: ApiLineItem) {
   height: 44px;
   padding: 0 14px;
   cursor: pointer;
+  transition: background 0.15s ease;
 
   &:active {
-    background: #f5f8ff;
+    background: #FFF7F0;
   }
 
   &.active {
+    background: #FFFAF5;
+
     .line-name,
     .line-icon {
-      color: #2563eb;
+      color: #E07A3A;
+    }
+
+    .line-arrow {
+      color: #FF9955;
     }
   }
 }
@@ -125,16 +133,21 @@ function onSelect(item: ApiLineItem) {
 
 .line-icon {
   display: inline-flex;
-  color: #666;
+  color: #999;
 }
 
 .line-name {
   font-size: 14px;
-  color: #333;
+  color: #444;
 }
 
 .line-arrow {
   display: inline-flex;
-  color: #ccc;
+  color: #CCC;
+}
+
+:deep(.van-popover__content) {
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(255, 136, 68, 0.12);
 }
 </style>

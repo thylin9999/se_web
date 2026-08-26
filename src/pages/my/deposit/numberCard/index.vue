@@ -5,9 +5,6 @@ import copy from 'copy-to-clipboard'
 import icon_number_card from '~/assets/images/icons/icon_number_card.png'
 import icon_usa_card from '~/assets/images/icons/icon_usa_account.png'
 
-
-// import card_active from '~/assets/images/user/card_active.png'
-
 const amountList = [
   '500',
   '5000',
@@ -18,7 +15,7 @@ const amountList = [
   '200000',
   '500000',
 ]
-const usdtList = ['TRC20', 'ERC20','美元帳戶']
+const usdtList = ['TRC20', 'ERC20', '美元帳戶']
 const user = useUserStore()
 const common = useCommonStore()
 const router = useRouter()
@@ -30,17 +27,21 @@ const state = reactive({
   isNext: false,
   ustd_link: common.config.usdt_trc20,
 })
+
 function handleUstd(val: string) {
   state.currentUsdt = val
   state.ustd_link = val === 'TRC20' ? common.config.usdt_trc20 : common.config.usdt_erc
 }
+
 function handleAmount(val: string) {
   state.currentAmount = val
   state.money = val
 }
+
 function toPage(path: string) {
   router.push(path)
 }
+
 async function onSubmit() {
   const res = await userRecharge({
     name: user.userInfo.real_name,
@@ -59,29 +60,27 @@ function toNext() {
     return
   }
 
-  // if (!isPositiveInteger.test(state.money)) {
-  //   showFailToast('請填寫正整數')
-  // }
-  if(state.currentUsdt === '美元帳戶') {
+  if (state.currentUsdt === '美元帳戶') {
     router.push({ path: '/my/deposit/bankCard', query: { type: 'usaAccount', name: state.name, money: state.money } })
-    return;
+    return
   }
 
-  else if (
+  if (
     !(
       +common.config.depost_min <= +state.money
-            && +state.money <= +common.config.depost_max
-            && +state.money > 0
+      && +state.money <= +common.config.depost_max
+      && +state.money > 0
     )
   ) {
     showFailToast(
-            `單筆存入範圍：${common.config.depost_min} - ${common.config.depost_max}`,
+      `單筆存入範圍：${common.config.depost_min} - ${common.config.depost_max}`,
     )
   }
   else {
     state.isNext = true
   }
 }
+
 function handleCopy(val: string) {
   copy(val)
   showSuccessToast('複製成功')
@@ -92,162 +91,176 @@ function handleCopy(val: string) {
   <div class="deposit-sub-page h-full w-full">
     <NavBar title="數字貨幣存入" />
     <van-form @submit="onSubmit">
-      <div v-if="!state.isNext" class="w-full p-[20px]">
-        <h2 class="mb-[15px] text-md">
-          虛擬幣協定
-        </h2>
-
-        <div class="flex-between-center border-b-solid border-light pb-[20px]" style="flex-wrap: wrap">
-          <div
-            v-for="(item, index) in usdtList"
-            :key="index"
-            :class="{ card_active: state.currentUsdt === item }"
-            class="relative h-[78px] w-[162px] mt-[5px] flex-center border-[1px] border-[#ccc] rounded-[8px] border-solid bg-white"
-            @click="handleUstd(item)"
-          >
-            <img :src="index === 2 ? icon_usa_card : icon_number_card" class="w-[56px]" alt="" />
-            <div class="ml-[6px]">
-              <p v-if="index !== 2" class="mb-[4px]">
-                USDT
-              </p>
-              <p>{{ item }}</p>
-            </div>
-          </div>
-        </div>
-        <div class="flex-start-center-warp py-[20px]">
-          <div
-            v-for="(item, index) in amountList"
-            :key="index"
-            class="mb-[14px] w-[25%] flex-center"
-            @click="handleAmount(item)"
-          >
+      <div v-if="!state.isNext" class="page-body">
+        <section class="section-card">
+          <h2 class="section-title">
+            虛擬幣協定
+          </h2>
+          <div class="protocol-list">
             <div
-              class="h-[30px] w-[72px] flex-center rounded-[8px] shadow-base bg-white"
-              :class="
-                state.currentAmount === item && 'amount-active'
-              "
+              v-for="(item, index) in usdtList"
+              :key="index"
+              class="protocol-item"
+              :class="{ 'protocol-item--active': state.currentUsdt === item }"
+              @click="handleUstd(item)"
             >
-              {{ formatAmount(item, 0) }}
-            </div>
-          </div>
-        </div>
-        <van-field
-          v-model="state.money"
-          name="money"
-          label="入金金額"
-          placeholder="請填寫存入金額"
-          :rules="[
-            { required: true, message: '請填寫存入金額' },
-            {
-              validator: (val) => {
-                return (
-                  +common.config.depost_min <= +val
-                  && +val <= +common.config.depost_max
-                  && +val > 0
-                );
-              },
-              message: `單筆存入範圍：${common.config.depost_min} - ${common.config.depost_max}`,
-            },
-          ]"
-        />
-        <van-field
-          v-if="state.currentUsdt === '美元帳戶'"
-          v-model="state.name"
-          name="name"
-          label="存入姓名"
-          placeholder="請填寫存款人姓名"
-          :rules="[
-            { required: true, message: '請填寫存款人姓名' },
-          ]"
-        />
-        <div v-if="state.money" class="my-[14px] w-full text-assist5">
-          <p class="mb-[4px]">
-            存入金额：
-            <span>{{ state.money }}USDT/美元 ≈ </span>
-            <span class="text-[#FF6600]">{{
-              `${(
-                Number(state.money) * Number(common.config.usdt_rate)
-              ).toFixed(4)}`
-            }}CNY</span>
-          </p>
-          <p>参考汇率为1USDT/美元 ≈ {{ `${common.config.usdt_rate}` }}CNY</p>
-        </div>
-        <div class="mt-[30px] w-full flex-center">
-          <div class="w-[300px]">
-            <van-button color="#FF6600" round block @click="toNext">
-              下一步
-            </van-button>
-          </div>
-        </div>
-
-        <div v-if="state.currentUsdt !== '美元帳戶'" class="mt-[30px] flex-center text-sm">
-          <span>點擊下一步獲取地址錢包，存入遇到問題，請聯繫</span>
-          <a :href="common.config.kefu_link" class="text-[#FF6600]">在線客服</a>。
-        </div>
-      </div>
-      <div v-else class="w-full p-[20px]">
-        <div class="w-full flex justify-center">
-          <QrcodeVue
-            :value="state.ustd_link"
-            level="H"
-            class="!h-[130px] !w-[130px]"
-          />
-        </div>
-        <p class="w-full pb-[40px] pt-[20px] text-center text-[#99A3B2]">
-          下方產生錢包地址掃描QR碼或者<span class="text-[#FF6600]">複製</span>
-        </p>
-        <p class="mb-[4px] px-[24px] text-md text-[#99A3B2]">
-          USDT錢包地址
-        </p>
-        <div class="mt-[10px] flex-between-center">
-          <div class="w-full pl-[24px]">
-            <div class="w-full break-all bg-assist9 p-[20px] rounded-[8px]">
-              {{ state.ustd_link }}
-              <div class="float-right w-[80px] rounded-[4px] bg-[#FF6600] px-[12px] py-[6px] text-center text-[#fff]" @click="handleCopy(state.ustd_link)">
-                Copy
+              <img :src="index === 2 ? icon_usa_card : icon_number_card" class="protocol-item__icon" alt="" />
+              <div class="protocol-item__text">
+                <p class="protocol-item__brand">
+                  富融
+                </p>
+                <p class="protocol-item__name">
+                  {{ index === 2 ? item : item.replace('20', '-20') }}
+                </p>
+              </div>
+              <div v-if="state.currentUsdt === item" class="protocol-item__check">
+                <div i-carbon:checkmark class="text-[12px] text-white"></div>
               </div>
             </div>
           </div>
-        </div>
-        <div class="mb-[20px] mt-[60px] w-full flex-center">
-          <div class="w-[300px]">
-            <van-button round block color="#FF6600" native-type="submit">
-              請完成支付後，提交訂單
-            </van-button>
+        </section>
+
+        <section class="section-card">
+          <div class="amount-grid">
+            <div
+              v-for="(item, index) in amountList"
+              :key="index"
+              class="amount-item"
+              :class="{ 'amount-item--active': state.currentAmount === item }"
+              @click="handleAmount(item)"
+            >
+              {{ formatAmount(item, 0) }}
+              <div v-if="state.currentAmount === item" class="amount-item__check">
+                <div i-carbon:checkmark class="text-[10px] text-white"></div>
+              </div>
+            </div>
           </div>
-        </div>
-        <div class="w-full p-[20px]">
-          <div class="w-full rounded-[8px] bg-white p-[20px] shadow-base">
-            <div class="mb-[14px] flex-start-center">
-              <p>存入金額：</p>
-              <span>{{ state.money }}USDT</span>
-              <span class="mx-[4px]">≈</span>
-              <span class="text-[#FF6600]">{{
+        </section>
+
+        <section class="section-card">
+          <h2 class="section-title">
+            存入金額
+          </h2>
+          <van-field
+            v-model="state.money"
+            name="money"
+            class="amount-input"
+            placeholder="請輸入存入金額"
+            :rules="[
+              { required: true, message: '請填寫存入金額' },
+              {
+                validator: (val) => {
+                  return (
+                    +common.config.depost_min <= +val
+                    && +val <= +common.config.depost_max
+                    && +val > 0
+                  );
+                },
+                message: `單筆存入範圍：${common.config.depost_min} - ${common.config.depost_max}`,
+              },
+            ]"
+          />
+          <van-field
+            v-if="state.currentUsdt === '美元帳戶'"
+            v-model="state.name"
+            name="name"
+            class="amount-input mt-[12px]"
+            placeholder="請填寫存款人姓名"
+            :rules="[
+              { required: true, message: '請填寫存款人姓名' },
+            ]"
+          />
+          <div v-if="state.money" class="rate-tip">
+            <p>
+              存入金額：
+              <span>{{ state.money }}USDT/美元 ≈ </span>
+              <span class="rate-tip__highlight">{{
                 `${(
                   Number(state.money) * Number(common.config.usdt_rate)
-                ).toFixed(2)}`
-              }}</span>
-            </div>
-            <div class="mb-[14px] flex-start-center">
-              <p>實際金額：</p>
-              <span class="text-[#FF6600]">{{
-                `${(
-                  Number(state.money) * Number(common.config.usdt_rate)
-                ).toFixed(2)}`
-              }}</span>
-            </div>
-            <p class="text-[#FF6600]">
-              交易所可能會收取手續費，交易所可能會收取手續費，交易所可能會收取手續費
+                ).toFixed(4)}`
+              }}CNY</span>
             </p>
+            <p>參考匯率為 1 USDT/美元 ≈ {{ `${common.config.usdt_rate}` }} CNY</p>
           </div>
+        </section>
+
+        <div class="action-wrap">
+          <van-button class="submit-btn" round block @click="toNext">
+            下一步
+          </van-button>
         </div>
-        <div class="mt-[20px] flex-center text-sm text-[在線客服]">
+
+        <div v-if="state.currentUsdt !== '美元帳戶'" class="footer-tip">
+          <span>點擊下一步獲取地址錢包，存入遇到問題，請聯繫</span>
+          <a :href="common.config.kefu_link" class="footer-tip__link">在線客服</a>。
+        </div>
+      </div>
+
+      <div v-else class="page-body">
+        <section class="section-card qrcode-card">
+          <div class="qrcode-wrap">
+            <QrcodeVue
+              :value="state.ustd_link"
+              level="H"
+              class="!h-[130px] !w-[130px]"
+            />
+          </div>
+          <p class="qrcode-tip">
+            下方產生錢包地址掃描 QR 碼或者<span class="text-accent">複製</span>
+          </p>
+        </section>
+
+        <section class="section-card">
+          <p class="section-title">
+            USDT 錢包地址
+          </p>
+          <div class="address-box">
+            <p class="address-box__text">
+              {{ state.ustd_link }}
+            </p>
+            <button type="button" class="copy-btn" @click="handleCopy(state.ustd_link)">
+              Copy
+            </button>
+          </div>
+        </section>
+
+        <section class="section-card summary-card">
+          <div class="summary-row">
+            <span>存入金額：</span>
+            <span>{{ state.money }} USDT</span>
+            <span class="mx-[4px]">≈</span>
+            <span class="text-accent">{{
+              `${(
+                Number(state.money) * Number(common.config.usdt_rate)
+              ).toFixed(2)}`
+            }}</span>
+          </div>
+          <div class="summary-row">
+            <span>實際金額：</span>
+            <span class="text-accent">{{
+              `${(
+                Number(state.money) * Number(common.config.usdt_rate)
+              ).toFixed(2)}`
+            }}</span>
+          </div>
+          <p class="summary-note">
+            交易所可能會收取手續費，交易所可能會收取手續費，交易所可能會收取手續費
+          </p>
+        </section>
+
+        <div class="action-wrap">
+          <van-button class="submit-btn" round block native-type="submit">
+            請完成支付後，提交訂單
+          </van-button>
+        </div>
+
+        <div class="footer-tip">
           存入遇到問題？請聯繫
           <a
             :href="common.config.kefu_link"
             target="_blank"
             rel="noopener noreferrer"
-            class="main-color"
+            class="footer-tip__link"
           >在線客服</a>
         </div>
       </div>
@@ -261,37 +274,272 @@ function handleCopy(val: string) {
   background: #FFF7F0;
 }
 
-.amount-active {
-  background: #fff !important;
-  border: 1px solid #FF6600;
-  color: #FF6600;
+.page-body {
+  padding: 16px;
+}
+
+.section-card {
+  margin-bottom: 14px;
+  padding: 16px;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 2px 12px rgba(255, 102, 0, 0.05);
+}
+
+.section-title {
+  margin-bottom: 14px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #444;
+}
+
+.protocol-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.protocol-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: calc(50% - 6px);
+  min-height: 78px;
+  padding: 12px;
+  background: #FAFAFA;
+  border: 1px solid #EEE;
+  border-radius: 12px;
+  transition: all 0.2s ease;
+
+  &--active {
+    background: #FFFAF5;
+    border-color: rgba(255, 136, 68, 0.45);
+    box-shadow: 0 2px 8px rgba(255, 136, 68, 0.08);
+  }
+
+  &__icon {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+  }
+
+  &__text {
+    margin-left: 8px;
+    min-width: 0;
+  }
+
+  &__brand {
+    margin-bottom: 4px;
+    font-size: 13px;
+    color: #888;
+  }
+
+  &__name {
+    font-size: 15px;
+    font-weight: 600;
+    color: #333;
+  }
+
+  &__check {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    background: #FF8844;
+    border-radius: 10px 0 12px 0;
+  }
+}
+
+.amount-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px 8px;
+}
+
+.amount-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  font-size: 14px;
+  color: #444;
+  background: #FAFAFA;
+  border: 1px solid #EEE;
+  border-radius: 10px;
+  transition: all 0.2s ease;
+
+  &--active {
+    color: #E07A3A;
+    background: #FFFAF5;
+    border-color: rgba(255, 136, 68, 0.45);
+    font-weight: 600;
+  }
+
+  &__check {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    background: #FF8844;
+    border-radius: 8px 0 10px 0;
+  }
+}
+
+.rate-tip {
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #999;
+
+  &__highlight {
+    color: #E07A3A;
+  }
+}
+
+.action-wrap {
+  margin-top: 8px;
+  padding: 0 8px;
+}
+
+.submit-btn {
+  height: 46px;
+  border: none;
+  background: linear-gradient(135deg, #FFB380 0%, #FF9955 100%);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  box-shadow: 0 4px 14px rgba(255, 136, 68, 0.22);
+}
+
+.footer-tip {
+  margin-top: 18px;
+  padding: 0 8px 8px;
+  font-size: 13px;
+  line-height: 1.6;
+  text-align: center;
+  color: #999;
+
+  &__link {
+    color: #E07A3A;
+    text-decoration: underline;
+  }
+}
+
+.text-accent {
+  color: #E07A3A;
+}
+
+.qrcode-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.qrcode-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 160px;
+  height: 160px;
+  background: #FAFAFA;
+  border-radius: 12px;
+}
+
+.qrcode-tip {
+  margin-top: 16px;
+  font-size: 14px;
+  color: #999;
+  text-align: center;
+}
+
+.address-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px;
+  background: #FAFAFA;
+  border-radius: 10px;
+
+  &__text {
+    flex: 1;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #555;
+    word-break: break-all;
+  }
+}
+
+.copy-btn {
+  flex-shrink: 0;
+  padding: 6px 14px;
+  border: none;
+  border-radius: 6px;
+  background: #FF9955;
+  color: #fff;
+  font-size: 13px;
+}
+
+.summary-card {
+  font-size: 14px;
+  color: #666;
+}
+
+.summary-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.summary-note {
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #E07A3A;
 }
 
 :deep() {
   .van-nav-bar .van-icon {
-    color: #FF6600 !important;
+    color: #FF9955 !important;
   }
 
   .van-nav-bar__title {
-    color: #222;
+    color: #333;
     font-weight: 600;
   }
 
-  .van-cell {
-    padding: 16px 0px;
-    border-bottom: 1px solid #ebedf0;
-    background: transparent;
+  .amount-input {
+    padding: 0;
+    background: #FAFAFA;
+    border: 1px solid #EEE;
+    border-radius: 10px;
+
+    .van-field__body {
+      padding: 12px 14px;
+    }
+
+    .van-cell:after {
+      display: none;
+    }
+
+    input {
+      font-size: 15px;
+      color: #333;
+    }
+
+    input::placeholder {
+      color: #BBB;
+    }
   }
-  .van-cell:after {
-    border: none;
-  }
-  .van-field__label {
-    width: auto;
-  }
-}
-.card_active{
-  background-color: #fff;
-  border: 2px solid #FF6600 !important;
 }
 </style>
 

@@ -23,12 +23,15 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="w-full">
-    <NavBar title="交易詳情詳情" />
+  <div class="record-page w-full">
+    <NavBar title="交易詳情" />
     <div v-if="state.detail.change_money" class="w-full">
       <div class="w-full flex-col-center bg-white p-[20px]">
         <img :src="state.detail.change_money > 0 ? tradeSuccess : tradeError" class="m-auto w-[20%]" alt="" />
-        <span class="my-[14px] text-xxl font-500 text-[#414655]">{{ handleMoneySymbol(state.detail.change_money) }}</span>
+        <span
+          class="my-[14px] text-xxl font-500"
+          :class="state.detail.change_money > 0 ? 'text-[#00c608]' : 'text-[#FF6600]'"
+        >{{ handleMoneySymbol(state.detail.change_money) }}</span>
       </div>
 
       <div class="mt-[8px] w-full bg-white">
@@ -46,8 +49,22 @@ onMounted(() => {
   </div>
 </template>
 
-<style scoped>
+<style scoped lang="scss">
+.record-page {
+  min-height: 100%;
+  background: #FFF7F0;
+}
 
+:deep() {
+  .van-nav-bar .van-icon {
+    color: #FF6600 !important;
+  }
+
+  .van-nav-bar__title {
+    color: #222;
+    font-weight: 600;
+  }
+}
 </style>
 
 <route lang="yaml">

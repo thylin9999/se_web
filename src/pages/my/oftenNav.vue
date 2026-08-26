@@ -52,37 +52,63 @@ function toPage(path: string) {
 </script>
 
 <template>
-  <div class="com-shadow w-full border border-[#FBF1EA] rounded-2 border-solid bg-[#fff]">
-    <div class="w-full flex-start-center p-[20px]">
-      <span class="txt-title text-lg font-bold text-[#333]">常用功能</span>
+  <div class="often-card w-full">
+    <div class="px-[16px] pb-[8px] pt-[16px]">
+      <span class="text-[16px] font-700 text-[#222]">常用功能</span>
     </div>
 
-    <div class="w-full flex flex-col px-[20px]">
+    <div class="grid-wrap px-[8px] pb-[12px]">
       <div
         v-for="(item, index) in navList"
         :key="index"
-        class="w-full flex items-center justify-between py-[16px] cursor-pointer"
-        :class="index !== navList.length - 1 ? 'border-b border-[#F5F5F5]' : ''"
+        class="grid-item"
         @click="toPage(item.path)"
       >
-        <div class="flex items-center">
-          <img :src="item.icon" alt="" class="w-[20px] h-[20px] object-contain mr-[15px]" />
-          <span class="text-[15px] font-400 text-[#333]">{{ item.name }}</span>
+        <div class="icon-box">
+          <img :src="item.icon" alt="" class="icon-img" />
         </div>
-
-        <div class="text-[#ccc]">
-          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24">
-            <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 18l6-6l-6-6"/>
-          </svg>
-        </div>
+        <span class="mt-[10px] text-center text-[13px] text-[#333]">{{ item.name }}</span>
       </div>
     </div>
   </div>
 </template>
 
 <style scoped lang="scss">
-.txt-title {
-  display: block;
-  position: relative;
+.often-card {
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(255, 102, 0, 0.06);
+}
+
+.grid-wrap {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px 0;
+}
+
+.grid-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 12px 4px;
+  cursor: pointer;
+}
+
+.icon-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  background: #FFF3E8;
+  border-radius: 14px;
+}
+
+.icon-img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  filter: brightness(0) saturate(100%) invert(48%) sepia(93%) saturate(1800%) hue-rotate(1deg) brightness(102%) contrast(104%);
 }
 </style>

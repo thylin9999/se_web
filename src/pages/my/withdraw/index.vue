@@ -4,16 +4,13 @@ import { showConfirmDialog } from 'vant'
 import bankCard from './bankCard/index.vue'
 import hkBankCard from './hkBankCard/index.vue'
 import numberCard from './numberCard/index.vue'
+import iconRecord from '~/assets/images/icons/icon_record_sh.png'
 
 const active = ref(0)
 const router = useRouter()
 const state = reactive({
   wallet_id: '',
 })
-
-function goBack() {
-  router.back()
-}
 
 function toPage(path: string) {
   router.push(path)
@@ -22,8 +19,8 @@ function toPage(path: string) {
 watch(active, (newValue) => {
   if (newValue === 0 || newValue === 2) {
     getCard().then((res) => {
-      let bolCard = false // 普通卡
-      let bolHKB = false // 香港帳戶
+      let bolCard = false
+      let bolHKB = false
       if (res.code === 200) {
         res.data?.data.forEach((item) => {
           if (item.type == 1)
@@ -68,39 +65,70 @@ watch(active, (newValue) => {
 </script>
 
 <template>
-  <div class="w-full bg-[#FAFAFA]">
-    <van-nav-bar
-      title="贖回"
-      left-arrow
-      fixed
-      @click-left="goBack"
-    >
-      <template #right>
-        <span class="text-[#2563eb]" @click="toPage('/my/withdrawRecord')">出金記錄</span>
-      </template>
-    </van-nav-bar>
-    <div class="w-full">
-      <van-tabs v-model:active="active">
-        <van-tab title="中國銀聯">
-          <bankCard :card_id="state.wallet_id" />
-        </van-tab>
-        <van-tab title="數字錢包">
-          <numberCard :wallet_id="state.wallet_id" />
-        </van-tab>
-        <van-tab title="香港帳戶">
-          <hkBankCard :card_id="state.wallet_id" />
-        </van-tab>
-      </van-tabs>
-    </div>
+  <div class="withdraw-page w-full">
+    <NavBar title="贖回">
+      <img class="record-icon" :src="iconRecord" alt="出金記錄" @click="toPage('/my/withdrawRecord')" />
+    </NavBar>
+
+    <van-tabs v-model:active="active" class="withdraw-tabs">
+      <van-tab title="中國銀聯">
+        <bankCard :card_id="state.wallet_id" />
+      </van-tab>
+      <van-tab title="數字錢包">
+        <numberCard :wallet_id="state.wallet_id" />
+      </van-tab>
+      <van-tab title="香港帳戶">
+        <hkBankCard :card_id="state.wallet_id" />
+      </van-tab>
+    </van-tabs>
   </div>
 </template>
 
 <style scoped lang="scss">
-.van-tab{
-  background-color: red!important;
+.withdraw-page {
+  min-height: 100%;
+  background: #FFF7F0;
 }
-.van-tab--line{
-  background-color: red;
+
+.record-icon {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+:deep() {
+  .van-nav-bar .van-icon {
+    color: #FF9955 !important;
+  }
+
+  .van-nav-bar__title {
+    color: #333;
+    font-weight: 600;
+  }
+
+  .withdraw-tabs {
+    .van-tabs__wrap {
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(255, 102, 0, 0.05);
+    }
+
+    .van-tab {
+      color: #999;
+      font-size: 15px;
+    }
+
+    .van-tab--active {
+      color: #E07A3A;
+      font-weight: 600;
+    }
+
+    .van-tabs__line {
+      background: #FF9955;
+      width: 28px !important;
+      height: 3px;
+      border-radius: 2px;
+    }
+  }
 }
 </style>
 

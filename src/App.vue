@@ -22,8 +22,8 @@ useHead({
   link: [
     {
       rel: 'icon',
-      type: 'image/x-icon',
-      href: '/favicon.ico',
+      type: 'image/png',
+      href: '/logo.png',
     },
   ],
 })
