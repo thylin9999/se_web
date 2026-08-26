@@ -2,8 +2,6 @@
 import { showFailToast, showSuccessToast } from 'vant'
 import QrcodeVue from 'qrcode.vue'
 import copy from 'copy-to-clipboard'
-import icon_number_card from '~/assets/images/icons/icon_number_card.png'
-import icon_usa_card from '~/assets/images/icons/icon_usa_account.png'
 
 const amountList = [
   '500',
@@ -15,7 +13,11 @@ const amountList = [
   '200000',
   '500000',
 ]
-const usdtList = ['TRC20', 'ERC20', '美元帳戶']
+const usdtList = [
+  { name: 'TRC20', icon: 'i-carbon:bitcoin' },
+  { name: 'ERC20', icon: 'i-carbon:data-connected' },
+  { name: '美元帳戶', icon: 'i-carbon:currency-dollar' },
+]
 const user = useUserStore()
 const common = useCommonStore()
 const router = useRouter()
@@ -101,19 +103,21 @@ function handleCopy(val: string) {
               v-for="(item, index) in usdtList"
               :key="index"
               class="protocol-item"
-              :class="{ 'protocol-item--active': state.currentUsdt === item }"
-              @click="handleUstd(item)"
+              :class="{ 'protocol-item--active': state.currentUsdt === item.name }"
+              @click="handleUstd(item.name)"
             >
-              <img :src="index === 2 ? icon_usa_card : icon_number_card" class="protocol-item__icon" alt="" />
+              <div class="protocol-item__icon">
+                <div :class="item.icon" class="protocol-item__glyph"></div>
+              </div>
               <div class="protocol-item__text">
                 <p class="protocol-item__brand">
                   富融
                 </p>
                 <p class="protocol-item__name">
-                  {{ index === 2 ? item : item.replace('20', '-20') }}
+                  {{ index === 2 ? item.name : item.name.replace('20', '-20') }}
                 </p>
               </div>
-              <div v-if="state.currentUsdt === item" class="protocol-item__check">
+              <div v-if="state.currentUsdt === item.name" class="protocol-item__check">
                 <div i-carbon:checkmark class="text-[12px] text-white"></div>
               </div>
             </div>
@@ -318,9 +322,20 @@ function handleCopy(val: string) {
   }
 
   &__icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
     width: 44px;
     height: 44px;
-    object-fit: contain;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #ff8533 0%, #ff6600 100%);
+    box-shadow: 0 4px 10px rgba(255, 102, 0, 0.2);
+  }
+
+  &__glyph {
+    font-size: 22px;
+    color: #fff;
   }
 
   &__text {
