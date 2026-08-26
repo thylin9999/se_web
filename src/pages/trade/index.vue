@@ -6,6 +6,7 @@ import { setStorage } from '~/utils/storage'
 import goldImg from '~/assets/images/home/contracts/gold.jpg'
 import oilImg from '~/assets/images/home/contracts/oil.jpg'
 import forexImg from '~/assets/images/home/contracts/forex.jpg'
+import futuresImg from '~/assets/images/home/contracts/futures.jpg'
 
 interface RoomMeta {
   contractName: string
@@ -36,7 +37,8 @@ const roomMetaMap: Record<number, RoomMeta> = {
     contractName: '普通期貨',
     pair: '極速合約',
     duration: '3分鐘期權',
-    icon: 'i-carbon:box',
+    thumb: futuresImg,
+    icon: 'i-carbon:chart-line-data',
     accent: '#FF6600',
   },
   4: {
@@ -125,8 +127,7 @@ onMounted(() => {
           <div class="room-card__head">
             <div class="room-card__brand">
               <div class="room-card__icon">
-                <img v-if="room.thumb" :src="room.thumb" alt="" />
-                <div v-else :class="room.icon" class="room-card__glyph"></div>
+                <img :src="room.thumb" alt="" />
               </div>
               <div class="room-card__titles">
                 <p class="room-card__name">
@@ -218,26 +219,19 @@ onMounted(() => {
 
   &__icon {
     flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 44px;
-    height: 44px;
+    width: 52px;
+    height: 52px;
     overflow: hidden;
-    border-radius: 50%;
-    background: linear-gradient(145deg, #ff8533 0%, #ff6600 100%);
-    box-shadow: 0 4px 10px rgba(255, 102, 0, 0.22);
+    border-radius: 12px;
+    background: #faf7f2;
+    border: 1px solid rgba(255, 102, 0, 0.1);
+    box-shadow: 0 2px 8px rgba(255, 102, 0, 0.08);
 
     img {
       width: 100%;
       height: 100%;
       object-fit: cover;
     }
-  }
-
-  &__glyph {
-    font-size: 22px;
-    color: #fff;
   }
 
   &__titles {

@@ -15,7 +15,7 @@ const carouselList = ref([
 <template>
   <div class="home-banner">
     <div class="home-banner__frame">
-      <van-swipe class="home-banner__swipe" :autoplay="3000" indicator-color="#FF6600">
+      <van-swipe class="home-banner__swipe" :autoplay="5000" indicator-color="#FF6600">
         <van-swipe-item v-for="(item, index) in carouselList" :key="index">
           <van-image
             block
