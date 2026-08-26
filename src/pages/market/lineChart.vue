@@ -1,97 +1,150 @@
 <script setup lang="ts">
-import { onMounted } from 'vue'
 import dayjs from 'dayjs'
 import echarts from '~/utils/charts'
 
-interface IData {
-  labels: string[]
-  values: number[]
+const props = withDefaults(defineProps<{
+  height?: number
+}>(), {
+  height: 300,
+})
+
+interface ChartPoint {
+  label: string
+  value: number
 }
 
-function generateData() {
-  const data: IData = {
-    labels: [],
-    values: [],
+let chart: echarts.ECharts | null = null
+const chartRef = ref<HTMLElement>()
+
+function generateData(): ChartPoint[] {
+  const points: ChartPoint[] = []
+  let price = 5280 + Math.random() * 120
+
+  for (let i = 49; i >= 0; i--) {
+    const date = dayjs().subtract(i, 'day')
+    const wave = Math.sin(i / 6) * 160
+    const drift = Math.cos(i / 11) * 90
+    const noise = (Math.random() - 0.5) * 140
+    price += wave * 0.08 + drift * 0.05 + noise
+    price = Math.max(4680, Math.min(6120, price))
+
+    points.push({
+      label: date.format('MM/DD'),
+      value: Number(price.toFixed(2)),
+    })
   }
 
-  const base = 5000
-  const peak = 2000 // 波动幅度
-  for (let i = 0; i < 50; i++) {
-    const item = dayjs().subtract(i, 'day')
-
-    // 用 sin 曲线做趋势，叠加一点随机
-    const trend = Math.sin(i / 7) * peak
-    const noise = Math.random() * 300 - 150 // 小随机扰动
-    const value = base + trend + noise + i * 20 // 加点递增趋势
-
-    data.labels.unshift(`${dayjs(item).date()}日`)
-    data.values.unshift(Math.max(0, value)) // 避免负数
-  }
-  return data
+  return points
 }
+
 const chartData = generateData()
+const latest = chartData[chartData.length - 1]?.value ?? 0
+const previous = chartData[chartData.length - 2]?.value ?? latest
+const change = latest - previous
+const changeRate = previous ? (change / previous) * 100 : 0
+const highest = Math.max(...chartData.map(item => item.value))
+const lowest = Math.min(...chartData.map(item => item.value))
 
-function initChart() {
-  const chartDom = document.getElementById('container')
-  const myChart = chartDom && echarts.init(chartDom)
-
-  const option = {
-    backgroundColor: {
-      type: 'linear',
-      x: 0,
-      y: 0,
-      x2: 0,
-      y2: 1,
-      colorStops: [
-        { offset: 0, color: '#E6F7FF' }, // 顶部淡蓝
-        { offset: 1, color: '#FFFFFF' }, // 底部白
-      ],
+function buildOption() {
+  return {
+    animationDuration: 1200,
+    animationEasing: 'cubicOut',
+    grid: {
+      left: 8,
+      right: 12,
+      bottom: 8,
+      top: 12,
+      containLabel: true,
     },
     dataZoom: [{
       type: 'inside',
       throttle: 50,
-      minValueSpan: 6,
-      start: 0.1,
+      minValueSpan: 8,
+      start: 55,
       end: 100,
-      zoomLock: true,
+      zoomLock: false,
     }],
-    grid: {
-      left: 20,
-      right: 20,
-      bottom: '12%',
-      top: 30,
-    },
     xAxis: {
       type: 'category',
-      data: chartData.labels,
-      axisLine: {
-        lineStyle: { color: '#66BFFF', width: 2 },
-      },
+      boundaryGap: false,
+      data: chartData.map(item => item.label),
+      axisLine: { show: false },
       axisTick: { show: false },
-      axisLabel: { color: '#1E90FF', fontWeight: 'bold' },
+      axisLabel: {
+        color: '#AAA',
+        fontSize: 11,
+        margin: 12,
+        interval: 4,
+      },
     },
     yAxis: {
       type: 'value',
+      scale: true,
       axisLine: { show: false },
+      axisTick: { show: false },
+      splitNumber: 4,
       splitLine: {
-        lineStyle: { color: '#D6ECFF', type: 'dashed' },
+        lineStyle: {
+          color: 'rgba(255, 102, 0, 0.08)',
+          type: 'dashed',
+        },
       },
-      axisLabel: { color: '#1E90FF' },
+      axisLabel: {
+        color: '#BBB',
+        fontSize: 11,
+        formatter: (value: number) => `${Math.round(value)}`,
+      },
+    },
+    tooltip: {
+      trigger: 'axis',
+      backgroundColor: 'rgba(255, 255, 255, 0.96)',
+      borderColor: 'rgba(255, 136, 68, 0.35)',
+      borderWidth: 1,
+      borderRadius: 10,
+      padding: [10, 12],
+      textStyle: {
+        color: '#666',
+        fontSize: 12,
+      },
+      extraCssText: 'box-shadow:0 8px 20px rgba(255,102,0,0.12);',
+      axisPointer: {
+        type: 'cross',
+        crossStyle: {
+          color: 'rgba(255, 136, 68, 0.35)',
+        },
+        lineStyle: {
+          color: 'rgba(255, 136, 68, 0.45)',
+          type: 'dashed',
+        },
+      },
+      formatter(params: any) {
+        const item = params?.[0]
+        if (!item)
+          return ''
+        const idx = item.dataIndex
+        const prev = chartData[idx - 1]?.value
+        const diff = prev != null ? item.data - prev : 0
+        const rate = prev ? ((diff / prev) * 100).toFixed(2) : '0.00'
+        const diffColor = diff >= 0 ? '#00B578' : '#FF6B4A'
+        const diffText = diff >= 0 ? `+${diff.toFixed(2)}` : diff.toFixed(2)
+        return `
+          <div style="font-weight:600;color:#333;margin-bottom:6px;">${item.axisValue}</div>
+          <div style="color:#FF6600;font-size:16px;font-weight:700;">${Number(item.data).toFixed(2)}</div>
+          <div style="margin-top:4px;color:${diffColor};font-size:12px;">${diffText} (${rate}%)</div>
+        `
+      },
     },
     series: [
       {
-        data: chartData.values,
+        name: '指數',
         type: 'line',
-        smooth: true,
+        smooth: 0.42,
         symbol: 'circle',
-        symbolSize: 8,
-        itemStyle: {
-          color: '#1E90FF',
-          shadowColor: 'rgba(30,144,255,0.6)',
-          shadowBlur: 8,
-        },
+        showSymbol: false,
+        symbolSize: 7,
+        data: chartData.map(item => item.value),
         lineStyle: {
-          width: 4,
+          width: 3,
           color: {
             type: 'linear',
             x: 0,
@@ -99,10 +152,19 @@ function initChart() {
             x2: 1,
             y2: 0,
             colorStops: [
-              { offset: 0, color: '#4FC3F7' },
-              { offset: 1, color: '#1E90FF' },
+              { offset: 0, color: '#FFB380' },
+              { offset: 0.5, color: '#FF8844' },
+              { offset: 1, color: '#FF6600' },
             ],
           },
+          shadowColor: 'rgba(255, 102, 0, 0.25)',
+          shadowBlur: 8,
+          shadowOffsetY: 4,
+        },
+        itemStyle: {
+          color: '#FF6600',
+          borderColor: '#fff',
+          borderWidth: 2,
         },
         areaStyle: {
           color: {
@@ -112,60 +174,186 @@ function initChart() {
             x2: 0,
             y2: 1,
             colorStops: [
-              { offset: 0, color: 'rgba(79,195,247,0.4)' },
-              { offset: 0.5, color: 'rgba(30,144,255,0.2)' },
-              { offset: 1, color: 'rgba(30,144,255,0)' },
+              { offset: 0, color: 'rgba(255, 136, 68, 0.32)' },
+              { offset: 0.55, color: 'rgba(255, 153, 85, 0.12)' },
+              { offset: 1, color: 'rgba(255, 102, 0, 0)' },
             ],
           },
         },
         emphasis: {
-          scale: 1.4, // hover 时放大点
+          focus: 'series',
+          scale: true,
+          itemStyle: {
+            color: '#FF6600',
+            borderColor: '#fff',
+            borderWidth: 2,
+            shadowColor: 'rgba(255, 102, 0, 0.35)',
+            shadowBlur: 10,
+          },
         },
-        animationEasing: 'cubicOut',
-        animationDuration: 2000, // 折线绘制动画
+        markPoint: {
+          symbol: 'circle',
+          symbolSize: 8,
+          itemStyle: {
+            color: '#FF6600',
+            borderColor: '#fff',
+            borderWidth: 2,
+          },
+          data: [
+            { type: 'max', name: '最高' },
+            { type: 'min', name: '最低' },
+          ],
+          label: {
+            show: false,
+          },
+        },
       },
     ],
-    tooltip: {
-      trigger: 'axis',
-      backgroundColor: '#FFFFFF',
-      borderColor: '#1E90FF',
-      borderWidth: 1,
-      borderRadius: 10,
-      padding: 12,
-      textStyle: { color: '#1E90FF', fontWeight: 'bold' },
-      extraCssText: 'box-shadow:0 4px 12px rgba(30,144,255,0.25);',
-      axisPointer: {
-        lineStyle: {
-          color: {
-            type: 'linear',
-            x: 0,
-            y: 0,
-            x2: 0,
-            y2: 1,
-            colorStops: [
-              { offset: 0, color: '#4FC3F7' },
-              { offset: 1, color: '#1E90FF' },
-            ],
-          },
-          width: 2,
-        },
-      },
-    },
   }
+}
 
-  if (myChart)
-    myChart.setOption(option)
+function initChart() {
+  if (!chartRef.value)
+    return
+
+  chart?.dispose()
+  chart = echarts.init(chartRef.value)
+  chart.setOption(buildOption())
+}
+
+function handleResize() {
+  chart?.resize()
 }
 
 onMounted(() => {
   initChart()
+  window.addEventListener('resize', handleResize)
+})
+
+onUnmounted(() => {
+  window.removeEventListener('resize', handleResize)
+  chart?.dispose()
+  chart = null
 })
 </script>
 
 <template>
-  <div class="w-full">
-    <div id="container" class="h-[260px] w-full overflow-hidden rounded-2xl shadow-md"></div>
+  <div class="chart-panel w-full">
+    <div class="chart-stats">
+      <div class="chart-stats__main">
+        <p class="chart-stats__label">
+          最新指數
+        </p>
+        <p class="chart-stats__value">
+          {{ latest.toFixed(2) }}
+        </p>
+      </div>
+      <div class="chart-stats__side">
+        <div class="chart-stats__item">
+          <span class="chart-stats__item-label">日漲跌</span>
+          <span
+            class="chart-stats__item-value"
+            :class="change >= 0 ? 'is-up' : 'is-down'"
+          >
+            {{ change >= 0 ? '+' : '' }}{{ change.toFixed(2) }}
+          </span>
+        </div>
+        <div class="chart-stats__item">
+          <span class="chart-stats__item-label">漲跌幅</span>
+          <span
+            class="chart-stats__item-value"
+            :class="changeRate >= 0 ? 'is-up' : 'is-down'"
+          >
+            {{ changeRate >= 0 ? '+' : '' }}{{ changeRate.toFixed(2) }}%
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="chart-range">
+      <span>最高 {{ highest.toFixed(2) }}</span>
+      <span>最低 {{ lowest.toFixed(2) }}</span>
+    </div>
+
+    <div
+      ref="chartRef"
+      class="chart-canvas w-full overflow-hidden"
+      :style="{ height: `${height}px` }"
+    ></div>
   </div>
 </template>
 
-<style scoped></style>
+<style scoped lang="scss">
+.chart-panel {
+  padding: 4px 2px 0;
+}
+
+.chart-stats {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+
+  &__label {
+    font-size: 12px;
+    color: #999;
+  }
+
+  &__value {
+    margin-top: 4px;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1;
+    color: #FF6600;
+  }
+
+  &__side {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 108px;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: #FFF7F0;
+  }
+
+  &__item-label {
+    font-size: 12px;
+    color: #999;
+  }
+
+  &__item-value {
+    font-size: 13px;
+    font-weight: 600;
+
+    &.is-up {
+      color: #00B578;
+    }
+
+    &.is-down {
+      color: #FF6B4A;
+    }
+  }
+}
+
+.chart-range {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 11px;
+  color: #BBB;
+}
+
+.chart-canvas {
+  border-radius: 12px;
+  background: linear-gradient(180deg, #FFFAF5 0%, #FFF 100%);
+}
+</style>

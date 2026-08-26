@@ -2,6 +2,17 @@
 import { Vue3SeamlessScroll } from 'vue3-seamless-scroll'
 import { randomName } from '~/utils/tools'
 
+const typeStyleMap: Record<string, string> = {
+  高空: 'tag-high',
+  高: 'tag-high',
+  高多: 'tag-high',
+  低: 'tag-low',
+  空: 'tag-low',
+  低空: 'tag-low',
+  低多: 'tag-low',
+  多: 'tag-mid',
+}
+
 function generateItem(num = 19) {
   const types = ['高空', '高', '低', '空', '高多', '低空', '低多', '多']
   const data = []
@@ -14,30 +25,42 @@ function generateItem(num = 19) {
   }
   return data
 }
+
 const list = generateItem()
+
+function getTagClass(type: string) {
+  return typeStyleMap[type] || 'tag-mid'
+}
 </script>
 
 <template>
-  <div class="box w-full overflow-hidden bg-[#fff]">
-    <div
-      class="header align-center font-size-[14px] border-radius-[5px] w-full flex justify-between bg-[#fff] pl-[10px] pr-[10px] line-height-[45px]"
-    >
-      <span class="flex-1">用戶</span>
-      <span class="w-[60px] flex-1 text-center">品類</span>
-      <span class="flex-1 text-right">當前獲利</span>
+  <div class="dynamic-table w-full overflow-hidden">
+    <div class="dynamic-table__header">
+      <span class="col-user">用戶</span>
+      <span class="col-type">品類</span>
+      <span class="col-profit">當前獲利</span>
     </div>
-    <div class="flex-1 overflow-hidden">
-      <Vue3SeamlessScroll :list="list" :hover="true" :single-height="45" direction="down" class="warp">
+
+    <div class="dynamic-table__body">
+      <Vue3SeamlessScroll
+        :list="list"
+        :hover="true"
+        :single-height="46"
+        direction="down"
+        class="warp"
+      >
         <ul>
           <li
-            v-for="(item, index) in list" :key="`${item.label}-${index}`" :class="{
-              'bg-[#fafafa]': index % 2 === 1,
-            }"
-            class="align-center font-size-[14px] w-full flex justify-between pl-[10px] pr-[10px] line-height-[45px]"
+            v-for="(item, index) in list"
+            :key="`${item.label}-${index}`"
+            class="dynamic-table__row"
+            :class="{ 'dynamic-table__row--alt': index % 2 === 1 }"
           >
-            <span class="flex-1">{{ item.label }}</span>
-            <span class="w-[60px] flex-1 text-center">{{ item.type }}</span>
-            <span class="flex-1 text-right text-[#2563eb]">{{ item.value }}</span>
+            <span class="col-user">{{ item.label }}</span>
+            <span class="col-type">
+              <em class="type-tag" :class="getTagClass(item.type)">{{ item.type }}</em>
+            </span>
+            <span class="col-profit">{{ item.value }}</span>
           </li>
         </ul>
       </Vue3SeamlessScroll>
@@ -46,7 +69,86 @@ const list = generateItem()
 </template>
 
 <style lang="scss" scoped>
-.box {
-  height: calc(100vh - 360px);
+.dynamic-table {
+  height: calc(100vh - 470px);
+  min-height: 220px;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    height: 42px;
+    padding: 0 12px;
+    border-radius: 10px;
+    background: #FFF7F0;
+    font-size: 13px;
+    font-weight: 600;
+    color: #888;
+  }
+
+  &__body {
+    flex: 1;
+    overflow: hidden;
+  }
+
+  &__row {
+    display: flex;
+    align-items: center;
+    height: 46px;
+    padding: 0 12px;
+    font-size: 14px;
+    color: #444;
+
+    &--alt {
+      background: #FFFCFA;
+    }
+  }
+}
+
+.col-user {
+  flex: 1.2;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.col-type {
+  flex: 0.8;
+  text-align: center;
+}
+
+.col-profit {
+  flex: 1;
+  text-align: right;
+  font-weight: 600;
+  color: #FF6600;
+}
+
+.type-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 42px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 12px;
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.tag-high {
+  color: #00B578;
+  background: rgba(0, 181, 120, 0.1);
+}
+
+.tag-low {
+  color: #FF6B4A;
+  background: rgba(255, 107, 74, 0.1);
+}
+
+.tag-mid {
+  color: #E07A3A;
+  background: rgba(255, 136, 68, 0.12);
 }
 </style>

@@ -4,19 +4,79 @@ import dynaticTable from './dynaticTable.vue'
 </script>
 
 <template>
-  <div class="w-full pt-[55px]">
+  <div class="market-page w-full pt-[55px]">
     <NavBar title="走勢" />
-    <div class="w-full">
-      <div class="mb-[15px] bg-white pl-[10px] pr-[10px]">
-        <span class="dot pl-[15px] line-height-[40px]">市場走勢</span>
+
+    <div class="market-body">
+      <section class="market-card">
+        <div class="section-head">
+          <span class="section-dot"></span>
+          <span class="section-title">市場走勢</span>
+        </div>
         <lineChart />
-      </div>
-      <div class="w-full bg-white pl-[10px] pr-[10px]">
-        <span class="dot pl-[15px] line-height-[40px]">市場動態</span>
+      </section>
+
+      <section class="market-card market-card--table">
+        <div class="section-head">
+          <span class="section-dot"></span>
+          <span class="section-title">市場動態</span>
+        </div>
         <dynaticTable />
-      </div>
+      </section>
     </div>
   </div>
 </template>
 
-<style scoped></style>
+<style scoped lang="scss">
+.market-page {
+  min-height: 100%;
+  background: #FFF7F0;
+}
+
+.market-body {
+  padding: 12px 16px 24px;
+}
+
+.market-card {
+  margin-bottom: 14px;
+  padding: 16px 14px;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 2px 12px rgba(255, 102, 0, 0.06);
+
+  &--table {
+    padding-bottom: 10px;
+  }
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.section-dot {
+  width: 4px;
+  height: 14px;
+  margin-right: 8px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #FFB380 0%, #FF6600 100%);
+}
+
+.section-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+}
+
+:deep() {
+  .van-nav-bar .van-icon {
+    color: #FF6600 !important;
+  }
+
+  .van-nav-bar__title {
+    color: #222;
+    font-weight: 600;
+  }
+}
+</style>
