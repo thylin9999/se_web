@@ -145,7 +145,9 @@ onBeforeMount(() => {
         :title="title"
         :if-flag="true"
         :noimg="false"
-        balance-label="可用保證金（¥）"
+        balance-label="可用保證金"
+        sub-label="今日獲利"
+        mode-label="期貨交易"
       />
     </div>
 

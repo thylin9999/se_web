@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import userBalance from '~/assets/images/user/img_wallet.png'
+import walletIcon from '~/assets/images/icons/wallet/outline-white.svg'
 
 const props = defineProps({
   noimg: String,
@@ -7,15 +7,29 @@ const props = defineProps({
   ifFlag: Boolean,
   balanceLabel: {
     type: String,
-    default: '帳戶餘額（¥）',
+    default: '帳戶餘額',
+  },
+  showStats: {
+    type: Boolean,
+    default: true,
+  },
+  subLabel: {
+    type: String,
+    default: '今日獲利',
+  },
+  modeLabel: {
+    type: String,
+    default: '極速期貨',
   },
 })
-const { fetchGetUserBalance } = useGlobalData()
+
+const { fetchGetUserBalance, fetchGlobalUserInfo } = useGlobalData()
 const user = useUserStore()
 const timer = ref()
 const router = useRouter()
 
 async function getBalance() {
+  fetchGlobalUserInfo()
   timer.value = setInterval(() => {
     fetchGetUserBalance()
   }, 3000)
@@ -34,7 +48,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div class="trade-balance m-auto w-[94%]">
+  <div class="trade-balance">
     <van-nav-bar
       v-if="ifFlag"
       class="trade-balance__nav"
@@ -42,85 +56,173 @@ onUnmounted(() => {
       :title="title"
       @click-left="goBack"
     />
-    <div class="trade-balance__card h-[120px] w-[100%] flex items-center rounded-2">
-      <div class="w-[100%] flex flex-col px-[20px]">
-        <div class="trade-balance__label">
-          {{ balanceLabel }}
+    <div class="trade-balance__card">
+      <div class="trade-balance__main">
+        <div class="trade-balance__info">
+          <p class="trade-balance__label">
+            {{ balanceLabel }}
+          </p>
+          <p class="trade-balance__amount">
+            <span class="trade-balance__currency">NT$</span>
+            {{ formatAmount(user.balance, 2) }}
+          </p>
+          <div v-if="showStats" class="trade-balance__badge">
+            <div i-carbon:chart-line-smooth class="text-[12px]"></div>
+            <span>{{ modeLabel }}</span>
+          </div>
         </div>
-        <div class="trade-balance__amount">
-          {{ formatAmount(user.balance, 2) }}
+        <div v-if="!noimg" class="trade-balance__wallet">
+          <img :src="walletIcon" alt="" />
         </div>
       </div>
-      <img v-if="!noimg" :src="userBalance" alt="" class="trade-balance__wallet" />
+
+      <div v-if="showStats" class="trade-balance__stats">
+        <div class="trade-balance__stat">
+          <span class="trade-balance__stat-label">{{ subLabel }}</span>
+          <span class="trade-balance__stat-value">
+            NT$ {{ formatAmount(user.userInfo?.profit ?? 0, 2) }}
+          </span>
+        </div>
+        <div class="trade-balance__stat">
+          <span class="trade-balance__stat-label">交易時間</span>
+          <span class="trade-balance__stat-value">7×24 T+0</span>
+        </div>
+      </div>
     </div>
   </div>
 </template>
 
 <style lang="scss" scoped>
 .trade-balance {
+  width: 94%;
+  margin: 0 auto;
+
   &__nav {
     background: transparent;
 
-    :deep(.van-nav-bar__title),
-    :deep(.van-icon) {
-      color: #fff !important;
+    :deep(.van-nav-bar__title) {
+      color: #222 !important;
+    }
+
+    :deep(.van-nav-bar .van-icon) {
+      color: #222 !important;
     }
   }
 
   &__card {
     position: relative;
     overflow: hidden;
-    background: linear-gradient(135deg, #FFB380 0%, #FF9955 48%, #FF6600 100%);
-    box-shadow: 0 6px 18px rgba(255, 102, 0, 0.22);
-
-    &::before,
-    &::after {
-      content: '';
-      position: absolute;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.12);
-      pointer-events: none;
-    }
+    padding: 16px 16px 14px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #ff8a3d 0%, #ff6600 48%, #f55a00 100%);
+    box-shadow: 0 10px 24px rgba(255, 102, 0, 0.22);
 
     &::before {
-      top: -24px;
-      right: -8px;
-      width: 90px;
-      height: 90px;
-    }
-
-    &::after {
-      bottom: -34px;
-      left: -18px;
-      width: 110px;
-      height: 110px;
+      content: '';
+      position: absolute;
+      top: -28%;
+      right: -12%;
+      width: 72%;
+      height: 88%;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 30% 40%, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 65%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 80' fill='none'%3E%3Cpath d='M0 40 Q50 10 100 40 T200 40' stroke='rgba(255,255,255,0.14)' stroke-width='2'/%3E%3Cpath d='M0 55 Q50 25 100 55 T200 55' stroke='rgba(255,255,255,0.1)' stroke-width='2'/%3E%3Cpath d='M0 25 Q50 55 100 25 T200 25' stroke='rgba(255,255,255,0.08)' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat center / cover;
     }
   }
 
-  &__label {
+  &__main {
     position: relative;
     z-index: 1;
-    font-size: 16px;
-    line-height: 20px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  &__info {
+    min-width: 0;
+    flex: 1;
+  }
+
+  &__label {
+    font-size: 13px;
+    line-height: 1.2;
     color: rgba(255, 255, 255, 0.92);
   }
 
   &__amount {
-    position: relative;
-    z-index: 1;
-    margin-top: 5px;
-    font-size: 36px;
+    margin-top: 8px;
+    font-size: 32px;
     font-weight: 700;
     line-height: 1.1;
     color: #fff;
   }
 
+  &__currency {
+    margin-right: 4px;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  &__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 10px;
+    padding: 3px 8px;
+    font-size: 11px;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.18);
+    border-radius: 999px;
+  }
+
   &__wallet {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    margin-top: 2px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.16);
+
+    img {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+    }
+  }
+
+  &__stats {
     position: relative;
     z-index: 1;
-    height: 92px;
-    margin: 0 20px;
-    opacity: 0.96;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  &__stat {
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.18);
+  }
+
+  &__stat-label {
+    display: block;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  &__stat-value {
+    display: block;
+    margin-top: 6px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #fff;
   }
 }
 </style>

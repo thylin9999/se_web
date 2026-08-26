@@ -1,106 +1,90 @@
 <script setup lang="ts">
 import { useRouter } from 'vue-router'
-import { showToast } from 'vant'
 import TotalBalance from './TotalBalance2.vue'
 import randomTradeCount from './randomTradeCount.vue'
 import { setStorage } from '~/utils/storage'
-import vip2 from '~/assets/images/trade/vip2.png'
-import vip3 from '~/assets/images/trade/vip3.png'
-import vip4 from '~/assets/images/trade/vip4.png'
-import vip5 from '~/assets/images/trade/vip5.png'
-import trade_card1 from '~/assets/images/trade/trade_card1.png'
-import trade_card2 from '~/assets/images/trade/trade_card2.png'
-import trade_card3 from '~/assets/images/trade/trade_card3.png'
-import trade_card4 from '~/assets/images/trade/trade_card4.png'
+import goldImg from '~/assets/images/home/contracts/gold.jpg'
+import oilImg from '~/assets/images/home/contracts/oil.jpg'
+import forexImg from '~/assets/images/home/contracts/forex.jpg'
 
-// 各種艙
-interface IKeyObject {
-  [key: string]: {
-    'bg': string
-    text: string
-    icon: any
-    label: string
-    color: string
-    img: any
-  }
+interface RoomMeta {
+  contractName: string
+  pair: string
+  duration: string
+  thumb?: string
+  icon: string
+  accent: string
 }
 
-const rooms = ref<any[]>([])
+interface RoomItem {
+  id: number
+  title: string
+  min_bet: number
+  min_enter: number
+  scope_big: number
+  scope_max: number
+  contractName: string
+  pair: string
+  duration: string
+  thumb?: string
+  icon: string
+  accent: string
+}
+
+const roomMetaMap: Record<number, RoomMeta> = {
+  5: {
+    contractName: '普通期貨',
+    pair: '極速合約',
+    duration: '3分鐘期權',
+    icon: 'i-carbon:box',
+    accent: '#FF6600',
+  },
+  4: {
+    contractName: '國際黃金',
+    pair: 'XAU/USD',
+    duration: '3分鐘期權',
+    thumb: goldImg,
+    icon: 'i-carbon:chart-candlestick',
+    accent: '#FF6600',
+  },
+  3: {
+    contractName: '原油期貨',
+    pair: 'USOIL',
+    duration: '3分鐘交割',
+    thumb: oilImg,
+    icon: 'i-carbon:oil-field',
+    accent: '#FF6600',
+  },
+  2: {
+    contractName: '歐元/美元',
+    pair: 'EUR/USD',
+    duration: '極速指數',
+    thumb: forexImg,
+    icon: 'i-carbon:currency',
+    accent: '#FF6600',
+  },
+}
+
+const rooms = ref<RoomItem[]>([])
+const router = useRouter()
 
 async function getTotalRooms() {
-  const colorMap: IKeyObject = {
-    5: {
-      text: '#ff0000',
-      icon: vip5,
-      img: trade_card1,
-      bg: 'linear-gradient( 180deg, #D3E7FF 0%, #FFFFFF 10%)',
-      // bg: '#c2d3ed',
-      // bg: `url("${trade_card1}")`,
-      label: '普通艙',
-      color: 'text-[#333]',
-    },
-    4: {
-      text: '#ff0000',
-      icon: vip4,
-      img: trade_card2,
-      bg: 'linear-gradient( 180deg, #D3E7FF 0%, #FFFFFF 10%)',
-      // bg: '#f8cf65',
-      // bg: `url("${trade_card2}")`,
-      label: '貴賓艙',
-      color: 'text-[#CA823A]',
-    },
-    3: {
-      text: '#ff0000',
-      icon: vip3,
-      img: trade_card3,
-      bg: 'linear-gradient( 180deg, #D3E7FF 0%, #FFFFFF 10%)',
-      // bg: '#f5c09f',
-      // bg: `url("${trade_card3}")`,
-      label: 'VIP艙',
-      color: 'text-[#0099e6]',
-    },
-    2: {
-      text: '#ff0000',
-      icon: vip2,
-      img: trade_card4,
-      bg: 'linear-gradient( 180deg, #D3E7FF 0%, #FFFFFF 10%)',
-      // bg: '#bbe8fd',
-      // bg: `url("${trade_card4}")`,
-      label: '鑽石艙',
-      color: 'text-[#ca4e3a]',
-    },
-  }
-  const {
-    code,
-    data,
-  } = await getRooms()
+  const { code, data } = await getRooms()
   if (code === 200) {
-    rooms.value = data?.data.reduce((all: any[], item: any) => {
-      all.push({
-        ...item,
-        bg: colorMap[item!.id].bg,
-        text: colorMap[item!.id].text,
-        icon: colorMap[item!.id].icon,
-        color: colorMap[item!.id].color,
-        img: colorMap[item!.id].img,
+    rooms.value = (data?.data || [])
+      .map((item: any) => {
+        const meta = roomMetaMap[item.id] || roomMetaMap[5]
+        return {
+          ...item,
+          ...meta,
+        }
       })
-      return all
-    }, [])
+      .sort((a: RoomItem, b: RoomItem) => b.id - a.id)
   }
 }
 
-// 进入详情页
-const router = useRouter()
-// const bg = ref('background: linear-gradient(to bottom, #FFF4DD 0%, #FFFFFF 30%, #FFFFFF 100%)')
-
-function toPage(room: any) {
+function toPage(room: RoomItem) {
   setStorage('room', room)
-  const userStore = useUserStore()
-  // if (room.min_enter - userStore.balance > 0) {
-  //   showToast(`進入房間最小點數${room.min_enter}`)
-  //   return
-  // }
-
   router.push({
     path: '/trade/roomDetail',
     query: {
@@ -116,56 +100,59 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="test h-full">
-    <div class="w-full">
-      <!--      <div class="top-box p-[10px]"> -->
-      <!--        <span class="relative display-block w-full py-[20px] pl-[10px] text-[24px] line-height-[64px] text-[#000]">交易</span> -->
-      <!--        <div class="mx-[0px] border-white"> -->
-      <!--          <TotalBalance  /> -->
-      <!--        </div> -->
-      <!--      </div> -->
-      <div class="main-bg relative">
-        <TotalBalance :if-flag="true" title="交易" :noimg="false" />
-      </div>
-      <div class="mt-[10px] pl-[20px] text-[16px] font-bold">
-        交易倉選擇
-      </div>
-      <div class="w-full">
-        <div class="left-0 right-0 m-auto mt-[20px] w-[90%] w-full rounded-5">
-          <!--          <div class="px-[10px] py-[10px] py-[15px] text-base"> -->
-          <!--            交易倉選擇 -->
-          <!--          </div> -->
-          <div class="list flex-col-center">
-            <div
-              v-for="room in rooms" :key="room.id"
-              class="row position-relative mb-[6px] h-[140px] w-[92%] overflow-hidden rounded-2"
-              :style="{ background: room.bg } "
-              style="box-shadow: 0px 4px 4px 0px rgba(81,0,39,0.16);"
-              @click="toPage(room)"
-            >
-              <div class="flex items-center justify-start px-[20px] py-[10px] text-[#000]">
-                <div class="mr-[10px] flex items-center">
-                  <img class="mx-[4px] w-[30px]" :src="room.img" alt="" /> {{ room.title }}
-                </div>
-                <div class="px-[0px] py-[0px]">
-                  <randomTradeCount :room="room" />
+  <div class="trade-page">
+    <div class="trade-page__header">
+      <TotalBalance
+        :if-flag="true"
+        title="交易"
+        :noimg="false"
+        balance-label="資產總額"
+      />
+    </div>
+
+    <div class="trade-page__body">
+      <h2 class="trade-page__section-title">
+        倉位選擇
+      </h2>
+
+      <div class="room-list">
+        <div
+          v-for="room in rooms"
+          :key="room.id"
+          class="room-card"
+          @click="toPage(room)"
+        >
+          <div class="room-card__head">
+            <div class="room-card__brand">
+              <div class="room-card__icon">
+                <img v-if="room.thumb" :src="room.thumb" alt="" />
+                <div v-else :class="room.icon" class="room-card__glyph"></div>
+              </div>
+              <div class="room-card__titles">
+                <p class="room-card__name">
+                  {{ room.title }}
+                </p>
+                <div class="room-card__tags">
+                  <span class="room-card__contract">{{ room.contractName }}</span>
+                  <span class="room-card__pair">{{ room.pair }}</span>
+                  <span class="room-card__duration">{{ room.duration }}</span>
                 </div>
               </div>
-              <div class="ul-box mx-[20px] rounded-2 bg-[#fff] py-[20px]">
-                <div class="flex-col-center">
-                  <span class="text-[#7D8C9D]">最低認購(¥)</span>
-                  <span class="mt-[10px] w-full text-left text-[16px]"> {{ room.min_bet.toFixed(2) }}</span>
-                </div>
-                <div class="w-[33%] flex-col-center">
-                  <span class="text-[#7D8C9D]">入倉金額 </span>
-                  <span class="mt-[10px] text-[16px] text-[#000]">{{ room.min_enter.toFixed(2) }}</span>
-                </div>
-                <div class="w-[33%] flex-col-center">
-                  <div class="cang mb-[10px] mt[10px] rounded-5 bg-[#2563eb] px-[10px] py-[10px] text-[#fff]">
-                    立即買入
-                  </div>
-                </div>
-              </div>
+            </div>
+            <div class="room-card__meta">
+              <randomTradeCount :room="room" />
+              <div i-carbon:chevron-right class="room-card__arrow"></div>
+            </div>
+          </div>
+
+          <div class="room-card__stats">
+            <div class="room-card__stat">
+              <span class="room-card__stat-label">單筆認購</span>
+              <span class="room-card__stat-value">¥ {{ room.min_bet.toFixed(2) }}</span>
+            </div>
+            <div class="room-card__stat">
+              <span class="room-card__stat-label">入倉貨幣</span>
+              <span class="room-card__stat-value room-card__stat-value--primary">¥ {{ formatAmount(room.min_enter, 2) }}</span>
             </div>
           </div>
         </div>
@@ -175,22 +162,159 @@ onMounted(() => {
 </template>
 
 <style lang="scss" scoped>
-.position-relative {
-    background-size: cover;
-    background-position: center center;
-    background-repeat: no-repeat;
-}
-.ul-box {
-    display: flex;
-    justify-content: space-evenly;
+.trade-page {
+  min-height: 100%;
+  padding-bottom: 20px;
+  background: #f5f6f8;
+
+  &__header {
+    padding-bottom: 4px;
+    background: linear-gradient(180deg, #fff7f0 0%, #f5f6f8 100%);
+  }
+
+  &__body {
+    padding: 0 15px;
+  }
+
+  &__section-title {
+    margin: 4px 0 12px 4px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #222;
+  }
 }
 
-.text-xl {
-    font-size: 14px;
-    color: #333;
+.room-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
-.van-nav-bar{
-  //background: #FFF4DD;
-  border: none;
+
+.room-card {
+  padding: 14px;
+  background: linear-gradient(180deg, #fffdfb 0%, #fff8f2 100%);
+  border: 1px solid rgba(255, 102, 0, 0.08);
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(255, 102, 0, 0.06);
+  cursor: pointer;
+
+  &:active {
+    opacity: 0.92;
+  }
+
+  &__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  &__brand {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  &__icon {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    overflow: hidden;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #ff8533 0%, #ff6600 100%);
+    box-shadow: 0 4px 10px rgba(255, 102, 0, 0.22);
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &__glyph {
+    font-size: 22px;
+    color: #fff;
+  }
+
+  &__titles {
+    min-width: 0;
+  }
+
+  &__name {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #222;
+  }
+
+  &__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 6px;
+  }
+
+  &__contract {
+    padding: 1px 6px;
+    font-size: 10px;
+    font-weight: 600;
+    color: #ff6600;
+    background: #fff3e8;
+    border-radius: 4px;
+  }
+
+  &__pair,
+  &__duration {
+    padding: 1px 6px;
+    font-size: 10px;
+    color: #999;
+    background: #f5f5f5;
+    border-radius: 4px;
+  }
+
+  &__meta {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 2px;
+    padding-top: 2px;
+  }
+
+  &__arrow {
+    font-size: 16px;
+    color: #ccc;
+  }
+
+  &__stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+    padding: 12px 14px;
+    background: #fff;
+    border-radius: 10px;
+  }
+
+  &__stat-label {
+    display: block;
+    font-size: 12px;
+    color: #999;
+  }
+
+  &__stat-value {
+    display: block;
+    margin-top: 6px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #333;
+
+    &--primary {
+      color: #ff6600;
+    }
+  }
 }
 </style>
