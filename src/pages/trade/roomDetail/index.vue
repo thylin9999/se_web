@@ -30,7 +30,7 @@ async function getWays() {
     }, [])
     changeTab({
       id: 1,
-      tab: '動態',
+      tab: '申購',
     })
   }
 }
@@ -51,7 +51,7 @@ const showList = ref<any[]>([])
 const tabs = [
   {
     id: 1,
-    tab: '動態',
+    tab: '申購',
   },
   {
     id: 2,
@@ -139,77 +139,71 @@ onBeforeMount(() => {
 </script>
 
 <template>
-  <div>
-    <!--    <NavBar :title="title" /> -->
-    <!--    <div class="main-bg h-[48px] flex items-center justify-between"> -->
-    <!--      <div class="flex-1 text-center text-lg text-[#fff]"> -->
-    <!--        {{ title }} -->
-    <!--      </div> -->
-    <!--      <div class="w-[30%]"></div> -->
-    <!--    </div> -->
-    <div class="main-bg h-[160px]">
-      <div class="w-[100%] rounded-2">
-        <TotalBalance :title="title" :if-flag="true" :noimg="false" />
-      </div>
+  <div class="trade-detail-page">
+    <div class="trade-detail-header">
+      <TotalBalance
+        :title="title"
+        :if-flag="true"
+        :noimg="false"
+        balance-label="可用保證金（¥）"
+      />
     </div>
 
-    <div class="w-full">
+    <div class="trade-detail-body">
       <div class="m-auto w-[92%]">
         <Issues :id="id" @change-status="changeStatus" />
       </div>
-      <div class="mt-[30px] bg-[#fff] pl-[15px] pr-[15px]">
-        <div
-          class="w-full" :class="{
-            'not-allowed': isClosing,
-          }"
-        >
-          <div class="text-center">
-            <div class="text-center">
-              <ul class="tabs flex flex-center">
-                <li
-                  v-for="tab in tabs" :key="tab.id" :class="{
-                    'is-active': tab.id === activeTab,
-                  }" class="flex-1 text-center lh-[40px] text-[#333] tab" @click="changeTab(tab)"
-                >
-                  {{ tab.tab }}
-                </li>
-              </ul>
-              <ul v-if="showList" class="tables flex flex-wrap pb-[15px] pl-[10px] pr-[10px]">
-                <li
-                  v-for="(item, index) in showList" :key="item.id" class="mt-[10px] w-[155px]" :class="{
-                    'mr-[10px]': index % 2 === 0,
-                  }"
-                >
-                  <div class="flex flex-center">
-                    <div
-                      class="label h-[40px] w-[80px] flex-between-center flex-shrink-0 pl-[5px] pr-[5px] font-500 lh-[44px]"
-                      :class="['bg-[#73A5FF]', 'bg-[#73A5FF]', 'bg-[#73A5FF]', 'bg-[#73A5FF]'][index % 3]"
-                    >
-                      <span class="text-[#FFF]">{{ item.name }}</span>
-                      <span class="text-[#fff]">1:{{ item.rate }}</span>
-                    </div>
-                    <div
-                      class="input bg-[#E5EEFF]" :class="{
-                        'is-active': item.value - roomInfo.min_bet >= 0 && item.value - roomInfo.max_bet <= 0,
-                      }"
-                    >
-                      <van-field v-model="item.value" :formatter="formatter" class="transparent" type="number" />
-                    </div>
-                  </div>
-                </li>
-              </ul>
+
+      <div
+        class="trade-panel"
+        :class="{ 'not-allowed': isClosing }"
+      >
+        <ul class="trade-tabs flex flex-center">
+          <li
+            v-for="tab in tabs"
+            :key="tab.id"
+            class="trade-tab flex-1 text-center"
+            :class="{ 'trade-tab--active': tab.id === activeTab }"
+            @click="changeTab(tab)"
+          >
+            {{ tab.tab }}
+          </li>
+        </ul>
+
+        <ul v-if="showList" class="trade-grid">
+          <li
+            v-for="(item, index) in showList"
+            :key="item.id"
+            class="trade-grid__item"
+            :class="{ 'trade-grid__item--left': index % 2 === 0 }"
+          >
+            <div class="trade-grid__row">
+              <div class="trade-grid__label">
+                <span>{{ item.name }}</span>
+                <span>1:{{ item.rate }}</span>
+              </div>
+              <div
+                class="trade-grid__input"
+                :class="{
+                  'trade-grid__input--active': item.value - roomInfo.min_bet >= 0 && item.value - roomInfo.max_bet <= 0,
+                }"
+              >
+                <van-field v-model="item.value" :formatter="formatter" class="transparent" type="number" />
+              </div>
             </div>
-          </div>
-          <div class="btns mt-[20px] flex flex-between-center">
-            <span class="flex-1 text-center lh-[40px]" @click="reset">撤銷</span>
-            <span class="active ml-[30px] flex-1 text-center lh-[40px]" @click="toBuy">認購</span>
-          </div>
+          </li>
+        </ul>
+
+        <div class="trade-actions">
+          <span class="trade-actions__btn" @click="reset">撤銷</span>
+          <span class="trade-actions__btn trade-actions__btn--primary" @click="toBuy">認購</span>
         </div>
       </div>
-      <div>
-        <span class="dot ml-[10px] display-block pl-[15px] line-height-[40px]">市場走勢</span>
-        <lineChart />
-      </div>
+    </div>
+
+    <div class="trade-chart-block">
+      <span class="dot ml-[10px] display-block pl-[15px] line-height-[40px]">市場走勢</span>
+      <lineChart />
     </div>
     <van-dialog
       v-model:show="show" :width="320" :show-cancel-button="false" :show-confirm-button="false"
@@ -242,42 +236,122 @@ onBeforeMount(() => {
 </template>
 
 <style lang="scss" scoped>
-.tab.is-active {
-  border-radius: 5px;
-    position: relative;
-    //background: url("../../../../src/assets/images/trade/title_bg.png") no-repeat;
-    background-color: #2563eb;
-    color: #fff;
-    background-size: 100% 100%;
-    border: none;
+.trade-detail-page {
+  min-height: 100%;
+  background: #FFF7F0;
 }
 
-.tables {
-  box-shadow: 0 2px 6px 0 rgba(0, 0, 0, .1);
+.trade-detail-header {
+  padding: 8px 0 0;
+  background: #FFF7F0;
+}
 
-  .input {
+.trade-detail-body {
+  padding-top: 12px;
+}
 
-    &.is-active {
-      background-color: rgba(240, 233, 237, 0.8);
+.trade-panel {
+  margin: 16px 16px 0;
+  padding: 16px 14px 18px;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 2px 12px rgba(255, 102, 0, 0.06);
+}
 
+.trade-tabs {
+  margin-bottom: 12px;
+  padding: 4px;
+  border-radius: 10px;
+  background: #FFF7F0;
+}
+
+.trade-tab {
+  height: 40px;
+  line-height: 40px;
+  font-size: 15px;
+  color: #888;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+
+  &--active {
+    background: linear-gradient(135deg, #FFB380 0%, #FF6600 100%);
+    color: #fff;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(255, 102, 0, 0.2);
+  }
+}
+
+.trade-grid {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0 4px 8px;
+
+  &__item {
+    width: calc(50% - 5px);
+    margin-top: 10px;
+
+    &--left {
+      margin-right: 10px;
     }
   }
 
-  .label {
-    border-radius: 5px;
+  &__row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
 
+  &__label {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: space-between;
+    width: 80px;
+    height: 40px;
+    padding: 0 6px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #FFB380 0%, #FF8844 100%);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 40px;
+  }
+
+  &__input {
+    flex: 1;
+    min-width: 0;
+    background: #FFF7F0;
+    border: 1px solid rgba(255, 102, 0, 0.08);
+
+    &--active {
+      background: #FFFAF5;
+      border-color: rgba(255, 102, 0, 0.28);
+    }
   }
 }
 
-.btns {
-  span {
-    border-radius: 20px;
-    border: 1px solid #000;
+.trade-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 18px;
 
-    &.active {
-      background: #2563eb;
+  &__btn {
+    flex: 1;
+    height: 42px;
+    border: 1px solid #DDD;
+    border-radius: 21px;
+    background: #fff;
+    color: #666;
+    font-size: 15px;
+    line-height: 42px;
+    text-align: center;
+
+    &--primary {
+      border: none;
+      background: linear-gradient(135deg, #FFB380 0%, #FF9955 100%);
       color: #fff;
-      border: none!important;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(255, 136, 68, 0.22);
     }
   }
 }
@@ -298,7 +372,12 @@ onBeforeMount(() => {
   }
 }
 
-.van-nav-bar{
-  background-color: #FFF3DC
+.btns {
+  span {
+    &.active,
+    &.bg-primary {
+      background: #FF6600 !important;
+    }
+  }
 }
 </style>
