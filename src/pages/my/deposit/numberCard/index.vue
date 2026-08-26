@@ -14,7 +14,7 @@ const amountList = [
   '500000',
 ]
 const usdtList = [
-  { name: 'TRC20', icon: 'i-carbon:bitcoin' },
+  { name: 'TRC20', icon: 'btc' },
   { name: 'ERC20', icon: 'i-carbon:data-connected' },
   { name: '美元帳戶', icon: 'i-carbon:currency-dollar' },
 ]
@@ -107,7 +107,21 @@ function handleCopy(val: string) {
               @click="handleUstd(item.name)"
             >
               <div class="protocol-item__icon">
-                <div :class="item.icon" class="protocol-item__glyph"></div>
+                <svg
+                  v-if="item.icon === 'btc'"
+                  class="protocol-item__btc"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="9" stroke="#fff" stroke-width="1.6" />
+                  <circle cx="12" cy="12" r="6.2" stroke="#fff" stroke-width="1.2" opacity="0.85" />
+                  <path
+                    d="M13.8 7.2h-2.1V6h-1.4v1.2H9.3v1.3h1.1c.2 1.1.2 2.2 0 3.3H9.3v1.3h1.9V18h1.4v-1.9h1.9c1.5 0 2.5-.8 2.5-2.1 0-.9-.5-1.5-1.3-1.8 1-.3 1.5-1 1.5-2 0-1.4-1-2-2.4-2Zm-.4 5.6h-1.7V10h1.7c.8 0 1.2.4 1.2 1 0 .6-.4 1-1.2 1Zm0-3.4h-1.7V8.2h1.6c.8 0 1.2.3 1.2.9 0 .6-.4.9-1.1.9Z"
+                    fill="#fff"
+                  />
+                </svg>
+                <div v-else :class="item.icon" class="protocol-item__glyph"></div>
               </div>
               <div class="protocol-item__text">
                 <p class="protocol-item__brand">
@@ -336,6 +350,11 @@ function handleCopy(val: string) {
   &__glyph {
     font-size: 22px;
     color: #fff;
+  }
+
+  &__btc {
+    width: 28px;
+    height: 28px;
   }
 
   &__text {
