@@ -19,6 +19,7 @@ function resolveApiLines(): string[] {
     // 'https://djj.ghskkop.cn',
     // 'https://api.mbkwwp.cn',
     // 'https://api.ufimvk.cn',
+    // 'https://api.jyipaq.cn',
     'http://127.0.0.1:8000',
   ]
 }
