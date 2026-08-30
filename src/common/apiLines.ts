@@ -2,7 +2,7 @@
 
 const STORAGE_KEY = 'app_selected_api_url'
 
-const DEFAULT_API_URL = (import.meta.env.VITE_API_URL as string) || 'https://api.ufimvk.cn'
+const DEFAULT_API_URL = (import.meta.env.VITE_API_URL as string) || 'https://api.svitue.cn'
 
 /** 线路列表：优先读环境变量，否则用产品默认三条 */
 function resolveApiLines(): string[] {
@@ -15,9 +15,10 @@ function resolveApiLines(): string[] {
     return fromEnv
 
   return [
-    'https://djj.ghskkop.cn',
+    'https://api.svitue.cn',
     'https://api.mbkwwp.cn',
-    'https://api.ufimvk.cn',
+    'https://api.njsunm.cn',
+    'https://api.jyipaq.cn',
   ]
 }
 
