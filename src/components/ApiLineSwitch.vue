@@ -146,7 +146,13 @@ function onSelect(item: ApiLineItem) {
   color: #CCC;
 }
 
-:deep(.van-popover__content) {
+/* 仅作用于线路切换 popover，避免全局 .van-popup 样式污染 */
+:deep(.api-line-popover.van-popover) {
+  background: transparent;
+}
+
+:deep(.api-line-popover .van-popover__content) {
+  background: #fff;
   border-radius: 12px;
   box-shadow: 0 6px 18px rgba(255, 136, 68, 0.12);
 }

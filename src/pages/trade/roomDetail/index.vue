@@ -71,19 +71,53 @@ function reset() {
   showList.value.forEach(x => x.value = null)
 }
 
+/** 去掉逗号、括号等非数字字符，避免 "1000(" 导致校验失败 */
+function normalizeAmount(value: unknown) {
+  if (value === null || value === undefined || value === '')
+    return 0
+  const num = Number(String(value).replace(/\D/g, ''))
+  return Number.isFinite(num) ? num : 0
+}
+
+function isValidBetAmount(amount: number) {
+  return amount >= roomInfo.min_bet && amount <= roomInfo.max_bet
+}
+
+const isConfirmActive = computed(() => {
+  return showList.value.some((item) => {
+    const amount = normalizeAmount(item.value)
+    return isValidBetAmount(amount)
+  })
+})
+
 // 確認彈框
 const show = ref(false)
 const buyList = ref<any[]>([])
 const total = ref(0)
 function toBuy() {
-  buyList.value = showList.value.filter(x => x.value - roomInfo.min_bet >= 0 && x.value - roomInfo.max_bet <= 0)
-  total.value = buyList.value.reduce((sum: number, item: any) => {
-    sum += item.value * 1
-    return sum
-  }, 0)
-  show.value = !!buyList.value.length
-  if (!show.value)
+  const filled = showList.value
+    .map(item => ({ item, amount: normalizeAmount(item.value) }))
+    .filter(({ amount }) => amount > 0)
+
+  if (!filled.length) {
     showFailToast('請輸入金額')
+    return
+  }
+
+  const valid = filled.filter(({ amount }) => isValidBetAmount(amount))
+  if (!valid.length) {
+    showFailToast(
+      `單筆認購範圍：¥${formatAmount(roomInfo.min_bet, 2)} - ¥${formatAmount(roomInfo.max_bet, 2)}`,
+    )
+    return
+  }
+
+  buyList.value = valid.map(({ item, amount }) => {
+    item.value = amount
+    return item
+  })
+  total.value = buyList.value.reduce((sum: number, item: any) => sum + Number(item.value), 0)
+  show.value = true
 }
 
 // 取消
@@ -115,6 +149,7 @@ async function submit() {
       showSuccessToast(msg)
     }
     else {
+      cancel()
       showFailToast(msg)
     }
   }
@@ -128,10 +163,13 @@ function changeStatus(value: boolean) {
   isClosing.value = value
 }
 
-// 过滤输入框
-function formatter(value) {
-  const _value = Number(value.replace(/\D/g, '')).toString()
-  return _value === '0' ? '' : _value
+// 过滤输入框：仅保留数字
+function formatter(value: string) {
+  const digits = value.replace(/\D/g, '')
+  if (!digits)
+    return ''
+  const num = Number(digits)
+  return num > 0 ? String(num) : ''
 }
 onBeforeMount(() => {
   getWays()
@@ -187,10 +225,17 @@ onBeforeMount(() => {
               <div
                 class="trade-grid__input"
                 :class="{
-                  'trade-grid__input--active': item.value - roomInfo.min_bet >= 0 && item.value - roomInfo.max_bet <= 0,
+                  'trade-grid__input--active': isValidBetAmount(normalizeAmount(item.value)),
                 }"
               >
-                <van-field v-model="item.value" :formatter="formatter" class="transparent" type="number" />
+                <van-field
+                  v-model="item.value"
+                  :formatter="formatter"
+                  format-trigger="onChange"
+                  class="transparent"
+                  type="digit"
+                  inputmode="numeric"
+                />
               </div>
             </div>
           </li>
@@ -198,7 +243,11 @@ onBeforeMount(() => {
 
         <div class="trade-actions">
           <span class="trade-actions__btn" @click="reset">撤銷</span>
-          <span class="trade-actions__btn trade-actions__btn--primary" @click="toBuy">認購</span>
+          <span
+            class="trade-actions__btn"
+            :class="{ 'trade-actions__btn--primary': isConfirmActive }"
+            @click="toBuy"
+          >認購</span>
         </div>
       </div>
     </div>
@@ -350,10 +399,16 @@ onBeforeMount(() => {
 
     &--primary {
       border: none;
-      background: linear-gradient(135deg, #FFB380 0%, #FF9955 100%);
+      background: linear-gradient(135deg, #FF8844 0%, #FF6600 100%);
       color: #fff;
       font-weight: 600;
-      box-shadow: 0 4px 12px rgba(255, 136, 68, 0.22);
+      box-shadow: 0 4px 12px rgba(255, 102, 0, 0.35);
+    }
+
+    &:not(&--primary) {
+      border-color: rgba(255, 102, 0, 0.18);
+      background: #FFF7F0;
+      color: #BBB;
     }
   }
 }

@@ -1,3 +1,4 @@
+import { icons as carbonIcons } from '@iconify-json/carbon'
 import {
   defineConfig,
   presetAttributify,
@@ -8,6 +9,31 @@ import {
   transformerDirectives,
   transformerVariantGroup,
 } from 'unocss'
+
+/** 通过 :class 动态绑定的图标，需 safelist 否则 UnoCSS 不会生成 */
+const dynamicCarbonIcons = [
+  'i-carbon:home',
+  'i-carbon:wallet',
+  'i-carbon:chat',
+  'i-carbon:book',
+  'i-carbon:user',
+  'i-carbon:currency',
+  'i-carbon:time',
+  'i-carbon:chart-line-data',
+  'i-carbon:headset',
+  'i-carbon:download',
+  'i-carbon:upload',
+  'i-carbon:chart-bar',
+  'i-carbon:gift',
+  'i-carbon:information-filled',
+  'i-carbon:security',
+  'i-carbon:chart-candlestick',
+  'i-carbon:oil-field',
+  'i-carbon:data-connected',
+  'i-carbon:currency-dollar',
+  'i-carbon:data-center',
+  'i-carbon:network-3',
+]
 
 export default defineConfig({
   theme: {
@@ -66,6 +92,9 @@ export default defineConfig({
     presetIcons({
       scale: 1.2,
       warn: true,
+      collections: {
+        carbon: () => carbonIcons,
+      },
     }),
     presetTypography(),
     presetWebFonts({
@@ -77,5 +106,5 @@ export default defineConfig({
     }),
   ],
   transformers: [transformerDirectives(), transformerVariantGroup()],
-  safelist: 'prose m-auto text-left'.split(' '),
+  safelist: ['prose', 'm-auto', 'text-left', ...dynamicCarbonIcons],
 })

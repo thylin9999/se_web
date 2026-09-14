@@ -42,6 +42,8 @@ body,
 
 .app-dialog {
   width: 260px !important;
+  border-radius: 12px !important;
+  overflow: hidden;
   .van-button {
     height: 40px;
     &.van-dialog__confirm {
@@ -67,9 +69,6 @@ body,
 
 .transparent.van-cell {
   background: transparent!important;
-}
-.van-popup {
-  background: rgba(0,0,0,0.7)!important;
 }
 .van-dialog {
   background-image: linear-gradient(to bottom,#fff 0,#ffffff 40%)!important;

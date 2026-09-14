@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useRouter } from 'vue-router'
+import { showFailToast } from 'vant'
 import TotalBalance from './TotalBalance2.vue'
 import randomTradeCount from './randomTradeCount.vue'
 import { setStorage } from '~/utils/storage'
@@ -69,6 +70,7 @@ const roomMetaMap: Record<number, RoomMeta> = {
 
 const rooms = ref<RoomItem[]>([])
 const router = useRouter()
+const user = useUserStore()
 
 async function getTotalRooms() {
   const { code, data } = await getRooms()
@@ -86,6 +88,13 @@ async function getTotalRooms() {
 }
 
 function toPage(room: RoomItem) {
+  const balance = Number(user.balance) || 0
+  if (balance < Number(room.min_enter)) {
+    showFailToast(
+      `可用餘額不足，進入${room.title}需至少 ¥${formatAmount(room.min_enter, 2)}`,
+    )
+    return
+  }
   setStorage('room', room)
   router.push({
     path: '/trade/roomDetail',

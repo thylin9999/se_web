@@ -5,6 +5,7 @@ import { formatMoney1, formatToNumber } from '~/utils/tools'
 const amountList = ['10', '50', '100', '500', '1000', '2000', '5000', '10000']
 const common = useCommonStore()
 const { toNewWindow } = useNewWindow()
+const { fetchGlobalConfigs } = useGlobalData()
 
 const router = useRouter()
 const state = reactive({
@@ -13,6 +14,50 @@ const state = reactive({
   name: '',
   isNext: false,
 })
+
+const goldPrice = computed(() => {
+  const raw = common.config?.gold_price
+  if (raw === undefined || raw === null || raw === '')
+    return 0
+  const price = Number(String(raw).trim())
+  return Number.isFinite(price) && price > 0 ? price : 0
+})
+
+onMounted(async () => {
+  await fetchGlobalConfigs()
+})
+
+const cnyAmount = computed(() => {
+  const grams = Number(formatToNumber(state.money))
+  if (!grams || !goldPrice.value)
+    return 0
+  return Number((grams * goldPrice.value).toFixed(4))
+})
+
+function validateCnyRange(showToast = true) {
+  if (!goldPrice.value) {
+    if (showToast)
+      showFailToast('金價未配置，請聯繫客服')
+    return false
+  }
+  const cny = cnyAmount.value
+  if (
+    !(
+      +common.config.depost_min <= cny
+      && cny <= +common.config.depost_max
+      && cny > 0
+    )
+  ) {
+    if (showToast) {
+      showFailToast(
+        `單筆存入範圍：${formatMoney1(common.config.depost_min)} - ${formatMoney1(common.config.depost_max)} CNY`,
+      )
+    }
+    return false
+  }
+  return true
+}
+
 function handleAmount(val: string) {
   state.currentAmount = val
   state.money = formatToNumber(val)
@@ -25,25 +70,11 @@ function toNext() {
   }
   if (!state.money) {
     showFailToast('請輸入充值克数')
+    return
   }
-
-  // if (!isPositiveInteger.test(state.money)) {
-  //   showFailToast('請輸入正整數')
-  // }
-  else if (
-    !(
-      +common.config.depost_min <= +state.money
-      && +state.money <= +common.config.depost_max
-      && +state.money > 0
-    )
-  ) {
-    showFailToast(
-      `單筆存入範圍：${common.config.depost_min} - ${common.config.depost_max}`,
-    )
-  }
-  else {
-    state.isNext = true
-  }
+  if (!validateCnyRange())
+    return
+  state.isNext = true
 }
 
 function toPage(path: string) {
@@ -51,9 +82,11 @@ function toPage(path: string) {
   toNewWindow(common.config.kefu_link) // 改为外链
 }
 async function onSubmit() {
+  if (!validateCnyRange())
+    return
   const res = await userRecharge({
     name: state.name,
-    money: state.money,
+    money: formatToNumber(state.money),
     style: 4, // 贵金属
   })
   if (res.code === 200) {
@@ -89,22 +122,15 @@ function formatter(value: string) {
                 message: '請輸入正整數',
               },
               {
-                validator: (value) => {
-                  const val = formatToNumber(value)
-                  return (
-                    +common.config.depost_min <= +val
-                    && +val <= +common.config.depost_max
-                    && +val > 0
-                  )
-                },
-                message: `單筆存入範圍：${formatMoney1(common.config.depost_min)} - ${formatMoney1(common.config.depost_max)}`,
+                validator: () => validateCnyRange(false),
+                message: `單筆存入範圍：${formatMoney1(common.config.depost_min)} - ${formatMoney1(common.config.depost_max)} CNY`,
               }]"
             @update:model-value="(value:any) => {
               state.currentAmount = value.replace(/\D/g, '')
             }"
           />
           <div class="mt-[10px] w-full flex-start-center py-[10px] text-sm">
-            <span class="text-assist7">單筆存款限額：</span>
+            <span class="text-assist7">單筆存款限額(CNY)：</span>
             <span class="text-[#222]">{{ formatMoney1(common.config.depost_min) }} - {{
               formatMoney1(common.config.depost_max) }}
             </span>
@@ -183,17 +209,16 @@ function formatter(value: string) {
           </div>
         </template>
       </van-form>
-      <div v-if="state.money" class="my-[14px] w-full text-assist5">
+      <div v-if="state.money && goldPrice" class="my-[14px] w-full text-assist5">
         <p class="mb-[4px]">
           存入克数：
-          <span>{{ state.money }}g ≈ </span>
-          <span class="text-[#FF6600]">{{
-            `${(
-              Number(formatToNumber(state.money)) * Number(common.config.gold_price)
-            ).toFixed(4)}`
-          }}CNY</span>
+          <span>{{ formatToNumber(state.money) }}g ≈ </span>
+          <span class="text-[#FF6600]">{{ cnyAmount.toFixed(4) }}CNY</span>
         </p>
-        <p>参考汇率为1g ≈ {{ `${common.config.gold_price}` }}CNY</p>
+        <p>参考汇率为1g ≈ {{ goldPrice }}CNY</p>
+      </div>
+      <div v-else-if="state.money && !goldPrice" class="my-[14px] w-full text-[#FF6600] text-assist5">
+        金價未配置，請聯繫客服
       </div>
       <div class="light-[16px] mt-[40px] w-full lh-[18px] text-assist8">
         <p>溫馨提醒</p>

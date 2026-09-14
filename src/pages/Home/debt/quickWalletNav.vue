@@ -13,7 +13,7 @@ const navList = [
     icon: 'i-carbon:upload',
   },
   {
-    name: '交易',
+    name: '詳情',
     path: '/my/tradeRecord',
     icon: 'i-carbon:chart-bar',
   },

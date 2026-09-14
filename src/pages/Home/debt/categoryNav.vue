@@ -27,7 +27,7 @@ const navList = [
 
 function toPage(path: string) {
   if (path === '/customer') {
-    window.location.href = common.config.kefu_link2
+    window.location.href = common.config.kefu_link
     return
   }
   router.push(path)

@@ -40,7 +40,7 @@ function isActive(item: typeof navList[number]) {
 
 function toPage(path: string) {
   if (path === '/customer')
-    window.location.href = common.config.kefu_link2
+    window.location.href = common.config.kefu_link
   else
     router.push(path)
 }

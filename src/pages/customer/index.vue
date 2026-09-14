@@ -1,33 +1,18 @@
 <script setup lang="ts">
-import kefu from '~/assets/images/icons/icon_chat_kf.png'
-
 const common = useCommonStore()
-const config = computed(() => common.config)
-const showChat = ref(true)
+const { fetchGlobalConfigs } = useGlobalData()
 
-function switchChat(show: boolean) {
-  showChat.value = show
-}
+onMounted(async () => {
+  if (!common.config.kefu_link)
+    await fetchGlobalConfigs()
+  if (common.config.kefu_link)
+    window.location.href = common.config.kefu_link
+})
 </script>
 
 <template>
-  <div class="page h-full w-full">
-    <!-- <NavBar
-      title="客服"
-    /> -->
-
-    <div class="relative h-full w-full">
-      <div v-if="showChat" class="h-full w-full">
-        <!-- <div text-3xl class="absolute right-[7px] top-[10px] z-[9px]" @click="switchChat(false)">
-          <div i-carbon:close inline-block></div>
-        </div> -->
-
-        <iframe src="./test.html" frameborder="0" class="h-full w-full"></iframe>
-      </div>
-      <div v-else class="absolute bottom-[20px] right-[20px]" @click="switchChat(true)">
-        <img :src="kefu" class="w-[75px]" alt="" />
-      </div>
-    </div>
+  <div class="page h-full w-full flex-center text-assist4">
+    正在跳轉客服...
   </div>
 </template>
 
