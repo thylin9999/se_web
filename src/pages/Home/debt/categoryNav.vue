@@ -4,7 +4,7 @@ const common = useCommonStore()
 
 const navList = [
   {
-    name: '外匯',
+    name: '交易',
     path: '/trade',
     icon: 'i-carbon:currency',
   },
@@ -19,7 +19,7 @@ const navList = [
     icon: 'i-carbon:chart-line-data',
   },
   {
-    name: '24h',
+    name: '客服',
     path: '/customer',
     icon: 'i-carbon:headset',
   },

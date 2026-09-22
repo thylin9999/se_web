@@ -6,7 +6,7 @@ const title = computed(() => (route.query.title as string) || '富融 回饋金�
 
 const rebatePlans = [
   { plan: 'A', deposit: '500-1,000', reward: '58-88' },
-  { plan: 'B', deposit: '5,000', reward: '388' },
+  { plan: 'B', deposit: '10,000', reward: '888' },
   { plan: 'C', deposit: '30,000', reward: '2,888' },
   { plan: 'D', deposit: '50,000', reward: '3,888' },
   { plan: 'E', deposit: '100,000', reward: '8,888' },
