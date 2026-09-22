@@ -2,6 +2,7 @@
 import brandLogo from '~/assets/images/app/logo_notext.png'
 
 const router = useRouter()
+const user = useUserStore()
 
 function toMy() {
   if (userToken.getToken())
@@ -39,7 +40,7 @@ function toMy() {
         </div>
       </template>
       <div v-else class="home-header__avatar" @click="toMy">
-        <div i-carbon:user-avatar class="text-[22px] text-[#FF6600]"></div>
+        <UserAvatar size="sm" :src="user.userInfo.url_img" />
       </div>
     </div>
   </div>
@@ -114,13 +115,6 @@ function toMy() {
   }
 
   &__avatar {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 34px;
-    height: 34px;
-    background: #fff7f0;
-    border-radius: 50%;
     cursor: pointer;
 
     &:active {

@@ -27,11 +27,7 @@ async function afterRead(file: any) {
     <div class="flex items-start justify-between">
       <div class="min-w-0 flex items-center">
         <van-uploader :after-read="afterRead" disabled>
-          <UserAvatar
-            round
-            class="h-[54px] w-[54px]"
-            :src="user.userInfo.url_img"
-          />
+          <UserAvatar size="md" :src="user.userInfo.url_img" />
         </van-uploader>
         <div class="ml-[12px] min-w-0" @click="toPage('/my/userCenter')">
           <div class="flex items-center">

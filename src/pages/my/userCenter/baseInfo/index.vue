@@ -59,7 +59,7 @@ async function onSubmit(values: any) {
     <div class="w-full bg-white pb-[40px]">
       <div class="w-full flex-col-center pt-[20px]">
         <van-uploader :after-read="afterRead" disabled>
-          <UserAvatar round class="h-[64px] w-[64px]" :src="user.userInfo.url_img" />
+          <UserAvatar size="lg" :src="user.userInfo.url_img" />
         </van-uploader>
 
         <span class="mb-[16px] mt-[8px] font-500">完善基本資料</span>
