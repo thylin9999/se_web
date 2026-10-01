@@ -47,10 +47,6 @@ function toTrade() {
         <div i-carbon:fire class="hot-contracts__fire"></div>
         <span class="hot-contracts__title">熱門極速合約</span>
       </div>
-      <span class="hot-contracts__more" @click="toTrade">
-        更多合約
-        <div i-carbon:chevron-right class="text-[14px]"></div>
-      </span>
     </div>
 
     <div
@@ -127,19 +123,6 @@ function toTrade() {
     font-size: 18px;
     font-weight: 700;
     color: #222;
-  }
-
-  &__more {
-    display: flex;
-    align-items: center;
-    gap: 2px;
-    font-size: 13px;
-    color: #999;
-    cursor: pointer;
-
-    &:active {
-      opacity: 0.75;
-    }
   }
 }
 

@@ -1,0 +1,19 @@
+---
+description: 本机启动 stock/H5 前必须询问是否临时打开 PHP CORS，默认保持线上旧站（仅 Nginx CORS）
+alwaysApply: true
+---
+
+# 本机 CORS：先问再改
+
+线上与旧站一致：跨域只走 Nginx（`Access-Control-Allow-Origin *`），**不要**启用 `app/Http/Middleware/Cors.php`。
+
+`stock/app/Http/Kernel.php` 的 `$middleware` 里默认**没有** `\App\Http\Middleware\Cors::class`。这是后来为本机 H5 调本机 API 加过的，已还原，避免和线上 Nginx/CDN 头叠成两套 CORS。
+
+## 每次本机启动（artisan serve、H5 `npm run dev`、联调 3333→8000）必须先做
+
+1. **提醒用户**：本机 `Kernel.php` 当前没有 PHP CORS，浏览器从 `localhost:3333` 打本机 API 可能被跨域拦住。
+2. **询问**，未得到明确同意前不要改 `Kernel.php`、不要打开 `Cors::class`。
+3. 只有用户说「本机临时打开 CORS」才把 `\App\Http\Middleware\Cors::class` 加回 `$middleware`（放在 `TrustProxies` 后面）。
+4. 本机联调结束要上线/给用户上传代码时，必须再问是否把 `Cors::class` **去掉**，默认去掉后再上传。
+
+不要默认替用户打开 CORS。
