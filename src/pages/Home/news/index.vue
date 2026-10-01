@@ -7,36 +7,36 @@ import icon1 from '~/assets/images/home/news/icon1.png'
 import icon2 from '~/assets/images/home/news/icon2.png'
 import icon3 from '~/assets/images/home/news/icon3.png'
 
+const { t } = useI18n()
 const router = useRouter()
 const newsList = ref<any[]>([])
 
-// 根据设计稿调整了 options 数据结构，增加了 desc 和高亮字段
-const options = [
+const options = computed(() => [
   {
     id: 12,
-    title: '富融 回饋金活動',
-    desc: '限時優惠，最高回饋',
+    title: t('home.rebateActivity'),
+    desc: t('home.rebateDesc'),
     highlight: '1.2%',
     icon: icon1,
-    bgClass: 'bg-orange-50', // 图标背景色
+    bgClass: 'bg-orange-50',
   },
   {
     id: 13,
-    title: '投资者的提示',
-    desc: '了解最新',
-    highlight: '市场动态',
+    title: t('home.investorTip'),
+    desc: t('home.investorDesc'),
+    highlight: t('home.marketDynamic'),
     icon: icon2,
     bgClass: 'bg-blue-50',
   },
   {
     id: 16,
-    title: '防诈骗提醒',
-    desc: '保护您的',
-    highlight: '资金安全',
+    title: t('home.antiFraud'),
+    desc: t('home.antiFraudDesc'),
+    highlight: t('home.fundSafety'),
     icon: icon3,
     bgClass: 'bg-yellow-50',
   },
-]
+])
 
 function toPage(path: string) {
   router.push(path)
@@ -64,15 +64,15 @@ onMounted(() => {
       <div class="mb-[15px] flex items-end justify-between">
         <div class="flex items-baseline gap-[8px]">
           <h2 class="text-[20px] font-bold leading-none text-gray-900">
-            最新资讯
+            {{ t('home.latestNews') }}
           </h2>
-          <span class="text-[14px] leading-none text-gray-500">抓住好基会</span>
+          <span class="text-[14px] leading-none text-gray-500">{{ t('home.catchChance') }}</span>
         </div>
         <span
           class="cursor-pointer text-[15px] text-blue-600 hover:opacity-80"
           @click="toPage('zixun')"
         >
-          更多
+          {{ t('common.more') }}
         </span>
       </div>
 

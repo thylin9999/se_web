@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { showSuccessToast } from 'vant'
+const { t } = useI18n()
 
 const router = useRouter()
 const user = useUserStore()
@@ -37,37 +38,37 @@ async function onSubmit(values: any) {
 
 <template>
   <div class="add-page h-full w-full">
-    <NavBar title="添加中國銀聯" />
+    <NavBar :title="t('my.addUnionpay')" />
     <div class="w-full p-[15px]">
       <van-form label-width="70" @submit="onSubmit">
         <van-cell-group class="form-group">
           <van-field
-            v-model="state.card_name" name="card_name" label="姓名" required placeholder="請輸入持卡人姓名"
-            :rules="[{ required: true, message: '請輸入持卡人姓名' }]"
+            v-model="state.card_name" name="card_name" :label="t('my.name')" required :placeholder="t('my.pleaseCardName')"
+            :rules="[{ required: true, message: t('my.pleaseCardName') }]"
           />
           <van-field
-            v-model="state.card_number" name="card_number" label="卡號" required placeholder="請輸入中國銀聯號"
-            :rules="[{ required: true, message: '請輸入中國銀聯號' }]"
+            v-model="state.card_number" name="card_number" :label="t('my.cardNo')" required :placeholder="t('my.pleaseCardNo')"
+            :rules="[{ required: true, message: t('my.pleaseCardNo') }]"
           />
           <van-field
-            v-model="state.start_bank" name="start_bank" label="開戶行" required placeholder="請輸入開戶銀行"
-            :rules="[{ required: true, message: '請輸入開戶銀行' }]"
+            v-model="state.start_bank" name="start_bank" :label="t('my.openBank')" required :placeholder="t('my.pleaseOpenBank')"
+            :rules="[{ required: true, message: t('my.pleaseOpenBank') }]"
           />
-          <van-field v-model="state.province" name="province" label="開戶省份" placeholder="請輸入開戶省份" />
-          <van-field v-model="state.city" name="city" label="開戶城市" placeholder="請輸入開戶城市" />
-          <van-field v-model="state.branch_name" name="branch_name" label="支行名稱" placeholder="如:湖北武漢市工商銀行某某支行" />
+          <van-field v-model="state.province" name="province" :label="t('my.openProvince')" :placeholder="t('my.pleaseProvince')" />
+          <van-field v-model="state.city" name="city" :label="t('my.openCity')" :placeholder="t('my.pleaseCity')" />
+          <van-field v-model="state.branch_name" name="branch_name" :label="t('my.branchName')" :placeholder="t('my.branchExample')" />
           <van-field
             v-model="state.trade_password" :right-icon="!state.passwordStatus ? 'closed-eye' : 'eye-o'"
-            :type="!state.passwordStatus ? 'password' : 'text'" name="trade_password" label="支付密碼" required
-            placeholder="請填寫支付密碼" maxlength="6"
-            :rules="[{ required: true, message: '請填寫支付密碼' }, { pattern: /^\d{6}$/, message: '請填寫6位數字支付密碼' }]"
+            :type="!state.passwordStatus ? 'password' : 'text'" name="trade_password" :label="t('my.tradePassword')" required
+            :placeholder="t('my.pleaseTradePwd')" maxlength="6"
+            :rules="[{ required: true, message: t('my.pleaseTradePwd') }, { pattern: /^\d{6}$/, message: t('my.tradePwdRule') }]"
             @click-right-icon="state.passwordStatus = !state.passwordStatus"
           />
         </van-cell-group>
         <div class="mt-[20px] w-full flex-center">
           <div class="w-[300px]">
             <van-button type="primary" round block class="!text-[15px]" native-type="submit">
-              提交
+              {{ t('common.submit') }}
             </van-button>
           </div>
         </div>

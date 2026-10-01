@@ -1,4 +1,6 @@
 <script lang="ts" setup>
+const { t } = useI18n()
+
 const props = defineProps({
   room: {
     type: Object,
@@ -36,7 +38,7 @@ function startLoop() {
 
 <template>
   <div class="trade-count">
-    <span class="trade-count__label">交易人數</span>
+    <span class="trade-count__label">{{ t('trade.traders') }}</span>
     <span class="trade-count__value">{{ formatAmount(showValue, 0) }}</span>
   </div>
 </template>

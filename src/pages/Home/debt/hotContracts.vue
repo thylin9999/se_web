@@ -1,39 +1,40 @@
 <script setup lang="ts">
+const { t } = useI18n()
 import goldImg from '~/assets/images/home/contracts/gold.jpg'
 import oilImg from '~/assets/images/home/contracts/oil.jpg'
 import forexImg from '~/assets/images/home/contracts/forex.jpg'
 
 const router = useRouter()
 
-const contracts = [
+const contracts = computed(() => [
   {
-    name: '國際黃金',
-    pair: 'XAU/USD',
-    duration: '3分鐘期權',
-    tags: ['高流動性', 'T+0交易'],
+    name: t('trade.room4.contract'),
+    pair: t('trade.room4.pair'),
+    duration: t('trade.room4.duration'),
+    tags: [t('home.liquidity'), t('home.t0Trade')],
     image: goldImg,
     chartColor: '#FF6600',
     chartPath: 'M2 18 L8 14 L14 16 L20 10 L26 12 L32 6 L38 8',
   },
   {
-    name: '原油期貨',
-    pair: 'USOIL',
-    duration: '3分鐘交割',
-    tags: ['高流動性', 'T+0交易'],
+    name: t('trade.room3.contract'),
+    pair: t('trade.room3.pair'),
+    duration: t('trade.room3.duration'),
+    tags: [t('home.liquidity'), t('home.t0Trade')],
     image: oilImg,
     chartColor: '#22c55e',
     chartPath: 'M2 16 L8 12 L14 14 L20 8 L26 10 L32 14 L38 6',
   },
   {
-    name: '歐元/美元',
-    pair: 'EUR/USD',
-    duration: '極速指數',
-    tags: ['高流動性', 'T+0交易'],
+    name: t('trade.room2.contract'),
+    pair: t('trade.room2.pair'),
+    duration: t('trade.room2.duration'),
+    tags: [t('home.liquidity'), t('home.t0Trade')],
     image: forexImg,
     chartColor: '#FF6600',
     chartPath: 'M2 14 L8 16 L14 10 L20 12 L26 8 L32 10 L38 4',
   },
-]
+])
 
 function toTrade() {
   router.push('/trade')
@@ -45,10 +46,10 @@ function toTrade() {
     <div class="hot-contracts__header">
       <div class="hot-contracts__title-wrap">
         <div i-carbon:fire class="hot-contracts__fire"></div>
-        <span class="hot-contracts__title">熱門極速合約</span>
+        <span class="hot-contracts__title">{{ t('home.hotContracts') }}</span>
       </div>
       <span class="hot-contracts__more" @click="toTrade">
-        更多合約
+        {{ t('home.moreContracts') }}
         <div i-carbon:chevron-right class="text-[14px]"></div>
       </span>
     </div>
@@ -94,7 +95,7 @@ function toTrade() {
         </div>
 
         <button class="contract-card__btn" type="button" @click.stop="toTrade">
-          進入資金倉 / 立即做多空
+          {{ t('home.enterWarehouse') }}
         </button>
       </div>
     </div>

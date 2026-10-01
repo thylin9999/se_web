@@ -2,11 +2,12 @@
 import noticeTitle from '~/assets/images/home/notice_title123.png'
 import arrow from '~/assets/images/home/arrow-right.png'
 
+const { t } = useI18n()
 const notice = ref('')
 const router = useRouter()
 
 function fetchGetNotice() {
-  notice.value = '最新走勢，查看詳情來看看吧！'
+  notice.value = t('home.noticeTrend')
   // const res = await getNotice()
   // if (res.code === 200)
   //   notice.value = res.data?.data?.map((item: any, index: number) => `${index + 1}.${item.content}  `)?.join('')

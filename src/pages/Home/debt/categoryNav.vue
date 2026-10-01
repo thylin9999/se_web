@@ -1,29 +1,14 @@
 <script setup lang="ts">
+const { t } = useI18n()
 const router = useRouter()
 const common = useCommonStore()
 
-const navList = [
-  {
-    name: '交易',
-    path: '/trade',
-    icon: 'i-carbon:currency',
-  },
-  {
-    name: '定期',
-    path: '/deposit',
-    icon: 'i-carbon:time',
-  },
-  {
-    name: '走勢',
-    path: '/market',
-    icon: 'i-carbon:chart-line-data',
-  },
-  {
-    name: '客服',
-    path: '/customer',
-    icon: 'i-carbon:headset',
-  },
-]
+const navList = computed(() => [
+  { name: t('nav.trade'), path: '/trade', icon: 'i-carbon:currency' },
+  { name: t('nav.deposit'), path: '/deposit', icon: 'i-carbon:time' },
+  { name: t('nav.trend'), path: '/market', icon: 'i-carbon:chart-line-data' },
+  { name: t('nav.service'), path: '/customer', icon: 'i-carbon:headset' },
+])
 
 function toPage(path: string) {
   if (path === '/customer') {

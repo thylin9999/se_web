@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { showSuccessToast } from 'vant'
 
+const { t } = useI18n()
 const user = useUserStore()
 const router = useRouter()
 const { fetchGlobalUserInfo } = useGlobalData()
@@ -45,7 +46,7 @@ async function onSubmit(values: any) {
 
 <template>
   <div class="h-full w-full">
-    <NavBar title="支付密碼管理" />
+    <NavBar :title="t('my.tradePwdManage')" />
     <div class="w-full">
       <van-form @submit="onSubmit">
         <van-cell-group>
@@ -55,11 +56,11 @@ async function onSubmit(values: any) {
             :right-icon="!state.passwordStatus ? 'closed-eye' : 'eye-o'"
             :type="!state.passwordStatus ? 'password' : 'text'"
             name="trade_password"
-            label="舊支付密碼"
+            :label="t('my.oldTradePwd')"
             required
-            placeholder="请填写舊支付密碼"
+            :placeholder="t('my.pleaseOldTradePwd')"
             maxlength="6"
-            :rules="[{ required: true, message: '请填写舊支付密碼' }, { pattern: /^\d{6}$/, message: '請填寫6位數字支付密碼' }]"
+            :rules="[{ required: true, message: t('my.pleaseOldTradePwd') }, { pattern: /^\d{6}$/, message: t('my.tradePwdRule') }]"
             @click-right-icon="state.passwordStatus = !state.passwordStatus"
           />
           <van-field
@@ -67,11 +68,11 @@ async function onSubmit(values: any) {
             :right-icon="!state.newPasswordStatus ? 'closed-eye' : 'eye-o'"
             :type="!state.newPasswordStatus ? 'password' : 'text'"
             name="new_trade_password"
-            label="新支付密碼"
+            :label="t('my.newTradePwd')"
             required
-            placeholder="請填寫新支付密碼"
+            :placeholder="t('my.pleaseNewTradePwd')"
             maxlength="6"
-            :rules="[{ required: true, message: '請填寫新支付密碼' }, { pattern: /^\d{6}$/, message: '請填寫6位數字支付密碼' }]"
+            :rules="[{ required: true, message: t('my.pleaseNewTradePwd') }, { pattern: /^\d{6}$/, message: t('my.tradePwdRule') }]"
             @click-right-icon="state.newPasswordStatus = !state.newPasswordStatus"
           />
           <van-field
@@ -79,16 +80,16 @@ async function onSubmit(values: any) {
             :right-icon="!state.confirmPasswordStatus ? 'closed-eye' : 'eye-o'"
             :type="!state.confirmPasswordStatus ? 'password' : 'text'"
             name="confirm_trade_password"
-            label="確認密碼"
+            :label="t('auth.confirmPassword')"
             required
-            placeholder="請填寫確認密碼"
+            :placeholder="t('auth.pleaseConfirmPassword')"
             :rules="[
-              { required: true, message: '請填寫確認密碼' },
+              { required: true, message: t('auth.pleaseConfirmPassword') },
               {
                 validator: (val) => {
                   return val === state.new_trade_password;
                 },
-                message: '兩次密碼輸入不一致',
+                message: t('auth.passwordMismatch'),
               },
             ]"
             @click-right-icon="state.confirmPasswordStatus = !state.confirmPasswordStatus"
@@ -97,7 +98,7 @@ async function onSubmit(values: any) {
         <div class="mt-[40px] w-full flex-center">
           <div class="w-[300px]">
             <van-button round block type="primary" native-type="submit">
-              提交
+              {{ t('common.submit') }}
             </van-button>
           </div>
         </div>

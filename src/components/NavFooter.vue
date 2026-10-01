@@ -1,38 +1,18 @@
 <script setup lang="ts">
+const { t } = useI18n()
 const common = useCommonStore()
 const route = useRoute()
 const router = useRouter()
 
-const navList = [
-  {
-    name: '主頁',
-    path: '/',
-    icon: 'i-carbon:home',
-  },
-  {
-    name: '交易',
-    path: '/trade',
-    icon: 'i-carbon:wallet',
-  },
-  {
-    name: '客服',
-    path: '/customer',
-    icon: 'i-carbon:chat',
-    type: 'link',
-  },
-  {
-    name: '新聞',
-    path: '/zixun',
-    icon: 'i-carbon:book',
-  },
-  {
-    name: '我的',
-    path: '/my',
-    icon: 'i-carbon:user',
-  },
-]
+const navList = computed(() => [
+  { name: t('nav.home'), path: '/', icon: 'i-carbon:home' },
+  { name: t('nav.trade'), path: '/trade', icon: 'i-carbon:wallet' },
+  { name: t('nav.service'), path: '/customer', icon: 'i-carbon:chat', type: 'link' },
+  { name: t('nav.news'), path: '/zixun', icon: 'i-carbon:book' },
+  { name: t('nav.mine'), path: '/my', icon: 'i-carbon:user' },
+])
 
-function isActive(item: typeof navList[number]) {
+function isActive(item: (typeof navList.value)[number]) {
   if (item.path === '/')
     return route.path === '/'
   return route.path === item.path || route.path.startsWith(`${item.path}/`)

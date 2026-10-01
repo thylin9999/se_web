@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import trade_success from '~/assets/images/user/trade_success.png'
+const { t } = useI18n()
+const { billStatusType } = useTypeLabels()
 
 const route = useRoute()
 const state = reactive({
@@ -22,7 +24,7 @@ onMounted(() => {
 
 <template>
   <div class="record-page w-full">
-    <NavBar title="帳單記錄詳情" />
+    <NavBar :title="t('record.ledgerDetail')" />
     <div class="w-full">
       <div class="w-full bg-white p-[20px]">
         <div class="w-full flex-col-center">
@@ -33,12 +35,12 @@ onMounted(() => {
 
       <div class="mt-[8px] w-full bg-white">
         <van-cell-group>
-          <van-cell title="操作類型" :value="billStatusType[state.detail?.type]" />
-          <van-cell title="訂單號" :value="state.detail?.order_number" />
-          <van-cell title="操作前金額" :value="state.detail?.before_balance" />
-          <van-cell title="操作金額" :value="handleMoneySymbol(state.detail?.balance)" />
-          <van-cell title="操作後金額" :value="state.detail?.after_balance" />
-          <van-cell title="存入時間" :value="state.detail?.created_at" />
+          <van-cell :title="t('record.opType')" :value="billStatusType[state.detail?.type]" />
+          <van-cell :title="t('common.orderNo')" :value="state.detail?.order_number" />
+          <van-cell :title="t('record.beforeAmount')" :value="state.detail?.before_balance" />
+          <van-cell :title="t('record.opAmount')" :value="handleMoneySymbol(state.detail?.balance)" />
+          <van-cell :title="t('record.afterAmount')" :value="state.detail?.after_balance" />
+          <van-cell :title="t('record.inTime')" :value="state.detail?.created_at" />
         </van-cell-group>
       </div>
     </div>

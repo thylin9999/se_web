@@ -3,22 +3,23 @@ import bankCard from './bankCard.vue'
 import numberCard from './numberCard.vue'
 import hkCard from './hkCard.vue'
 
+const { t } = useI18n()
 const route = useRoute()
 const { id } = route.query as any
 </script>
 
 <template>
   <div class="wallet-page h-full w-full">
-    <NavBar title="個人錢包" />
+    <NavBar :title="t('my.personalWallet')" />
     <div class="w-full">
       <van-tabs v-model:active="id" color="#FF6600" title-active-color="#FF6600" line-width="28px">
-        <van-tab title="中國銀聯">
+        <van-tab :title="t('my.unionpay')">
           <bankCard />
         </van-tab>
-        <van-tab title="數字錢包">
+        <van-tab :title="t('my.cryptoWallet')">
           <numberCard />
         </van-tab>
-        <van-tab title="香港帳戶">
+        <van-tab :title="t('my.hkAccount')">
           <hkCard />
         </van-tab>
       </van-tabs>

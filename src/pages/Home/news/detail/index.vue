@@ -1,8 +1,9 @@
 <script setup lang="ts">
+const { t } = useI18n()
 const newsDetail = ref<any>()
 const route = useRoute()
 const acId = computed(() => String(route.query.id ?? ''))
-const title = computed(() => (route.query.title as string) || '富融 回饋金活動')
+const title = computed(() => (route.query.title as string) || t('rebate.title'))
 
 const rebatePlans = [
   { plan: 'A', deposit: '500-1,000', reward: '58-88' },
@@ -19,15 +20,15 @@ const rebatePlans = [
   { plan: 'L', deposit: '10,000,000', reward: '888,888' },
 ]
 
-const rebateRules = [
-  '用戶如未申請活動優惠並且進行有效認購則視為放棄該項方案回饋禮金。',
-  '用戶申請好運金後，需要達到相對應的認購額方可正常贖回。',
-  '用戶預約晉級好運金，未完成之前不可以進行任何操作，回饋禮金一經派送，不可退還。',
-  '用戶單次認購高、低，多、空或者高多、高空、低多、低空超過3個則視為違規認購。',
-  '用戶只享受首次入金優惠，如若發現同一支付方式、同一姓名、同一電話號碼的用戶存在套利行為，我司保留取消或回收會員優惠禮金的權利。',
-  '根據國家規定，如您中極值特碼100倍獎勵屬於偶然所得的收入，需根據國家稅收要求繳納20%的個人所得稅！此稅收由平臺代收、代繳！',
-  '本次優惠活動最終解釋權和裁決權歸《富融》所有，富融保留修改、暫停、終止該優惠活動等所有權利，歡迎光臨富融！',
-]
+const rebateRules = computed(() => [
+  t('rebate.rule1'),
+  t('rebate.rule2'),
+  t('rebate.rule3'),
+  t('rebate.rule4'),
+  t('rebate.rule5'),
+  t('rebate.rule6'),
+  t('rebate.rule7'),
+])
 
 async function fetchGetNews() {
   const res = await getNewsDetail({
@@ -73,19 +74,19 @@ onMounted(() => {
         </div>
 
         <p class="hero-brand">
-          富融專屬福利
+          {{ t('rebate.brand') }}
         </p>
         <div class="hero-title-wrap">
-          <span class="hero-badge">限時開放</span>
+          <span class="hero-badge">{{ t('rebate.limited') }}</span>
           <h1 class="hero-title">
-            回饋金
+            {{ t('rebate.cash') }}
           </h1>
           <p class="hero-en">
             CASH REBATE
           </p>
         </div>
         <p class="hero-slogan">
-          感恩會員 · 現金回饋
+          {{ t('rebate.slogan') }}
         </p>
         <div class="hero-wave"></div>
       </header>
@@ -93,7 +94,7 @@ onMounted(() => {
       <!-- 介绍条 -->
       <section class="intro-strip">
         <p>
-          富融為回饋新老用戶長期信任與支持，現推出「好運金」優惠。會員用戶達標首次入金，即可領取對應回饋禮金：
+          {{ t('rebate.intro') }}
         </p>
       </section>
 
@@ -101,15 +102,15 @@ onMounted(() => {
       <section class="plan-section">
         <div class="section-head">
           <span class="section-mark"></span>
-          <h2>活動方案</h2>
+          <h2>{{ t('rebate.plans') }}</h2>
           <span class="section-mark"></span>
         </div>
 
         <div class="plan-list">
           <div class="plan-thead">
-            <span>方案</span>
-            <span>首次入金</span>
-            <span>回饋禮金</span>
+            <span>{{ t('rebate.plan') }}</span>
+            <span>{{ t('rebate.firstDeposit') }}</span>
+            <span>{{ t('rebate.gift') }}</span>
           </div>
           <article
             v-for="item in rebatePlans"
@@ -127,7 +128,7 @@ onMounted(() => {
       <section class="rule-section">
         <div class="section-head light">
           <span class="section-mark"></span>
-          <h2>活動規則</h2>
+          <h2>{{ t('rebate.rules') }}</h2>
           <span class="section-mark"></span>
         </div>
         <div class="rule-board">
@@ -141,7 +142,7 @@ onMounted(() => {
       </section>
 
       <footer class="rebate-foot">
-        最終解釋權歸富融所有
+        {{ t('rebate.footer') }}
       </footer>
     </div>
 

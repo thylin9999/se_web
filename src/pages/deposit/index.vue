@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { showFailToast, showSuccessToast } from 'vant'
 import walletIcon from '~/assets/images/icons/wallet/outline-white.svg'
+const { t } = useI18n()
 
 const investInfo = ref<any>(null)
 const user = useUserStore()
@@ -71,7 +72,7 @@ function validate(type: string) {
 
   isValidate.value = value - rate.limit >= 0
   if (!isValidate.value)
-    showFailToast(`該套餐最低存入${rate.limit}`)
+    showFailToast(t('deposit.minAmount', { limit: rate.limit }))
 }
 
 // 转出
@@ -100,7 +101,7 @@ async function moveIn() {
   //   money = oneYear.value
 
   if (!money) {
-    showFailToast('请输入金额')
+    showFailToast(t('trade.pleaseMoney'))
     return
   }
   // validate(depositType.value === 1 ? 'oneday' : 'fifteen')
@@ -143,14 +144,14 @@ onUnmounted(() => {
 
 <template>
   <div class="deposit-page">
-    <NavBar title="定期存款" />
+    <NavBar :title="t('deposit.title')" />
 
     <div class="px-[16px] pb-[120px] pt-[12px]">
       <div class="asset-card">
         <div class="flex items-start justify-between">
           <div>
             <p class="text-[13px] text-white/90">
-              資產總額 (¥)
+              {{ t('deposit.totalAssets') }}
             </p>
             <p class="mt-[10px] text-[32px] font-600 leading-none text-white">
               {{ formatAmount(user.balance, 2) }}
@@ -161,7 +162,7 @@ onUnmounted(() => {
         <div class="mt-[18px] flex gap-[10px]">
           <div class="profit-box">
             <p class="text-[12px] text-white/85">
-              總收益
+              {{ t('deposit.totalIncome') }}
             </p>
             <p class="mt-[6px] text-[16px] font-500 text-white">
               {{ investInfo ? formatAmount(investInfo.total_income) : '0.00' }}
@@ -169,7 +170,7 @@ onUnmounted(() => {
           </div>
           <div class="profit-box">
             <p class="text-[12px] text-white/85">
-              昨日收益
+              {{ t('deposit.yesterdayIncome') }}
             </p>
             <p class="mt-[6px] text-[16px] font-500 text-white">
               {{ investInfo ? formatAmount(investInfo.yesterday_income) : '0.00' }}
@@ -180,7 +181,7 @@ onUnmounted(() => {
 
       <div class="mt-[20px]">
         <div class="section-title">
-          定期方案
+          {{ t('deposit.plans') }}
         </div>
 
         <div
@@ -189,7 +190,7 @@ onUnmounted(() => {
           @click="depositType = 1"
         >
           <div class="flex items-center">
-            <span class="plan-name">定{{ investInfo && investInfo.one_day }}天</span>
+            <span class="plan-name">{{ t('deposit.days', { n: investInfo && investInfo.one_day }) }}</span>
             <span class="plan-rate">
               <span i-carbon:chart-line-smooth class="mr-[2px] text-[14px]"></span>
               +{{ rateMap.oneDay.rate }}%
@@ -198,18 +199,18 @@ onUnmounted(() => {
           <div class="mt-[14px] flex items-end justify-between gap-[12px]">
             <div class="flex-1">
               <p class="mb-[6px] text-[12px] text-[#999]">
-                金額
+                {{ t('common.amount') }}
               </p>
               <van-field
                 v-model="oneday"
                 class="amount-field"
-                placeholder="請輸入金額"
+                :placeholder="t('common.pleaseAmount')"
                 type="number"
               />
             </div>
             <div class="min-w-[72px] text-right">
               <p class="mb-[6px] text-[12px] text-[#999]">
-                收益
+                {{ t('common.income') }}
               </p>
               <p class="text-[18px] font-600 text-[#FF6600]">
                 {{ onedayIncome }}
@@ -224,7 +225,7 @@ onUnmounted(() => {
           @click="depositType = 2"
         >
           <div class="flex items-center">
-            <span class="plan-name">定{{ investInfo && investInfo.fifteen_day }}天</span>
+            <span class="plan-name">{{ t('deposit.days', { n: investInfo && investInfo.fifteen_day }) }}</span>
             <span class="plan-rate">
               <span i-carbon:chart-line-smooth class="mr-[2px] text-[14px]"></span>
               +{{ rateMap.fifteen.rate }}%
@@ -233,18 +234,18 @@ onUnmounted(() => {
           <div class="mt-[14px] flex items-end justify-between gap-[12px]">
             <div class="flex-1">
               <p class="mb-[6px] text-[12px] text-[#999]">
-                金額
+                {{ t('common.amount') }}
               </p>
               <van-field
                 v-model="fifteen"
                 class="amount-field"
-                placeholder="請輸入金額"
+                :placeholder="t('common.pleaseAmount')"
                 type="number"
               />
             </div>
             <div class="min-w-[72px] text-right">
               <p class="mb-[6px] text-[12px] text-[#999]">
-                收益
+                {{ t('common.income') }}
               </p>
               <p class="text-[18px] font-600 text-[#FF6600]">
                 {{ fifteenIncome }}
@@ -257,10 +258,10 @@ onUnmounted(() => {
 
         <div class="btns mt-[28px] flex justify-center gap-[16px]">
           <button class="btn-out" type="button" @click="toDepositRecord">
-            轉出
+            {{ t('deposit.transferOut') }}
           </button>
           <button class="btn-in" type="button" @click="moveIn">
-            轉入
+            {{ t('deposit.transferIn') }}
           </button>
         </div>
       </div>

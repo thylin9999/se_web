@@ -7,44 +7,17 @@ import crjl from '~/assets/images/user/oftenNav/crjl.png'
 import zbjl from '~/assets/images/user/oftenNav/zdjl.png'
 import dqjl from '~/assets/images/user/oftenNav/dqjl.png'
 
+const { t } = useI18n()
 const router = useRouter()
-const navList = [
-  {
-    name: '登錄密碼',
-    path: '/my/userCenter/loginPassword',
-    icon: dlmm,
-  },
-  {
-    name: '支付密碼',
-    path: '/my/userCenter/tradePassword',
-    icon: zfmm,
-  },
-  {
-    name: '錢包',
-    path: '/my/userCenter/payCard',
-    icon: qbgl,
-  },
-  {
-    name: '交易詳情',
-    path: '/my/tradeRecord',
-    icon: jyjl,
-  },
-  {
-    name: '入金記錄',
-    path: '/my/rechargeRecord',
-    icon: crjl,
-  },
-  {
-    name: '帳單記錄',
-    path: '/my/ledgerRecord',
-    icon: zbjl,
-  },
-  {
-    name: '定期詳情',
-    path: '/my/terminalRecord',
-    icon: dqjl,
-  },
-]
+const navList = computed(() => [
+  { name: t('my.loginPassword'), path: '/my/userCenter/loginPassword', icon: dlmm },
+  { name: t('my.tradePassword'), path: '/my/userCenter/tradePassword', icon: zfmm },
+  { name: t('my.wallet'), path: '/my/userCenter/payCard', icon: qbgl },
+  { name: t('my.tradeDetail'), path: '/my/tradeRecord', icon: jyjl },
+  { name: t('my.rechargeRecord'), path: '/my/rechargeRecord', icon: crjl },
+  { name: t('my.ledgerRecord'), path: '/my/ledgerRecord', icon: zbjl },
+  { name: t('my.terminalRecord'), path: '/my/terminalRecord', icon: dqjl },
+])
 
 function toPage(path: string) {
   router.push(path)
@@ -54,7 +27,7 @@ function toPage(path: string) {
 <template>
   <div class="often-card w-full">
     <div class="px-[16px] pb-[8px] pt-[16px]">
-      <span class="text-[16px] font-700 text-[#222]">常用功能</span>
+      <span class="text-[16px] font-700 text-[#222]">{{ t('my.oftenTitle') }}</span>
     </div>
 
     <div class="grid-wrap px-[8px] pb-[12px]">

@@ -6,6 +6,8 @@ import hkBankCard from './hkBankCard/index.vue'
 import numberCard from './numberCard/index.vue'
 import iconRecord from '~/assets/images/icons/icon_record_sh.png'
 
+const { t } = useI18n()
+
 const active = ref(0)
 const router = useRouter()
 const state = reactive({
@@ -30,10 +32,10 @@ watch(active, (newValue) => {
         })
         if ((newValue === 0 && !bolCard) || (newValue === 2 && !bolHKB)) {
           showConfirmDialog({
-            title: '溫馨提示',
-            message: newValue === 2 ? '您還沒有綁定香港帳戶，確定去綁定嗎？' : '您還沒有綁定中國銀聯，確定去綁定嗎？',
+            title: t('common.tip'),
+            message: newValue === 2 ? t('withdraw.bindHk') : t('withdraw.bindUnionpay'),
             className: 'app-dialog',
-            confirmButtonText: '去綁定',
+            confirmButtonText: t('common.goBind'),
           }).then((_) => {
             router.push(`/my/userCenter/payCard?id=${newValue}`)
           })
@@ -48,10 +50,10 @@ watch(active, (newValue) => {
     getWallet().then((res) => {
       if (res.code === 200 && res.data?.items?.length === 0) {
         showConfirmDialog({
-          title: '溫馨提示',
-          message: '您還沒有綁定數字錢包，確定去綁定嗎？',
+          title: t('common.tip'),
+          message: t('withdraw.bindCrypto'),
           className: 'app-dialog',
-          confirmButtonText: '確定',
+          confirmButtonText: t('common.confirm'),
         }).then((_) => {
           router.push('/my/userCenter/payCard?id=1')
         })
@@ -66,18 +68,18 @@ watch(active, (newValue) => {
 
 <template>
   <div class="withdraw-page w-full">
-    <NavBar title="贖回">
-      <img class="record-icon" :src="iconRecord" alt="出金記錄" @click="toPage('/my/withdrawRecord')" />
+    <NavBar :title="t('withdraw.title')">
+      <img class="record-icon" :src="iconRecord" :alt="t('record.withdraw')" @click="toPage('/my/withdrawRecord')" />
     </NavBar>
 
     <van-tabs v-model:active="active" class="withdraw-tabs">
-      <van-tab title="中國銀聯">
+      <van-tab :title="t('my.unionpay')">
         <bankCard :card_id="state.wallet_id" />
       </van-tab>
-      <van-tab title="數字錢包">
+      <van-tab :title="t('my.cryptoWallet')">
         <numberCard :wallet_id="state.wallet_id" />
       </van-tab>
-      <van-tab title="香港帳戶">
+      <van-tab :title="t('my.hkAccount')">
         <hkBankCard :card_id="state.wallet_id" />
       </van-tab>
     </van-tabs>

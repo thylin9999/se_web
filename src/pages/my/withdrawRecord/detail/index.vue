@@ -4,6 +4,8 @@ import { showSuccessToast } from 'vant'
 import trade_success from '~/assets/images/user/trade_success.png'
 import trade_error from '~/assets/images/user/trade_error.png'
 import loading_gif from '~/assets/images/user/loading.gif'
+const { t } = useI18n()
+const { withdrawStatusType } = useTypeLabels()
 
 const route = useRoute()
 const state = reactive({
@@ -22,7 +24,7 @@ async function fetchGetUserWithdrawRecord() {
 
 function handleCopy(val: string) {
   copy(val)
-  showSuccessToast('複製成功')
+  showSuccessToast(t('common.copySuccess'))
 }
 
 onMounted(() => {
@@ -32,7 +34,7 @@ onMounted(() => {
 
 <template>
   <div class="record-page w-full">
-    <NavBar title="出金記錄詳情" />
+    <NavBar :title="t('record.withdrawDetail')" />
     <div class="w-full">
       <div class="w-full bg-white p-[20px]">
         <div v-if="state.detail?.status === 1" class="w-full flex-col-center">
@@ -45,26 +47,26 @@ onMounted(() => {
         </div>
         <div v-if="state.detail?.status === 3" class="w-full flex-col-center">
           <img class="w-[75px]" :src="loading_gif" alt="" />
-          <span class="my-[14px] font-500 text-[#E07A3A]">申請中</span>
+          <span class="my-[14px] font-500 text-[#E07A3A]">{{ t('type.applying') }}</span>
         </div>
       </div>
 
       <div class="mt-[8px] w-full bg-white">
         <van-cell-group>
-          <van-cell title="類型" value="贖回" />
-          <van-cell title="贖回金額" :value=" handleMoneySymbol(state.detail?.money)" />
-          <van-cell title="訂單號" :value="state.detail?.order_number">
+          <van-cell :title="t('common.type')" :value="t('withdraw.title')" />
+          <van-cell :title="t('record.withdrawAmount')" :value=" handleMoneySymbol(state.detail?.money)" />
+          <van-cell :title="t('common.orderNo')" :value="state.detail?.order_number">
             <template #right-icon>
               <div
                 class="copy-btn"
                 @click="handleCopy(state.detail?.order_number)"
               >
-                複製
+                {{ t('common.copy') }}
               </div>
             </template>
           </van-cell>
-          <van-cell title="狀態" :value="withdrawStatusType[state.detail?.status]" />
-          <van-cell title="贖回時間" :value="state.detail?.created_at" />
+          <van-cell :title="t('common.status')" :value="withdrawStatusType[state.detail?.status]" />
+          <van-cell :title="t('record.withdrawTime')" :value="state.detail?.created_at" />
         </van-cell-group>
       </div>
     </div>

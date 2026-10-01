@@ -5,44 +5,30 @@ import hkCard from '~/assets/images/icons/deposit/hk.png'
 import metalCard from '~/assets/images/icons/deposit/metal.png'
 import numberCard from '~/assets/images/icons/deposit/crypto.png'
 import iconCr from '~/assets/images/icons/icon_Cr.png'
+const { t } = useI18n()
 
 const router = useRouter()
 const common = useCommonStore()
-const cardNavList = [
-  {
-    icon: bankCard,
-    cardName: '中國銀聯存入',
-    des: `單筆 ${common.config.depost_min}  -  ${common.config.depost_max}`,
-    path: '/my/deposit/bankCard',
-  },
-  {
-    icon: hkCard,
-    cardName: '香港帳戶存入',
-    des: `單筆 ${common.config.depost_min}  -  ${common.config.depost_max}`,
-    path: '/my/deposit/hkBankCard',
-  },
-  {
-    icon: metalCard,
-    cardName: '貴金屬存入',
-    des: `單筆 ${common.config.depost_min}  -  ${common.config.depost_max}`,
-    path: '/my/deposit/metalCard',
-  },
-  {
-    icon: numberCard,
-    cardName: '數字貨幣存入',
-    des: `單筆 ${common.config.depost_min}  -  ${common.config.depost_max}`,
-    path: '/my/deposit/numberCard',
-  },
-]
+const cardNavList = computed(() => {
+  const min = common.config.depost_min
+  const max = common.config.depost_max
+  const des = t('deposit.perTx', { min, max })
+  return [
+    { icon: bankCard, cardName: t('deposit.unionpay'), des, path: '/my/deposit/bankCard' },
+    { icon: hkCard, cardName: t('deposit.hk'), des, path: '/my/deposit/hkBankCard' },
+    { icon: metalCard, cardName: t('deposit.metal'), des, path: '/my/deposit/metalCard' },
+    { icon: numberCard, cardName: t('deposit.crypto'), des, path: '/my/deposit/numberCard' },
+  ]
+})
 
 const user = useUserStore()
 function toPage(path: string) {
   if (!user.userInfo.real_name) {
     showConfirmDialog({
-      title: '溫馨提示',
-      message: '您還未完善個人資料',
+      title: t('common.tip'),
+      message: t('common.profileIncomplete'),
       className: 'app-dialog',
-      confirmButtonText: '確定',
+      confirmButtonText: t('common.confirm'),
     }).then((result) => {
       router.push('/my/userCenter/baseInfo')
     })
@@ -58,7 +44,7 @@ function toCr() {
 
 <template>
   <div class="deposit-page w-full">
-    <NavBar title="入金方式">
+    <NavBar :title="t('deposit.method')">
       <img class="w-[24px]" :src="iconCr" alt="" @click="toCr" />
     </NavBar>
     <div class="deposit-list w-full flex-col-center p-[20px]">

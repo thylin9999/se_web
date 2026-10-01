@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { showFailToast, showSuccessToast } from 'vant'
 import { formatMoney1, formatToNumber } from '~/utils/tools'
+const { t } = useI18n()
 
 const amountList = ['500', '5000', '10000', '20000', '50000', '100000', '200000', '500000']
 const { toNewWindow } = useNewWindow()
@@ -35,16 +36,16 @@ function handleAmount(val: string) {
 function toNext() {
   state.money = formatToNumber(state.formatMoney)
   if (!state.name) {
-    showFailToast('請輸入存款人姓名')
+    showFailToast(t('deposit.pleaseDepositorInput'))
     return
   }
   if (!state.money) {
-    showFailToast('請輸入充值金額')
+    showFailToast(t('deposit.pleaseRechargeAmount'))
     return
   }
 
   if (!isPositiveInteger.test(state.money)) {
-    showFailToast('請輸入正整數')
+    showFailToast(t('common.pleasePositiveInt'))
   }
   else if (
     !(
@@ -54,7 +55,7 @@ function toNext() {
     )
   ) {
     showFailToast(
-      `單筆入金範圍：${common.config.depost_min} - ${common.config.depost_max}`,
+      t('deposit.depositRange', { min: common.config.depost_min, max: common.config.depost_max }),
     )
   }
   else {
@@ -86,23 +87,23 @@ function formatter(value: string) {
 
 <template>
   <div class="deposit-sub-page h-full w-full">
-    <NavBar :title="state.ifUsaAccount ? '美元帳戶存入' : '中國銀聯存入'" />
+    <NavBar :title="state.ifUsaAccount ? t('deposit.usd') : t('deposit.unionpay')" />
     <div class="w-full p-[20px]">
       <h2 v-if="!state.isNext" class="mb-[10px] text-md">
-        存款金額
+        {{ t('deposit.depositAmountLabel') }}
       </h2>
       <van-form @submit="onSubmit">
         <template v-if="!state.isNext">
           <van-field
             v-model="state.formatMoney" :formatter="formatter" format-trigger="onChange" class="app-money"
-            name="money" label="￥" placeholder="請輸入存款金額" :rules="[
-              { required: true, message: '請輸入存款金額' },
+            name="money" label="￥" :placeholder="t('deposit.depositAmount')" :rules="[
+              { required: true, message: t('deposit.depositAmount') },
               {
                 validator: (value) => {
                   const val = formatToNumber(value)
                   return isPositiveNumber.test(val)
                 },
-                message: '請輸入正整數',
+                message: t('common.pleasePositiveInt'),
               },
               {
                 validator: (value) => {
@@ -113,20 +114,20 @@ function formatter(value: string) {
                     && +val > 0
                   )
                 },
-                message: `單筆入金範圍：${formatMoney1(common.config.depost_min)} - ${formatMoney1(common.config.depost_max)}`,
+                message: t('deposit.depositRange', { min: formatMoney1(common.config.depost_min), max: formatMoney1(common.config.depost_max) }),
               }]"
             @update:model-value="(value:any) => {
               state.currentAmount = value.replace(/\D/g, '')
             }"
           />
           <div class="mt-[10px] w-full flex-start-center py-[10px] text-sm">
-            <span class="text-assist7">單筆存款限額：</span>
+            <span class="text-assist7">{{ t('deposit.limitLabel') }}</span>
             <span class="text-[#222]">{{ formatMoney1(common.config.depost_min) }} - {{
               formatMoney1(common.config.depost_max) }}￥
             </span>
           </div>
           <h2 class="my-[20px] text-md">
-            選擇金額
+            {{ t('deposit.chooseAmount') }}
           </h2>
           <div class="flex-start-center-warp">
             <div
@@ -144,15 +145,15 @@ function formatter(value: string) {
           </div>
           <div class="mt-[10px] w-full border-b-solid border-light">
             <van-field
-              v-model="state.name" name="name" label="存款人姓名" placeholder="請填寫存款人姓名"
-              :rules="[{ required: true, message: '請填寫存款人姓名' }]"
+              v-model="state.name" name="name" :label="t('deposit.depositor')" :placeholder="t('deposit.pleaseDepositor')"
+              :rules="[{ required: true, message: t('deposit.pleaseDepositor') }]"
             />
           </div>
 
           <div class="mt-[30px] w-full flex-center">
             <div class="w-[300px]">
               <van-button color="#FF6600" round block native-type="submit" @click="toNext">
-                提交
+                {{ t('common.submit') }}
               </van-button>
             </div>
           </div>
@@ -161,45 +162,45 @@ function formatter(value: string) {
           <div class="">
             <div @click="toPage('/customer')">
               <van-field
-                name="card_name" label="收款銀行" required placeholder="請聯繫在線客服獲取收款銀行"
-                :rules="[{ message: '請輸入收款銀行' }]"
+                name="card_name" :label="t('deposit.recvBank')" required :placeholder="t('deposit.pleaseRecvBank')"
+                :rules="[{ message: t('deposit.pleaseRecvBank') }]"
               />
               <van-field
-                name="card_name" label="收款戶名" required placeholder="請聯繫在線客服獲取收款戶名"
-                :rules="[{ message: '請輸入收款戶名' }]"
+                name="card_name" :label="t('deposit.recvName')" required :placeholder="t('deposit.pleaseRecvName')"
+                :rules="[{ message: t('deposit.pleaseRecvName') }]"
               />
               <van-field
-                name="card_name" label="收款賬號" required placeholder="請聯繫在線客服獲取收款賬號"
-                :rules="[{ message: '請輸入收款賬號' }]"
+                name="card_name" :label="t('deposit.recvAccount')" required :placeholder="t('deposit.pleaseRecvAccount')"
+                :rules="[{ message: t('deposit.pleaseRecvAccount') }]"
               />
               <van-field
                 v-if="!state.ifUsaAccount"
-                name="card_name" label="開戶支行" required placeholder="請聯繫在線客服獲取開戶支行"
-                :rules="[{ message: '請輸入開戶支行' }]"
+                name="card_name" :label="t('deposit.recvBranch')" required :placeholder="t('deposit.pleaseRecvBranch')"
+                :rules="[{ message: t('deposit.pleaseRecvBranch') }]"
               />
             </div>
             <template v-if="state.ifUsaAccount">
               <div class="text-[15px] lh-[50px] text-assist3">
-                <p>存款人信息</p>
+                <p>{{ t('deposit.depositorInfo') }}</p>
                 <div>
-                  <span class="mr-[14px] display-inline-block w-[75px]">存款金額</span>
+                  <span class="mr-[14px] display-inline-block w-[75px]">{{ t('deposit.depositAmountLabel') }}</span>
                   <span>{{ state.usaMoney }}</span>
                 </div>
                 <div>
-                  <span class="mr-[14px] display-inline-block w-[75px]">存款人姓名</span>
+                  <span class="mr-[14px] display-inline-block w-[75px]">{{ t('deposit.depositor') }}</span>
                   <span>{{ state.usaName }}</span>
                 </div>
               </div>
             </template>
             <template v-else>
               <div class="text-[15px] lh-[50px] text-assist3">
-                <p>存款人信息</p>
+                <p>{{ t('deposit.depositorInfo') }}</p>
                 <div>
-                  <span class="mr-[14px] display-inline-block w-[75px]">存款金額</span>
+                  <span class="mr-[14px] display-inline-block w-[75px]">{{ t('deposit.depositAmountLabel') }}</span>
                   <span>{{ state.money }}</span>
                 </div>
                 <div>
-                  <span class="mr-[14px] display-inline-block w-[75px]">存款人姓名</span>
+                  <span class="mr-[14px] display-inline-block w-[75px]">{{ t('deposit.depositor') }}</span>
                   <span>{{ state.name }}</span>
                 </div>
               </div>
@@ -208,11 +209,11 @@ function formatter(value: string) {
 <!--            <div class="text-[15px] lh-[50px] text-[#323233]">-->
 <!--              <p>存款人信息</p>-->
 <!--              <div>-->
-<!--                <span class="mr-[14px] display-inline-block w-[75px]">存款金額</span>-->
+<!--                <span class="mr-[14px] display-inline-block w-[75px]">{{ t('deposit.depositAmountLabel') }}</span>-->
 <!--                <span>{{ state.money }}</span>-->
 <!--              </div>-->
 <!--              <div>-->
-<!--                <span class="mr-[14px] display-inline-block w-[75px]">存款人姓名</span>-->
+<!--                <span class="mr-[14px] display-inline-block w-[75px]">{{ t('deposit.depositor') }}</span>-->
 <!--                <span>{{ state.name }}</span>-->
 <!--              </div>-->
 <!--            </div>-->
@@ -221,7 +222,7 @@ function formatter(value: string) {
             <div class="mt-[30px] w-full flex-center">
               <div class="w-[300px]">
                 <van-button color="#FF6600" round block class="!text-[15px]" native-type="submit">
-                  請完成支付後 提交訂單
+                  {{ t('deposit.submitAfterPay') }}
                 </van-button>
               </div>
             </div>
@@ -229,31 +230,31 @@ function formatter(value: string) {
         </template>
       </van-form>
       <div class="light-[16px] mt-[40px] w-full lh-[18px] text-assist8">
-        <p>溫馨提醒</p>
+        <p>{{ t('deposit.warmTip') }}</p>
         <p class="mt-[8px]">
-          <span class="text-[#FF6600]">為確保您的款項及時到賬，</span>
-          <span>請您留意以下內容</span>
+          <span class="text-[#FF6600]">{{ t('deposit.metalTip1') }}</span>
+          <span>{{ t('deposit.metalTip2') }}</span>
         </p>
         <p class="mt-[8px]">
-          1.公司入款賬號不定時更換，每次付款之前請認真核對賬號再付款，避免造成不必要的損失；
+          {{ t('deposit.extraRule1') }}
         </p>
         <p class="mt-[8px]">
-          2.完成轉賬後請聯繫在線客服提供用戶名幫你確認是否到賬；
+          {{ t('deposit.extraRule2') }}
         </p>
         <p class="mt-[8px]">
-          3.請如實填寫大概入金時間；
+          {{ t('deposit.extraRule3') }}
         </p>
         <template v-if="state.ifUsaAccount">
           <p class="mt-[8px]">
-            4.轉賬完成後請保留單據為核對證明
+            {{ t('deposit.extraRule4alt') }}
           </p>
         </template>
         <template>
           <p class="mt-[8px]">
-            4.請勿存入非整數金額（如存1000.32），以便財務查收；
+            {{ t('deposit.extraRule4') }}
           </p>
           <p class="mt-[8px]">
-            5.轉賬完成後請保留單據為核對證明
+            {{ t('deposit.extraRule5') }}
           </p>
         </template>
 

@@ -44,7 +44,15 @@ export default defineConfig({
     Layouts(),
 
     AutoImport({
-      imports: ['vue', 'vue-router', '@vueuse/head', '@vueuse/core'],
+      imports: [
+        'vue',
+        'vue-router',
+        '@vueuse/head',
+        '@vueuse/core',
+        {
+          'vue-i18n': ['useI18n'],
+        },
+      ],
       dts: 'src/auto-imports.d.ts',
       dirs: [
         'src/stores',
@@ -53,6 +61,7 @@ export default defineConfig({
         'src/enums',
         'src/api',
         'src/hooks',
+        'src/composables',
         'src/utils',
       ],
       vueTemplate: true,

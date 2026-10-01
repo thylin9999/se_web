@@ -4,10 +4,11 @@ import icon_yhk from '~/assets/images/icons/icon_yhk.png'
 import icon_appxz from '~/assets/images/icons/icon_appxz.png'
 import icon_kf from '~/assets/images/icons/icon_kf.png'
 
+const { t } = useI18n()
 const { toNewWindow } = useNewWindow()
 const common = useCommonStore()
 const router = useRouter()
-const navList = [
+const navList = computed(() => [
   // {
   //   name: '银行卡',
   //   path: '/my/userCenter/payCard',
@@ -16,14 +17,14 @@ const navList = [
 
   // },
   {
-    name: '定期',
+    name: t('nav.deposit'),
     path: '/deposit',
     icon: icon_dq,
     type: 'route',
   },
 
   {
-    name: '錢包管理',
+    name: t('home.walletManage'),
     path: '/my/userCenter/payCard',
     icon: icon_yhk,
     type: 'route',
@@ -35,18 +36,18 @@ const navList = [
   //   type: 'link',
   // },
   {
-    name: '下載',
+    name: t('home.download'),
     path: '/maintain',
     icon: icon_appxz,
     type: 'route',
   },
   {
-    name: '客服',
+    name: t('nav.service'),
     path: common.config.kefu_link,
     icon: icon_kf,
     type: 'link',
   },
-]
+])
 
 function toPage(type: string, path: string) {
   if (type === 'route')

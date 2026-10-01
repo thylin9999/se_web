@@ -1,4 +1,5 @@
 <script setup lang="ts">
+const { t } = useI18n()
 const user = useUserStore()
 </script>
 
@@ -6,7 +7,7 @@ const user = useUserStore()
   <div class="balance-wrap">
     <div class="balance-card">
       <p class="balance-card__label">
-        帳戶餘額（¥）
+        {{ t('my.accountBalanceYen') }}
       </p>
       <p class="balance-card__amount">
         {{ formatAmount(user.balance, 2) }}

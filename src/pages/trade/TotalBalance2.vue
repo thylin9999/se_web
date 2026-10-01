@@ -1,27 +1,23 @@
 <script lang="ts" setup>
 import walletIcon from '~/assets/images/icons/wallet/outline-white.svg'
+const { t } = useI18n()
 
 const props = defineProps({
   noimg: String,
   title: String,
   ifFlag: Boolean,
-  balanceLabel: {
-    type: String,
-    default: '帳戶餘額',
-  },
+  balanceLabel: String,
   showStats: {
     type: Boolean,
     default: true,
   },
-  subLabel: {
-    type: String,
-    default: '今日獲利',
-  },
-  modeLabel: {
-    type: String,
-    default: '極速期貨',
-  },
+  subLabel: String,
+  modeLabel: String,
 })
+
+const balanceText = computed(() => props.balanceLabel || t('my.accountBalance'))
+const subText = computed(() => props.subLabel || t('my.todayProfit'))
+const modeText = computed(() => props.modeLabel || t('trade.speedFutures'))
 
 const { fetchGetUserBalance, fetchGlobalUserInfo } = useGlobalData()
 const user = useUserStore()
@@ -60,7 +56,7 @@ onUnmounted(() => {
       <div class="trade-balance__main">
         <div class="trade-balance__info">
           <p class="trade-balance__label">
-            {{ balanceLabel }}
+            {{ balanceText }}
           </p>
           <p class="trade-balance__amount">
             <span class="trade-balance__currency">NT$</span>
@@ -68,7 +64,7 @@ onUnmounted(() => {
           </p>
           <div v-if="showStats" class="trade-balance__badge">
             <div i-carbon:chart-line-smooth class="text-[12px]"></div>
-            <span>{{ modeLabel }}</span>
+            <span>{{ modeText }}</span>
           </div>
         </div>
         <div v-if="!noimg" class="trade-balance__wallet">
@@ -78,13 +74,13 @@ onUnmounted(() => {
 
       <div v-if="showStats" class="trade-balance__stats">
         <div class="trade-balance__stat">
-          <span class="trade-balance__stat-label">{{ subLabel }}</span>
+          <span class="trade-balance__stat-label">{{ subText }}</span>
           <span class="trade-balance__stat-value">
             NT$ {{ formatAmount(user.userInfo?.profit ?? 0, 2) }}
           </span>
         </div>
         <div class="trade-balance__stat">
-          <span class="trade-balance__stat-label">交易時間</span>
+          <span class="trade-balance__stat-label">{{ t('trade.tradeTime') }}</span>
           <span class="trade-balance__stat-value">7×24 T+0</span>
         </div>
       </div>

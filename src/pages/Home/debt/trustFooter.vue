@@ -1,31 +1,32 @@
 <script setup lang="ts">
+const { t } = useI18n()
 const router = useRouter()
 
-const items = [
+const items = computed(() => [
   {
     id: 12,
-    title: '回饋活動',
+    title: t('home.rebateNav'),
     icon: 'i-carbon:gift',
     color: '#FF6600',
     bg: '#fff7f0',
   },
   {
     id: 13,
-    title: '投資提示',
+    title: t('home.investTipNav'),
     icon: 'i-carbon:information-filled',
     color: '#3B82F6',
     bg: '#f0f7ff',
   },
   {
     id: 16,
-    title: '謹防詐騙',
+    title: t('home.antiFraudNav'),
     icon: 'i-carbon:security',
     color: '#D97706',
     bg: '#fffbeb',
   },
-]
+])
 
-function toDetail(item: typeof items[number]) {
+function toDetail(item: (typeof items.value)[number]) {
   router.push(`/home/news/detail?id=${item.id}&title=${item.title}`)
 }
 </script>

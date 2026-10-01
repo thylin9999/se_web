@@ -1,4 +1,7 @@
 <script setup lang="ts">
+const { t } = useI18n()
+const { roomType } = useTypeLabels()
+const roomOptions = ref<{ label: string, value: number }[]>([])
 // const roomImageType: Record<number, string> = {
 //   5: icon_bin_pt,
 //   4: icon_bin_gb,
@@ -17,37 +20,23 @@ const state = reactive({
   recordList: [] as any,
   room_id: undefined as any,
   date_id: undefined as any,
-  binTypeList: [{
-    label: '全部',
-    value: 0,
-  }],
 })
 const router = useRouter()
-const recordTypeList = [
-  {
-    label: '交易倉位',
-    value: 1,
-  },
-  {
-    label: '時間選擇',
-    value: 2,
-  },
-]
+const recordTypeList = computed(() => [
+  { label: t('record.tradePosition'), value: 1 },
+  { label: t('common.timeSelect'), value: 2 },
+])
 
-const timeTypeList = [
-  {
-    label: '昨天',
-    value: 2,
-  },
-  {
-    label: '今天',
-    value: 1,
-  },
-  {
-    label: '近7天',
-    value: 3,
-  },
-]
+const timeTypeList = computed(() => [
+  { label: t('common.yesterday'), value: 2 },
+  { label: t('common.today'), value: 1 },
+  { label: t('common.last7days'), value: 3 },
+])
+
+const binTypeList = computed(() => [
+  { label: t('common.all'), value: 0 },
+  ...roomOptions.value,
+])
 
 function changeRecordType(type: number) {
   if (type !== state.recordValue) {
@@ -98,7 +87,7 @@ async function fetchGetRooms() {
         value: item.id,
       }
     })
-    state.binTypeList = [...state.binTypeList, ...list]
+    roomOptions.value = list || []
   }
 }
 
@@ -135,7 +124,7 @@ watch(() => [state.binValue, state.timeValue], (newValue, oldValue) => {
 
 <template>
   <div class="record-page w-full">
-    <NavBar title="交易詳情" />
+    <NavBar :title="t('record.trade')" />
 
     <div class="w-full bg-white p-[20px]">
       <div class="flex-start-center border-b-solid border-light pb-[20px]">
@@ -150,12 +139,12 @@ watch(() => [state.binValue, state.timeValue], (newValue, oldValue) => {
         </div>
       </div>
       <p class="my-[14px] text-sm">
-        當前系統支持查詢最近7天的交易詳情
+        {{ t('common.recent7') }}
       </p>
 
       <div v-if="state.recordValue === 1" class="w-full flex-start-center-warp">
         <div
-          v-for="(item, index) in state.binTypeList"
+          v-for="(item, index) in binTypeList"
           :key="index"
           class="chip mb-[10px] mr-[10px] h-[28px] flex-center rounded-[14px] bg-assist9 px-[18px]"
           :class="state.binValue === item.value ? 'chip-active' : ''"
@@ -193,7 +182,7 @@ watch(() => [state.binValue, state.timeValue], (newValue, oldValue) => {
             <span class="mt-[6px]">{{ roomType[item.room_id] }}</span>
           </div>
           <div class="mr-[10px] flex-col-center-end">
-            <span class="mb-[6px] text-[#FF6600]" :class="item.change_money > 0 ? 'text-[#00c608]' : ''">{{ item.status === 3 ? '匹配中' : item.change_money }}</span>
+            <span class="mb-[6px] text-[#FF6600]" :class="item.change_money > 0 ? 'text-[#00c608]' : ''">{{ item.status === 3 ? t('type.matching') : item.change_money }}</span>
             <span class="text-sm text-assist8">{{ item.issue }}</span>
           </div>
           <div i-carbon:chevron-right class="text-lg text-[#FF6600]"></div>

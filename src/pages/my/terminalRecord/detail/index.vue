@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { showSuccessToast } from 'vant'
 import trade_success from '~/assets/images/user/trade_success.png'
+const { t } = useI18n()
+const { terminalStatusType } = useTypeLabels()
 
 const router = useRouter()
 const route = useRoute()
@@ -37,7 +39,7 @@ onMounted(() => {
 
 <template>
   <div class="record-page w-full">
-    <NavBar title="定期詳情詳情" />
+    <NavBar :title="t('record.terminalDetail')" />
     <div class="w-full">
       <div class="w-full bg-white p-[20px]">
         <div class="w-full flex-col-center">
@@ -49,16 +51,16 @@ onMounted(() => {
       <div class="mt-[8px] w-full bg-white">
         <van-cell-group>
           <!--          <van-cell title="用戶名" value="入金" /> -->
-          <van-cell title="轉入狀態" :value="terminalStatusType[state.detail?.type]" />
-          <van-cell title="轉入金額" :value="state.detail?.balance" />
-          <van-cell title="預計獲利" :value="state.detail?.estimate" />
-          <van-cell title="轉入時間" :value="state.detail?.created_at" />
-          <van-cell title="截止日期" :value="state.detail?.end_date" />
+          <van-cell :title="t('record.transferStatus')" :value="terminalStatusType[state.detail?.type]" />
+          <van-cell :title="t('record.transferAmount')" :value="state.detail?.balance" />
+          <van-cell :title="t('record.estimate')" :value="state.detail?.estimate" />
+          <van-cell :title="t('record.transferTime')" :value="state.detail?.created_at" />
+          <van-cell :title="t('record.endDate')" :value="state.detail?.end_date" />
         </van-cell-group>
       </div>
       <div v-if="isFinished" class="mt-[30px] w-full px-[20px]">
         <van-button round block type="primary" @click="withdrawBack">
-          出金
+          {{ t('home.withdraw') }}
         </van-button>
       </div>
     </div>

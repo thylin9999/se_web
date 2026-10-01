@@ -1,4 +1,6 @@
 <script lang="ts" setup>
+const { t } = useI18n()
+
 const props = defineProps({
   id: {
     type: String,
@@ -87,10 +89,10 @@ onMounted(() => {
     <div class="issue-info">
       <div class="issue-info__left">
         <p class="issue-info__line">
-          交割批次：<span class="issue-info__value">{{ firtRow.number || '--' }}</span>
+          {{ t('trade.batch') }}<span class="issue-info__value">{{ firtRow.number || '--' }}</span>
         </p>
         <p class="issue-info__line">
-          歷史結算：<span class="issue-info__value">{{ historyNumber }}</span>
+          {{ t('trade.historySettle') }}<span class="issue-info__value">{{ historyNumber }}</span>
         </p>
       </div>
       <div class="issue-info__right">
@@ -99,14 +101,14 @@ onMounted(() => {
           <span class="issue-timer__value">{{ leftTime }}s</span>
         </div>
         <p class="issue-timer__label">
-          平倉交割倒計時
+          {{ t('trade.closeCountdown') }}
         </p>
       </div>
     </div>
 
     <div class="quote-panel">
       <p class="quote-panel__title">
-        綜合報價尾數微盤（黃金 / 白銀 / 原油）
+        {{ t('trade.quoteTitle') }}
       </p>
 
       <div v-if="historyIssue" class="quote-panel__row">
@@ -128,7 +130,7 @@ onMounted(() => {
         </div>
       </div>
       <p v-else class="quote-panel__empty">
-        暫無結算數據
+        {{ t('trade.noSettle') }}
       </p>
     </div>
 
@@ -143,7 +145,7 @@ onMounted(() => {
         class="history-row"
       >
         <div class="history-row__issue">
-          期數：{{ item.number }}
+          {{ t('trade.issueNo', { n: item.number }) }}
         </div>
         <div class="history-row__result">
           <div class="history-calc">

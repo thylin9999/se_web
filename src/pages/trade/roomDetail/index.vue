@@ -5,6 +5,7 @@ import lineChart from '../../market/lineChart.vue'
 import TotalBalance from '../TotalBalance2.vue'
 import Issues from './Issues.vue'
 import { getStorage } from '~/utils/storage'
+const { t } = useI18n()
 
 const route = useRoute()
 const router = useRouter()
@@ -30,7 +31,7 @@ async function getWays() {
     }, [])
     changeTab({
       id: 1,
-      tab: '申購',
+      tab: t('trade.subscribe'),
     })
   }
 }
@@ -48,16 +49,10 @@ const activeTab = ref(1)
 const dynaicWays = computed(() => ways.value[0])
 const edgeWays = computed(() => ways.value[1])
 const showList = ref<any[]>([])
-const tabs = [
-  {
-    id: 1,
-    tab: '申購',
-  },
-  {
-    id: 2,
-    tab: '和值',
-  },
-]
+const tabs = computed(() => [
+  { id: 1, tab: t('trade.subscribe') },
+  { id: 2, tab: t('trade.sumValue') },
+])
 function changeTab(tab) {
   activeTab.value = tab.id
   showList.value = activeTab.value === 1 ? dynaicWays.value.play_ways : edgeWays.value.play_ways
@@ -100,14 +95,14 @@ function toBuy() {
     .filter(({ amount }) => amount > 0)
 
   if (!filled.length) {
-    showFailToast('請輸入金額')
+    showFailToast(t('trade.pleaseMoney'))
     return
   }
 
   const valid = filled.filter(({ amount }) => isValidBetAmount(amount))
   if (!valid.length) {
     showFailToast(
-      `單筆認購範圍：¥${formatAmount(roomInfo.min_bet, 2)} - ¥${formatAmount(roomInfo.max_bet, 2)}`,
+      t('trade.betRange', { min: formatAmount(roomInfo.min_bet, 2), max: formatAmount(roomInfo.max_bet, 2) }),
     )
     return
   }
@@ -158,7 +153,7 @@ async function submit() {
 const isClosing = ref(false)
 function changeStatus(value: boolean) {
   if (!isClosing.value && value)
-    showFailToast('封單中')
+    showFailToast(t('trade.closed'))
 
   isClosing.value = value
 }
@@ -183,9 +178,9 @@ onBeforeMount(() => {
         :title="title"
         :if-flag="true"
         :noimg="false"
-        balance-label="可用保證金"
-        sub-label="今日獲利"
-        mode-label="期貨交易"
+        :balance-label="t('trade.availableMargin')"
+        :sub-label="t('trade.todayProfit')"
+        :mode-label="t('trade.futuresMode')"
       />
     </div>
 
@@ -242,29 +237,29 @@ onBeforeMount(() => {
         </ul>
 
         <div class="trade-actions">
-          <span class="trade-actions__btn" @click="reset">撤銷</span>
+          <span class="trade-actions__btn" @click="reset">{{ t('trade.revoke') }}</span>
           <span
             class="trade-actions__btn"
             :class="{ 'trade-actions__btn--primary': isConfirmActive }"
             @click="toBuy"
-          >認購</span>
+          >{{ t('trade.buy') }}</span>
         </div>
       </div>
     </div>
 
     <div class="trade-chart-block">
-      <span class="dot ml-[10px] display-block pl-[15px] line-height-[40px]">市場走勢</span>
+      <span class="dot ml-[10px] display-block pl-[15px] line-height-[40px]">{{ t('trade.marketTrend') }}</span>
       <lineChart />
     </div>
     <van-dialog
       v-model:show="show" :width="320" :show-cancel-button="false" :show-confirm-button="false"
-      title="訂購明細(請確認認購單)"
+      :title="t('trade.orderDetail')"
     >
       <div class="w-full table pl-[15px] pr-[15px] text-center text-[14px] lh-[40px]">
         <div class="row header flex flex-center">
-          <span class="flex-1">選項</span>
-          <span class="flex-1">槓桿倍率</span>
-          <span class="flex-1">金額</span>
+          <span class="flex-1">{{ t('trade.option') }}</span>
+          <span class="flex-1">{{ t('trade.leverage') }}</span>
+          <span class="flex-1">{{ t('common.amount') }}</span>
         </div>
         <div class="body w-full">
           <div v-for="item in buyList" :key="item.id" class="row flex flex-center">
@@ -273,13 +268,13 @@ onBeforeMount(() => {
             <span class="flex-1">{{ (item.value * 1).toFixed(2) }}</span>
           </div>
           <div class="text-right text-[12px]">
-            <span>總金額：</span>
+            <span>{{ t('trade.totalAmount') }}</span>
             <span class="text-[#f93]">{{ total.toFixed(2) }}</span>
           </div>
         </div>
         <div class="btns mb-[15px] mt-[15px] w-full flex flex-center lh-[40px]">
-          <span class="flex-1" @click="cancel">取消</span>
-          <span class="ml-[10px] flex-1 bg-primary text-white" @click="submit">確定</span>
+          <span class="flex-1" @click="cancel">{{ t('common.cancel') }}</span>
+          <span class="ml-[10px] flex-1 bg-primary text-white" @click="submit">{{ t('common.confirm') }}</span>
         </div>
       </div>
     </van-dialog>

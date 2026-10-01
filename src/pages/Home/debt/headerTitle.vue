@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import brandLogo from '~/assets/images/app/logo_notext.png'
 
+const { t } = useI18n()
 const router = useRouter()
 const user = useUserStore()
 
@@ -15,13 +16,13 @@ function toMy() {
 <template>
   <div class="home-header">
     <div class="home-header__brand">
-      <img :src="brandLogo" class="home-header__logo" alt="富融" />
+      <img :src="brandLogo" class="home-header__logo" :alt="t('home.brandAlt')" />
       <div class="home-header__text">
         <p class="home-header__title">
-          富融財富
+          {{ t('home.brandTitle') }}
         </p>
         <p class="home-header__subtitle">
-          富融銀行 | 富融銀行全球集團門戶
+          {{ t('home.brandSubtitle') }}
         </p>
       </div>
     </div>
@@ -31,11 +32,11 @@ function toMy() {
       <template v-if="!userToken.getToken()">
         <div class="home-header__auth">
           <router-link to="/auth/login" class="home-header__auth-link">
-            登錄
+            {{ t('common.login') }}
           </router-link>
           <span>/</span>
           <router-link to="/auth/register" class="home-header__auth-link">
-            註冊
+            {{ t('common.register') }}
           </router-link>
         </div>
       </template>

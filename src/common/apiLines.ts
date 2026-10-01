@@ -28,7 +28,7 @@ export interface ApiLineItem {
 export function getApiLineList(): ApiLineItem[] {
   return API_LINES.map((url, index) => ({
     id: index + 1,
-    name: `线路${index + 1}`,
+    name: `${index + 1}`,
     url,
   }))
 }

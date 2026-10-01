@@ -33,40 +33,42 @@ interface RoomItem {
   accent: string
 }
 
-const roomMetaMap: Record<number, RoomMeta> = {
+const { t } = useI18n()
+
+const roomMetaMap = computed<Record<number, RoomMeta>>(() => ({
   5: {
-    contractName: '普通期貨',
-    pair: '極速合約',
-    duration: '3分鐘期權',
+    contractName: t('trade.room5.contract'),
+    pair: t('trade.room5.pair'),
+    duration: t('trade.room5.duration'),
     thumb: futuresImg,
     icon: 'i-carbon:chart-line-data',
     accent: '#FF6600',
   },
   4: {
-    contractName: '國際黃金',
-    pair: 'XAU/USD',
-    duration: '3分鐘期權',
+    contractName: t('trade.room4.contract'),
+    pair: t('trade.room4.pair'),
+    duration: t('trade.room4.duration'),
     thumb: goldImg,
     icon: 'i-carbon:chart-candlestick',
     accent: '#FF6600',
   },
   3: {
-    contractName: '原油期貨',
-    pair: 'USOIL',
-    duration: '3分鐘交割',
+    contractName: t('trade.room3.contract'),
+    pair: t('trade.room3.pair'),
+    duration: t('trade.room3.duration'),
     thumb: oilImg,
     icon: 'i-carbon:oil-field',
     accent: '#FF6600',
   },
   2: {
-    contractName: '歐元/美元',
-    pair: 'EUR/USD',
-    duration: '極速指數',
+    contractName: t('trade.room2.contract'),
+    pair: t('trade.room2.pair'),
+    duration: t('trade.room2.duration'),
     thumb: forexImg,
     icon: 'i-carbon:currency',
     accent: '#FF6600',
   },
-}
+}))
 
 const rooms = ref<RoomItem[]>([])
 const router = useRouter()
@@ -77,7 +79,7 @@ async function getTotalRooms() {
   if (code === 200) {
     rooms.value = (data?.data || [])
       .map((item: any) => {
-        const meta = roomMetaMap[item.id] || roomMetaMap[5]
+        const meta = roomMetaMap.value[item.id] || roomMetaMap.value[5]
         return {
           ...item,
           ...meta,
@@ -91,7 +93,10 @@ function toPage(room: RoomItem) {
   const balance = Number(user.balance) || 0
   if (balance < Number(room.min_enter)) {
     showFailToast(
-      `可用餘額不足，進入${room.title}需至少 ¥${formatAmount(room.min_enter, 2)}`,
+      t('common.balanceInsufficient', {
+        name: room.title,
+        amount: formatAmount(room.min_enter, 2),
+      }),
     )
     return
   }
@@ -115,15 +120,15 @@ onMounted(() => {
     <div class="trade-page__header">
       <TotalBalance
         :if-flag="true"
-        title="交易"
+        :title="t('trade.title')"
         :noimg="false"
-        balance-label="資產總額"
+        :balance-label="t('trade.totalAssets')"
       />
     </div>
 
     <div class="trade-page__body">
       <h2 class="trade-page__section-title">
-        倉位選擇
+        {{ t('trade.roomSelect') }}
       </h2>
 
       <div class="room-list">
@@ -157,11 +162,11 @@ onMounted(() => {
 
           <div class="room-card__stats">
             <div class="room-card__stat">
-              <span class="room-card__stat-label">單筆認購</span>
+              <span class="room-card__stat-label">{{ t('trade.singleBet') }}</span>
               <span class="room-card__stat-value">¥ {{ room.min_bet.toFixed(2) }}</span>
             </div>
             <div class="room-card__stat">
-              <span class="room-card__stat-label">入倉貨幣</span>
+              <span class="room-card__stat-label">{{ t('trade.enterAmount') }}</span>
               <span class="room-card__stat-value room-card__stat-value--primary">¥ {{ formatAmount(room.min_enter, 2) }}</span>
             </div>
           </div>

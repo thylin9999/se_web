@@ -8,29 +8,15 @@ import wdzb from '~/assets/images/tradeNav/wdzh.png'
 // import qbgl from '~/assets/images/tradeNav/qbgl.png'
 // import kf from '~/assets/images/tradeNav/kf.png'
 
+const { t } = useI18n()
 const router = useRouter()
 const common = useCommonStore()
-const navList = [
-  {
-    name: '入金',
-    path: '/my/deposit',
-    icon: ljcr,
-  },
-  {
-    name: '出金',
-    path: '/my/withdraw',
-    icon: wysh,
-  },
-  {
-    name: '交易',
-    path: '/trade',
-    icon: wyjy,
-  },
-  {
-    name: '賬變',
-    path: '/my/ledgerRecord',
-    icon: wdzb,
-  },
+const navList = computed(() => [
+  { name: t('home.deposit'), path: '/my/deposit', icon: ljcr },
+  { name: t('home.withdraw'), path: '/my/withdraw', icon: wysh },
+  { name: t('nav.trade'), path: '/trade', icon: wyjy },
+  { name: t('nav.billChange'), path: '/my/ledgerRecord', icon: wdzb },
+])
   // {
   //   name: '定期',
   //   path: '/deposit',

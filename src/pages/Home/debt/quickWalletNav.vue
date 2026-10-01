@@ -1,28 +1,13 @@
 <script setup lang="ts">
+const { t } = useI18n()
 const router = useRouter()
 
-const navList = [
-  {
-    name: '入金',
-    path: '/my/deposit',
-    icon: 'i-carbon:download',
-  },
-  {
-    name: '出金',
-    path: '/my/withdraw',
-    icon: 'i-carbon:upload',
-  },
-  {
-    name: '詳情',
-    path: '/my/tradeRecord',
-    icon: 'i-carbon:chart-bar',
-  },
-  {
-    name: '帳單',
-    path: '/my/ledgerRecord',
-    icon: 'i-carbon:wallet',
-  },
-]
+const navList = computed(() => [
+  { name: t('home.deposit'), path: '/my/deposit', icon: 'i-carbon:download' },
+  { name: t('home.withdraw'), path: '/my/withdraw', icon: 'i-carbon:upload' },
+  { name: t('home.detail'), path: '/my/tradeRecord', icon: 'i-carbon:chart-bar' },
+  { name: t('home.bill'), path: '/my/ledgerRecord', icon: 'i-carbon:wallet' },
+])
 
 function toPage(path: string) {
   router.push(path)

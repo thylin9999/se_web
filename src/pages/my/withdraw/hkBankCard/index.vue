@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { showFailToast, showSuccessToast } from 'vant'
 import balance from '../balance.vue'
+const { t } = useI18n()
 
 const props = defineProps({
   card_id: String,
@@ -26,7 +27,7 @@ function handleMoney() {
 async function onSubmit(values: any) {
   state.money = formatToNumber(state.formatMoney)
   if (!user.userInfo.balance) {
-    showFailToast('餘額不足')
+    showFailToast(t('withdraw.insufficient'))
     return
   }
 
@@ -51,7 +52,7 @@ async function onSubmit(values: any) {
     <div class="form-body">
       <section class="form-card">
         <h2 class="form-title">
-          金額
+          {{ t('common.amount') }}
         </h2>
         <van-form @submit="onSubmit">
           <van-field
@@ -61,15 +62,15 @@ async function onSubmit(values: any) {
             class="field-box app-money"
             name="amount"
             label="￥"
-            placeholder="請填寫贖回金額"
+            :placeholder="t('withdraw.amount')"
             :rules="[
-              { required: true, message: '請填寫贖回金額' },
+              { required: true, message: t('withdraw.amount') },
               {
                 validator: (value) => {
                   const val = formatToNumber(value)
                   return isPositiveNumber.test(val)
                 },
-                message: '請輸入正整數',
+                message: t('common.pleasePositiveInt'),
               },
               {
                 validator: (value) => {
@@ -78,17 +79,17 @@ async function onSubmit(values: any) {
                     +common.config.withdraw_min <= +val && +val <= +common.config.withdraw_max
                   );
                 },
-                message: `單筆出金範圍：${formatMoney1(common.config.withdraw_min)} - ${formatMoney1(common.config.withdraw_max)}`,
+                message: t('withdraw.range', { min: formatMoney1(common.config.withdraw_min), max: formatMoney1(common.config.withdraw_max) }),
               }]"
             @change="handleMoney"
           />
           <div class="range-tip">
-            <span class="range-tip__label">單筆出金範圍 </span>
+            <span class="range-tip__label">{{ t('withdraw.rangeLabel') }} </span>
             <span class="range-tip__value">{{ formatMoney1(common.config.withdraw_min) }} - {{ formatMoney1(common.config.withdraw_max) }}</span>
           </div>
 
           <h2 class="form-title mt-[18px]">
-            支付密碼
+            {{ t('my.tradePassword') }}
           </h2>
           <van-field
             v-model="state.trade_password"
@@ -96,47 +97,47 @@ async function onSubmit(values: any) {
             class="field-box"
             :right-icon="!state.passwordStatus ? 'closed-eye' : 'eye-o'"
             :type="!state.passwordStatus ? 'password' : 'text'"
-            placeholder="請輸入支付密碼"
+            :placeholder="t('withdraw.pleasePwd')"
             maxlength="6"
             :rules="[
-              { required: true, message: '請輸入支付密碼' },
-              { pattern: /^\d{6}$/, message: '請輸入6為數字支付密碼' },
+              { required: true, message: t('withdraw.pleasePwd') },
+              { pattern: /^\d{6}$/, message: t('withdraw.pwdRule') },
             ]"
             @click-right-icon="state.passwordStatus = !state.passwordStatus"
           />
 
           <div v-if="state.money" class="rate-tip">
             <p>
-              預計到賬：
+              {{ t('withdraw.estArrive') }}
               <span class="rate-tip__highlight">{{
                 formatAmount(`${(Number(state.money) / Number(common.config.xgcard_rate)).toFixed(4)}`, 4)
               }}</span>
               HKD
             </p>
-            <p>參考匯率為 1 HKD ≈ {{ `${common.config.xgcard_rate}` }} CNY</p>
+            <p>{{ t('deposit.goldPriceHk', { price: common.config.xgcard_rate }) }}</p>
           </div>
 
           <div class="action-wrap">
             <van-button class="submit-btn" round block native-type="submit">
-              提交
+              {{ t('common.submit') }}
             </van-button>
           </div>
         </van-form>
       </section>
 
       <div class="footer-tip">
-        <p>溫馨提醒</p>
+        <p>{{ t('deposit.warmTip') }}</p>
         <p class="mt-[8px]">
-          1.每日贖回不受時間，額度，次數的限制
+          {{ t('withdraw.tip1') }}
         </p>
         <p class="mt-[8px]">
-          2.贖回過程中如果出現什麼問題，請及時聯繫
+          {{ t('withdraw.tip2') }}
           <a
             :href="common.config.kefu_link"
             target="_blank"
             rel="noopener noreferrer"
             class="footer-tip__link"
-          >在線客服</a>
+          >{{ t('common.onlineService') }}</a>
         </p>
       </div>
     </div>

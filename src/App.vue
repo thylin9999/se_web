@@ -1,8 +1,10 @@
 <script setup lang="ts">
+import { ConfigProvider as VanConfigProvider } from 'vant'
 import initPage from '~/assets/images/app/init_page_bg.jpg'
 import Verify from '~/components/Verify.vue'
 
 const common = useCommonStore()
+const vantLocale = useVantLocale()
 const initLoad = computed(() => common.initLoad)
 const { fetchGlobalUserInfo, fetchGlobalConfigs } = useGlobalData()
 const state = reactive({
@@ -95,5 +97,7 @@ watch(common, (newValue) => {
       state.progress
     }}</span>
   </div>
-  <RouterView v-else />
+  <VanConfigProvider v-else :locale="vantLocale">
+    <RouterView />
+  </VanConfigProvider>
 </template>

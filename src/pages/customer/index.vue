@@ -1,4 +1,5 @@
 <script setup lang="ts">
+const { t } = useI18n()
 const common = useCommonStore()
 const { fetchGlobalConfigs } = useGlobalData()
 
@@ -12,7 +13,7 @@ onMounted(async () => {
 
 <template>
   <div class="page h-full w-full flex-center text-assist4">
-    正在跳轉客服...
+    {{ t('other.jumpingKefu') }}
   </div>
 </template>
 

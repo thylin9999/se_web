@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { Vue3SeamlessScroll } from 'vue3-seamless-scroll'
 import { randomName } from '~/utils/tools'
+const { t } = useI18n()
 
 const typeStyleMap: Record<string, string> = {
   高空: 'tag-high',
@@ -11,6 +12,17 @@ const typeStyleMap: Record<string, string> = {
   低空: 'tag-low',
   低多: 'tag-low',
   多: 'tag-mid',
+}
+
+const typeI18nKey: Record<string, string> = {
+  高空: 'market.dirHighShort',
+  高: 'market.dirHigh',
+  高多: 'market.dirHighLong',
+  低: 'market.dirLow',
+  空: 'market.dirShort',
+  低空: 'market.dirLowShort',
+  低多: 'market.dirLowLong',
+  多: 'market.dirLong',
 }
 
 function generateItem(num = 19) {
@@ -31,14 +43,18 @@ const list = generateItem()
 function getTagClass(type: string) {
   return typeStyleMap[type] || 'tag-mid'
 }
+
+function typeLabel(type: string) {
+  return t(typeI18nKey[type] || 'market.dirLong')
+}
 </script>
 
 <template>
   <div class="dynamic-table w-full overflow-hidden">
     <div class="dynamic-table__header">
-      <span class="col-user">用戶</span>
-      <span class="col-type">品類</span>
-      <span class="col-profit">當前獲利</span>
+      <span class="col-user">{{ t('market.user') }}</span>
+      <span class="col-type">{{ t('market.category') }}</span>
+      <span class="col-profit">{{ t('market.currentProfit') }}</span>
     </div>
 
     <div class="dynamic-table__body">
@@ -58,7 +74,7 @@ function getTagClass(type: string) {
           >
             <span class="col-user">{{ item.label }}</span>
             <span class="col-type">
-              <em class="type-tag" :class="getTagClass(item.type)">{{ item.type }}</em>
+              <em class="type-tag" :class="getTagClass(item.type)">{{ typeLabel(item.type) }}</em>
             </span>
             <span class="col-profit">{{ item.value }}</span>
           </li>

@@ -4,26 +4,26 @@ import icon_yhk from '~/assets/images/icons/icon_yhk.png'
 import ljcr from '~/assets/images/icons/icon_ljcr.png'
 import laba from '~/assets/images/icons/laba.png'
 
+const { t } = useI18n()
 const router = useRouter()
 const notice = ref('')
-const navList = [
+const navList = computed(() => [
   {
-    name: '定期',
+    name: t('nav.deposit'),
     path: '/deposit',
     icon: icon_dq,
   },
   {
-    name: '钱包管理',
+    name: t('home.walletManage'),
     path: '/my/userCenter/payCard',
     icon: icon_yhk,
   },
   {
-    name: '存入',
+    name: t('home.in'),
     path: '/my/deposit',
     icon: ljcr,
-
   },
-]
+])
 async function fetchGetNotice() {
   const res = await getNotice()
   if (res.code === 200)

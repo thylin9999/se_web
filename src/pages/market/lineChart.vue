@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import dayjs from 'dayjs'
 import echarts from '~/utils/charts'
+const { t, locale } = useI18n()
 
 const props = withDefaults(defineProps<{
   height?: number
@@ -136,7 +137,7 @@ function buildOption() {
     },
     series: [
       {
-        name: '指數',
+        name: t('market.index'),
         type: 'line',
         smooth: 0.42,
         symbol: 'circle',
@@ -200,8 +201,8 @@ function buildOption() {
             borderWidth: 2,
           },
           data: [
-            { type: 'max', name: '最高' },
-            { type: 'min', name: '最低' },
+            { type: 'max', name: t('market.high') },
+            { type: 'min', name: t('market.low') },
           ],
           label: {
             show: false,
@@ -229,6 +230,9 @@ onMounted(() => {
   initChart()
   window.addEventListener('resize', handleResize)
 })
+watch(locale, () => {
+  chart?.setOption(buildOption())
+})
 
 onUnmounted(() => {
   window.removeEventListener('resize', handleResize)
@@ -242,7 +246,7 @@ onUnmounted(() => {
     <div class="chart-stats">
       <div class="chart-stats__main">
         <p class="chart-stats__label">
-          最新指數
+          {{ t('market.latestIndex') }}
         </p>
         <p class="chart-stats__value">
           {{ latest.toFixed(2) }}
@@ -250,7 +254,7 @@ onUnmounted(() => {
       </div>
       <div class="chart-stats__side">
         <div class="chart-stats__item">
-          <span class="chart-stats__item-label">日漲跌</span>
+          <span class="chart-stats__item-label">{{ t('market.dayChange') }}</span>
           <span
             class="chart-stats__item-value"
             :class="change >= 0 ? 'is-up' : 'is-down'"
@@ -259,7 +263,7 @@ onUnmounted(() => {
           </span>
         </div>
         <div class="chart-stats__item">
-          <span class="chart-stats__item-label">漲跌幅</span>
+          <span class="chart-stats__item-label">{{ t('market.changePct') }}</span>
           <span
             class="chart-stats__item-value"
             :class="changeRate >= 0 ? 'is-up' : 'is-down'"
@@ -271,8 +275,8 @@ onUnmounted(() => {
     </div>
 
     <div class="chart-range">
-      <span>最高 {{ highest.toFixed(2) }}</span>
-      <span>最低 {{ lowest.toFixed(2) }}</span>
+      <span>{{ t('market.high') }} {{ highest.toFixed(2) }}</span>
+      <span>{{ t('market.low') }} {{ lowest.toFixed(2) }}</span>
     </div>
 
     <div

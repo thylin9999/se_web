@@ -1,4 +1,5 @@
 <script setup lang="ts">
+const { t } = useI18n()
 const user = useUserStore()
 </script>
 
@@ -7,16 +8,16 @@ const user = useUserStore()
     class="w-full"
   >
     <NavBar
-      title="個人中心"
+      :title="t('my.userCenter')"
     />
     <div class="“w-full">
       <van-cell-group>
-        <van-cell title="賬號" :value="user.userInfo.username" />
-        <van-cell title="真實姓名" :value="user.userInfo.real_name" />
-        <van-cell title="基本資料" is-link to="/my/userCenter/baseInfo" />
-        <van-cell title="登錄密碼管理" is-link to="/my/userCenter/loginPassword" />
-        <van-cell title="個人錢包" is-link to="/my/userCenter/payCard" />
-        <van-cell title="支付密碼管理" is-link to="/my/userCenter/tradePassword" />
+        <van-cell :title="t('my.account')" :value="user.userInfo.username" />
+        <van-cell :title="t('my.realName')" :value="user.userInfo.real_name" />
+        <van-cell :title="t('my.baseInfo')" is-link to="/my/userCenter/baseInfo" />
+        <van-cell :title="t('my.loginPwdManage')" is-link to="/my/userCenter/loginPassword" />
+        <van-cell :title="t('my.personalWallet')" is-link to="/my/userCenter/payCard" />
+        <van-cell :title="t('my.tradePwdManage')" is-link to="/my/userCenter/tradePassword" />
       </van-cell-group>
     </div>
   </div>

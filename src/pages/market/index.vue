@@ -1,17 +1,19 @@
 <script setup lang="ts">
 import lineChart from './lineChart.vue'
 import dynaticTable from './dynaticTable.vue'
+
+const { t } = useI18n()
 </script>
 
 <template>
   <div class="market-page w-full pt-[55px]">
-    <NavBar title="走勢" />
+    <NavBar :title="t('market.title')" />
 
     <div class="market-body">
       <section class="market-card">
         <div class="section-head">
           <span class="section-dot"></span>
-          <span class="section-title">市場走勢</span>
+          <span class="section-title">{{ t('market.chart') }}</span>
         </div>
         <lineChart />
       </section>
@@ -19,7 +21,7 @@ import dynaticTable from './dynaticTable.vue'
       <section class="market-card market-card--table">
         <div class="section-head">
           <span class="section-dot"></span>
-          <span class="section-title">市場動態</span>
+          <span class="section-title">{{ t('market.dynamic') }}</span>
         </div>
         <dynaticTable />
       </section>

@@ -7,21 +7,16 @@ import authUser from '~/assets/images/icons/icon_auth_user.png'
 import authMobile from '~/assets/images/icons/icon_auth_mobile.png'
 import authEmail from '~/assets/images/icons/icon_auth_email.png'
 
+const { t } = useI18n()
 const commonStore = useCommonStore()
 const imageModules = import.meta.globEager('~/assets/images/country/*.png')
 const route = useRoute()
 const { fetchGlobalUserInfo } = useGlobalData()
 const router = useRouter()
-const navList = [
-  {
-    name: '登錄',
-    path: '/auth/login',
-  },
-  {
-    name: '註冊',
-    path: '/auth/register',
-  },
-]
+const navList = computed(() => [
+  { name: t('common.login'), path: '/auth/login' },
+  { name: t('common.register'), path: '/auth/register' },
+])
 
 const images = Object.values(imageModules).map((module: any) => module.default)
 
@@ -96,27 +91,27 @@ function handleCaptchaLink() {
       <van-cell-group style="background: transparent">
         <p class="field-title">
           <img :src="authUser" alt="" />
-          用戶名
+          {{ t('auth.username') }}
         </p>
         <van-field
           v-model="state.params.username"
-          class="custom-field-border" name="username" placeholder="請填寫用戶名" :rules="[
+          class="custom-field-border" name="username" :placeholder="t('auth.pleaseUsername')" :rules="[
             {
               pattern: /^[A-Za-z0-9]{6,12}$/,
-              message: '請填寫6到12位字母或者數字',
+              message: t('auth.usernameRule'),
             },
-            { required: true, message: '請填寫用戶名' },
+            { required: true, message: t('auth.pleaseUsername') },
           ]"
         />
         <p class="field-title">
           <img :src="authMobile" alt="" />
-          手機號
+          {{ t('auth.mobile') }}
         </p>
         <van-field
           v-model="state.params.mobile"
-          class="custom-field-border" name="mobile" placeholder="請填寫手機號" :rules="[
-            { pattern: /^\d*$/, message: '請填寫數字' },
-            { required: true, message: '請填寫手機號' },
+          class="custom-field-border" name="mobile" :placeholder="t('auth.pleaseMobile')" :rules="[
+            { pattern: /^\d*$/, message: t('my.pleaseNumber') },
+            { required: true, message: t('auth.pleaseMobile') },
           ]"
         >
           <template #right-icon>
@@ -147,57 +142,57 @@ function handleCaptchaLink() {
         </van-field>
         <p class="field-title">
           <img :src="authEmail" alt="" />
-          郵箱
+          {{ t('auth.email') }}
         </p>
-        <van-field v-model="state.params.email" class="custom-field-border" :required="false" name="email" placeholder="請填寫郵箱(非必填)" />
+        <van-field v-model="state.params.email" class="custom-field-border" :required="false" name="email" :placeholder="t('auth.pleaseEmailOptional')" />
         <p class="field-title">
           <img :src="authLock" alt="" />
-          密碼
+          {{ t('auth.password') }}
         </p>
         <van-field
           v-model="state.params.password"
           class="custom-field-border" :right-icon="!state.passwordStatus ? 'closed-eye' : 'eye-o'"
-          :type="!state.passwordStatus ? 'password' : 'text'" name="password" placeholder="請填寫密碼" maxlength="12"
+          :type="!state.passwordStatus ? 'password' : 'text'" name="password" :placeholder="t('auth.pleasePassword')" maxlength="12"
           :rules="[
             {
               pattern: /^[A-Za-z0-9]{6,12}$/,
-              message: '請填寫6到12位字母或者數字',
+              message: t('auth.usernameRule'),
             },
-            { required: true, message: '請填寫密碼' },
+            { required: true, message: t('auth.pleasePassword') },
           ]" @click-right-icon="state.passwordStatus = !state.passwordStatus"
         />
         <p class="field-title">
           <img :src="authLock" alt="" />
-          確認密碼
+          {{ t('auth.confirmPassword') }}
         </p>
         <van-field
           v-model="state.params.confirm_password"
           class="custom-field-border"
           :right-icon="!state.confirmPasswordStatus ? 'closed-eye' : 'eye-o'"
-          :type="!state.confirmPasswordStatus ? 'password' : 'text'" name="confirm_password" placeholder="請填寫確認密碼"
+          :type="!state.confirmPasswordStatus ? 'password' : 'text'" name="confirm_password" :placeholder="t('auth.pleaseConfirmPassword')"
           maxlength="12" :rules="[
             {
               pattern: /^[A-Za-z0-9]{6,12}$/,
-              message: '請填寫6到12位字母或者數字',
+              message: t('auth.usernameRule'),
             },
-            { required: true, message: '請填寫確認密碼' },
+            { required: true, message: t('auth.pleaseConfirmPassword') },
             {
               validator: (val) => {
                 return val === state.params.password;
               },
-              message: '兩次密碼輸入不一致',
+              message: t('auth.passwordMismatch'),
             },
           ]" @click-right-icon="state.confirmPasswordStatus = !state.confirmPasswordStatus"
         />
         <p class="field-title">
           <img :src="authSafe" alt="" />
-          驗證碼
+          {{ t('auth.captcha') }}
         </p>
         <van-field
           v-model="state.params.captcha"
-          class="custom-field-border captcha-field" name="captcha" placeholder="請填寫驗證碼" maxlength="4" :rules="[
-            { pattern: /^\d{4}$/, message: '請填寫4位數字驗證碼' },
-            { required: true, message: '請填寫驗證碼' },
+          class="custom-field-border captcha-field" name="captcha" :placeholder="t('auth.pleaseCaptcha')" maxlength="4" :rules="[
+            { pattern: /^\d{4}$/, message: t('auth.captchaRule') },
+            { required: true, message: t('auth.pleaseCaptcha') },
           ]"
         >
           <template #button>
@@ -209,7 +204,7 @@ function handleCaptchaLink() {
         <van-field name="rememberAccount" class="remember-field" style="background: transparent">
           <template #input>
             <van-checkbox v-model="state.rememberAccount" shape="round" checked-color="#FF6600">
-              記住賬號
+              {{ t('auth.rememberAccount') }}
             </van-checkbox>
           </template>
         </van-field>
@@ -219,7 +214,7 @@ function handleCaptchaLink() {
           block type="primary"
           native-type="submit"
         >
-          立即註冊
+          {{ t('auth.registerNow') }}
         </van-button>
       </div>
     </van-form>

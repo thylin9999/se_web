@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { showConfirmDialog, showSuccessToast } from 'vant'
 
+const { t } = useI18n()
 const user = useUserStore()
 const { fetchGlobalUserInfo } = useGlobalData()
 const router = useRouter()
@@ -38,10 +39,10 @@ async function onSubmit(values: any) {
     fetchGlobalUserInfo()
     if (!user.userInfo.trade_password) {
       showConfirmDialog({
-        title: '溫馨提示',
-        message: '您還未設置支付密碼',
+        title: t('common.tip'),
+        message: t('my.tradePwdUnset'),
         className: 'app-dialog',
-        confirmButtonText: '確定',
+        confirmButtonText: t('common.confirm'),
       }).then((result) => {
         router.push('/my/userCenter/tradePassword')
       })
@@ -55,36 +56,36 @@ async function onSubmit(values: any) {
 
 <template>
   <div class="h-full w-full">
-    <NavBar title="基本資料" />
+    <NavBar :title="t('my.baseInfo')" />
     <div class="w-full bg-white pb-[40px]">
       <div class="w-full flex-col-center pt-[20px]">
         <van-uploader :after-read="afterRead" disabled>
           <UserAvatar size="lg" :src="user.userInfo.url_img" />
         </van-uploader>
 
-        <span class="mb-[16px] mt-[8px] font-500">完善基本資料</span>
+        <span class="mb-[16px] mt-[8px] font-500">{{ t('my.completeProfile') }}</span>
       </div>
 
       <van-form class="mt-[20px]" @submit="onSubmit">
         <van-cell-group>
           <van-field
-            v-model="userInfo.real_name" label="真實姓名" placeholder="請填寫真實姓名" required name="real_name"
-            :rules="[{ required: true, message: '請填寫真實姓名' }]" :disabled="user.userInfo.real_name"
+            v-model="userInfo.real_name" :label="t('my.realName')" :placeholder="t('my.pleaseRealName')" required name="real_name"
+            :rules="[{ required: true, message: t('my.pleaseRealName') }]" :disabled="user.userInfo.real_name"
           />
           <van-field
-            v-model="userInfo.nickname" name="nickname" label="用戶暱稱" placeholder="請填寫用戶暱稱"
-            :rules="[{ required: true, message: '請填寫用戶暱稱' }]"
+            v-model="userInfo.nickname" name="nickname" :label="t('my.nickname')" :placeholder="t('my.pleaseNickname')"
+            :rules="[{ required: true, message: t('my.pleaseNickname') }]"
           />
           <van-field
-            v-model="userInfo.mobile" name="mobile" label="手機號碼" placeholder="請填寫手機號碼"
-            :rules="[{ pattern: /^\d*$/, message: '請填寫數字' }, { required: true, message: '請填寫手機號碼' }]"
+            v-model="userInfo.mobile" name="mobile" :label="t('my.mobile')" :placeholder="t('my.pleaseMobile')"
+            :rules="[{ pattern: /^\d*$/, message: t('my.pleaseNumber') }, { required: true, message: t('my.pleaseMobile') }]"
           />
-          <van-field v-model="userInfo.email" name="email" disabled label="用戶郵箱" />
+          <van-field v-model="userInfo.email" name="email" disabled :label="t('my.email')" />
         </van-cell-group>
         <div class="mt-[20px] w-full flex-center">
           <div class="w-[300px]">
             <van-button round block type="primary" native-type="submit">
-              提交
+              {{ t('common.submit') }}
             </van-button>
           </div>
         </div>

@@ -4,6 +4,8 @@ import noBankCard from '~/assets/images/icons/wallet/empty.png'
 import warn from '~/assets/images/icons/icon_user_warn.png'
 import icon_number_card from '~/assets/images/icons/deposit/crypto.png'
 
+const { t } = useI18n()
+
 const router = useRouter()
 const user = useUserStore()
 const common = useCommonStore()
@@ -12,20 +14,20 @@ const cardList = ref<any[]>([])
 function toPage(path: string) {
   if (!user.userInfo.real_name) {
     showConfirmDialog({
-      title: '溫馨提示',
-      message: '您還未完善個人資料',
+      title: t('common.tip'),
+      message: t('common.profileIncomplete'),
       className: 'app-dialog',
-      confirmButtonText: '確定',
+      confirmButtonText: t('common.confirm'),
     }).then(() => {
       router.push('/my/userCenter/baseInfo')
     })
   }
   else if (!user.userInfo.trade_password) {
     showConfirmDialog({
-      title: '溫馨提示',
-      message: '您還未設置支付密碼',
+      title: t('common.tip'),
+      message: t('my.tradePwdUnset'),
       className: 'app-dialog',
-      confirmButtonText: '確定',
+      confirmButtonText: t('common.confirm'),
     }).then(() => {
       router.push('/my/userCenter/tradePassword')
     })
@@ -55,7 +57,7 @@ onMounted(() => {
       <div class="w-full flex-col-center">
         <img :src="noBankCard" class="m-auto w-[42%]" alt="" />
         <p class="mt-[20px] text-assist7">
-          暫無虛擬卡
+          {{ t('my.noVirtual') }}
         </p>
       </div>
 
@@ -64,7 +66,7 @@ onMounted(() => {
           <van-button round block type="primary" native-type="submit" @click="toPage('/my/userCenter/payCard/number')">
             <div class="flex-center">
               <div i-carbon:add class="mr-[2px] text-lg"></div>
-              <span>添加虛擬卡</span>
+              <span>{{ t('my.addVirtual') }}</span>
             </div>
           </van-button>
         </div>
@@ -72,8 +74,8 @@ onMounted(() => {
       <div class="mt-[20px] flex-center p-[10px]">
         <img :src="warn" class="mr-[6px] w-[20px]" alt="" />
         <p class="text-sm lh-[16px]">
-          為了您的資金安全，成功贖回會自動鎖定，無法刪除和修改，如果需要修改或者刪除，請聯繫
-          <a :href="common.config.kefu_link" target="_blank" rel="noopener noreferrer" class="text-[#FF6600]">在線客服</a>
+          {{ t('my.walletLockHint') }}
+          <a :href="common.config.kefu_link" target="_blank" rel="noopener noreferrer" class="text-[#FF6600]">{{ t('common.onlineService') }}</a>
         </p>
       </div>
     </div>
@@ -87,7 +89,7 @@ onMounted(() => {
         </div>
         <div class="ml-[16px] break-all text-md text-white">
           <p class="mb-[14px] break-all">
-            別名：{{ item.alias }}
+            {{ t('my.aliasPrefix') }}{{ item.alias }}
           </p>
           <p class="mb-[14px] break-all">
             {{ item.style }}

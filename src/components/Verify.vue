@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import Vcode from 'vue3-puzzle-vcode'
 
+const { t } = useI18n()
+
 const commonStore = useCommonStore()
 const isShow = ref(false)
 const router = useRouter()
@@ -26,10 +28,10 @@ function onSuccess() {
     <Vcode :show="isShow" @success="onSuccess" @close="onClose" />
     <div class="h-[65px] w-[60%] flex flex-col justify-between">
       <div class="text-center">
-        人機身份驗證，請完成驗證操作
+        {{ t('other.verifyTip') }}
       </div>
       <button class="p-[5px]" @click="onShow">
-        點擊開始驗證>>>
+        {{ t('other.verifyStart') }}
       </button>
     </div>
   </div>

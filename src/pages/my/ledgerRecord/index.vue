@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import dayjs from 'dayjs'
+const { t } = useI18n()
+const { billStatusType } = useTypeLabels()
 
 const state = reactive({
   orderValue: 1,
@@ -16,72 +18,26 @@ const state = reactive({
   limit: 10,
 })
 const router = useRouter()
-const orderTypeList = [
-  {
-    label: '訂單狀態',
-    value: 1,
-  },
-  {
-    label: '訂單日期',
-    value: 2,
-  },
-]
+const orderTypeList = computed(() => [
+  { label: t('record.orderStatus'), value: 1 },
+  { label: t('record.orderDate'), value: 2 },
+])
 
-const statusList = [
-  {
-    label: '全部',
-    value: 0,
-  },
-  {
-    label: '認購',
-    value: 1,
-  },
-  {
-    label: '存入',
-    value: 2,
-  },
-  {
-    label: '匹配成功',
-    value: 3,
-  },
-  {
-    label: '出金',
-    value: 4,
-  },
-  {
-    label: '贖回退回',
-    value: 5,
-  },
-  {
-    label: '調整添加餘額',
-    value: 6,
-  },
-  {
-    label: '禮金贈送',
-    value: 7,
-  },
-
-  {
-    label: '調整減少餘額',
-    value: 8,
-  },
-  {
-    label: '餘額寶轉入15天',
-    value: 9,
-  },
-  {
-    label: '定期轉出',
-    value: 10,
-  },
-  {
-    label: '餘額寶轉入30天',
-    value: 11,
-  },
-  {
-    label: '數字錢包',
-    value: 12,
-  },
-]
+const statusList = computed(() => [
+  { label: t('common.all'), value: 0 },
+  { label: t('type.subscribe'), value: 1 },
+  { label: t('type.deposit'), value: 2 },
+  { label: t('type.matchOk'), value: 3 },
+  { label: t('home.withdraw'), value: 4 },
+  { label: t('type.withdrawBack'), value: 5 },
+  { label: t('type.adjustAdd'), value: 6 },
+  { label: t('type.gift'), value: 7 },
+  { label: t('type.adjustSub'), value: 8 },
+  { label: t('type.yuebao15'), value: 9 },
+  { label: t('type.investOut'), value: 10 },
+  { label: t('type.yuebao30'), value: 11 },
+  { label: t('type.crypto'), value: 12 },
+])
 
 function initState() {
   state.page = 1
@@ -150,7 +106,7 @@ watch(() => [state.start_date, state.statusValue, state.orderValue], (newValue, 
 
 <template>
   <div class="record-page w-full">
-    <NavBar title="帳單記錄" />
+    <NavBar :title="t('record.ledger')" />
 
     <div class="w-full bg-white p-[20px]">
       <div class="flex-start-center border-b-solid border-light pb-[20px]">
@@ -165,7 +121,7 @@ watch(() => [state.start_date, state.statusValue, state.orderValue], (newValue, 
         </div>
       </div>
       <p class="my-[14px] text-sm">
-        當前系統支持查詢最近7天的交易詳情
+        {{ t('common.recent7') }}
       </p>
 
       <div v-if="state.orderValue === 1" class="w-full flex-start-center-warp">
@@ -183,14 +139,14 @@ watch(() => [state.start_date, state.statusValue, state.orderValue], (newValue, 
         <van-field
           v-model="state.choose_date"
           readonly
-          label="時間選擇"
-          placeholder="點擊選擇時間"
+          :label="t('common.timeSelect')"
+          :placeholder="t('common.clickChooseTime')"
           @click="state.showPicker = true"
         />
         <van-popup v-model:show="state.showPicker" position="bottom">
           <van-date-picker
             v-model="state.picker_date"
-            title="選擇日期"
+            :title="t('common.chooseDate')"
             :max-date="new Date()"
             @cancel="state.showPicker = false"
             @confirm="handleDateConfirm"

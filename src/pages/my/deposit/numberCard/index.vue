@@ -2,6 +2,7 @@
 import { showFailToast, showSuccessToast } from 'vant'
 import QrcodeVue from 'qrcode.vue'
 import copy from 'copy-to-clipboard'
+const { t } = useI18n()
 
 const amountList = [
   '500',
@@ -13,11 +14,12 @@ const amountList = [
   '200000',
   '500000',
 ]
-const usdtList = [
-  { name: 'TRC20', icon: 'btc' },
-  { name: 'ERC20', icon: 'i-carbon:data-connected' },
-  { name: '美元帳戶', icon: 'i-carbon:currency-dollar' },
-]
+const USD_ACCOUNT = 'usdAccount'
+const usdtList = computed(() => [
+  { id: 'TRC20', name: 'TRC20', icon: 'btc' },
+  { id: 'ERC20', name: 'ERC20', icon: 'i-carbon:data-connected' },
+  { id: USD_ACCOUNT, name: t('deposit.usdAccount'), icon: 'i-carbon:currency-dollar' },
+])
 const user = useUserStore()
 const common = useCommonStore()
 const router = useRouter()
@@ -32,7 +34,10 @@ const state = reactive({
 
 function handleUstd(val: string) {
   state.currentUsdt = val
-  state.ustd_link = val === 'TRC20' ? common.config.usdt_trc20 : common.config.usdt_erc
+  if (val === 'TRC20')
+    state.ustd_link = common.config.usdt_trc20
+  else if (val === 'ERC20')
+    state.ustd_link = common.config.usdt_erc
 }
 
 function handleAmount(val: string) {
@@ -58,11 +63,11 @@ async function onSubmit() {
 
 function toNext() {
   if (!state.money) {
-    showFailToast('請填寫充值金額')
+    showFailToast(t('deposit.pleaseDepositAmount'))
     return
   }
 
-  if (state.currentUsdt === '美元帳戶') {
+  if (state.currentUsdt === USD_ACCOUNT) {
     router.push({ path: '/my/deposit/bankCard', query: { type: 'usaAccount', name: state.name, money: state.money } })
     return
   }
@@ -75,7 +80,7 @@ function toNext() {
     )
   ) {
     showFailToast(
-      `單筆存入範圍：${common.config.depost_min} - ${common.config.depost_max}`,
+      t('deposit.cryptoRange', { min: common.config.depost_min, max: common.config.depost_max }),
     )
   }
   else {
@@ -85,26 +90,26 @@ function toNext() {
 
 function handleCopy(val: string) {
   copy(val)
-  showSuccessToast('複製成功')
+  showSuccessToast(t('common.copySuccess'))
 }
 </script>
 
 <template>
   <div class="deposit-sub-page h-full w-full">
-    <NavBar title="數字貨幣存入" />
+    <NavBar :title="t('deposit.cryptoTitle')" />
     <van-form @submit="onSubmit">
       <div v-if="!state.isNext" class="page-body">
         <section class="section-card">
           <h2 class="section-title">
-            虛擬幣協定
+            {{ t('deposit.protocolLabel') }}
           </h2>
           <div class="protocol-list">
             <div
               v-for="(item, index) in usdtList"
               :key="index"
               class="protocol-item"
-              :class="{ 'protocol-item--active': state.currentUsdt === item.name }"
-              @click="handleUstd(item.name)"
+              :class="{ 'protocol-item--active': state.currentUsdt === item.id }"
+              @click="handleUstd(item.id)"
             >
               <div class="protocol-item__icon">
                 <svg
@@ -125,13 +130,13 @@ function handleCopy(val: string) {
               </div>
               <div class="protocol-item__text">
                 <p class="protocol-item__brand">
-                  富融
+                  {{ t('home.brandAlt') }}
                 </p>
                 <p class="protocol-item__name">
                   {{ index === 2 ? item.name : item.name.replace('20', '-20') }}
                 </p>
               </div>
-              <div v-if="state.currentUsdt === item.name" class="protocol-item__check">
+              <div v-if="state.currentUsdt === item.id" class="protocol-item__check">
                 <div i-carbon:checkmark class="text-[12px] text-white"></div>
               </div>
             </div>
@@ -157,15 +162,15 @@ function handleCopy(val: string) {
 
         <section class="section-card">
           <h2 class="section-title">
-            存入金額
+            {{ t('record.inAmount') }}
           </h2>
           <van-field
             v-model="state.money"
             name="money"
             class="amount-input"
-            placeholder="請輸入存入金額"
+            :placeholder="t('deposit.pleaseDepositAmount')"
             :rules="[
-              { required: true, message: '請填寫存入金額' },
+              { required: true, message: t('deposit.pleaseDepositAmount') },
               {
                 validator: (val) => {
                   return (
@@ -174,43 +179,43 @@ function handleCopy(val: string) {
                     && +val > 0
                   );
                 },
-                message: `單筆存入範圍：${common.config.depost_min} - ${common.config.depost_max}`,
+                message: t('deposit.cryptoRange', { min: common.config.depost_min, max: common.config.depost_max }),
               },
             ]"
           />
           <van-field
-            v-if="state.currentUsdt === '美元帳戶'"
+            v-if="state.currentUsdt === USD_ACCOUNT"
             v-model="state.name"
             name="name"
             class="amount-input mt-[12px]"
-            placeholder="請填寫存款人姓名"
+            :placeholder="t('deposit.pleaseDepositor')"
             :rules="[
-              { required: true, message: '請填寫存款人姓名' },
+              { required: true, message: t('deposit.pleaseDepositor') },
             ]"
           />
           <div v-if="state.money" class="rate-tip">
             <p>
-              存入金額：
-              <span>{{ state.money }}USDT/美元 ≈ </span>
+              {{ t('deposit.inAmountLabel') }}
+              <span>{{ t('deposit.usdAmountApprox', { n: state.money }) }}</span>
               <span class="rate-tip__highlight">{{
                 `${(
                   Number(state.money) * Number(common.config.usdt_rate)
                 ).toFixed(4)}`
               }}CNY</span>
             </p>
-            <p>參考匯率為 1 USDT/美元 ≈ {{ `${common.config.usdt_rate}` }} CNY</p>
+            <p>{{ t('deposit.goldPriceUsdtUsd', { price: common.config.usdt_rate }) }}</p>
           </div>
         </section>
 
         <div class="action-wrap">
           <van-button class="submit-btn" round block @click="toNext">
-            下一步
+            {{ t('deposit.next') }}
           </van-button>
         </div>
 
-        <div v-if="state.currentUsdt !== '美元帳戶'" class="footer-tip">
-          <span>點擊下一步獲取地址錢包，存入遇到問題，請聯繫</span>
-          <a :href="common.config.kefu_link" class="footer-tip__link">在線客服</a>。
+        <div v-if="state.currentUsdt !== USD_ACCOUNT" class="footer-tip">
+          <span>{{ t('deposit.clickNext') }}</span>
+          <a :href="common.config.kefu_link" class="footer-tip__link">{{ t('common.onlineService') }}</a>。
         </div>
       </div>
 
@@ -224,13 +229,13 @@ function handleCopy(val: string) {
             />
           </div>
           <p class="qrcode-tip">
-            下方產生錢包地址掃描 QR 碼或者<span class="text-accent">複製</span>
+            {{ t('deposit.copyQr') }}<span class="text-accent">{{ t('common.copy') }}</span>
           </p>
         </section>
 
         <section class="section-card">
           <p class="section-title">
-            USDT 錢包地址
+            {{ t('deposit.usdtWallet') }}
           </p>
           <div class="address-box">
             <p class="address-box__text">
@@ -244,7 +249,7 @@ function handleCopy(val: string) {
 
         <section class="section-card summary-card">
           <div class="summary-row">
-            <span>存入金額：</span>
+            <span>{{ t('record.inAmount') }}：</span>
             <span>{{ state.money }} USDT</span>
             <span class="mx-[4px]">≈</span>
             <span class="text-accent">{{
@@ -254,7 +259,7 @@ function handleCopy(val: string) {
             }}</span>
           </div>
           <div class="summary-row">
-            <span>實際金額：</span>
+            <span>{{ t('deposit.actualAmount') }}</span>
             <span class="text-accent">{{
               `${(
                 Number(state.money) * Number(common.config.usdt_rate)
@@ -262,24 +267,24 @@ function handleCopy(val: string) {
             }}</span>
           </div>
           <p class="summary-note">
-            交易所可能會收取手續費，交易所可能會收取手續費，交易所可能會收取手續費
+            {{ t('deposit.feeHint') }}
           </p>
         </section>
 
         <div class="action-wrap">
           <van-button class="submit-btn" round block native-type="submit">
-            請完成支付後，提交訂單
+            {{ t('deposit.submitAfterPay2') }}
           </van-button>
         </div>
 
         <div class="footer-tip">
-          存入遇到問題？請聯繫
+          {{ t('deposit.depositIssue') }}
           <a
             :href="common.config.kefu_link"
             target="_blank"
             rel="noopener noreferrer"
             class="footer-tip__link"
-          >在線客服</a>
+          >{{ t('common.onlineService') }}</a>
         </div>
       </div>
     </van-form>

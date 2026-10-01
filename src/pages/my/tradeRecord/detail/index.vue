@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import tradeSuccess from '~/assets/images/user/trade_success.png'
 import tradeError from '~/assets/images/user/trade_error.png'
+const { t } = useI18n()
+const { roomType, tradeStatusType } = useTypeLabels()
 
 const route = useRoute()
 const state = reactive({
@@ -24,7 +26,7 @@ onMounted(() => {
 
 <template>
   <div class="record-page w-full">
-    <NavBar title="交易詳情" />
+    <NavBar :title="t('record.trade')" />
     <div v-if="state.detail.change_money" class="w-full">
       <div class="w-full flex-col-center bg-white p-[20px]">
         <img :src="state.detail.change_money > 0 ? tradeSuccess : tradeError" class="m-auto w-[20%]" alt="" />
@@ -36,13 +38,13 @@ onMounted(() => {
 
       <div class="mt-[8px] w-full bg-white">
         <van-cell-group>
-          <van-cell title="交易大廳" :value="roomType[state.detail.room_id]" />
-          <van-cell title="盈虧" :value="state.detail.change_money" />
-          <van-cell title="期數" :value="state.detail.issue" />
-          <van-cell title="內容" :value="state.detail.bet" />
-          <van-cell title="貨幣" :value="state.detail.money" />
-          <van-cell title="狀態" :value="tradeStatusType[state.detail.status]" />
-          <van-cell title="日期" :value="state.detail.created_at" />
+          <van-cell :title="t('record.hall')" :value="roomType[state.detail.room_id]" />
+          <van-cell :title="t('record.pnl')" :value="state.detail.change_money" />
+          <van-cell :title="t('record.issue')" :value="state.detail.issue" />
+          <van-cell :title="t('common.content')" :value="state.detail.bet" />
+          <van-cell :title="t('record.currency')" :value="state.detail.money" />
+          <van-cell :title="t('common.status')" :value="tradeStatusType[state.detail.status]" />
+          <van-cell :title="t('common.date')" :value="state.detail.created_at" />
         </van-cell-group>
       </div>
     </div>

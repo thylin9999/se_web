@@ -1,5 +1,6 @@
 <script setup lang="ts">
-const noticeText = ref('歡迎使用富融財富，全球金屬/外匯合約 7x24 小時 T+0 交易')
+const { t } = useI18n()
+const noticeText = ref(t('home.noticeDefault'))
 
 async function fetchGetNotice() {
   try {
@@ -24,7 +25,7 @@ onMounted(() => {
 <template>
   <div class="news-ticker">
     <div class="news-ticker__tag">
-      最新快訊
+      {{ t('home.latestFlash') }}
     </div>
     <div class="news-ticker__icon">
       <div i-carbon:bullhorn class="text-[14px] text-[#FF6600]"></div>

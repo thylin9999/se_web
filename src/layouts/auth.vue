@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import brandLogo from '~/assets/images/app/logo_notext.png'
 
+const { t } = useI18n()
 const router = useRouter()
 function closePage() {
   router.back()
@@ -20,8 +21,8 @@ function closePage() {
         <ApiLineSwitch class="auth-line-switch" />
       </div>
       <div class="auth-copy">
-        <h1>富融，從這裡開始</h1>
-        <p>讓您的資產實現最大價值</p>
+        <h1>{{ t('auth.sloganTitle') }}</h1>
+        <p>{{ t('auth.sloganSub') }}</p>
       </div>
     </div>
 

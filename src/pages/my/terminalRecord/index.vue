@@ -1,4 +1,6 @@
 <script setup lang="ts">
+const { t } = useI18n()
+const { terminalStatusType } = useTypeLabels()
 const router = useRouter()
 const state = reactive({
   recordList: [] as any[],
@@ -37,7 +39,7 @@ onMounted(() => {
 
 <template>
   <div class="record-page w-full">
-    <NavBar title="定期詳情" />
+    <NavBar :title="t('record.terminal')" />
     <div>
       <van-list
         v-model:loading=" state.loading"
@@ -48,7 +50,7 @@ onMounted(() => {
         <div v-for="(item, index) in state.recordList" :key="index" class="record-card mt-[8px] w-full bg-white p-[20px]" @click="toPage(`/my/terminalRecord/detail?order_id=${item.id}`)">
           <div class="flex-between-center">
             <div class="flex-col-center-start flex-auto">
-              <span class="mb-[6px]">转入</span>
+              <span class="mb-[6px]">{{ t('record.transferIn') }}</span>
               <span class="text-sm text-assist8">{{ item.created_at }}</span>
             </div>
             <div class="mr-[10px] flex-col-center-end">

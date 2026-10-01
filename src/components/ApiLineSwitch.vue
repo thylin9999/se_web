@@ -6,6 +6,7 @@ import {
   switchApiLine,
 } from '~/common/apiLines'
 
+const { t } = useI18n()
 const showPopover = ref(false)
 const lineList = getApiLineList()
 const currentUrl = ref(getApiUrl())
@@ -39,7 +40,7 @@ function onSelect(item: ApiLineItem) {
             <span class="line-icon">
               <div i-carbon:data-center class="text-[18px]"></div>
             </span>
-            <span class="line-name">{{ item.name }}</span>
+            <span class="line-name">{{ t('common.lineN', { n: item.id }) }}</span>
           </div>
           <span class="line-arrow">
             <div i-carbon:chevron-right class="text-[16px]"></div>
@@ -51,7 +52,7 @@ function onSelect(item: ApiLineItem) {
           <span class="switch-icon">
             <div i-carbon:network-3 class="text-[14px]"></div>
           </span>
-          切換線路
+          {{ t('common.switchLine') }}
         </button>
       </template>
     </van-popover>

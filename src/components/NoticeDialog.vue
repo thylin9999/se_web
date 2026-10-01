@@ -2,6 +2,7 @@
 import bg from '~/assets/images/home/dialog-top.png'
 import know from '~/assets/images/home/know.png'
 
+const { t } = useI18n()
 const list = ref<any[]>([])
 const commonStore = useCommonStore()
 const show = ref(false)
@@ -54,7 +55,7 @@ function close() {
     >
       <div class="ready flex-col-center">
         <div class="absolute left-20px top-30px text-[24px] font-bold text-[#fff]">
-          重要通知
+          {{ t('home.importantNotice') }}
         </div>
         <div class="h-[140px]"></div>
       </div>

@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import dayjs from 'dayjs'
+const { t } = useI18n()
+const { rechargeStatusType } = useTypeLabels()
 
 const state = reactive({
   depositValue: 1,
@@ -17,39 +19,18 @@ const state = reactive({
   limit: 10,
 })
 const router = useRouter()
-const depositTypeList = [
-  {
-    label: '訂單狀態',
-    value: 1,
-  },
-  {
-    label: '訂單日期',
-    value: 2,
-  },
-  {
-    label: '訂單號',
-    value: 3,
-  },
-]
+const depositTypeList = computed(() => [
+  { label: t('record.orderStatus'), value: 1 },
+  { label: t('record.orderDate'), value: 2 },
+  { label: t('common.orderNo'), value: 3 },
+])
 
-const statusList = [
-  {
-    label: '全部',
-    value: 0,
-  },
-  {
-    label: '入金成功',
-    value: 1,
-  },
-  {
-    label: '入金失敗',
-    value: 2,
-  },
-  {
-    label: '等待付款',
-    value: 3,
-  },
-]
+const statusList = computed(() => [
+  { label: t('common.all'), value: 0 },
+  { label: t('record.rechargeOk'), value: 1 },
+  { label: t('record.rechargeFail'), value: 2 },
+  { label: t('type.waitPay'), value: 3 },
+])
 
 function toPage(path: string) {
   router.push(path)
@@ -122,7 +103,7 @@ watch(() => [state.start_date, state.statusValue, state.depositValue], (newValue
 
 <template>
   <div class="record-page w-full">
-    <NavBar title="入金記錄" />
+    <NavBar :title="t('record.recharge')" />
     <div class="w-full bg-white p-[20px]">
       <div class="flex-start-center border-b-solid border-light pb-[20px]">
         <div
@@ -134,7 +115,7 @@ watch(() => [state.start_date, state.statusValue, state.depositValue], (newValue
         </div>
       </div>
       <p class="my-[14px] text-sm">
-        當前系統支持查詢最近7天的交易詳情
+        {{ t('common.recent7') }}
       </p>
 
       <div v-if="state.depositValue === 1" class="w-full flex-start-center-warp">
@@ -148,22 +129,22 @@ watch(() => [state.start_date, state.statusValue, state.depositValue], (newValue
       </div>
       <div v-else-if="state.depositValue === 2" class="w-full">
         <van-field
-          v-model="state.choose_date" readonly label="時間選擇" placeholder="點擊選擇時間"
+          v-model="state.choose_date" readonly :label="t('common.timeSelect')" :placeholder="t('common.clickChooseTime')"
           @click="state.showPicker = true"
         />
         <van-popup v-model:show="state.showPicker" position="bottom">
           <van-date-picker
-            v-model="state.picker_date" title="選擇日期" :max-date="new Date()"
+            v-model="state.picker_date" :title="t('common.chooseDate')" :max-date="new Date()"
             @cancel="state.showPicker = false" @confirm="handleDateConfirm"
           />
         </van-popup>
       </div>
       <div v-else-if="state.depositValue === 3" class="border-b-solid border-light">
         <van-cell-group inset>
-          <van-field v-model="state.order_id" center clearable placeholder="请输入订单号">
+          <van-field v-model="state.order_id" center clearable :placeholder="t('common.pleaseOrderNo')">
             <template #button>
               <van-button size="small" type="primary" @click="handleSearch">
-                搜索
+                {{ t('common.search') }}
               </van-button>
             </template>
           </van-field>
@@ -180,7 +161,7 @@ watch(() => [state.start_date, state.statusValue, state.depositValue], (newValue
         <div class="flex-between-center">
           <div class="flex-col-center-start flex-auto">
             <span class="text-sm text-assist8">{{ item.created_at }}</span>
-            <span class="mt-[6px]">入金</span>
+            <span class="mt-[6px]">{{ t('home.deposit') }}</span>
           </div>
           <div class="mr-[10px] flex-col-center-end">
             <span class="mb-[6px] text-[#FF6600]">{{ handleMoneySymbol(item.money) }}</span>

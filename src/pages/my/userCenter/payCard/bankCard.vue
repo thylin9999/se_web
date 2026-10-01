@@ -4,6 +4,8 @@ import noBankCard from '~/assets/images/icons/wallet/empty.png'
 import warn from '~/assets/images/icons/icon_user_warn.png'
 import icon_bank_card from '~/assets/images/icons/deposit/unionpay.png'
 
+const { t } = useI18n()
+
 const loading = ref(true)
 const user = useUserStore()
 const common = useCommonStore()
@@ -12,10 +14,10 @@ const router = useRouter()
 function toPage(path: string) {
   if (!user.userInfo.real_name) {
     showConfirmDialog({
-      title: '溫馨提示',
-      message: '您还未完善个人资料',
+      title: t('common.tip'),
+      message: t('common.profileIncomplete'),
       className: 'app-dialog',
-      confirmButtonText: '确定',
+      confirmButtonText: t('common.confirm'),
     }).then(() => {
       router.push('/my/userCenter/baseInfo')
     })
@@ -47,7 +49,7 @@ onMounted(() => {
       <div class="w-full flex-col-center">
         <img :src="noBankCard" class="m-auto w-[42%]" alt="" />
         <p class="mt-[20px] text-assist7">
-          暫無中國銀聯
+          {{ t('my.noUnionpay') }}
         </p>
       </div>
 
@@ -59,7 +61,7 @@ onMounted(() => {
           >
             <div class="flex-center">
               <div i-carbon:add class="mr-[2px] text-lg"></div>
-              <span>添加中國銀聯</span>
+              <span>{{ t('my.addUnionpay') }}</span>
             </div>
           </van-button>
         </div>
@@ -67,8 +69,8 @@ onMounted(() => {
       <div class="mt-[20px] flex-center p-[10px]">
         <img :src="warn" class="mr-[6px] w-[20px]" alt="" />
         <p class="text-sm lh-[16px]">
-          為了您的資金安全，成功贖回會自動鎖定，無法刪除和修改，如果需要修改或者刪除，請聯繫
-          <a :href="common.config.kefu_link" target="_blank" rel="noopener noreferrer" class="text-[#FF6600]">在線客服</a>
+          {{ t('my.walletLockHint') }}
+          <a :href="common.config.kefu_link" target="_blank" rel="noopener noreferrer" class="text-[#FF6600]">{{ t('common.onlineService') }}</a>
         </p>
       </div>
     </div>
@@ -88,7 +90,7 @@ onMounted(() => {
             {{ item.card_number }}
           </p>
           <p>
-            持卡人： {{ item.card_name }}
+            {{ t('my.cardHolder') }} {{ item.card_name }}
           </p>
         </div>
       </div>

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { showSuccessToast } from 'vant'
+const { t } = useI18n()
 
 // import numberCard from '~/assets/images/user/number_active.png'
 
@@ -38,20 +39,20 @@ function setStyle(style: string) {
 
 <template>
   <div class="add-page h-full w-full">
-    <NavBar title="添加數字錢包" />
+    <NavBar :title="t('my.addCrypto')" />
     <div class="w-full p-[15px]">
       <van-form @submit="onSubmit">
         <van-cell-group class="form-group">
           <van-field
             v-model="state.remark"
             name="remark"
-            label="別名名稱"
+            :label="t('my.alias')"
             required
-            placeholder="請輸入別名名稱"
-            :rules="[{ required: true, message: '請輸入別名名稱' }]"
+            :placeholder="t('my.pleaseAlias')"
+            :rules="[{ required: true, message: t('my.pleaseAlias') }]"
           />
 
-          <van-field v-model="state.style" label="虛擬幣協議" required name="style" :rules="[{ required: true, message: '請選擇虛擬幣協議' }]">
+          <van-field v-model="state.style" :label="t('my.protocol')" required name="style" :rules="[{ required: true, message: t('my.pleaseProtocol') }]">
             <template #input>
               <div class="style flex-center">
                 <span
@@ -70,10 +71,10 @@ function setStyle(style: string) {
           <van-field
             v-model="state.wallet"
             name="wallet"
-            label="虛擬幣地址"
+            :label="t('my.cryptoAddress')"
             required
-            placeholder="請輸入虛擬幣地址"
-            :rules="[{ required: true, message: '請輸入虛擬幣地址' }]"
+            :placeholder="t('my.pleaseCryptoAddress')"
+            :rules="[{ required: true, message: t('my.pleaseCryptoAddress') }]"
           />
 
           <van-field
@@ -81,18 +82,18 @@ function setStyle(style: string) {
             :right-icon="!state.passwordStatus ? 'closed-eye' : 'eye-o'"
             :type="!state.passwordStatus ? 'password' : 'text'"
             name="trade_password"
-            label="支付密碼"
+            :label="t('my.tradePassword')"
             required
-            placeholder="請填寫支付密碼"
+            :placeholder="t('my.pleaseTradePwd')"
             maxlength="6"
-            :rules="[{ required: true, message: '請填寫支付密碼' }, { pattern: /^\d{6}$/, message: '請填寫6位數字支付密碼' }]"
+            :rules="[{ required: true, message: t('my.pleaseTradePwd') }, { pattern: /^\d{6}$/, message: t('my.tradePwdRule') }]"
             @click-right-icon="state.passwordStatus = !state.passwordStatus"
           />
         </van-cell-group>
         <div class="mt-[20px] w-full flex-center">
           <div class="w-[300px]">
             <van-button round block type="primary" native-type="submit">
-              提交
+              {{ t('common.submit') }}
             </van-button>
           </div>
         </div>

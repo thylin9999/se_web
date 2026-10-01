@@ -29,7 +29,7 @@ onMounted(() => {
     >
       <van-loading type="spinner" color="#0099E6" size="40px" />
       <div class="mt-4 text-base text-[#666]">
-        加载中，请稍候...
+        {{ t('common.loading') }}
       </div>
     </div>
   </div>

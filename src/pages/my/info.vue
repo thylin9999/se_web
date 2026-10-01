@@ -3,6 +3,7 @@ import { showSuccessToast } from 'vant'
 import walletNav from './walletNav.vue'
 import setting from '~/assets/images/icons/icon_setting.png'
 
+const { t } = useI18n()
 const { fetchGlobalUserInfo } = useGlobalData()
 const user = useUserStore()
 const router = useRouter()
@@ -48,13 +49,13 @@ async function afterRead(file: any) {
     <div class="asset-card">
       <div class="asset-card__content">
         <p class="text-[13px] text-white/90">
-          帳戶餘額
+          {{ t('my.accountBalance') }}
         </p>
         <p class="mt-[8px] text-[30px] font-700 leading-none text-white">
           {{ formatAmount(user.balance, 2) }}
         </p>
         <p class="mt-[16px] text-[13px] text-white/90">
-          今日獲利
+          {{ t('my.todayProfit') }}
         </p>
         <p class="mt-[6px] text-[22px] font-600 leading-none text-white">
           {{ formatAmount(user.userInfo.profit, 2) }}

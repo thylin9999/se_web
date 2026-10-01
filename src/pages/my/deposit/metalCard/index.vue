@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { showFailToast, showSuccessToast } from 'vant'
 import { formatMoney1, formatToNumber } from '~/utils/tools'
+const { t } = useI18n()
 
 const amountList = ['10', '50', '100', '500', '1000', '2000', '5000', '10000']
 const common = useCommonStore()
@@ -37,7 +38,7 @@ const cnyAmount = computed(() => {
 function validateCnyRange(showToast = true) {
   if (!goldPrice.value) {
     if (showToast)
-      showFailToast('金價未配置，請聯繫客服')
+      showFailToast(t('deposit.goldNotReady'))
     return false
   }
   const cny = cnyAmount.value
@@ -50,7 +51,7 @@ function validateCnyRange(showToast = true) {
   ) {
     if (showToast) {
       showFailToast(
-        `單筆存入範圍：${formatMoney1(common.config.depost_min)} - ${formatMoney1(common.config.depost_max)} CNY`,
+        t('deposit.depositRangeCny', { min: formatMoney1(common.config.depost_min), max: formatMoney1(common.config.depost_max) }),
       )
     }
     return false
@@ -65,11 +66,11 @@ function handleAmount(val: string) {
 function toNext() {
   state.money = formatToNumber(state.money)
   if (!state.name) {
-    showFailToast('請輸入存款人姓名')
+    showFailToast(t('deposit.pleaseDepositorInput'))
     return
   }
   if (!state.money) {
-    showFailToast('請輸入充值克数')
+    showFailToast(t('deposit.pleaseRechargeGrams'))
     return
   }
   if (!validateCnyRange())
@@ -103,40 +104,40 @@ function formatter(value: string) {
 
 <template>
   <div class="deposit-sub-page h-full w-full">
-    <NavBar title="貴金屬存入" />
+    <NavBar :title="t('deposit.metal')" />
     <div class="w-full p-[20px]">
       <h2 v-if="!state.isNext" class="mb-[10px] text-md">
-        存入克数
+        {{ t('deposit.gramsLabel') }}
       </h2>
       <van-form @submit="onSubmit">
         <template v-if="!state.isNext">
           <van-field
             v-model="state.money" :formatter="formatter" format-trigger="onChange" class="app-money"
-            name="money" label="" placeholder="請輸入存款克数" :rules="[
-              { required: true, message: '請輸入存款克数' },
+            name="money" label="" :placeholder="t('deposit.depositGrams')" :rules="[
+              { required: true, message: t('deposit.depositGrams') },
               {
                 validator: (value) => {
                   const val = formatToNumber(value)
                   return isPositiveNumber.test(val)
                 },
-                message: '請輸入正整數',
+                message: t('common.pleasePositiveInt'),
               },
               {
                 validator: () => validateCnyRange(false),
-                message: `單筆存入範圍：${formatMoney1(common.config.depost_min)} - ${formatMoney1(common.config.depost_max)} CNY`,
+                message: t('deposit.depositRangeCny', { min: formatMoney1(common.config.depost_min), max: formatMoney1(common.config.depost_max) }),
               }]"
             @update:model-value="(value:any) => {
               state.currentAmount = value.replace(/\D/g, '')
             }"
           />
           <div class="mt-[10px] w-full flex-start-center py-[10px] text-sm">
-            <span class="text-assist7">單筆存款限額(CNY)：</span>
+            <span class="text-assist7">{{ t('deposit.limitCny') }}</span>
             <span class="text-[#222]">{{ formatMoney1(common.config.depost_min) }} - {{
               formatMoney1(common.config.depost_max) }}
             </span>
           </div>
           <h2 class="my-[20px] text-md">
-            選擇克数
+            {{ t('deposit.chooseGrams') }}
           </h2>
           <div class="flex-start-center-warp">
             <div
@@ -155,15 +156,15 @@ function formatter(value: string) {
           </div>
           <div class="mt-[10px] w-full border-b-solid border-light">
             <van-field
-              v-model="state.name" name="name" label="存款人姓名" placeholder="請填寫存款人姓名"
-              :rules="[{ required: true, message: '請填寫存款人姓名' }]"
+              v-model="state.name" name="name" :label="t('deposit.depositor')" :placeholder="t('deposit.pleaseDepositor')"
+              :rules="[{ required: true, message: t('deposit.pleaseDepositor') }]"
             />
           </div>
 
           <div class="mt-[30px] w-full flex-center">
             <div class="w-[300px]">
               <van-button color="#FF6600" native-type="submit" round block @click="toNext">
-                提交
+                {{ t('common.submit') }}
               </van-button>
             </div>
           </div>
@@ -172,37 +173,37 @@ function formatter(value: string) {
           <div class="">
             <div @click="toPage('/customer')">
               <!--              <van-field -->
-              <!--                name="card_name" label="收款銀行" required placeholder="請聯繫在線客服獲取收款銀行" -->
-              <!--                :rules="[{ message: '請輸入收款銀行' }]" -->
+              <!--                name="card_name" :label="t('deposit.recvBank')" required :placeholder="t('deposit.pleaseRecvBank')" -->
+              <!--                :rules="[{ message: t('deposit.pleaseRecvBank') }]" -->
               <!--              /> -->
               <!--              <van-field -->
-              <!--                name="card_name" label="收款戶名" required placeholder="請聯繫在線客服獲取收款戶名" -->
-              <!--                :rules="[{ message: '請輸入收款戶名' }]" -->
+              <!--                name="card_name" :label="t('deposit.recvName')" required :placeholder="t('deposit.pleaseRecvName')" -->
+              <!--                :rules="[{ message: t('deposit.pleaseRecvName') }]" -->
               <!--              /> -->
               <!--              <van-field -->
-              <!--                name="card_name" label="收款賬號" required placeholder="請聯繫在線客服獲取收款賬號" -->
-              <!--                :rules="[{ message: '請輸入收款賬號' }]" -->
+              <!--                name="card_name" :label="t('deposit.recvAccount')" required :placeholder="t('deposit.pleaseRecvAccount')" -->
+              <!--                :rules="[{ message: t('deposit.pleaseRecvAccount') }]" -->
               <!--              /> -->
               <!--              <van-field -->
-              <!--                name="card_name" label="開戶支行" required placeholder="請聯繫在線客服獲取開戶支行" -->
-              <!--                :rules="[{ message: '請輸入開戶支行' }]" -->
+              <!--                name="card_name" :label="t('deposit.recvBranch')" required :placeholder="t('deposit.pleaseRecvBranch')" -->
+              <!--                :rules="[{ message: t('deposit.pleaseRecvBranch') }]" -->
               <!--              /> -->
             </div>
             <div class="text-[15px] lh-[50px] text-[#323233]">
-              <p>存款人信息</p>
+              <p>{{ t('deposit.depositorInfo') }}</p>
               <div>
-                <span class="mr-[14px] display-inline-block w-[75px]">存入克数</span>
+                <span class="mr-[14px] display-inline-block w-[75px]">{{ t('deposit.gramsLabel') }}</span>
                 <span>{{ state.money }}</span>
               </div>
               <div>
-                <span class="mr-[14px] display-inline-block w-[75px]">存款人姓名</span>
+                <span class="mr-[14px] display-inline-block w-[75px]">{{ t('deposit.depositor') }}</span>
                 <span>{{ state.name }}</span>
               </div>
             </div>
             <div class="mt-[30px] w-full flex-center">
               <div class="w-[300px]">
                 <van-button round block class="!text-[15px]" type="primary" native-type="submit">
-                  請完成支付後 提交訂單
+                  {{ t('deposit.submitAfterPay') }}
                 </van-button>
               </div>
             </div>
@@ -211,35 +212,35 @@ function formatter(value: string) {
       </van-form>
       <div v-if="state.money && goldPrice" class="my-[14px] w-full text-assist5">
         <p class="mb-[4px]">
-          存入克数：
+          {{ t('deposit.gramsLabel') }}：
           <span>{{ formatToNumber(state.money) }}g ≈ </span>
           <span class="text-[#FF6600]">{{ cnyAmount.toFixed(4) }}CNY</span>
         </p>
-        <p>参考汇率为1g ≈ {{ goldPrice }}CNY</p>
+        <p>{{ t('deposit.goldPriceHint', { price: goldPrice }) }}</p>
       </div>
       <div v-else-if="state.money && !goldPrice" class="my-[14px] w-full text-[#FF6600] text-assist5">
-        金價未配置，請聯繫客服
+        {{ t('deposit.goldNotReady') }}
       </div>
       <div class="light-[16px] mt-[40px] w-full lh-[18px] text-assist8">
-        <p>溫馨提醒</p>
+        <p>{{ t('deposit.warmTip') }}</p>
         <p class="mt-[8px]">
-          <span class="text-[#FF6600]">為確保您的款項及時到賬，</span>
-          <span>請您留意以下內容</span>
+          <span class="text-[#FF6600]">{{ t('deposit.metalTip1') }}</span>
+          <span>{{ t('deposit.metalTip2') }}</span>
         </p>
         <!--        <p class="mt-[8px]"> -->
         <!--          1.公司入款賬號不定時更換，每次付款之前請認真核對賬號再付款，避免造成不必要的損失； -->
         <!--        </p> -->
         <p class="mt-[8px]">
-          1.完成轉賬後請聯繫在線客服提供用戶名幫你確認是否到賬；
+          {{ t('deposit.metalRule1') }}
         </p>
         <p class="mt-[8px]">
-          2.請如實填寫大概存入時間；
+          {{ t('deposit.metalRule2') }}
         </p>
         <!--        <p class="mt-[8px]"> -->
         <!--          3.請勿存入非整數克数（如存1000.32），以便財務查收； -->
         <!--        </p> -->
         <p class="mt-[8px]">
-          3.轉賬完成後請保留單據為核對證明
+          {{ t('deposit.metalRule3') }}
         </p>
       </div>
     </div>

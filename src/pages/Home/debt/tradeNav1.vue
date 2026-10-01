@@ -8,54 +8,19 @@ import sshq from '~/assets/images/tradeNav/sshq.png'
 import qbgl from '~/assets/images/tradeNav/qbgl.png'
 import kf from '~/assets/images/tradeNav/kf.png'
 
+const { t } = useI18n()
 const router = useRouter()
 const common = useCommonStore()
-const navList = [
-  {
-    name: '入金',
-    path: '/my/deposit',
-    icon: ljcr,
-  },
-  {
-    name: '出金',
-    path: '/my/withdraw',
-    icon: wysh,
-  },
-  {
-    name: '交易',
-    path: '/trade',
-    icon: wyjy,
-  },
-  {
-    name: '賬變',
-    path: '/my/ledgerRecord',
-    icon: wdzb,
-  },
-  {
-    name: '定期',
-    path: '/deposit',
-    icon: dq,
-    type: 'route',
-  },
-  {
-    name: '走勢',
-    path: '/market',
-    icon: sshq,
-    type: 'route',
-  },
-  {
-    name: '钱包',
-    path: '/my/userCenter/payCard',
-    icon: qbgl,
-    type: 'route',
-  },
-  {
-    name: '客服',
-    path: common.config.kefu_link,
-    icon: kf,
-    type: 'link',
-  },
-]
+const navList = computed(() => [
+  { name: t('home.deposit'), path: '/my/deposit', icon: ljcr },
+  { name: t('home.withdraw'), path: '/my/withdraw', icon: wysh },
+  { name: t('nav.trade'), path: '/trade', icon: wyjy },
+  { name: t('nav.billChange'), path: '/my/ledgerRecord', icon: wdzb },
+  { name: t('nav.deposit'), path: '/deposit', icon: dq, type: 'route' },
+  { name: t('nav.trend'), path: '/market', icon: sshq, type: 'route' },
+  { name: t('my.wallet'), path: '/my/userCenter/payCard', icon: qbgl, type: 'route' },
+  { name: t('nav.service'), path: common.config.kefu_link, icon: kf, type: 'link' },
+])
 
 function toPage(path: string) {
   console.log(path)

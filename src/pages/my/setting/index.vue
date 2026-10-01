@@ -1,21 +1,37 @@
 <script setup lang="ts">
 import { showConfirmDialog, showSuccessToast } from 'vant'
+import type { AppLocale } from '~/locales'
 
+const { t } = useI18n()
 const common = useCommonStore()
+const localeStore = useLocaleStore()
 const router = useRouter()
+
+const showLangPicker = ref(false)
+
+const langOptions = computed(() => [
+  { value: 'zh-TW' as AppLocale, label: t('setting.langZhTW') },
+  { value: 'zh-CN' as AppLocale, label: t('setting.langZhCN') },
+])
 
 function toPage(path: string) {
   router.push(path)
 }
+
 function clearCache() {
   showConfirmDialog({
-    title: '溫馨提示',
-    message: '您確定要清除緩存嗎？',
+    title: t('common.tip'),
+    message: t('setting.clearCacheConfirm'),
     className: 'app-dialog',
-    confirmButtonText: '確定',
-  }).then((result) => {
+    confirmButtonText: t('common.confirm'),
+  }).then(() => {
     common.setInitLoad(true)
   })
+}
+
+function onPickLanguage(locale: AppLocale) {
+  localeStore.setLocale(locale)
+  showLangPicker.value = false
 }
 
 async function fetchUserLoginOut() {
@@ -30,26 +46,49 @@ async function fetchUserLoginOut() {
 
 <template>
   <div class="setting-page w-full">
-    <NavBar title="設置" />
+    <NavBar :title="t('setting.title')" />
     <div class="w-full px-[16px] pt-[12px]">
       <van-cell-group class="setting-group">
-        <van-cell title="語言設置" value="繁體中文" />
         <van-cell
-          title="清除緩存"
+          :title="t('setting.language')"
           is-link
-          value="清除緩存"
+          :value="localeStore.localeLabel"
+          @click="showLangPicker = true"
+        />
+        <van-cell
+          :title="t('setting.clearCache')"
+          is-link
+          :value="t('setting.clearCache')"
           @click="clearCache()"
         />
-        <van-cell title="當前版本" value="v12.06" />
+        <van-cell :title="t('setting.version')" value="v12.06" />
       </van-cell-group>
     </div>
     <div class="mt-[60px] w-full flex-center">
       <div class="w-[300px]">
         <van-button class="withdraw-btn" round block type="primary" native-type="submit" @click="fetchUserLoginOut">
-          退出登錄
+          {{ t('common.logout') }}
         </van-button>
       </div>
     </div>
+
+    <van-popup v-model:show="showLangPicker" round position="bottom" safe-area-inset-bottom>
+      <div class="lang-picker">
+        <p class="lang-picker__title">
+          {{ t('setting.chooseLanguage') }}
+        </p>
+        <van-cell-group inset>
+          <van-cell
+            v-for="item in langOptions"
+            :key="item.value"
+            :title="item.label"
+            clickable
+            :class="{ 'lang-picker__active': localeStore.locale === item.value }"
+            @click="onPickLanguage(item.value)"
+          />
+        </van-cell-group>
+      </div>
+    </van-popup>
   </div>
 </template>
 
@@ -86,6 +125,24 @@ async function fetchUserLoginOut() {
 
   .van-cell__right-icon {
     color: #FF6600;
+  }
+
+}
+
+.lang-picker {
+  padding: 16px 0 24px;
+
+  &__title {
+    margin: 0 0 12px;
+    font-size: 16px;
+    font-weight: 600;
+    text-align: center;
+    color: #222;
+  }
+
+  &__active :deep(.van-cell__title) {
+    color: #ff6600;
+    font-weight: 600;
   }
 }
 </style>
