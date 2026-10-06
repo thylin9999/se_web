@@ -18,6 +18,13 @@ async function fetchGetUserRechargeRecord() {
 onMounted(() => {
   fetchGetUserRechargeRecord()
 })
+
+const timeTitle = computed(() => {
+  const type = Number(state.detail?.type)
+  if (type === 4 || type === 5)
+    return '贖回時間'
+  return '存入時間'
+})
 </script>
 
 <template>
@@ -38,7 +45,7 @@ onMounted(() => {
           <van-cell title="操作前金額" :value="state.detail?.before_balance" />
           <van-cell title="操作金額" :value="handleMoneySymbol(state.detail?.balance)" />
           <van-cell title="操作後金額" :value="state.detail?.after_balance" />
-          <van-cell title="存入時間" :value="state.detail?.created_at" />
+          <van-cell :title="timeTitle" :value="state.detail?.created_at" />
         </van-cell-group>
       </div>
     </div>
