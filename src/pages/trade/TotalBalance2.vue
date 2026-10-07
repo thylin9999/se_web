@@ -63,7 +63,7 @@ onUnmounted(() => {
             {{ balanceLabel }}
           </p>
           <p class="trade-balance__amount">
-            <span class="trade-balance__currency">NT$</span>
+            <span class="trade-balance__currency">¥</span>
             {{ formatAmount(user.balance, 2) }}
           </p>
           <div v-if="showStats" class="trade-balance__badge">
@@ -80,7 +80,7 @@ onUnmounted(() => {
         <div class="trade-balance__stat">
           <span class="trade-balance__stat-label">{{ subLabel }}</span>
           <span class="trade-balance__stat-value">
-            NT$ {{ formatAmount(user.userInfo?.profit ?? 0, 2) }}
+            ¥ {{ formatAmount(user.userInfo?.profit ?? 0, 2) }}
           </span>
         </div>
         <div class="trade-balance__stat">
