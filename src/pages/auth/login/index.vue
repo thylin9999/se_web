@@ -132,6 +132,14 @@ function handleCaptchaLink() {
         >
           {{ t('auth.loginNow') }}
         </van-button>
+        <a
+          class="kefu-link"
+          :href="commonStore.config.kefu_link"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {{ t('common.contactService') }}
+        </a>
       </div>
     </van-form>
   </div>
@@ -184,6 +192,15 @@ function handleCaptchaLink() {
 
 .submit-wrap {
   margin-top: 28px;
+}
+
+.kefu-link {
+  display: block;
+  margin-top: 16px;
+  color: #FF6600;
+  font-size: 14px;
+  text-align: center;
+  text-decoration: none;
 }
 
 :deep() {

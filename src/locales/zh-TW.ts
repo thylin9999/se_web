@@ -35,6 +35,7 @@ export default {
     pleasePositiveInt: '請輸入正整數',
     profileIncomplete: '您還未完善個人資料',
     onlineService: '在線客服',
+    contactService: '聯繫客服',
     add: '添加',
     goBind: '去綁定',
     timeSelect: '時間選擇',
