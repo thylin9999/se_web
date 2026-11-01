@@ -71,10 +71,10 @@ function onSelect(item: ApiLineItem) {
   gap: 4px;
   height: 28px;
   padding: 0 12px;
-  border: 1px solid rgba(255, 153, 85, 0.18);
+  border: 1px solid rgba(0, 48, 135, 0.12);
   border-radius: 14px;
   background: #fff;
-  box-shadow: 0 2px 10px rgba(255, 136, 68, 0.12);
+  box-shadow: 0 2px 10px rgba(0, 48, 135, 0.08);
   color: #555;
   font-size: 12px;
   line-height: 1;
@@ -84,13 +84,13 @@ function onSelect(item: ApiLineItem) {
 
   &:active {
     transform: scale(0.98);
-    background: #FFFAF5;
+    background: #EEF3FB;
   }
 }
 
 .switch-icon {
   display: inline-flex;
-  color: #FF9955;
+  color: #FFC20E;
 }
 
 .line-menu {
@@ -108,19 +108,19 @@ function onSelect(item: ApiLineItem) {
   transition: background 0.15s ease;
 
   &:active {
-    background: #FFF7F0;
+    background: #F6F4EE;
   }
 
   &.active {
-    background: #FFFAF5;
+    background: #EEF3FB;
 
     .line-name,
     .line-icon {
-      color: #E07A3A;
+      color: #003087;
     }
 
     .line-arrow {
-      color: #FF9955;
+      color: #FFC20E;
     }
   }
 }
@@ -146,7 +146,6 @@ function onSelect(item: ApiLineItem) {
   color: #CCC;
 }
 
-/* 仅作用于线路切换 popover，避免全局 .van-popup 样式污染 */
 :deep(.api-line-popover.van-popover) {
   background: transparent;
 }
@@ -154,6 +153,6 @@ function onSelect(item: ApiLineItem) {
 :deep(.api-line-popover .van-popover__content) {
   background: #fff;
   border-radius: 12px;
-  box-shadow: 0 6px 18px rgba(255, 136, 68, 0.12);
+  box-shadow: 0 6px 18px rgba(0, 48, 135, 0.12);
 }
 </style>

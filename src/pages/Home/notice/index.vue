@@ -29,7 +29,7 @@ onMounted(() => {
     <van-notice-bar
       :text="notice"
       :left-icon="noticeTitle"
-      class="!bg-[#FFF6E6] !text-assist1"
+      class="!bg-[#EEF3FB] !text-assist1"
     />
   </div>
 </template>

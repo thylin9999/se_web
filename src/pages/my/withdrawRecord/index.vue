@@ -199,10 +199,10 @@ watch(() => [state.start_date, state.statusValue, state.depositValue], (newValue
             <span class="type-after mt-[6px]">出金</span>
           </div>
           <div class="mr-[10px] flex-col-center-end">
-            <span class="mb-[6px] text-[#FF6600]">{{ handleMoneySymbol(item.money) }}</span>
+            <span class="mb-[6px] text-[#003087]">{{ handleMoneySymbol(item.money) }}</span>
             <span class="text-sm text-assist8">{{ withdrawStatusType[item.status] }}</span>
           </div>
-          <div i-carbon:chevron-right class="text-lg text-[#FF6600]"></div>
+          <div i-carbon:chevron-right class="text-lg text-[#003087]"></div>
         </div>
       </div>
     </van-list>
@@ -213,22 +213,23 @@ watch(() => [state.start_date, state.statusValue, state.depositValue], (newValue
 <style scoped lang="scss">
 .record-page {
   min-height: 100%;
-  background: #FFF7F0;
+  background: #F6F4EE;
 }
 
 .chip-active {
-  background: #fff !important;
-  border: 1px solid #FF6600;
-  color: #FF6600;
+  background: #FFC20E !important;
+  border: none;
+  color: #003087;
+  font-weight: 700;
 }
 
 .record-card {
-  border-bottom: 1px solid rgba(255, 102, 0, 0.08);
+  border-bottom: 1px solid rgba(0, 48, 135, 0.08);
 }
 
 :deep() {
   .van-nav-bar .van-icon {
-    color: #FF6600 !important;
+    color: #003087 !important;
   }
 
   .van-nav-bar__title {

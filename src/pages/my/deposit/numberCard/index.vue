@@ -90,18 +90,28 @@ function handleCopy(val: string) {
 </script>
 
 <template>
-  <div class="deposit-sub-page h-full w-full">
-    <NavBar title="數字貨幣存入" />
-    <van-form @submit="onSubmit">
-      <div v-if="!state.isNext" class="page-body">
-        <section class="section-card">
-          <h2 class="section-title">
-            虛擬幣協定
-          </h2>
+  <div class="deposit-form-page">
+    <div class="deposit-form-hero">
+      <NavBar title="數字貨幣存入" />
+      <div class="deposit-form-hero__copy">
+        <p>Deposit</p>
+        <h2>數字貨幣存入</h2>
+        <span>USDT / 美元帳戶 · 單筆限額 {{ common.config.depost_min }} - {{ common.config.depost_max }}</span>
+      </div>
+    </div>
+
+    <van-form class="deposit-form-sheet" @submit="onSubmit">
+      <template v-if="!state.isNext">
+        <section class="deposit-card">
+          <p class="deposit-card__kicker">
+            Network
+          </p>
+          <h3>選擇協定</h3>
           <div class="protocol-list">
-            <div
+            <button
               v-for="(item, index) in usdtList"
-              :key="index"
+              :key="item.name"
+              type="button"
               class="protocol-item"
               :class="{ 'protocol-item--active': state.currentUsdt === item.name }"
               @click="handleUstd(item.name)"
@@ -124,41 +134,37 @@ function handleCopy(val: string) {
                 <div v-else :class="item.icon" class="protocol-item__glyph"></div>
               </div>
               <div class="protocol-item__text">
-                <p class="protocol-item__brand">
-                  富融
-                </p>
-                <p class="protocol-item__name">
-                  {{ index === 2 ? item.name : item.name.replace('20', '-20') }}
-                </p>
+                <p>永明</p>
+                <strong>{{ index === 2 ? item.name : item.name.replace('20', '-20') }}</strong>
               </div>
-              <div v-if="state.currentUsdt === item.name" class="protocol-item__check">
-                <div i-carbon:checkmark class="text-[12px] text-white"></div>
-              </div>
-            </div>
+            </button>
           </div>
         </section>
 
-        <section class="section-card">
+        <section class="deposit-card">
+          <p class="deposit-card__kicker">
+            Quick
+          </p>
+          <h3>選擇金額</h3>
           <div class="amount-grid">
-            <div
-              v-for="(item, index) in amountList"
-              :key="index"
-              class="amount-item"
-              :class="{ 'amount-item--active': state.currentAmount === item }"
+            <button
+              v-for="item in amountList"
+              :key="item"
+              type="button"
+              class="amount-chip"
+              :class="{ 'amount-chip--active': state.currentAmount === item }"
               @click="handleAmount(item)"
             >
               {{ formatAmount(item, 0) }}
-              <div v-if="state.currentAmount === item" class="amount-item__check">
-                <div i-carbon:checkmark class="text-[10px] text-white"></div>
-              </div>
-            </div>
+            </button>
           </div>
         </section>
 
-        <section class="section-card">
-          <h2 class="section-title">
-            存入金額
-          </h2>
+        <section class="deposit-card">
+          <p class="deposit-card__kicker">
+            Amount
+          </p>
+          <h3>存入金額</h3>
           <van-field
             v-model="state.money"
             name="money"
@@ -188,34 +194,36 @@ function handleCopy(val: string) {
               { required: true, message: '請填寫存款人姓名' },
             ]"
           />
-          <div v-if="state.money" class="rate-tip">
-            <p>
-              存入金額：
-              <span>{{ state.money }}USDT/美元 ≈ </span>
-              <span class="rate-tip__highlight">{{
-                `${(
-                  Number(state.money) * Number(common.config.usdt_rate)
-                ).toFixed(4)}`
-              }}CNY</span>
-            </p>
-            <p>參考匯率為 1 USDT/美元 ≈ {{ `${common.config.usdt_rate}` }} CNY</p>
-          </div>
         </section>
 
-        <div class="action-wrap">
-          <van-button class="submit-btn" round block @click="toNext">
-            下一步
-          </van-button>
+        <div v-if="state.money" class="rate-box">
+          <p>
+            存入金額：{{ state.money }} USDT/美元 ≈
+            <strong>{{
+              `${(
+                Number(state.money) * Number(common.config.usdt_rate)
+              ).toFixed(4)}`
+            }} CNY</strong>
+          </p>
+          <p>參考匯率 1 USDT/美元 ≈ {{ common.config.usdt_rate }} CNY</p>
         </div>
 
-        <div v-if="state.currentUsdt !== '美元帳戶'" class="footer-tip">
-          <span>點擊下一步獲取地址錢包，存入遇到問題，請聯繫</span>
-          <a :href="common.config.kefu_link" class="footer-tip__link">在線客服</a>。
-        </div>
-      </div>
+        <van-button class="deposit-submit" round block @click="toNext">
+          下一步
+        </van-button>
 
-      <div v-else class="page-body">
-        <section class="section-card qrcode-card">
+        <p v-if="state.currentUsdt !== '美元帳戶'" class="footer-tip">
+          點擊下一步獲取錢包地址。存入遇到問題，請聯繫
+          <a :href="common.config.kefu_link">在線客服</a>。
+        </p>
+      </template>
+
+      <template v-else>
+        <section class="deposit-card qrcode-card">
+          <p class="deposit-card__kicker">
+            Wallet
+          </p>
+          <h3>掃描轉賬</h3>
           <div class="qrcode-wrap">
             <QrcodeVue
               :value="state.ustd_link"
@@ -224,115 +232,93 @@ function handleCopy(val: string) {
             />
           </div>
           <p class="qrcode-tip">
-            下方產生錢包地址掃描 QR 碼或者<span class="text-accent">複製</span>
+            掃描 QR 碼，或複製下方錢包地址
           </p>
         </section>
 
-        <section class="section-card">
-          <p class="section-title">
-            USDT 錢包地址
+        <section class="deposit-card">
+          <p class="deposit-card__kicker">
+            Address
           </p>
+          <h3>USDT 錢包地址</h3>
           <div class="address-box">
-            <p class="address-box__text">
-              {{ state.ustd_link }}
-            </p>
+            <p>{{ state.ustd_link }}</p>
             <button type="button" class="copy-btn" @click="handleCopy(state.ustd_link)">
-              Copy
+              複製
             </button>
           </div>
         </section>
 
-        <section class="section-card summary-card">
-          <div class="summary-row">
-            <span>存入金額：</span>
-            <span>{{ state.money }} USDT</span>
-            <span class="mx-[4px]">≈</span>
-            <span class="text-accent">{{
-              `${(
-                Number(state.money) * Number(common.config.usdt_rate)
-              ).toFixed(2)}`
-            }}</span>
-          </div>
-          <div class="summary-row">
-            <span>實際金額：</span>
-            <span class="text-accent">{{
-              `${(
-                Number(state.money) * Number(common.config.usdt_rate)
-              ).toFixed(2)}`
-            }}</span>
+        <section class="deposit-card">
+          <p class="deposit-card__kicker">
+            Summary
+          </p>
+          <h3>訂單明細</h3>
+          <div class="info-rows">
+            <div>
+              <span>存入金額</span>
+              <span>{{ state.money }} USDT ≈ {{
+                `${(
+                  Number(state.money) * Number(common.config.usdt_rate)
+                ).toFixed(2)}`
+              }}</span>
+            </div>
+            <div>
+              <span>實際金額</span>
+              <span>{{
+                `${(
+                  Number(state.money) * Number(common.config.usdt_rate)
+                ).toFixed(2)}`
+              }}</span>
+            </div>
           </div>
           <p class="summary-note">
-            交易所可能會收取手續費，交易所可能會收取手續費，交易所可能會收取手續費
+            交易所可能會收取手續費
           </p>
         </section>
 
-        <div class="action-wrap">
-          <van-button class="submit-btn" round block native-type="submit">
-            請完成支付後，提交訂單
-          </van-button>
-        </div>
+        <van-button class="deposit-submit" round block native-type="submit">
+          請完成支付後提交訂單
+        </van-button>
 
-        <div class="footer-tip">
+        <p class="footer-tip">
           存入遇到問題？請聯繫
           <a
             :href="common.config.kefu_link"
             target="_blank"
             rel="noopener noreferrer"
-            class="footer-tip__link"
           >在線客服</a>
-        </div>
-      </div>
+        </p>
+      </template>
     </van-form>
   </div>
 </template>
 
 <style scoped lang="scss">
-.deposit-sub-page {
-  min-height: 100%;
-  background: #FFF7F0;
-}
-
-.page-body {
-  padding: 16px;
-}
-
-.section-card {
-  margin-bottom: 14px;
-  padding: 16px;
-  background: #fff;
-  border-radius: 14px;
-  box-shadow: 0 2px 12px rgba(255, 102, 0, 0.05);
-}
-
-.section-title {
-  margin-bottom: 14px;
-  font-size: 15px;
-  font-weight: 600;
-  color: #444;
-}
+@import '../deposit-form.scss';
 
 .protocol-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 10px;
 }
 
 .protocol-item {
-  position: relative;
   display: flex;
   align-items: center;
-  width: calc(50% - 6px);
-  min-height: 78px;
+  gap: 10px;
+  width: calc(50% - 5px);
+  min-height: 76px;
   padding: 12px;
-  background: #FAFAFA;
-  border: 1px solid #EEE;
-  border-radius: 12px;
-  transition: all 0.2s ease;
+  text-align: left;
+  background: #F6F8FC;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  cursor: pointer;
 
   &--active {
-    background: #FFFAF5;
-    border-color: rgba(255, 136, 68, 0.45);
-    box-shadow: 0 2px 8px rgba(255, 136, 68, 0.08);
+    background: #FFF8E1;
+    border-color: #FFC20E;
   }
 
   &__icon {
@@ -340,142 +326,39 @@ function handleCopy(val: string) {
     flex-shrink: 0;
     align-items: center;
     justify-content: center;
-    width: 44px;
-    height: 44px;
+    width: 40px;
+    height: 40px;
+    color: #fff;
+    background: #003087;
     border-radius: 12px;
-    background: linear-gradient(145deg, #ff8533 0%, #ff6600 100%);
-    box-shadow: 0 4px 10px rgba(255, 102, 0, 0.2);
   }
 
   &__glyph {
-    font-size: 22px;
-    color: #fff;
+    font-size: 20px;
   }
 
   &__btc {
-    width: 28px;
-    height: 28px;
+    width: 26px;
+    height: 26px;
   }
 
-  &__text {
-    margin-left: 8px;
-    min-width: 0;
+  &__text p {
+    margin: 0;
+    color: #8A94A6;
+    font-size: 11px;
   }
 
-  &__brand {
-    margin-bottom: 4px;
-    font-size: 13px;
-    color: #888;
+  &__text strong {
+    display: block;
+    margin-top: 2px;
+    color: #003087;
+    font-size: 14px;
+    font-weight: 700;
   }
-
-  &__name {
-    font-size: 15px;
-    font-weight: 600;
-    color: #333;
-  }
-
-  &__check {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 22px;
-    height: 22px;
-    background: #FF8844;
-    border-radius: 10px 0 12px 0;
-  }
-}
-
-.amount-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px 8px;
-}
-
-.amount-item {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 40px;
-  font-size: 14px;
-  color: #444;
-  background: #FAFAFA;
-  border: 1px solid #EEE;
-  border-radius: 10px;
-  transition: all 0.2s ease;
-
-  &--active {
-    color: #E07A3A;
-    background: #FFFAF5;
-    border-color: rgba(255, 136, 68, 0.45);
-    font-weight: 600;
-  }
-
-  &__check {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 18px;
-    height: 18px;
-    background: #FF8844;
-    border-radius: 8px 0 10px 0;
-  }
-}
-
-.rate-tip {
-  margin-top: 12px;
-  font-size: 13px;
-  line-height: 1.6;
-  color: #999;
-
-  &__highlight {
-    color: #E07A3A;
-  }
-}
-
-.action-wrap {
-  margin-top: 8px;
-  padding: 0 8px;
-}
-
-.submit-btn {
-  height: 46px;
-  border: none;
-  background: linear-gradient(135deg, #FFB380 0%, #FF9955 100%);
-  color: #fff;
-  font-size: 16px;
-  font-weight: 600;
-  box-shadow: 0 4px 14px rgba(255, 136, 68, 0.22);
-}
-
-.footer-tip {
-  margin-top: 18px;
-  padding: 0 8px 8px;
-  font-size: 13px;
-  line-height: 1.6;
-  text-align: center;
-  color: #999;
-
-  &__link {
-    color: #E07A3A;
-    text-decoration: underline;
-  }
-}
-
-.text-accent {
-  color: #E07A3A;
 }
 
 .qrcode-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  text-align: center;
 }
 
 .qrcode-wrap {
@@ -484,95 +367,63 @@ function handleCopy(val: string) {
   justify-content: center;
   width: 160px;
   height: 160px;
-  background: #FAFAFA;
-  border-radius: 12px;
+  margin: 0 auto;
+  background: #F6F8FC;
+  border-radius: 16px;
 }
 
 .qrcode-tip {
-  margin-top: 16px;
-  font-size: 14px;
-  color: #999;
-  text-align: center;
+  margin: 12px 0 0;
+  color: #8A94A6;
+  font-size: 13px;
 }
 
 .address-box {
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  padding: 14px;
-  background: #FAFAFA;
-  border-radius: 10px;
+  padding: 12px;
+  background: #F6F8FC;
+  border-radius: 12px;
 
-  &__text {
+  p {
     flex: 1;
-    font-size: 14px;
+    margin: 0;
+    color: #1A1A1A;
+    font-size: 13px;
     line-height: 1.5;
-    color: #555;
     word-break: break-all;
   }
 }
 
 .copy-btn {
   flex-shrink: 0;
-  padding: 6px 14px;
-  border: none;
-  border-radius: 6px;
-  background: #FF9955;
-  color: #fff;
+  padding: 6px 12px;
+  color: #003087;
   font-size: 13px;
-}
-
-.summary-card {
-  font-size: 14px;
-  color: #666;
-}
-
-.summary-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  margin-bottom: 10px;
+  font-weight: 700;
+  background: #FFC20E;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
 }
 
 .summary-note {
-  margin-top: 6px;
-  font-size: 13px;
-  line-height: 1.5;
-  color: #E07A3A;
+  margin: 10px 0 0;
+  color: #8A94A6;
+  font-size: 12px;
 }
 
-:deep() {
-  .van-nav-bar .van-icon {
-    color: #FF9955 !important;
-  }
+.footer-tip {
+  margin: 14px 4px 0;
+  color: #8A94A6;
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: center;
 
-  .van-nav-bar__title {
-    color: #333;
+  a {
+    color: #003087;
     font-weight: 600;
-  }
-
-  .amount-input {
-    padding: 0;
-    background: #FAFAFA;
-    border: 1px solid #EEE;
-    border-radius: 10px;
-
-    .van-field__body {
-      padding: 12px 14px;
-    }
-
-    .van-cell:after {
-      display: none;
-    }
-
-    input {
-      font-size: 15px;
-      color: #333;
-    }
-
-    input::placeholder {
-      color: #BBB;
-    }
   }
 }
 </style>

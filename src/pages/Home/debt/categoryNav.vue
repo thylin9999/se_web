@@ -4,22 +4,26 @@ const common = useCommonStore()
 
 const navList = [
   {
-    name: '交易',
+    name: '即時交易',
+    desc: '金屬外匯',
     path: '/trade',
     icon: 'i-carbon:currency',
   },
   {
-    name: '定期',
+    name: '穩健定期',
+    desc: '靈活增值',
     path: '/deposit',
     icon: 'i-carbon:time',
   },
   {
-    name: '走勢',
+    name: '市場走勢',
+    desc: '實時行情',
     path: '/market',
     icon: 'i-carbon:chart-line-data',
   },
   {
-    name: '客服',
+    name: '專屬客服',
+    desc: '隨時協助',
     path: '/customer',
     icon: 'i-carbon:headset',
   },
@@ -36,19 +40,19 @@ function toPage(path: string) {
 
 <template>
   <div class="category-nav">
-    <div
+    <button
       v-for="(item, index) in navList"
       :key="index"
+      type="button"
       class="category-nav__item"
       @click="toPage(item.path)"
     >
       <div class="category-nav__icon">
         <div :class="item.icon" class="category-nav__glyph"></div>
       </div>
-      <p class="category-nav__name">
-        {{ item.name }}
-      </p>
-    </div>
+      <strong>{{ item.name }}</strong>
+      <span>{{ item.desc }}</span>
+    </button>
   </div>
 </template>
 
@@ -56,43 +60,52 @@ function toPage(path: string) {
 .category-nav {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 0 6px;
-  padding: 8px 8px 4px;
+  gap: 8px;
+  margin: 12px 16px 0;
+}
 
-  &__item {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    cursor: pointer;
+.category-nav__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 4px 10px;
+  background: #fff;
+  border: none;
+  border-radius: 16px;
+  box-shadow: 0 6px 16px rgba(0, 48, 135, 0.05);
+  cursor: pointer;
 
-    &:active {
-      opacity: 0.82;
-    }
+  &:active {
+    opacity: 0.86;
   }
 
-  &__icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 46px;
-    height: 46px;
-    border-radius: 14px;
-    background: linear-gradient(145deg, #fff7f0 0%, #ffe8d6 100%);
-    box-shadow: inset 0 0 0 1px rgba(255, 102, 0, 0.08);
-  }
-
-  &__glyph {
-    font-size: 22px;
-    color: #ff6600;
-  }
-
-  &__name {
-    margin-top: 4px;
+  strong {
+    margin-top: 8px;
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 700;
+    color: #003087;
     line-height: 1.2;
-    color: #222;
-    text-align: center;
   }
+
+  span {
+    margin-top: 3px;
+    font-size: 10px;
+    color: #8A94A6;
+  }
+}
+
+.category-nav__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #003087;
+}
+
+.category-nav__glyph {
+  font-size: 20px;
+  color: #FFC20E;
 }
 </style>

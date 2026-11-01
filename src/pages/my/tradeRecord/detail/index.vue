@@ -30,7 +30,7 @@ onMounted(() => {
         <img :src="state.detail.change_money > 0 ? tradeSuccess : tradeError" class="m-auto w-[20%]" alt="" />
         <span
           class="my-[14px] text-xxl font-500"
-          :class="state.detail.change_money > 0 ? 'text-[#00c608]' : 'text-[#FF6600]'"
+          :class="state.detail.change_money > 0 ? 'text-[#00c608]' : 'text-[#003087]'"
         >{{ handleMoneySymbol(state.detail.change_money) }}</span>
       </div>
 
@@ -52,12 +52,12 @@ onMounted(() => {
 <style scoped lang="scss">
 .record-page {
   min-height: 100%;
-  background: #FFF7F0;
+  background: #F6F4EE;
 }
 
 :deep() {
   .van-nav-bar .van-icon {
-    color: #FF6600 !important;
+    color: #003087 !important;
   }
 
   .van-nav-bar__title {

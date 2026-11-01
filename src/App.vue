@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import initPage from '~/assets/images/app/init_page_bg.jpg'
 import Verify from '~/components/Verify.vue'
+import brandLogo from '~/assets/images/app/logo_text_white.png'
 
 const common = useCommonStore()
 const initLoad = computed(() => common.initLoad)
@@ -8,7 +8,6 @@ const { fetchGlobalUserInfo, fetchGlobalConfigs } = useGlobalData()
 const state = reactive({
   progress: '0%',
 })
-// let verify = localStorage.getItem('verify') || common.verify
 let verify = true
 useHead({
   title: ADMIN_NAME,
@@ -16,7 +15,6 @@ useHead({
     {
       name: 'description',
       content: '',
-      // '是一个提供全面、专业理财服务的在线平台。我们的目标是帮助用户做出明智的投资决策，实现财务目标。提供股票、基金、债券、保险、退休金等各类投资产品的最新资讯、市场分析、投资策略。',
     },
   ],
   link: [
@@ -32,31 +30,24 @@ function setInitTime() {
   if (!verify)
     return
   let countTime = 0
-  if (isIOS() && initLoad) {
-    const time = setInterval(() => {
-      countTime += 1
-      state.progress = `${(Math.random() * 10 + countTime * 20).toFixed(2)}%`
-      if (countTime > 4) {
-        common.setInitLoad(false)
-        clearInterval(time)
-        state.progress = '0%'
-      }
-    }, 1000)
-  }
-  else {
-    common.setInitLoad(false)
-  }
+  state.progress = '8%'
+  const time = setInterval(() => {
+    countTime += 1
+    state.progress = `${Math.min(100, countTime * 25)}%`
+    if (countTime >= 5) {
+      common.setInitLoad(false)
+      clearInterval(time)
+      state.progress = '0%'
+    }
+  }, 700)
 }
 
-// 打印时间
 function logTime() {
-  // 1. 将css样式内容放入数
   const styles = [
     'color: white',
-    'background: green',
+    'background: #003087',
     'font-size: 19px',
-    'border: 1px solid #fff',
-    'text-shadow: 2px 2px black',
+    'border: 1px solid #FFC20E',
     'padding: 5px',
   ].join(';')
   console.log(
@@ -86,14 +77,111 @@ watch(common, (newValue) => {
 </script>
 
 <template>
-  <div v-if="initLoad" class="relative h-full w-full overflow-hidden">
+  <div v-if="initLoad" class="splash">
     <div v-if="!verify" class="absolute h-full w-full bg-[#F7F7F7]">
       <Verify />
     </div>
-    <img :src="initPage" class="w-full" alt="" />
-    <span class="bottom-[20px] text-white absolute-row-center">{{
-      state.progress
-    }}</span>
+    <div class="splash__orb splash__orb--a"></div>
+    <div class="splash__orb splash__orb--b"></div>
+    <div class="splash__orb splash__orb--c"></div>
+
+    <div class="splash__brand">
+      <img :src="brandLogo" class="splash__logo" alt="永明金融" />
+      <p class="splash__tag">
+        Making life brighter
+      </p>
+      <div class="splash__progress">
+        <div class="splash__track">
+          <div class="splash__fill" :style="{ width: state.progress }"></div>
+        </div>
+      </div>
+    </div>
   </div>
   <RouterView v-else />
 </template>
+
+<style scoped lang="scss">
+.splash {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: linear-gradient(165deg, #003087 0%, #0047AB 48%, #00256A 100%);
+}
+
+.splash__orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 194, 14, 0.22) 0%, rgba(255, 194, 14, 0) 70%);
+
+  &--a {
+    top: -80px;
+    right: -60px;
+    width: 240px;
+    height: 240px;
+  }
+
+  &--b {
+    bottom: 80px;
+    left: -90px;
+    width: 280px;
+    height: 280px;
+    opacity: 0.7;
+  }
+
+  &--c {
+    top: 28%;
+    left: 18%;
+    width: 90px;
+    height: 90px;
+    opacity: 0.45;
+  }
+}
+
+.splash__brand {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 24px;
+  text-align: center;
+}
+
+.splash__logo {
+  display: block;
+  width: min(78vw, 280px);
+  height: auto;
+}
+
+.splash__tag {
+  margin: 16px 0 0;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+.splash__progress {
+  width: 160px;
+  margin-top: 36px;
+}
+
+.splash__track {
+  height: 3px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 99px;
+}
+
+.splash__fill {
+  height: 100%;
+  background: #FFC20E;
+  border-radius: 99px;
+  transition: width 0.45s ease;
+}
+</style>

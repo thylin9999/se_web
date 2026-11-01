@@ -13,7 +13,7 @@ function clearCache() {
     message: '您確定要清除緩存嗎？',
     className: 'app-dialog',
     confirmButtonText: '確定',
-  }).then((result) => {
+  }).then((_result) => {
     common.setInitLoad(true)
   })
 }
@@ -56,7 +56,7 @@ async function fetchUserLoginOut() {
 <style scoped lang="scss">
 .setting-page {
   min-height: 100%;
-  background: #FFF7F0;
+  background: #F6F4EE;
 }
 
 .setting-group {
@@ -65,14 +65,14 @@ async function fetchUserLoginOut() {
 }
 
 .withdraw-btn {
-  background-color: #FF6600 !important;
+  background-color: #003087 !important;
   color: #fff !important;
   border: none;
 }
 
 :deep() {
   .van-nav-bar .van-icon {
-    color: #FF6600 !important;
+    color: #003087 !important;
   }
 
   .van-nav-bar__title {
@@ -81,11 +81,11 @@ async function fetchUserLoginOut() {
   }
 
   .van-cell__value {
-    color: #FF6600;
+    color: #003087;
   }
 
   .van-cell__right-icon {
-    color: #FF6600;
+    color: #003087;
   }
 }
 </style>

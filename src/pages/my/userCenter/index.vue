@@ -3,14 +3,10 @@ const user = useUserStore()
 </script>
 
 <template>
-  <div
-    class="w-full"
-  >
-    <NavBar
-      title="個人中心"
-    />
-    <div class="“w-full">
-      <van-cell-group>
+  <div class="center-page">
+    <NavBar title="個人中心" />
+    <div class="center-sheet">
+      <van-cell-group class="center-group" inset>
         <van-cell title="賬號" :value="user.userInfo.username" />
         <van-cell title="真實姓名" :value="user.userInfo.real_name" />
         <van-cell title="基本資料" is-link to="/my/userCenter/baseInfo" />
@@ -22,8 +18,33 @@ const user = useUserStore()
   </div>
 </template>
 
-<style scoped>
+<style scoped lang="scss">
+.center-page {
+  min-height: 100%;
+  background: #F6F4EE;
+}
 
+.center-sheet {
+  padding: 16px 8px 0;
+}
+
+.center-group {
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+:deep(.van-nav-bar .van-icon) {
+  color: #003087 !important;
+}
+
+:deep(.van-nav-bar__title) {
+  color: #222;
+  font-weight: 600;
+}
+
+:deep(.van-cell__value) {
+  color: #003087;
+}
 </style>
 
 <route lang="yaml">

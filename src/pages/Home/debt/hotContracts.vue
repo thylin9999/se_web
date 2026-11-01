@@ -10,28 +10,22 @@ const contracts = [
     name: '國際黃金',
     pair: 'XAU/USD',
     duration: '3分鐘期權',
-    tags: ['高流動性', 'T+0交易'],
+    tags: ['高流動性', 'T+0'],
     image: goldImg,
-    chartColor: '#FF6600',
-    chartPath: 'M2 18 L8 14 L14 16 L20 10 L26 12 L32 6 L38 8',
   },
   {
     name: '原油期貨',
     pair: 'USOIL',
     duration: '3分鐘交割',
-    tags: ['高流動性', 'T+0交易'],
+    tags: ['高流動性', 'T+0'],
     image: oilImg,
-    chartColor: '#22c55e',
-    chartPath: 'M2 16 L8 12 L14 14 L20 8 L26 10 L32 14 L38 6',
   },
   {
     name: '歐元/美元',
     pair: 'EUR/USD',
     duration: '極速指數',
-    tags: ['高流動性', 'T+0交易'],
+    tags: ['高流動性', 'T+0'],
     image: forexImg,
-    chartColor: '#FF6600',
-    chartPath: 'M2 14 L8 16 L14 10 L20 12 L26 8 L32 10 L38 4',
   },
 ]
 
@@ -43,194 +37,164 @@ function toTrade() {
 <template>
   <div class="hot-contracts">
     <div class="hot-contracts__header">
-      <div class="hot-contracts__title-wrap">
-        <div i-carbon:fire class="hot-contracts__fire"></div>
-        <span class="hot-contracts__title">熱門極速合約</span>
+      <div>
+        <p class="hot-contracts__kicker">
+          Markets
+        </p>
+        <h3>今日關注</h3>
       </div>
+      <button type="button" class="hot-contracts__more" @click="toTrade">
+        全部品種
+      </button>
     </div>
 
-    <div
+    <button
       v-for="(item, index) in contracts"
       :key="index"
+      type="button"
       class="contract-card"
       @click="toTrade"
     >
       <div class="contract-card__thumb">
         <img :src="item.image" alt="" />
       </div>
-
       <div class="contract-card__body">
-        <div class="contract-card__top">
-          <div class="contract-card__info">
-            <div class="contract-card__name-row">
-              <span class="contract-card__name">{{ item.name }}</span>
-              <span class="contract-card__pair">{{ item.pair }}</span>
-            </div>
-            <p class="contract-card__duration">
-              {{ item.duration }}
-            </p>
-            <div class="contract-card__tags">
-              <span v-for="tag in item.tags" :key="tag" class="contract-card__tag">
-                <div i-carbon:checkmark-filled class="text-[10px]"></div>
-                {{ tag }}
-              </span>
-            </div>
-          </div>
-
-          <svg class="contract-card__chart" viewBox="0 0 40 20" preserveAspectRatio="none">
-            <path
-              :d="item.chartPath"
-              fill="none"
-              :stroke="item.chartColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-          </svg>
+        <div class="contract-card__name-row">
+          <strong>{{ item.name }}</strong>
+          <span>{{ item.pair }}</span>
         </div>
-
-        <button class="contract-card__btn" type="button" @click.stop="toTrade">
-          進入資金倉 / 立即做多空
-        </button>
+        <p>{{ item.duration }}</p>
+        <div class="contract-card__tags">
+          <em v-for="tag in item.tags" :key="tag">{{ tag }}</em>
+        </div>
       </div>
-    </div>
+      <span class="contract-card__cta">交易</span>
+    </button>
   </div>
 </template>
 
 <style scoped lang="scss">
 .hot-contracts {
-  margin: 12px 15px 14px;
+  margin: 16px 16px 8px;
 
   &__header {
     display: flex;
-    align-items: center;
+    align-items: flex-end;
     justify-content: space-between;
     margin-bottom: 12px;
   }
 
-  &__title-wrap {
-    display: flex;
-    align-items: center;
-    gap: 6px;
+  &__kicker {
+    margin: 0;
+    color: #FFC20E;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
   }
 
-  &__fire {
-    font-size: 18px;
-    color: #ff6600;
-  }
-
-  &__title {
+  h3 {
+    margin: 4px 0 0;
+    color: #003087;
     font-size: 18px;
     font-weight: 700;
-    color: #222;
+  }
+
+  &__more {
+    padding: 0;
+    color: #003087;
+    font-size: 12px;
+    font-weight: 600;
+    background: none;
+    border: none;
+    cursor: pointer;
   }
 }
 
 .contract-card {
   display: flex;
+  align-items: center;
   gap: 12px;
-  margin-bottom: 12px;
-  padding: 14px;
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 12px;
+  text-align: left;
   background: #fff;
-  border-radius: 14px;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+  border: none;
+  border-radius: 16px;
+  box-shadow: 0 6px 16px rgba(0, 48, 135, 0.05);
   cursor: pointer;
 
   &:active {
-    opacity: 0.92;
+    opacity: 0.9;
   }
 
   &__thumb {
     flex-shrink: 0;
-    width: 80px;
-    height: 80px;
+    width: 56px;
+    height: 56px;
     overflow: hidden;
-    border-radius: 12px;
-    background: #faf7f2;
+    border-radius: 14px;
+    background: #F6F4EE;
 
     img {
       width: 100%;
       height: 100%;
-      object-fit: contain;
-      image-rendering: -webkit-optimize-contrast;
+      object-fit: cover;
     }
   }
 
   &__body {
     flex: 1;
     min-width: 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-  }
 
-  &__top {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 8px;
+    p {
+      margin: 4px 0 0;
+      color: #8A94A6;
+      font-size: 12px;
+    }
   }
 
   &__name-row {
     display: flex;
     align-items: center;
     gap: 6px;
-    flex-wrap: wrap;
-  }
 
-  &__name {
-    font-size: 16px;
-    font-weight: 700;
-    color: #222;
-  }
+    strong {
+      color: #1A1A1A;
+      font-size: 15px;
+      font-weight: 700;
+    }
 
-  &__pair {
-    padding: 1px 6px;
-    font-size: 10px;
-    color: #999;
-    background: #f5f5f5;
-    border-radius: 4px;
-  }
-
-  &__duration {
-    margin-top: 4px;
-    font-size: 12px;
-    color: #666;
+    span {
+      color: #99A8C2;
+      font-size: 11px;
+    }
   }
 
   &__tags {
     display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 6px;
+    gap: 6px;
+    margin-top: 8px;
+
+    em {
+      padding: 2px 6px;
+      color: #003087;
+      font-size: 10px;
+      font-style: normal;
+      background: #EEF3FB;
+      border-radius: 999px;
+    }
   }
 
-  &__tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 2px;
-    font-size: 10px;
-    color: #999;
-  }
-
-  &__chart {
+  &__cta {
     flex-shrink: 0;
-    width: 56px;
-    height: 28px;
-    margin-top: 4px;
-  }
-
-  &__btn {
-    width: 100%;
-    margin-top: 10px;
-    padding: 9px 10px;
+    padding: 7px 12px;
+    color: #003087;
     font-size: 12px;
-    font-weight: 600;
-    color: #fff;
-    background: linear-gradient(90deg, #ff9955 0%, #ff6600 100%);
-    border: none;
+    font-weight: 700;
+    background: #FFC20E;
     border-radius: 999px;
-    box-shadow: 0 4px 12px rgba(255, 102, 0, 0.25);
   }
 }
 </style>

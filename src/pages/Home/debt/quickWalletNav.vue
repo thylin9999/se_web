@@ -1,24 +1,31 @@
 <script setup lang="ts">
 const router = useRouter()
 
-const navList = [
+const primary = [
   {
-    name: '入金',
+    name: '存入資金',
+    desc: '快速到賬',
     path: '/my/deposit',
     icon: 'i-carbon:download',
+    tone: 'gold',
   },
   {
-    name: '出金',
+    name: '提取資金',
+    desc: '安全出金',
     path: '/my/withdraw',
     icon: 'i-carbon:upload',
+    tone: 'navy',
   },
+]
+
+const secondary = [
   {
-    name: '詳情',
+    name: '交易詳情',
     path: '/my/tradeRecord',
     icon: 'i-carbon:chart-bar',
   },
   {
-    name: '帳單',
+    name: '資金賬單',
     path: '/my/ledgerRecord',
     icon: 'i-carbon:wallet',
   },
@@ -30,72 +37,141 @@ function toPage(path: string) {
 </script>
 
 <template>
-  <div class="quick-wallet-nav">
-    <div
-      v-for="(item, index) in navList"
-      :key="index"
-      class="quick-wallet-nav__item"
-      @click="toPage(item.path)"
-    >
-      <div class="quick-wallet-nav__circle">
-        <div class="quick-wallet-nav__inner">
-          <div :class="item.icon" class="quick-wallet-nav__glyph"></div>
+  <div class="wallet-panel">
+    <div class="wallet-panel__primary">
+      <button
+        v-for="item in primary"
+        :key="item.path"
+        type="button"
+        class="wallet-card"
+        :class="`wallet-card--${item.tone}`"
+        @click="toPage(item.path)"
+      >
+        <div :class="item.icon" class="wallet-card__icon"></div>
+        <div class="wallet-card__text">
+          <strong>{{ item.name }}</strong>
+          <span>{{ item.desc }}</span>
         </div>
-      </div>
-      <span class="quick-wallet-nav__label">{{ item.name }}</span>
+      </button>
+    </div>
+    <div class="wallet-panel__secondary">
+      <button
+        v-for="item in secondary"
+        :key="item.path"
+        type="button"
+        class="wallet-link"
+        @click="toPage(item.path)"
+      >
+        <div :class="item.icon" class="wallet-link__icon"></div>
+        <span>{{ item.name }}</span>
+        <div i-carbon:chevron-right class="wallet-link__arrow"></div>
+      </button>
     </div>
   </div>
 </template>
 
 <style scoped lang="scss">
-.quick-wallet-nav {
+.wallet-panel {
+  margin: 0 16px;
+  padding: 14px 14px 8px;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 10px 24px rgba(0, 48, 135, 0.08);
+}
+
+.wallet-panel__primary {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0 8px;
-  padding: 0 10px 8px;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
 
-  &__item {
+.wallet-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 76px;
+  padding: 12px;
+  border: none;
+  border-radius: 14px;
+  text-align: left;
+  cursor: pointer;
+
+  &:active {
+    opacity: 0.88;
+  }
+
+  &--gold {
+    color: #003087;
+    background: linear-gradient(145deg, #FFE58A 0%, #FFC20E 100%);
+  }
+
+  &--navy {
+    color: #fff;
+    background: linear-gradient(145deg, #0047AB 0%, #003087 100%);
+  }
+
+  &__icon {
+    flex-shrink: 0;
+    font-size: 22px;
+  }
+
+  &__text {
     display: flex;
+    min-width: 0;
     flex-direction: column;
-    align-items: center;
-    cursor: pointer;
+    gap: 2px;
 
-    &:active {
-      opacity: 0.82;
+    strong {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    span {
+      font-size: 11px;
+      opacity: 0.78;
     }
   }
+}
 
-  &__circle {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 52px;
-    height: 52px;
-    background: #fff;
-    border-radius: 50%;
-    box-shadow: 0 4px 12px rgba(255, 102, 0, 0.12);
+.wallet-panel__secondary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.wallet-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 10px;
+  color: #003087;
+  background: #F6F8FC;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+
+  &:active {
+    opacity: 0.85;
   }
 
-  &__inner {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 38px;
-    height: 38px;
-    border-radius: 12px;
-    background: linear-gradient(145deg, #ff8533 0%, #ff6600 100%);
+  span {
+    flex: 1;
+    min-width: 0;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: left;
   }
 
-  &__glyph {
-    font-size: 20px;
-    color: #fff;
+  &__icon {
+    font-size: 16px;
   }
 
-  &__label {
-    margin-top: 4px;
-    font-size: 12px;
-    line-height: 1.2;
-    color: #333;
+  &__arrow {
+    font-size: 14px;
+    color: #99A8C2;
   }
 }
 </style>

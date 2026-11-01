@@ -27,7 +27,7 @@ onMounted(() => {
       v-if="showLoading"
       class="absolute left-0 top-0 z-10 h-full w-full flex flex-col items-center justify-center bg-white"
     >
-      <van-loading type="spinner" color="#0099E6" size="40px" />
+      <van-loading type="spinner" color="#003087" size="40px" />
       <div class="mt-4 text-base text-[#666]">
         加载中，请稍候...
       </div>

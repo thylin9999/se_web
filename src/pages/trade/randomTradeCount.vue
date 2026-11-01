@@ -49,15 +49,15 @@ function startLoop() {
   line-height: 1.2;
 
   &__label {
-    font-size: 11px;
-    color: #999;
+    font-size: 10px;
+    color: #8A94A6;
   }
 
   &__value {
     margin-top: 2px;
     font-size: 13px;
-    font-weight: 600;
-    color: #666;
+    font-weight: 700;
+    color: #003087;
   }
 }
 </style>

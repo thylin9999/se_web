@@ -42,7 +42,7 @@ async function onSubmit(values: any) {
         message: '您還未設置支付密碼',
         className: 'app-dialog',
         confirmButtonText: '確定',
-      }).then((result) => {
+      }).then((_result) => {
         router.push('/my/userCenter/tradePassword')
       })
     }
@@ -54,7 +54,7 @@ async function onSubmit(values: any) {
 </script>
 
 <template>
-  <div class="h-full w-full">
+  <div class="base-page h-full w-full">
     <NavBar title="基本資料" />
     <div class="w-full bg-white pb-[40px]">
       <div class="w-full flex-col-center pt-[20px]">
@@ -93,7 +93,12 @@ async function onSubmit(values: any) {
   </div>
 </template>
 
-<style scoped></style>
+<style scoped>
+.base-page {
+  min-height: 100%;
+  background: #F6F4EE;
+}
+</style>
 
 <route lang="yaml">
 meta:

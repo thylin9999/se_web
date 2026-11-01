@@ -18,11 +18,11 @@ onMounted(async () => {
 
 <style lang="scss" scoped>
 .page {
-  background-image: url('../../assets/images/app/init_page_bg.jpg');
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: 100% 100%;
   height: calc(100vh - 60px);
+  color: #fff;
+  background:
+    radial-gradient(circle at 88% -10%, rgba(255, 194, 14, 0.28), transparent 42%),
+    linear-gradient(165deg, #003087 0%, #0047AB 52%, #00256A 100%);
 }
 
 .relative {

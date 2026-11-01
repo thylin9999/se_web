@@ -25,8 +25,10 @@ const user = useUserStore()
   overflow: hidden;
   padding: 22px 20px;
   border-radius: 14px;
-  background: linear-gradient(135deg, #FFB380 0%, #FF9955 48%, #FF8844 100%);
-  box-shadow: 0 6px 18px rgba(255, 136, 68, 0.2);
+      background:
+        radial-gradient(circle at 88% -20%, rgba(255, 194, 14, 0.28), transparent 42%),
+        linear-gradient(135deg, #0047AB 0%, #003087 52%, #00256A 100%);
+  box-shadow: 0 10px 24px rgba(0, 48, 135, 0.22);
 
   &::before,
   &::after {

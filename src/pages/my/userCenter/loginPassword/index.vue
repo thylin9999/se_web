@@ -30,7 +30,7 @@ async function onSubmit(values: any) {
 </script>
 
 <template>
-  <div class="h-full w-full">
+  <div class="password-page h-full w-full">
     <NavBar title="登錄密碼管理" />
     <div class="w-full">
       <van-form @submit="onSubmit">
@@ -90,6 +90,11 @@ async function onSubmit(values: any) {
 </template>
 
 <style scoped lang="scss">
+.password-page {
+  min-height: 100%;
+  background: #F6F4EE;
+}
+
 :deep() {
     .van-field__right-icon {
         i {

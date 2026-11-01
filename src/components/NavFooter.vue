@@ -84,7 +84,7 @@ function toPage(path: string) {
   padding-bottom: env(safe-area-inset-bottom);
   background: #fff;
   border-top: 1px solid rgba(0, 0, 0, 0.05);
-  box-shadow: 0 -4px 16px rgba(255, 102, 0, 0.06);
+  box-shadow: 0 -4px 16px rgba(0, 48, 135, 0.06);
 
   &__inner {
     display: flex;
@@ -115,11 +115,11 @@ function toPage(path: string) {
       }
 
       .tab-bar__glyph {
-        color: #ff6600;
+        color: #003087;
       }
 
       .tab-bar__label {
-        color: #ff6600;
+        color: #003087;
         font-weight: 600;
       }
     }
@@ -144,7 +144,7 @@ function toPage(path: string) {
 
   &__ring-circle {
     fill: none;
-    stroke: #ff6600;
+    stroke: #003087;
     stroke-width: 2.2;
     stroke-linecap: round;
     stroke-dasharray: 100;

@@ -7,7 +7,6 @@ import Issues from './Issues.vue'
 import { getStorage } from '~/utils/storage'
 
 const route = useRoute()
-const router = useRouter()
 const title = computed(() => route.query.label)
 const id = computed(() => route.query.id)
 const ways = ref([])
@@ -61,10 +60,6 @@ const tabs = [
 function changeTab(tab) {
   activeTab.value = tab.id
   showList.value = activeTab.value === 1 ? dynaicWays.value.play_ways : edgeWays.value.play_ways
-}
-
-const goBack = function () {
-  router.go(-1)
 }
 
 function reset() {
@@ -182,6 +177,7 @@ onBeforeMount(() => {
       <TotalBalance
         :title="title"
         :if-flag="true"
+        light-nav
         :noimg="false"
         balance-label="可用保證金"
         sub-label="今日獲利"
@@ -253,7 +249,10 @@ onBeforeMount(() => {
     </div>
 
     <div class="trade-chart-block">
-      <span class="dot ml-[10px] display-block pl-[15px] line-height-[40px]">市場走勢</span>
+      <div class="trade-chart-head">
+        <p>Markets</p>
+        <h3>市場走勢</h3>
+      </div>
       <lineChart />
     </div>
     <van-dialog
@@ -269,12 +268,12 @@ onBeforeMount(() => {
         <div class="body w-full">
           <div v-for="item in buyList" :key="item.id" class="row flex flex-center">
             <span class="flex-1">{{ item.name }}</span>
-            <span class="flex-1 text-[#f93]">1:{{ item.rate }}</span>
+            <span class="flex-1 text-[#003087]">1:{{ item.rate }}</span>
             <span class="flex-1">{{ (item.value * 1).toFixed(2) }}</span>
           </div>
           <div class="text-right text-[12px]">
             <span>總金額：</span>
-            <span class="text-[#f93]">{{ total.toFixed(2) }}</span>
+            <span class="font-bold text-[#003087]">{{ total.toFixed(2) }}</span>
           </div>
         </div>
         <div class="btns mb-[15px] mt-[15px] w-full flex flex-center lh-[40px]">
@@ -289,12 +288,14 @@ onBeforeMount(() => {
 <style lang="scss" scoped>
 .trade-detail-page {
   min-height: 100%;
-  background: #FFF7F0;
+  background: #F6F4EE;
 }
 
 .trade-detail-header {
-  padding: 8px 0 0;
-  background: #FFF7F0;
+  padding: 0 0 18px;
+  background:
+    radial-gradient(circle at 88% -10%, rgba(255, 194, 14, 0.28), transparent 42%),
+    linear-gradient(165deg, #003087 0%, #0047AB 52%, #00256A 100%);
 }
 
 .trade-detail-body {
@@ -306,14 +307,14 @@ onBeforeMount(() => {
   padding: 16px 14px 18px;
   background: #fff;
   border-radius: 14px;
-  box-shadow: 0 2px 12px rgba(255, 102, 0, 0.06);
+  box-shadow: 0 2px 12px rgba(0, 48, 135, 0.06);
 }
 
 .trade-tabs {
   margin-bottom: 12px;
   padding: 4px;
   border-radius: 10px;
-  background: #FFF7F0;
+  background: #EEF3FB;
 }
 
 .trade-tab {
@@ -325,10 +326,10 @@ onBeforeMount(() => {
   transition: all 0.2s ease;
 
   &--active {
-    background: linear-gradient(135deg, #FFB380 0%, #FF6600 100%);
+    background: #003087;
     color: #fff;
     font-weight: 600;
-    box-shadow: 0 2px 8px rgba(255, 102, 0, 0.2);
+    box-shadow: 0 2px 8px rgba(0, 48, 135, 0.2);
   }
 }
 
@@ -361,7 +362,7 @@ onBeforeMount(() => {
     height: 40px;
     padding: 0 6px;
     border-radius: 8px;
-    background: linear-gradient(135deg, #FFB380 0%, #FF8844 100%);
+    background: #003087;
     color: #fff;
     font-size: 13px;
     font-weight: 500;
@@ -371,12 +372,12 @@ onBeforeMount(() => {
   &__input {
     flex: 1;
     min-width: 0;
-    background: #FFF7F0;
-    border: 1px solid rgba(255, 102, 0, 0.08);
+    background: #F6F8FC;
+    border: 1px solid rgba(0, 48, 135, 0.08);
 
     &--active {
-      background: #FFFAF5;
-      border-color: rgba(255, 102, 0, 0.28);
+      background: #FFF8E1;
+      border-color: #FFC20E;
     }
   }
 }
@@ -399,17 +400,45 @@ onBeforeMount(() => {
 
     &--primary {
       border: none;
-      background: linear-gradient(135deg, #FF8844 0%, #FF6600 100%);
-      color: #fff;
-      font-weight: 600;
-      box-shadow: 0 4px 12px rgba(255, 102, 0, 0.35);
+      background: #FFC20E;
+      color: #003087;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(255, 194, 14, 0.35);
     }
 
     &:not(&--primary) {
-      border-color: rgba(255, 102, 0, 0.18);
-      background: #FFF7F0;
-      color: #BBB;
+      border-color: rgba(0, 48, 135, 0.18);
+      background: #EEF3FB;
+      color: #8A94A6;
     }
+  }
+}
+
+.trade-chart-block {
+  margin: 16px 16px 8px;
+  padding-bottom: 12px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 6px 16px rgba(0, 48, 135, 0.05);
+}
+
+.trade-chart-head {
+  padding: 14px 16px 0;
+
+  p {
+    margin: 0;
+    color: #E0A800;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+  }
+
+  h3 {
+    margin: 4px 0 8px;
+    color: #003087;
+    font-size: 16px;
+    font-weight: 700;
   }
 }
 
@@ -433,7 +462,7 @@ onBeforeMount(() => {
   span {
     &.active,
     &.bg-primary {
-      background: #FF6600 !important;
+      background: #003087 !important;
     }
   }
 }

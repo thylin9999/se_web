@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import brandLogo from '~/assets/images/app/logo_notext.png'
+import brandLogo from '~/assets/images/app/logo_text_white.png'
 
 const router = useRouter()
 const user = useUserStore()
@@ -15,25 +15,17 @@ function toMy() {
 <template>
   <div class="home-header">
     <div class="home-header__brand">
-      <img :src="brandLogo" class="home-header__logo" alt="富融" />
-      <div class="home-header__text">
-        <p class="home-header__title">
-          富融財富
-        </p>
-        <p class="home-header__subtitle">
-          富融銀行 | 富融銀行全球集團門戶
-        </p>
-      </div>
+      <img :src="brandLogo" class="home-header__logo" alt="永明金融" />
     </div>
 
     <div class="home-header__actions">
-      <ApiLineSwitch />
+      <ApiLineSwitch class="home-header__line" />
       <template v-if="!userToken.getToken()">
         <div class="home-header__auth">
           <router-link to="/auth/login" class="home-header__auth-link">
             登錄
           </router-link>
-          <span>/</span>
+          <span class="home-header__auth-split">|</span>
           <router-link to="/auth/register" class="home-header__auth-link">
             註冊
           </router-link>
@@ -52,7 +44,7 @@ function toMy() {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 14px 15px 6px;
+  padding: 12px 16px 0;
 
   &__brand {
     display: flex;
@@ -61,32 +53,11 @@ function toMy() {
   }
 
   &__logo {
-    flex-shrink: 0;
-    width: 36px;
-    height: 36px;
+    display: block;
+    height: 34px;
+    width: auto;
+    max-width: 172px;
     object-fit: contain;
-  }
-
-  &__text {
-    min-width: 0;
-    margin-left: 8px;
-  }
-
-  &__title {
-    font-size: 18px;
-    font-weight: 700;
-    line-height: 1.2;
-    color: #222;
-  }
-
-  &__subtitle {
-    margin-top: 4px;
-    font-size: 10px;
-    line-height: 1.2;
-    color: #999;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
   }
 
   &__actions {
@@ -100,12 +71,17 @@ function toMy() {
     display: flex;
     align-items: center;
     height: 30px;
-    padding: 0 10px;
+    padding: 0 12px;
     font-size: 12px;
-    line-height: 30px;
     color: #fff;
-    background: #ff6600;
+    border: 1px solid rgba(255, 255, 255, 0.35);
     border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  &__auth-split {
+    margin: 0 2px;
+    opacity: 0.55;
   }
 
   &__auth-link {
@@ -121,5 +97,18 @@ function toMy() {
       opacity: 0.82;
     }
   }
+}
+
+:deep(.home-header__line .switch-btn) {
+  height: 30px;
+  padding: 0 10px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: none;
+}
+
+:deep(.home-header__line .switch-icon) {
+  color: #FFC20E;
 }
 </style>

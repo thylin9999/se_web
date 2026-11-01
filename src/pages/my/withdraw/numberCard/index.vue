@@ -173,7 +173,7 @@ function formatter(value: string) {
   padding: 16px;
   background: #fff;
   border-radius: 14px;
-  box-shadow: 0 2px 12px rgba(255, 102, 0, 0.05);
+  box-shadow: 0 2px 12px rgba(0, 48, 135, 0.05);
 }
 
 .form-title {
@@ -192,7 +192,8 @@ function formatter(value: string) {
   }
 
   &__value {
-    color: #E07A3A;
+    color: #003087;
+    font-weight: 700;
   }
 }
 
@@ -203,7 +204,8 @@ function formatter(value: string) {
   color: #999;
 
   &__highlight {
-    color: #E07A3A;
+    color: #003087;
+    font-weight: 700;
   }
 }
 
@@ -214,11 +216,11 @@ function formatter(value: string) {
 .submit-btn {
   height: 46px;
   border: none;
-  background: linear-gradient(135deg, #FFB380 0%, #FF9955 100%);
-  color: #fff;
+  background: #FFC20E;
+  color: #003087;
   font-size: 16px;
-  font-weight: 600;
-  box-shadow: 0 4px 14px rgba(255, 136, 68, 0.22);
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgba(255, 194, 14, 0.28);
 }
 
 .footer-tip {

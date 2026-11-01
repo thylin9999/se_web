@@ -1,0 +1,264 @@
+.deposit-form-page {
+  min-height: 100%;
+  margin-top: -46px;
+  padding-bottom: 24px;
+  background: #F6F4EE;
+}
+
+.deposit-form-hero {
+  padding: 46px 0 22px;
+  background:
+    radial-gradient(circle at 88% -10%, rgba(255, 194, 14, 0.28), transparent 42%),
+    linear-gradient(165deg, #003087 0%, #0047AB 52%, #00256A 100%);
+}
+
+.deposit-form-hero__copy {
+  padding: 10px 18px 4px;
+  color: #fff;
+
+  p {
+    margin: 0;
+    color: #FFC20E;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+  }
+
+  h2 {
+    margin: 8px 0 0;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  span {
+    display: block;
+    margin-top: 8px;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 12px;
+  }
+}
+
+.deposit-form-sheet {
+  position: relative;
+  z-index: 1;
+  margin-top: -6px;
+  padding: 16px 16px 0;
+}
+
+.deposit-card {
+  margin-bottom: 12px;
+  padding: 16px 14px 14px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 6px 16px rgba(0, 48, 135, 0.05);
+}
+
+.deposit-card__kicker {
+  margin: 0;
+  color: #E0A800;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.deposit-card h3 {
+  margin: 4px 0 12px;
+  color: #003087;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.deposit-limit {
+  margin: 4px 0 0;
+  color: #8A94A6;
+  font-size: 12px;
+
+  em {
+    margin-left: 4px;
+    color: #003087;
+    font-style: normal;
+    font-weight: 600;
+  }
+}
+
+.amount-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.amount-chip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0 4px;
+  color: #003087;
+  font-size: 12px;
+  font-weight: 600;
+  background: #F6F8FC;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  cursor: pointer;
+
+  &:active {
+    opacity: 0.86;
+  }
+
+  &--active {
+    color: #003087;
+    background: #FFC20E;
+    border-color: #FFC20E;
+  }
+}
+
+.rate-box {
+  margin: 0 0 12px;
+  padding: 12px 14px;
+  color: #5A6578;
+  font-size: 13px;
+  line-height: 1.6;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 6px 16px rgba(0, 48, 135, 0.05);
+
+  strong {
+    color: #003087;
+    font-weight: 700;
+  }
+}
+
+.deposit-submit {
+  height: 46px;
+  background: #FFC20E !important;
+  border: none !important;
+  color: #003087 !important;
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgba(255, 194, 14, 0.28);
+}
+
+.deposit-tips {
+  margin-top: 4px;
+  padding: 16px 14px;
+  color: #8A94A6;
+  font-size: 12px;
+  line-height: 1.7;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 6px 16px rgba(0, 48, 135, 0.05);
+
+  h4 {
+    margin: 0 0 8px;
+    color: #003087;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  p {
+    margin: 0 0 6px;
+  }
+
+  em {
+    color: #003087;
+    font-style: normal;
+    font-weight: 600;
+  }
+}
+
+.payee-list {
+  cursor: pointer;
+}
+
+.info-rows {
+  padding-top: 4px;
+
+  p {
+    margin: 0 0 10px;
+    color: #8A94A6;
+    font-size: 13px;
+  }
+
+  div {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 0;
+    color: #1A1A1A;
+    font-size: 14px;
+    border-bottom: 1px solid #EEF3FB;
+  }
+
+  span:last-child {
+    color: #003087;
+    font-weight: 700;
+  }
+}
+
+.deposit-form-page {
+  :deep(.van-nav-bar) {
+    background: transparent;
+  }
+
+  :deep(.van-hairline--bottom::after) {
+    display: none;
+  }
+
+  :deep(.van-nav-bar .van-icon) {
+    color: #fff !important;
+  }
+
+  :deep(.van-nav-bar__title) {
+    color: #fff;
+    font-weight: 600;
+  }
+
+  :deep(.van-cell) {
+    padding: 8px 0;
+    background: transparent;
+  }
+
+  :deep(.van-field__label) {
+    width: auto;
+    color: #003087;
+  }
+
+  :deep(.app-money .van-field__label label) {
+    color: #003087;
+    font-size: 22px;
+    font-weight: 700;
+  }
+
+  :deep(.app-money .van-field__value input) {
+    color: #1A1A1A;
+    font-size: 22px;
+    font-weight: 700;
+  }
+
+  :deep(.app-money .van-field__value input::placeholder) {
+    font-size: 14px;
+    font-weight: 400;
+  }
+
+  :deep(.amount-input) {
+    padding: 0;
+    background: #F6F8FC;
+    border-radius: 10px;
+
+    .van-field__body {
+      padding: 12px 14px;
+    }
+
+    .van-cell:after {
+      display: none;
+    }
+
+    input {
+      font-size: 15px;
+      color: #1A1A1A;
+    }
+  }
+}

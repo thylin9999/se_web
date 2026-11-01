@@ -176,7 +176,7 @@ onMounted(() => {
   overflow: hidden;
   background: #fff;
   border-radius: 14px;
-  box-shadow: 0 2px 12px rgba(255, 102, 0, 0.06);
+  box-shadow: 0 2px 12px rgba(0, 48, 135, 0.06);
 }
 
 .issue-info {
@@ -185,7 +185,7 @@ onMounted(() => {
   justify-content: space-between;
   gap: 12px;
   padding: 16px 16px 14px;
-  border-bottom: 1px solid rgba(255, 102, 0, 0.08);
+  border-bottom: 1px solid rgba(0, 48, 135, 0.08);
 
   &__left {
     flex: 1;
@@ -218,7 +218,7 @@ onMounted(() => {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  color: #FF6600;
+  color: #003087;
 
   &__icon {
     font-size: 16px;
@@ -234,13 +234,13 @@ onMounted(() => {
     margin: 6px 0 0;
     font-size: 12px;
     line-height: 1.3;
-    color: #FF9955;
+    color: #FFC20E;
   }
 }
 
 .quote-panel {
   padding: 14px 16px 16px;
-  border-bottom: 1px solid rgba(255, 102, 0, 0.06);
+  border-bottom: 1px solid rgba(0, 48, 135, 0.06);
 
   &__title {
     margin: 0 0 14px;
@@ -296,7 +296,7 @@ onMounted(() => {
     height: 32px;
     padding: 0 8px;
     border-radius: 50%;
-    background: #FF6600;
+    background: #003087;
     color: #fff;
     font-size: 15px;
     font-weight: 700;
@@ -356,7 +356,7 @@ onMounted(() => {
 
   &__tag {
     margin-left: 10px;
-    color: #FF6600;
+    color: #003087;
     font-weight: 600;
   }
 }
@@ -378,8 +378,8 @@ onMounted(() => {
     width: 20px;
     height: 20px;
     border-radius: 50%;
-    background: #FFF3E8;
-    color: #FF6600;
+    background: #EEF3FB;
+    color: #003087;
     font-size: 12px;
     line-height: 20px;
     text-align: center;
@@ -387,7 +387,7 @@ onMounted(() => {
 
   &__op {
     padding: 0 5px;
-    color: #E07A3A;
+    color: #FFC20E;
     font-size: 13px;
   }
 
@@ -399,7 +399,7 @@ onMounted(() => {
     height: 20px;
     margin-left: 5px;
     border-radius: 10px;
-    background: #FF6600;
+    background: #003087;
     color: #fff;
     font-size: 14px;
     font-weight: 600;
@@ -411,7 +411,7 @@ onMounted(() => {
   position: absolute;
   top: 12px;
   right: 8px;
-  color: #FF9955;
+  color: #FFC20E;
   cursor: pointer;
 }
 </style>

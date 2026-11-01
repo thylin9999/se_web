@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import walletIcon from '~/assets/images/icons/wallet/outline-white.svg'
 
-const props = defineProps({
+const _props = defineProps({
   noimg: String,
   title: String,
   ifFlag: Boolean,
@@ -20,6 +20,10 @@ const props = defineProps({
   modeLabel: {
     type: String,
     default: '極速期貨',
+  },
+  lightNav: {
+    type: Boolean,
+    default: false,
   },
 })
 
@@ -52,6 +56,7 @@ onUnmounted(() => {
     <van-nav-bar
       v-if="ifFlag"
       class="trade-balance__nav"
+      :class="{ 'trade-balance__nav--light': lightNav }"
       left-arrow
       :title="title"
       @click-left="goBack"
@@ -100,12 +105,30 @@ onUnmounted(() => {
   &__nav {
     background: transparent;
 
+    :deep(.van-nav-bar) {
+      background: transparent;
+    }
+
+    :deep(.van-hairline--bottom::after) {
+      display: none;
+    }
+
     :deep(.van-nav-bar__title) {
       color: #222 !important;
     }
 
     :deep(.van-nav-bar .van-icon) {
       color: #222 !important;
+    }
+
+    &--light {
+      :deep(.van-nav-bar__title) {
+        color: #fff !important;
+      }
+
+      :deep(.van-nav-bar .van-icon) {
+        color: #fff !important;
+      }
     }
   }
 
@@ -114,8 +137,10 @@ onUnmounted(() => {
     overflow: hidden;
     padding: 16px 16px 14px;
     border-radius: 16px;
-    background: linear-gradient(135deg, #ff8a3d 0%, #ff6600 48%, #f55a00 100%);
-    box-shadow: 0 10px 24px rgba(255, 102, 0, 0.22);
+      background:
+        radial-gradient(circle at 88% -20%, rgba(255, 194, 14, 0.28), transparent 42%),
+        linear-gradient(135deg, #0047AB 0%, #003087 52%, #00256A 100%);
+    box-shadow: 0 10px 24px rgba(0, 48, 135, 0.22);
 
     &::before {
       content: '';
@@ -173,8 +198,8 @@ onUnmounted(() => {
     margin-top: 10px;
     padding: 3px 8px;
     font-size: 11px;
-    color: #fff;
-    background: rgba(255, 255, 255, 0.18);
+    color: #003087;
+    background: #FFC20E;
     border-radius: 999px;
   }
 

@@ -137,7 +137,7 @@ table {
   position: relative;
   &:before {
     position: absolute;
-    background-image: linear-gradient(-33deg, #2563eb 0%, #2563eb 95%);
+    background-image: linear-gradient(-33deg, #FFC20E 0%, #003087 95%);
     content: '';
     width: 8px;
     height: 8px;
@@ -185,7 +185,7 @@ table {
   width: 6px;
   height: 100%;
   content: "";
-  background-color: #2563eb;
+  background-color: #003087;
 }
 
 .main-color{

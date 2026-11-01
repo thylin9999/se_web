@@ -56,12 +56,12 @@ function setStyle(style: string) {
               <div class="style flex-center">
                 <span
                   class="w-[64px] border-1 rounded-[8px] border-solid py-[3px] text-center text-[15px] font-bold"
-                  :class="{ 'border-[#FF6600] text-[#FF6600]': state.style === 'TRC20' }"
+                  :class="{ 'border-[#003087] text-[#003087]': state.style === 'TRC20' }"
                   @click="setStyle('TRC20')"
                 >TRC20</span>
                 <span
                   class="ml-[10px] w-[64px] border-1 rounded-[8px] border-solid py-[3px] text-center text-[15px] font-bold"
-                  :class="{ 'border-[#FF6600] text-[#FF6600]': state.style === 'ERC20' }"
+                  :class="{ 'border-[#003087] text-[#003087]': state.style === 'ERC20' }"
                   @click="setStyle('ERC20')"
                 >ERC20</span>
               </div>
@@ -104,7 +104,7 @@ function setStyle(style: string) {
 <style scoped lang="scss">
 .add-page {
   min-height: 100%;
-  background: #FFF7F0;
+  background: #F6F4EE;
 }
 
 .form-group {
@@ -114,7 +114,7 @@ function setStyle(style: string) {
 
 :deep() {
   .van-nav-bar .van-icon {
-    color: #FF6600 !important;
+    color: #003087 !important;
   }
 
   .van-nav-bar__title {

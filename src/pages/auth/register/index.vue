@@ -125,7 +125,7 @@ function handleCaptchaLink() {
                 <div
                   v-for="(item, index) in countryCode" :key="index" class="mb-[14px] flex-start-center text-sm"
                   :class="item.tel === state.currentCountryCode
-                    && 'text-[#FF6600]'
+                    && 'text-[#003087]'
                   " @click="handleCountryCode(item)"
                 >
                   <img :src="images[index]" alt="" class="w-[24px]" />
@@ -208,7 +208,7 @@ function handleCaptchaLink() {
         </van-field>
         <van-field name="rememberAccount" class="remember-field" style="background: transparent">
           <template #input>
-            <van-checkbox v-model="state.rememberAccount" shape="round" checked-color="#FF6600">
+            <van-checkbox v-model="state.rememberAccount" shape="round" checked-color="#003087">
               記住賬號
             </van-checkbox>
           </template>
@@ -250,7 +250,7 @@ function handleCaptchaLink() {
 }
 
 .nav-active {
-  color: #FF6600;
+  color: #003087;
   font-weight: 600;
 }
 
@@ -260,7 +260,7 @@ function handleCaptchaLink() {
   right: 0;
   bottom: -8px;
   height: 3px;
-  background-color: #FF6600;
+  background-color: #003087;
   border-radius: 2px;
   content: '';
 }
@@ -287,7 +287,7 @@ function handleCaptchaLink() {
 .kefu-link {
   display: block;
   margin-top: 16px;
-  color: #FF6600;
+  color: #003087;
   font-size: 14px;
   text-align: center;
   text-decoration: none;
@@ -359,7 +359,7 @@ function handleCaptchaLink() {
   width: 108px;
   height: 36px;
   overflow: hidden;
-  background: #FF6600;
+  background: #003087;
   border-radius: 8px;
   cursor: pointer;
 

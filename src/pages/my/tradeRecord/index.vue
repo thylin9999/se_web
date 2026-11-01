@@ -193,10 +193,10 @@ watch(() => [state.binValue, state.timeValue], (newValue, oldValue) => {
             <span class="mt-[6px]">{{ roomType[item.room_id] }}</span>
           </div>
           <div class="mr-[10px] flex-col-center-end">
-            <span class="mb-[6px] text-[#FF6600]" :class="item.change_money > 0 ? 'text-[#00c608]' : ''">{{ item.status === 3 ? '匹配中' : item.change_money }}</span>
+            <span class="mb-[6px] text-[#003087]" :class="item.change_money > 0 ? 'text-[#00c608]' : ''">{{ item.status === 3 ? '匹配中' : item.change_money }}</span>
             <span class="text-sm text-assist8">{{ item.issue }}</span>
           </div>
-          <div i-carbon:chevron-right class="text-lg text-[#FF6600]"></div>
+          <div i-carbon:chevron-right class="text-lg text-[#003087]"></div>
         </div>
       </div>
     </van-list>
@@ -207,22 +207,23 @@ watch(() => [state.binValue, state.timeValue], (newValue, oldValue) => {
 <style scoped lang="scss">
 .record-page {
   min-height: 100%;
-  background: #FFF7F0;
+  background: #F6F4EE;
 }
 
 .chip-active {
-  background: #fff !important;
-  border: 1px solid #FF6600;
-  color: #FF6600;
+  background: #FFC20E !important;
+  border: none;
+  color: #003087;
+  font-weight: 700;
 }
 
 .record-card {
-  border-bottom: 1px solid rgba(255, 102, 0, 0.08);
+  border-bottom: 1px solid rgba(0, 48, 135, 0.08);
 }
 
 :deep() {
   .van-nav-bar .van-icon {
-    color: #FF6600 !important;
+    color: #003087 !important;
   }
 
   .van-nav-bar__title {

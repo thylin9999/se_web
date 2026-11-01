@@ -37,15 +37,15 @@ onMounted(() => {
       <div class="w-full bg-white p-[20px]">
         <div v-if="state.detail?.status === 1" class="w-full flex-col-center">
           <img :src="trade_success" class="m-auto w-[30%]" alt="" />
-          <span class="my-[14px] text-xxl font-500 text-[#FF6600]"> {{ handleMoneySymbol(state.detail?.money) }}</span>
+          <span class="my-[14px] text-xxl font-500 text-[#003087]"> {{ handleMoneySymbol(state.detail?.money) }}</span>
         </div>
         <div v-if="state.detail?.status === 2" class="w-full flex-col-center">
           <img :src="trade_error" class="m-auto w-[20%]" alt="" />
-          <span class="my-[14px] text-xxl font-500 text-[#FF6600]"> {{ handleMoneySymbol(state.detail?.money) }}</span>
+          <span class="my-[14px] text-xxl font-500 text-[#003087]"> {{ handleMoneySymbol(state.detail?.money) }}</span>
         </div>
         <div v-if="state.detail?.status === 3" class="w-full flex-col-center">
           <img class="w-[75px]" :src="loading_gif" alt="" />
-          <span class="my-[14px] font-500 text-[#E07A3A]">申請中</span>
+          <span class="my-[14px] font-500 text-[#003087]">申請中</span>
         </div>
       </div>
 
@@ -74,21 +74,22 @@ onMounted(() => {
 <style scoped lang="scss">
 .record-page {
   min-height: 100%;
-  background: #FFF7F0;
+  background: #F6F4EE;
 }
 
 .copy-btn {
   margin-left: 6px;
   padding: 4px 10px;
   border-radius: 4px;
-  background: #FF9955;
-  color: #fff;
+  background: #FFC20E;
+  color: #003087;
+  font-weight: 700;
   font-size: 12px;
 }
 
 :deep() {
   .van-nav-bar .van-icon {
-    color: #FF6600 !important;
+    color: #003087 !important;
   }
 
   .van-nav-bar__title {

@@ -79,7 +79,7 @@ function getTagClass(type: string) {
     height: 42px;
     padding: 0 12px;
     border-radius: 10px;
-    background: #FFF7F0;
+    background: #EEF3FB;
     font-size: 13px;
     font-weight: 600;
     color: #888;
@@ -99,7 +99,7 @@ function getTagClass(type: string) {
     color: #444;
 
     &--alt {
-      background: #FFFCFA;
+      background: #F6F8FC;
     }
   }
 }
@@ -121,7 +121,7 @@ function getTagClass(type: string) {
   flex: 1;
   text-align: right;
   font-weight: 600;
-  color: #FF6600;
+  color: #003087;
 }
 
 .type-tag {
@@ -148,7 +148,7 @@ function getTagClass(type: string) {
 }
 
 .tag-mid {
-  color: #E07A3A;
-  background: rgba(255, 136, 68, 0.12);
+  color: #003087;
+  background: rgba(0, 48, 135, 0.1);
 }
 </style>

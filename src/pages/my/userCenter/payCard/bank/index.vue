@@ -79,7 +79,7 @@ async function onSubmit(values: any) {
 <style scoped lang="scss">
 .add-page {
   min-height: 100%;
-  background: #FFF7F0;
+  background: #F6F4EE;
 }
 
 .form-group {
@@ -89,7 +89,7 @@ async function onSubmit(values: any) {
 
 :deep() {
   .van-nav-bar .van-icon {
-    color: #FF6600 !important;
+    color: #003087 !important;
   }
 
   .van-nav-bar__title {

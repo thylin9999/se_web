@@ -14,8 +14,6 @@ interface RoomMeta {
   pair: string
   duration: string
   thumb?: string
-  icon: string
-  accent: string
 }
 
 interface RoomItem {
@@ -29,8 +27,6 @@ interface RoomItem {
   pair: string
   duration: string
   thumb?: string
-  icon: string
-  accent: string
 }
 
 const roomMetaMap: Record<number, RoomMeta> = {
@@ -39,32 +35,24 @@ const roomMetaMap: Record<number, RoomMeta> = {
     pair: '極速合約',
     duration: '3分鐘期權',
     thumb: futuresImg,
-    icon: 'i-carbon:chart-line-data',
-    accent: '#FF6600',
   },
   4: {
     contractName: '國際黃金',
     pair: 'XAU/USD',
     duration: '3分鐘期權',
     thumb: goldImg,
-    icon: 'i-carbon:chart-candlestick',
-    accent: '#FF6600',
   },
   3: {
     contractName: '原油期貨',
     pair: 'USOIL',
     duration: '3分鐘交割',
     thumb: oilImg,
-    icon: 'i-carbon:oil-field',
-    accent: '#FF6600',
   },
   2: {
     contractName: '歐元/美元',
     pair: 'EUR/USD',
     duration: '極速指數',
     thumb: forexImg,
-    icon: 'i-carbon:currency',
-    accent: '#FF6600',
   },
 }
 
@@ -112,60 +100,50 @@ onMounted(() => {
 
 <template>
   <div class="trade-page">
-    <div class="trade-page__header">
+    <div class="trade-hero">
       <TotalBalance
         :if-flag="true"
-        title="交易"
+        light-nav
+        title="即時交易"
         :noimg="false"
         balance-label="資產總額"
+        mode-label="7×24 T+0"
       />
     </div>
 
-    <div class="trade-page__body">
-      <h2 class="trade-page__section-title">
-        倉位選擇
-      </h2>
+    <div class="trade-sheet">
+      <div class="trade-sheet__head">
+        <p>Markets</p>
+        <h2>選擇市場</h2>
+      </div>
 
       <div class="room-list">
-        <div
+        <button
           v-for="room in rooms"
           :key="room.id"
+          type="button"
           class="room-card"
           @click="toPage(room)"
         >
-          <div class="room-card__head">
-            <div class="room-card__brand">
-              <div class="room-card__icon">
-                <img :src="room.thumb" alt="" />
-              </div>
-              <div class="room-card__titles">
-                <p class="room-card__name">
-                  {{ room.title }}
-                </p>
-                <div class="room-card__tags">
-                  <span class="room-card__contract">{{ room.contractName }}</span>
-                  <span class="room-card__pair">{{ room.pair }}</span>
-                  <span class="room-card__duration">{{ room.duration }}</span>
-                </div>
-              </div>
+          <div class="room-card__thumb">
+            <img :src="room.thumb" alt="" />
+          </div>
+          <div class="room-card__body">
+            <div class="room-card__name-row">
+              <strong>{{ room.title }}</strong>
+              <span>{{ room.pair }}</span>
             </div>
-            <div class="room-card__meta">
-              <randomTradeCount :room="room" />
-              <div i-carbon:chevron-right class="room-card__arrow"></div>
+            <p>{{ room.contractName }} · {{ room.duration }}</p>
+            <div class="room-card__stats">
+              <em>最低認購 ¥{{ room.min_bet.toFixed(2) }}</em>
+              <em>入場 ¥{{ formatAmount(room.min_enter, 2) }}</em>
             </div>
           </div>
-
-          <div class="room-card__stats">
-            <div class="room-card__stat">
-              <span class="room-card__stat-label">單筆認購</span>
-              <span class="room-card__stat-value">¥ {{ room.min_bet.toFixed(2) }}</span>
-            </div>
-            <div class="room-card__stat">
-              <span class="room-card__stat-label">入倉貨幣</span>
-              <span class="room-card__stat-value room-card__stat-value--primary">¥ {{ formatAmount(room.min_enter, 2) }}</span>
-            </div>
+          <div class="room-card__side">
+            <randomTradeCount :room="room" />
+            <span class="room-card__cta">進入</span>
           </div>
-        </div>
+        </button>
       </div>
     </div>
   </div>
@@ -175,22 +153,40 @@ onMounted(() => {
 .trade-page {
   min-height: 100%;
   padding-bottom: 20px;
-  background: #f5f6f8;
+  background: #F6F4EE;
+}
 
-  &__header {
-    padding-bottom: 4px;
-    background: linear-gradient(180deg, #fff7f0 0%, #f5f6f8 100%);
-  }
+.trade-hero {
+  padding: 0 0 22px;
+  background:
+    radial-gradient(circle at 88% -10%, rgba(255, 194, 14, 0.28), transparent 42%),
+    linear-gradient(165deg, #003087 0%, #0047AB 52%, #00256A 100%);
+}
 
-  &__body {
-    padding: 0 15px;
-  }
+.trade-sheet {
+  position: relative;
+  z-index: 1;
+  margin-top: -6px;
+  padding: 0 16px;
 
-  &__section-title {
-    margin: 4px 0 12px 4px;
-    font-size: 16px;
-    font-weight: 700;
-    color: #222;
+  &__head {
+    margin: 4px 0 12px 2px;
+
+    p {
+      margin: 0;
+      color: #E0A800;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin: 4px 0 0;
+      color: #003087;
+      font-size: 18px;
+      font-weight: 700;
+    }
   }
 }
 
@@ -201,40 +197,29 @@ onMounted(() => {
 }
 
 .room-card {
-  padding: 14px;
-  background: linear-gradient(180deg, #fffdfb 0%, #fff8f2 100%);
-  border: 1px solid rgba(255, 102, 0, 0.08);
-  border-radius: 14px;
-  box-shadow: 0 4px 14px rgba(255, 102, 0, 0.06);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px;
+  text-align: left;
+  background: #fff;
+  border: none;
+  border-radius: 16px;
+  box-shadow: 0 6px 16px rgba(0, 48, 135, 0.05);
   cursor: pointer;
 
   &:active {
-    opacity: 0.92;
+    opacity: 0.9;
   }
 
-  &__head {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 10px;
-  }
-
-  &__brand {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    min-width: 0;
-  }
-
-  &__icon {
+  &__thumb {
     flex-shrink: 0;
-    width: 52px;
-    height: 52px;
+    width: 56px;
+    height: 56px;
     overflow: hidden;
-    border-radius: 12px;
-    background: #faf7f2;
-    border: 1px solid rgba(255, 102, 0, 0.1);
-    box-shadow: 0 2px 8px rgba(255, 102, 0, 0.08);
+    border-radius: 14px;
+    background: #F6F4EE;
 
     img {
       width: 100%;
@@ -243,81 +228,66 @@ onMounted(() => {
     }
   }
 
-  &__titles {
+  &__body {
+    flex: 1;
     min-width: 0;
+
+    p {
+      margin: 4px 0 0;
+      color: #8A94A6;
+      font-size: 12px;
+    }
   }
 
-  &__name {
-    font-size: 16px;
-    font-weight: 700;
-    line-height: 1.2;
-    color: #222;
-  }
-
-  &__tags {
+  &__name-row {
     display: flex;
-    flex-wrap: wrap;
-    gap: 4px;
-    margin-top: 6px;
-  }
-
-  &__contract {
-    padding: 1px 6px;
-    font-size: 10px;
-    font-weight: 600;
-    color: #ff6600;
-    background: #fff3e8;
-    border-radius: 4px;
-  }
-
-  &__pair,
-  &__duration {
-    padding: 1px 6px;
-    font-size: 10px;
-    color: #999;
-    background: #f5f5f5;
-    border-radius: 4px;
-  }
-
-  &__meta {
-    display: flex;
-    flex-shrink: 0;
     align-items: center;
-    gap: 2px;
-    padding-top: 2px;
-  }
+    gap: 6px;
+    flex-wrap: wrap;
 
-  &__arrow {
-    font-size: 16px;
-    color: #ccc;
+    strong {
+      color: #1A1A1A;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    span {
+      color: #99A8C2;
+      font-size: 11px;
+    }
   }
 
   &__stats {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    margin-top: 12px;
-    padding: 12px 14px;
-    background: #fff;
-    border-radius: 10px;
-  }
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
 
-  &__stat-label {
-    display: block;
-    font-size: 12px;
-    color: #999;
-  }
-
-  &__stat-value {
-    display: block;
-    margin-top: 6px;
-    font-size: 16px;
-    font-weight: 600;
-    color: #333;
-
-    &--primary {
-      color: #ff6600;
+    em {
+      padding: 2px 6px;
+      color: #003087;
+      font-size: 10px;
+      font-style: normal;
+      background: #EEF3FB;
+      border-radius: 999px;
     }
+  }
+
+  &__side {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+  }
+
+  &__cta {
+    padding: 7px 12px;
+    color: #003087;
+    font-size: 12px;
+    font-weight: 700;
+    background: #FFC20E;
+    border-radius: 999px;
   }
 }
 </style>

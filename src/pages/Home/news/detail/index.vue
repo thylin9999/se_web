@@ -2,7 +2,7 @@
 const newsDetail = ref<any>()
 const route = useRoute()
 const acId = computed(() => String(route.query.id ?? ''))
-const title = computed(() => (route.query.title as string) || '富融 回饋金活動')
+const title = computed(() => (route.query.title as string) || '永明 回饋金活動')
 
 const rebatePlans = [
   { plan: 'A', deposit: '500-1,000', reward: '58-88' },
@@ -26,7 +26,7 @@ const rebateRules = [
   '用戶單次認購高、低，多、空或者高多、高空、低多、低空超過3個則視為違規認購。',
   '用戶只享受首次入金優惠，如若發現同一支付方式、同一姓名、同一電話號碼的用戶存在套利行為，我司保留取消或回收會員優惠禮金的權利。',
   '根據國家規定，如您中極值特碼100倍獎勵屬於偶然所得的收入，需根據國家稅收要求繳納20%的個人所得稅！此稅收由平臺代收、代繳！',
-  '本次優惠活動最終解釋權和裁決權歸《富融》所有，富融保留修改、暫停、終止該優惠活動等所有權利，歡迎光臨富融！',
+  '本次優惠活動最終解釋權和裁決權歸《永明金融》所有，永明金融保留修改、暫停、終止該優惠活動等所有權利，歡迎光臨永明金融！',
 ]
 
 async function fetchGetNews() {
@@ -73,7 +73,7 @@ onMounted(() => {
         </div>
 
         <p class="hero-brand">
-          富融專屬福利
+          永明專屬福利
         </p>
         <div class="hero-title-wrap">
           <span class="hero-badge">限時開放</span>
@@ -93,7 +93,7 @@ onMounted(() => {
       <!-- 介绍条 -->
       <section class="intro-strip">
         <p>
-          富融為回饋新老用戶長期信任與支持，現推出「好運金」優惠。會員用戶達標首次入金，即可領取對應回饋禮金：
+          永明金融為回饋新老用戶長期信任與支持，現推出「好運金」優惠。會員用戶達標首次入金，即可領取對應回饋禮金：
         </p>
       </section>
 
@@ -141,7 +141,7 @@ onMounted(() => {
       </section>
 
       <footer class="rebate-foot">
-        最終解釋權歸富融所有
+        最終解釋權歸永明金融所有
       </footer>
     </div>
 
@@ -154,7 +154,7 @@ onMounted(() => {
 <style scoped lang="scss">
 .rebate-page {
   min-height: 100vh;
-  background: #fff4e8;
+  background: #F6F4EE;
 }
 
 .rebate-wrap {
@@ -168,9 +168,9 @@ onMounted(() => {
   margin: 0 0 14px;
   padding: 24px 20px 36px;
   background:
-    radial-gradient(circle at 20% 20%, rgba(255, 236, 179, 0.55), transparent 40%),
-    radial-gradient(circle at 85% 25%, rgba(255, 183, 77, 0.45), transparent 42%),
-    linear-gradient(155deg, #ff8a1f 0%, #f97316 42%, #ea580c 78%, #c2410c 100%);
+    radial-gradient(circle at 20% 20%, rgba(255, 194, 14, 0.28), transparent 40%),
+    radial-gradient(circle at 85% 25%, rgba(0, 71, 171, 0.35), transparent 42%),
+    linear-gradient(155deg, #003087 0%, #0047AB 55%, #00256A 100%);
   color: #fff;
   text-align: center;
 }
@@ -220,8 +220,8 @@ onMounted(() => {
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: linear-gradient(145deg, #ffe08a, #f5b301 55%, #d97706);
-  color: #9a3412;
+  background: linear-gradient(145deg, #ffe08a, #FFC20E 55%, #E0A800);
+  color: #003087;
   font-size: 16px;
   font-weight: 800;
   box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.55);
@@ -255,7 +255,7 @@ onMounted(() => {
   padding: 3px 8px;
   border-radius: 999px;
   background: #fff;
-  color: #ea580c;
+  color: #003087;
   font-size: 11px;
   font-weight: 800;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
@@ -269,9 +269,9 @@ onMounted(() => {
   font-weight: 900;
   letter-spacing: 8px;
   text-shadow:
-    0 3px 0 rgba(146, 64, 14, 0.35),
+    0 3px 0 rgba(0, 37, 106, 0.35),
     0 12px 28px rgba(0, 0, 0, 0.22);
-  background: linear-gradient(180deg, #fff8e7 0%, #ffffff 45%, #ffe08a 100%);
+  background: linear-gradient(180deg, #fff8e7 0%, #ffffff 45%, #FFC20E 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -301,8 +301,8 @@ onMounted(() => {
   bottom: -1px;
   height: 28px;
   background:
-    radial-gradient(circle at 10% 0, transparent 16px, #fff4e8 17px) 0 0 / 40px 28px repeat-x,
-    radial-gradient(circle at 30px 0, transparent 16px, #fff4e8 17px) 20px 0 / 40px 28px repeat-x;
+    radial-gradient(circle at 10% 0, transparent 16px, #F6F4EE 17px) 0 0 / 40px 28px repeat-x,
+    radial-gradient(circle at 30px 0, transparent 16px, #F6F4EE 17px) 20px 0 / 40px 28px repeat-x;
 }
 
 /* ===== Intro ===== */
@@ -311,12 +311,12 @@ onMounted(() => {
   padding: 12px 14px;
   border-radius: 12px;
   background: #fff;
-  border-left: 4px solid #f97316;
-  box-shadow: 0 8px 20px rgba(249, 115, 22, 0.08);
+  border-left: 4px solid #FFC20E;
+  box-shadow: 0 8px 20px rgba(0, 48, 135, 0.08);
 
   p {
     margin: 0;
-    color: #9a3412;
+    color: #003087;
     font-size: 13px;
     line-height: 1.7;
     text-align: justify;
@@ -333,21 +333,21 @@ onMounted(() => {
 
   h2 {
     margin: 0;
-    color: #c2410c;
+    color: #003087;
     font-size: 18px;
     font-weight: 800;
     letter-spacing: 2px;
   }
 
   &.light h2 {
-    color: #fff7ed;
+    color: #FFF8E1;
   }
 }
 
 .section-mark {
   width: 28px;
   height: 2px;
-  background: linear-gradient(90deg, transparent, #fb923c, transparent);
+  background: linear-gradient(90deg, transparent, #FFC20E, transparent);
 }
 
 .section-head.light .section-mark {
@@ -361,10 +361,10 @@ onMounted(() => {
 
 .plan-list {
   overflow: hidden;
-  border: 1px solid #ffd7b0;
+  border: 1px solid #D6E2F5;
   border-radius: 12px;
   background: #fff;
-  box-shadow: 0 6px 16px rgba(194, 65, 12, 0.08);
+  box-shadow: 0 6px 16px rgba(0, 48, 135, 0.08);
 }
 
 .plan-thead,
@@ -378,7 +378,7 @@ onMounted(() => {
 
 .plan-thead {
   height: 34px;
-  background: linear-gradient(90deg, #fb923c, #ea580c);
+  background: linear-gradient(90deg, #003087, #0047AB);
   color: #fff;
   font-size: 12px;
   font-weight: 700;
@@ -387,27 +387,27 @@ onMounted(() => {
 
 .plan-item {
   min-height: 36px;
-  border-top: 1px solid #ffe4c7;
+  border-top: 1px solid #E6EEF8;
   text-align: center;
   font-size: 13px;
 
   &:nth-child(odd) {
-    background: #fffaf5;
+    background: #F7F9FC;
   }
 }
 
 .plan-code {
-  color: #ea580c;
+  color: #003087;
   font-weight: 800;
 }
 
 .plan-deposit {
-  color: #7c2d12;
+  color: #003087;
   font-weight: 600;
 }
 
 .plan-reward {
-  color: #ea580c;
+  color: #003087;
   font-weight: 800;
 }
 
@@ -416,8 +416,8 @@ onMounted(() => {
   margin: 18px 14px 0;
   padding: 16px 12px 12px;
   border-radius: 16px;
-  background: linear-gradient(165deg, #fb923c 0%, #ea580c 55%, #c2410c 100%);
-  box-shadow: 0 12px 28px rgba(194, 65, 12, 0.22);
+  background: linear-gradient(165deg, #003087 0%, #0047AB 55%, #00256A 100%);
+  box-shadow: 0 12px 28px rgba(0, 48, 135, 0.22);
 }
 
 .rule-board {
@@ -437,7 +437,7 @@ onMounted(() => {
 
   p {
     margin: 0;
-    color: #fff7ed;
+    color: #FFF8E1;
     font-size: 12.5px;
     line-height: 1.65;
     text-align: justify;
@@ -450,7 +450,7 @@ onMounted(() => {
   height: 30px;
   border-radius: 50%;
   background: #fff;
-  color: #ea580c;
+  color: #003087;
   font-size: 12px;
   font-weight: 900;
   line-height: 30px;
@@ -461,7 +461,7 @@ onMounted(() => {
 .rebate-foot {
   margin-top: 18px;
   text-align: center;
-  color: #c2410c;
+  color: #003087;
   font-size: 12px;
   opacity: 0.75;
 }

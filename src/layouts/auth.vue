@@ -20,8 +20,8 @@ function closePage() {
         <ApiLineSwitch class="auth-line-switch" />
       </div>
       <div class="auth-copy">
-        <h1>富融，從這裡開始</h1>
-        <p>讓您的資產實現最大價值</p>
+        <h1>永明，從這裡開始</h1>
+        <p>Making life brighter</p>
       </div>
     </div>
 
@@ -38,7 +38,9 @@ function closePage() {
   width: 100%;
   height: 100vh;
   overflow: hidden;
-  background: #FF6600;
+  background:
+    radial-gradient(circle at 88% -10%, rgba(255, 194, 14, 0.28), transparent 42%),
+    linear-gradient(165deg, #003087 0%, #0047AB 52%, #00256A 100%);
   font-size: 14px;
 }
 
@@ -97,7 +99,7 @@ function closePage() {
   margin-top: -20px;
   padding: 8px 24px 24px;
   overflow: auto;
-  background: #fff;
+  background: #F6F4EE;
   border-radius: 24px 24px 0 0;
 }
 

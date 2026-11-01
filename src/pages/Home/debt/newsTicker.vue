@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const noticeText = ref('歡迎使用富融財富，全球金屬/外匯合約 7x24 小時 T+0 交易')
+const noticeText = ref('歡迎使用永明金融，全球金屬/外匯合約 7x24 小時 T+0 交易')
 
 async function fetchGetNotice() {
   try {
@@ -23,18 +23,15 @@ onMounted(() => {
 
 <template>
   <div class="news-ticker">
-    <div class="news-ticker__tag">
-      最新快訊
-    </div>
-    <div class="news-ticker__icon">
-      <div i-carbon:bullhorn class="text-[14px] text-[#FF6600]"></div>
+    <div class="news-ticker__label">
+      快訊
     </div>
     <van-notice-bar
       class="news-ticker__bar"
       :text="noticeText"
       scrollable
       background="transparent"
-      color="#666"
+      color="#003087"
     />
   </div>
 </template>
@@ -43,32 +40,26 @@ onMounted(() => {
 .news-ticker {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin: 8px 15px 0;
-  padding: 7px 10px;
+  gap: 10px;
+  margin: 12px 16px 0;
+  padding: 8px 10px 8px 8px;
   background: #fff;
-  border-radius: 10px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+  border-radius: 999px;
+  box-shadow: 0 6px 16px rgba(0, 48, 135, 0.05);
 
-  &__tag {
+  &__label {
     flex-shrink: 0;
-    padding: 2px 8px;
+    min-width: 42px;
+    height: 24px;
+    padding: 0 8px;
+    color: #003087;
     font-size: 11px;
-    font-weight: 600;
-    color: #ff6600;
-    background: #fff7f0;
-    border-radius: 4px;
-  }
-
-  &__icon {
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 22px;
-    height: 22px;
-    background: #fff7f0;
-    border-radius: 50%;
+    font-weight: 800;
+    line-height: 24px;
+    text-align: center;
+    letter-spacing: 1px;
+    background: #FFC20E;
+    border-radius: 999px;
   }
 
   &__bar {
@@ -79,6 +70,10 @@ onMounted(() => {
 
     :deep(.van-notice-bar__wrap) {
       height: 22px;
+    }
+
+    :deep(.van-notice-bar__left-icon) {
+      display: none;
     }
 
     :deep(.van-notice-bar__content) {

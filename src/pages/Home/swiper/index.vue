@@ -15,7 +15,7 @@ const carouselList = ref([
 <template>
   <div class="home-banner">
     <div class="home-banner__frame">
-      <van-swipe class="home-banner__swipe" :autoplay="5000" indicator-color="#FF6600">
+      <van-swipe class="home-banner__swipe" :autoplay="5000" indicator-color="#FFC20E">
         <van-swipe-item v-for="(item, index) in carouselList" :key="index">
           <van-image
             block
@@ -33,11 +33,14 @@ const carouselList = ref([
 <style scoped lang="scss">
 .home-banner {
   width: 100%;
+  padding: 0 16px;
 
   &__frame {
     width: 100%;
-    aspect-ratio: 1024 / 438;
     overflow: hidden;
+    aspect-ratio: 1024 / 438;
+    border-radius: 16px;
+    box-shadow: 0 12px 28px rgba(0, 24, 72, 0.28);
   }
 
   &__swipe {
@@ -60,6 +63,8 @@ const carouselList = ref([
   }
 
   :deep(.van-swipe__indicator--active) {
+    width: 14px;
+    border-radius: 99px;
     opacity: 1;
   }
 
