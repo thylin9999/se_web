@@ -1,10 +1,11 @@
 <script setup lang="ts">
 const route = useRoute()
-const fullHeight = ['/customer']
+const fullHeight = ['/customer', '/maintain']
 const isFull = ref(false)
+const hideFooter = computed(() => route.path === '/maintain')
 watch(route, (newValue, _oldValue) => {
   isFull.value = fullHeight.includes(newValue.path)
-})
+}, { immediate: true })
 </script>
 
 <template>
@@ -12,6 +13,6 @@ watch(route, (newValue, _oldValue) => {
     <div :class="isFull ? 'h-full w-full' : 'w-full pb-[70px]'" class="bg-[translate]">
       <RouterView />
     </div>
-    <NavFooter />
+    <NavFooter v-if="!hideFooter" />
   </main>
 </template>
