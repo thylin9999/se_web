@@ -15,10 +15,10 @@ function resolveApiLines(): string[] {
     return fromEnv
 
   return [
+    'https://api.yghwcj.cn',
     'https://api.svitue.cn',
     'https://api.mbkwwp.cn',
     'https://api.njsunm.cn',
-    'https://api.jyipaq.cn',
   ]
 }
 
