@@ -3,7 +3,6 @@ import { showSuccessToast } from 'vant'
 import { getStorage, setStorage } from '~/utils/storage'
 import authUser from '~/assets/images/icons/icon_auth_user.png'
 import authLock from '~/assets/images/icons/icon_auth_lock.png'
-import authSafe from '~/assets/images/icons/icon_auth_safe.png'
 
 const commonStore = useCommonStore()
 const route = useRoute()
@@ -20,11 +19,9 @@ const navList = [
   },
 ]
 
-const captchaLink = ref(`${getApiUrl()}/api/captcha?${Date.now()}`)
 const state = reactive({
   username: (getStorage('username') as string) ?? '',
   password: (getStorage('password') as string) ?? '',
-  captcha: '',
   rememberAccount: true,
   passwordStatus: false,
 })
@@ -36,7 +33,6 @@ async function onSubmit(values: any) {
   const res = await userLogin({
     username: values.username,
     password: values.password,
-    captcha: values.captcha,
   })
   if (res.code === 200) {
     showSuccessToast(res.msg)
@@ -50,13 +46,6 @@ async function onSubmit(values: any) {
     toPage('/')
     fetchGlobalUserInfo()
   }
-  else {
-    handleCaptchaLink()
-  }
-}
-
-function handleCaptchaLink() {
-  captchaLink.value = `${getApiUrl()}/api/captcha?${Date.now()}`
 }
 </script>
 
@@ -104,23 +93,6 @@ function handleCaptchaLink() {
             { required: true, message: '請填寫密碼' },
           ]" @click-right-icon="state.passwordStatus = !state.passwordStatus"
         />
-        <p class="field-title">
-          <img :src="authSafe" alt="" />
-          驗證碼
-        </p>
-        <van-field
-          v-model="state.captcha"
-          class="custom-field-border captcha-field" name="captcha" placeholder="請填寫驗證碼" :rules="[
-            { pattern: /^\d{4}$/, message: '請填寫4位數字驗證碼' },
-            { required: true, message: '請填寫驗證碼' },
-          ]"
-        >
-          <template #button>
-            <div class="captcha-box" @click="handleCaptchaLink">
-              <img :src="captchaLink" alt="" />
-            </div>
-          </template>
-        </van-field>
         <van-field name="rememberAccount" class="remember-field" style="background: transparent">
           <template #input>
             <van-checkbox v-model="state.rememberAccount" shape="round" checked-color="#FF6600">
@@ -137,6 +109,7 @@ function handleCaptchaLink() {
         >
           立即登錄
         </van-button>
+        <!-- TEMP: 旧客服入口暂停
         <a
           class="kefu-link"
           :href="commonStore.config.kefu_link"
@@ -145,6 +118,7 @@ function handleCaptchaLink() {
         >
           聯繫客服
         </a>
+        -->
       </div>
     </van-form>
   </div>
@@ -245,10 +219,6 @@ function handleCaptchaLink() {
     min-height: 44px;
   }
 
-  .captcha-field {
-    padding-right: 4px;
-  }
-
   .remember-field {
     margin-top: 16px;
     padding: 0;
@@ -264,24 +234,6 @@ function handleCaptchaLink() {
     height: 46px;
     border-radius: 10px;
     font-size: 16px;
-  }
-}
-
-.captcha-box {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 108px;
-  height: 36px;
-  overflow: hidden;
-  background: #FF6600;
-  border-radius: 8px;
-  cursor: pointer;
-
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
   }
 }
 </style>

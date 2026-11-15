@@ -1,6 +1,5 @@
 <script setup lang="ts">
 const router = useRouter()
-const common = useCommonStore()
 
 const navList = [
   {
@@ -18,18 +17,15 @@ const navList = [
     path: '/market',
     icon: 'i-carbon:chart-line-data',
   },
-  {
-    name: '客服',
-    path: '/customer',
-    icon: 'i-carbon:headset',
-  },
+  // TEMP: 旧客服入口暂停
+  // {
+  //   name: '客服',
+  //   path: '/customer',
+  //   icon: 'i-carbon:headset',
+  // },
 ]
 
 function toPage(path: string) {
-  if (path === '/customer') {
-    window.location.href = common.config.kefu_link
-    return
-  }
   router.push(path)
 }
 </script>
@@ -55,7 +51,7 @@ function toPage(path: string) {
 <style scoped lang="scss">
 .category-nav {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 0 6px;
   padding: 8px 8px 4px;
 

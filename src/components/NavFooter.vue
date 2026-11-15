@@ -1,5 +1,4 @@
 <script setup lang="ts">
-const common = useCommonStore()
 const route = useRoute()
 const router = useRouter()
 
@@ -14,12 +13,13 @@ const navList = [
     path: '/trade',
     icon: 'i-carbon:wallet',
   },
-  {
-    name: '客服',
-    path: '/customer',
-    icon: 'i-carbon:chat',
-    type: 'link',
-  },
+  // TEMP: 旧客服入口暂停
+  // {
+  //   name: '客服',
+  //   path: '/customer',
+  //   icon: 'i-carbon:chat',
+  //   type: 'link',
+  // },
   {
     name: '新聞',
     path: '/zixun',
@@ -39,10 +39,7 @@ function isActive(item: typeof navList[number]) {
 }
 
 function toPage(path: string) {
-  if (path === '/customer')
-    window.location.href = common.config.kefu_link
-  else
-    router.push(path)
+  router.push(path)
 }
 </script>
 
