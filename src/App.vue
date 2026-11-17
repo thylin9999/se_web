@@ -21,7 +21,15 @@ useHead({
     {
       rel: 'icon',
       type: 'image/png',
-      href: '/logo.png',
+      href: '/favicon.png?v=yongming',
+    },
+    {
+      rel: 'shortcut icon',
+      href: '/favicon.ico?v=yongming',
+    },
+    {
+      rel: 'apple-touch-icon',
+      href: '/apple-touch-icon.png?v=yongming',
     },
   ],
 })
