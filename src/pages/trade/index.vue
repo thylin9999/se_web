@@ -113,8 +113,11 @@ onMounted(() => {
 
     <div class="trade-sheet">
       <div class="trade-sheet__head">
-        <p>Markets</p>
-        <h2>選擇市場</h2>
+        <div class="trade-sheet__title">
+          <p>Markets</p>
+          <h2>選擇市場</h2>
+        </div>
+        <span>金屬 · 外匯 · 期貨</span>
       </div>
 
       <div class="room-list">
@@ -157,7 +160,7 @@ onMounted(() => {
 }
 
 .trade-hero {
-  padding: 0 0 22px;
+  padding: 0 0 28px;
   background:
     radial-gradient(circle at 88% -10%, rgba(255, 194, 14, 0.28), transparent 42%),
     linear-gradient(165deg, #003087 0%, #0047AB 52%, #00256A 100%);
@@ -166,27 +169,48 @@ onMounted(() => {
 .trade-sheet {
   position: relative;
   z-index: 1;
-  margin-top: -6px;
-  padding: 0 16px;
+  margin-top: -20px;
+  padding: 16px 16px 8px;
+  background: #F6F4EE;
+  border-radius: 22px 22px 0 0;
 
   &__head {
-    margin: 4px 0 12px 2px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0 2px 14px;
+    padding-left: 10px;
+    border-left: 3px solid #FFC20E;
+  }
+
+  &__title {
+    min-width: 0;
 
     p {
       margin: 0;
-      color: #E0A800;
+      color: #C9A227;
       font-size: 11px;
       font-weight: 700;
-      letter-spacing: 1.2px;
+      letter-spacing: 1.4px;
       text-transform: uppercase;
     }
 
     h2 {
-      margin: 4px 0 0;
+      margin: 2px 0 0;
       color: #003087;
       font-size: 18px;
       font-weight: 700;
+      line-height: 1.25;
     }
+  }
+
+  &__head > span {
+    flex-shrink: 0;
+    padding-bottom: 2px;
+    color: #8A94A6;
+    font-size: 11px;
+    letter-spacing: 0.2px;
   }
 }
 
