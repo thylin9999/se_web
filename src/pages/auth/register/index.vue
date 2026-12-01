@@ -6,7 +6,6 @@ import authSafe from '~/assets/images/icons/icon_auth_safe.png'
 import authUser from '~/assets/images/icons/icon_auth_user.png'
 import authMobile from '~/assets/images/icons/icon_auth_mobile.png'
 import authEmail from '~/assets/images/icons/icon_auth_email.png'
-import kf_icon from '~/assets/images/login/kf_icon.png'
 
 const common = useCommonStore()
 const commonStore = useCommonStore()
@@ -241,11 +240,11 @@ function handleCaptchaLink() {
           >
             立即註冊
           </van-button>
-          <div class="mt-[30px] h-[30px] text-center">
-            <a :href="common.config.kefu_link" target="_blank" rel="noopener noreferrer" class="text-sm text-[#333]">
-              <img class="h-[48px] w-[48px]" :src="kf_icon" alt="" />
-            </a>
-          </div>
+          <!--          <div class="mt-[30px] h-[30px] text-center"> -->
+          <!--            <a :href="common.config.kefu_link" target="_blank" rel="noopener noreferrer" class="text-sm text-[#333]"> -->
+          <!--              <img class="h-[48px] w-[48px]" :src="kf_icon" alt="" /> -->
+          <!--            </a> -->
+          <!--          </div> -->
         </div>
       </van-form>
     </div>
