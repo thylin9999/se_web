@@ -21,7 +21,7 @@ import WebfontDownload from 'vite-plugin-webfont-dl'
 const __APP_INFO__ = {
   buildTime: dayjs().format('YYYY-MM-DD HH:mm:ss'),
 }
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   resolve: {
     alias: {
       '~/': `${path.resolve(__dirname, 'src')}/`,
@@ -123,4 +123,7 @@ export default defineConfig({
   define: {
     __APP_INFO__: JSON.stringify(__APP_INFO__),
   },
-})
+  build: {
+    outDir: mode === 'o' ? 'dist-o' : 'dist',
+  },
+}))

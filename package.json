@@ -3,6 +3,7 @@
   "private": true,
   "scripts": {
     "build": "vite build --mode production",
+    "build:o": "vite build --mode o",
     "start": "vite --mode development --port 3333 --open --host",
     "start:test": "vite --mode test --port 3333 --open",
     "start:prod": "vite --mode production --port 3333 --open",
