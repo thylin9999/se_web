@@ -2,7 +2,7 @@
 import dayjs from 'dayjs'
 import echarts from '~/utils/charts'
 
-const props = withDefaults(defineProps<{
+const { height } = withDefaults(defineProps<{
   height?: number
 }>(), {
   height: 300,
@@ -85,7 +85,7 @@ function buildOption() {
       splitNumber: 4,
       splitLine: {
         lineStyle: {
-          color: 'rgba(255, 102, 0, 0.08)',
+          color: 'rgba(208, 18, 26, 0.08)',
           type: 'dashed',
         },
       },
@@ -129,7 +129,7 @@ function buildOption() {
         const diffText = diff >= 0 ? `+${diff.toFixed(2)}` : diff.toFixed(2)
         return `
           <div style="font-weight:600;color:#333;margin-bottom:6px;">${item.axisValue}</div>
-          <div style="color:#FF6600;font-size:16px;font-weight:700;">${Number(item.data).toFixed(2)}</div>
+          <div style="color:#D0121A;font-size:16px;font-weight:700;">${Number(item.data).toFixed(2)}</div>
           <div style="margin-top:4px;color:${diffColor};font-size:12px;">${diffText} (${rate}%)</div>
         `
       },
@@ -152,17 +152,17 @@ function buildOption() {
             x2: 1,
             y2: 0,
             colorStops: [
-              { offset: 0, color: '#FFB380' },
-              { offset: 0.5, color: '#FF8844' },
-              { offset: 1, color: '#FF6600' },
+              { offset: 0, color: '#C9CDD4' },
+              { offset: 0.5, color: '#A50E14' },
+              { offset: 1, color: '#D0121A' },
             ],
           },
-          shadowColor: 'rgba(255, 102, 0, 0.25)',
+          shadowColor: 'rgba(208, 18, 26, 0.25)',
           shadowBlur: 8,
           shadowOffsetY: 4,
         },
         itemStyle: {
-          color: '#FF6600',
+          color: '#D0121A',
           borderColor: '#fff',
           borderWidth: 2,
         },
@@ -176,7 +176,7 @@ function buildOption() {
             colorStops: [
               { offset: 0, color: 'rgba(255, 136, 68, 0.32)' },
               { offset: 0.55, color: 'rgba(255, 153, 85, 0.12)' },
-              { offset: 1, color: 'rgba(255, 102, 0, 0)' },
+              { offset: 1, color: 'rgba(208, 18, 26, 0)' },
             ],
           },
         },
@@ -184,10 +184,10 @@ function buildOption() {
           focus: 'series',
           scale: true,
           itemStyle: {
-            color: '#FF6600',
+            color: '#D0121A',
             borderColor: '#fff',
             borderWidth: 2,
-            shadowColor: 'rgba(255, 102, 0, 0.35)',
+            shadowColor: 'rgba(208, 18, 26, 0.35)',
             shadowBlur: 10,
           },
         },
@@ -195,7 +195,7 @@ function buildOption() {
           symbol: 'circle',
           symbolSize: 8,
           itemStyle: {
-            color: '#FF6600',
+            color: '#D0121A',
             borderColor: '#fff',
             borderWidth: 2,
           },
@@ -305,7 +305,7 @@ onUnmounted(() => {
     font-size: 28px;
     font-weight: 700;
     line-height: 1;
-    color: #FF6600;
+    color: #D0121A;
   }
 
   &__side {
@@ -322,7 +322,7 @@ onUnmounted(() => {
     gap: 10px;
     padding: 6px 10px;
     border-radius: 8px;
-    background: #FFF7F0;
+    background: #F3F4F6;
   }
 
   &__item-label {
@@ -354,6 +354,6 @@ onUnmounted(() => {
 
 .chart-canvas {
   border-radius: 12px;
-  background: linear-gradient(180deg, #FFFAF5 0%, #FFF 100%);
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFF 100%);
 }
 </style>

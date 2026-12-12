@@ -87,7 +87,7 @@ watch(active, (newValue) => {
 <style scoped lang="scss">
 .withdraw-page {
   min-height: 100%;
-  background: #FFF7F0;
+  background: #F3F4F6;
 }
 
 .record-icon {
@@ -96,38 +96,27 @@ watch(active, (newValue) => {
   object-fit: contain;
 }
 
-:deep() {
-  .van-nav-bar .van-icon {
-    color: #FF9955 !important;
+:deep(.withdraw-tabs) {
+  .van-tabs__wrap {
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(208, 18, 26, 0.05);
   }
 
-  .van-nav-bar__title {
-    color: #333;
+  .van-tab {
+    color: #999;
+    font-size: 15px;
+  }
+
+  .van-tab--active {
+    color: #D0121A;
     font-weight: 600;
   }
 
-  .withdraw-tabs {
-    .van-tabs__wrap {
-      background: #fff;
-      box-shadow: 0 2px 8px rgba(255, 102, 0, 0.05);
-    }
-
-    .van-tab {
-      color: #999;
-      font-size: 15px;
-    }
-
-    .van-tab--active {
-      color: #E07A3A;
-      font-weight: 600;
-    }
-
-    .van-tabs__line {
-      background: #FF9955;
-      width: 28px !important;
-      height: 3px;
-      border-radius: 2px;
-    }
+  .van-tabs__line {
+    background: #D0121A;
+    width: 28px !important;
+    height: 3px;
+    border-radius: 2px;
   }
 }
 </style>

@@ -52,10 +52,10 @@ onMounted(() => {
               <span class="text-sm text-assist8">{{ item.created_at }}</span>
             </div>
             <div class="mr-[10px] flex-col-center-end">
-              <span class="mb-[6px] text-[#FF6600]">{{ item.balance }}</span>
+              <span class="mb-[6px] text-[#D0121A]">{{ item.balance }}</span>
               <span class="text-sm text-assist8">{{ terminalStatusType[item.type] }}</span>
             </div>
-            <div i-carbon:chevron-right class="text-lg text-[#FF6600]"></div>
+            <div i-carbon:chevron-right class="text-lg text-[#D0121A]"></div>
           </div>
         </div>
       </van-list>
@@ -67,22 +67,11 @@ onMounted(() => {
 <style scoped lang="scss">
 .record-page {
   min-height: 100%;
-  background: #FFF7F0;
+  background: #F3F4F6;
 }
 
 .record-card {
-  border-bottom: 1px solid rgba(255, 102, 0, 0.08);
-}
-
-:deep() {
-  .van-nav-bar .van-icon {
-    color: #FF6600 !important;
-  }
-
-  .van-nav-bar__title {
-    color: #222;
-    font-weight: 600;
-  }
+  border-bottom: 1px solid rgba(208, 18, 26, 0.08);
 }
 </style>
 

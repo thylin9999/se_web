@@ -3,8 +3,14 @@ import Verify from '~/components/Verify.vue'
 </script>
 
 <template>
-  <div class="h-100vh w-full flex items-center justify-center">
-    <Verify />
+  <div class="verify">
+    <header class="verify__bar">
+      <span class="verify__mark">永</span>
+      <span class="verify__title">永豐銀行</span>
+    </header>
+    <div class="verify__body">
+      <Verify />
+    </div>
   </div>
 </template>
 

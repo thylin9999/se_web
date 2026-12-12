@@ -69,7 +69,7 @@ onMounted(() => {
         <img :src="warn" class="mr-[6px] w-[20px]" alt="" />
         <p class="text-sm lh-[16px]">
           為了您的資金安全，成功贖回會自動鎖定，無法刪除和修改，如果需要修改或者刪除，請聯繫
-          <a :href="common.config.kefu_link" target="_blank" rel="noopener noreferrer" class="text-[#FF6600]">在線客服</a>
+          <a :href="common.config.kefu_link" target="_blank" rel="noopener noreferrer" class="text-[#D0121A]">在線客服</a>
         </p>
       </div>
     </div>
@@ -79,7 +79,7 @@ onMounted(() => {
         class="card-bg mb-[14px] min-h-[147px] w-full flex-start-center p-[20px]"
       >
         <div class="icon-wrap">
-          <img :src="icon_bank_card" class="w-[42px] h-[42px] rounded-[10px]" alt="" />
+          <img :src="icon_bank_card" class="h-[42px] w-[42px] rounded-[10px]" alt="" />
         </div>
         <div class="ml-[16px] break-all text-md text-white">
           <p class="mb-[14px] break-all">
@@ -100,15 +100,15 @@ onMounted(() => {
 <style scoped lang="scss">
 .wallet-tab {
   min-height: 60vh;
-  background: #FFF7F0;
+  background: #F3F4F6;
 }
 
 .card-bg {
   width: 96%;
   margin: auto;
   border-radius: 15px;
-  background: linear-gradient(135deg, #FFB066 0%, #FF7A1A 50%, #FF6600 100%);
-  box-shadow: 0 8px 18px rgba(255, 102, 0, 0.22);
+  background: #D0121A;
+  box-shadow: 0 8px 18px rgba(208, 18, 26, 0.22);
 }
 
 .icon-wrap {

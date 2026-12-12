@@ -82,7 +82,7 @@ async function onSubmit(values: any) {
 <style scoped lang="scss">
 .add-page {
   min-height: 100%;
-  background: #FFF7F0;
+  background: #F3F4F6;
 }
 
 .form-group {
@@ -90,23 +90,12 @@ async function onSubmit(values: any) {
   border-radius: 12px;
 }
 
-:deep() {
-  .van-nav-bar .van-icon {
-    color: #FF6600 !important;
-  }
+:deep(.van-cell) {
+  padding: 16px 12px;
+}
 
-  .van-nav-bar__title {
-    color: #222;
-    font-weight: 600;
-  }
-
-  .van-cell {
-    padding: 16px 12px;
-  }
-
-  .van-field__label {
-    width: auto;
-  }
+:deep(.van-field__label) {
+  width: auto;
 }
 </style>
 

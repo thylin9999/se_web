@@ -2,27 +2,9 @@
 const router = useRouter()
 
 const items = [
-  {
-    id: 12,
-    title: '回饋活動',
-    icon: 'i-carbon:gift',
-    color: '#FF6600',
-    bg: '#fff7f0',
-  },
-  {
-    id: 13,
-    title: '投資提示',
-    icon: 'i-carbon:information-filled',
-    color: '#3B82F6',
-    bg: '#f0f7ff',
-  },
-  {
-    id: 16,
-    title: '謹防詐騙',
-    icon: 'i-carbon:security',
-    color: '#D97706',
-    bg: '#fffbeb',
-  },
+  { id: 12, title: '回饋活動', subtitle: '入金好禮與活動說明' },
+  { id: 13, title: '投資提示', subtitle: '了解市場風險' },
+  { id: 16, title: '謹防詐騙', subtitle: '守護資金安全' },
 ]
 
 function toDetail(item: typeof items[number]) {
@@ -31,70 +13,79 @@ function toDetail(item: typeof items[number]) {
 </script>
 
 <template>
-  <div class="info-footer">
-    <div class="info-footer__grid">
-      <div
-        v-for="(item, index) in items"
-        :key="index"
-        class="info-footer__item"
-        @click="toDetail(item)"
-      >
-        <div class="info-footer__icon" :style="{ background: item.bg }">
-          <div :class="item.icon" class="info-footer__glyph" :style="{ color: item.color }"></div>
-        </div>
-        <p class="info-footer__title">
-          {{ item.title }}
-        </p>
-      </div>
-    </div>
-  </div>
+  <section class="sp-info">
+    <p class="sp-info__kicker">
+      服務資訊
+    </p>
+    <button
+      v-for="item in items"
+      :key="item.id"
+      type="button"
+      class="sp-info__row"
+      @click="toDetail(item)"
+    >
+      <span>
+        <strong>{{ item.title }}</strong>
+        <em>{{ item.subtitle }}</em>
+      </span>
+      <i>›</i>
+    </button>
+  </section>
 </template>
 
 <style scoped lang="scss">
-.info-footer {
-  margin: 8px 15px 0;
-  padding: 8px 8px 6px;
+.sp-info {
+  margin: 12px 0 0;
+  padding: 0 16px;
   background: #fff;
-  border-radius: 12px;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+  border-top: 1px solid #E6E8EB;
+  border-bottom: 1px solid #E6E8EB;
 
-  &__grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 4px;
+  &__kicker {
+    margin: 0;
+    padding: 14px 0 8px;
+    color: #8A8F98;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
   }
 
-  &__item {
+  &__row {
     display: flex;
-    flex-direction: column;
     align-items: center;
-    text-align: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 14px 0;
+    text-align: left;
+    background: transparent;
+    border: none;
+    border-top: 1px solid #EEEFF1;
     cursor: pointer;
 
     &:active {
-      opacity: 0.82;
+      opacity: 0.85;
     }
-  }
 
-  &__icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 46px;
-    height: 46px;
-    border-radius: 12px;
-  }
+    strong {
+      display: block;
+      color: #1C1C1C;
+      font-size: 15px;
+      font-weight: 700;
+    }
 
-  &__glyph {
-    font-size: 26px;
-    line-height: 1;
-  }
+    em {
+      display: block;
+      margin-top: 2px;
+      color: #8A8F98;
+      font-size: 12px;
+      font-style: normal;
+    }
 
-  &__title {
-    margin-top: 4px;
-    font-size: 12px;
-    font-weight: 600;
-    color: #333;
+    i {
+      color: #D0121A;
+      font-size: 22px;
+      font-style: normal;
+    }
   }
 }
 </style>

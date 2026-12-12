@@ -2,7 +2,7 @@
 const newsDetail = ref<any>()
 const route = useRoute()
 const acId = computed(() => String(route.query.id ?? ''))
-const title = computed(() => (route.query.title as string) || '富融 回饋金活動')
+const title = computed(() => (route.query.title as string) || '永豐銀行 回饋金活動')
 
 const rebatePlans = [
   { plan: 'A', deposit: '500-1,000', reward: '58-88' },
@@ -26,7 +26,7 @@ const rebateRules = [
   '用戶單次認購高、低，多、空或者高多、高空、低多、低空超過3個則視為違規認購。',
   '用戶只享受首次入金優惠，如若發現同一支付方式、同一姓名、同一電話號碼的用戶存在套利行為，我司保留取消或回收會員優惠禮金的權利。',
   '根據國家規定，如您中極值特碼100倍獎勵屬於偶然所得的收入，需根據國家稅收要求繳納20%的個人所得稅！此稅收由平臺代收、代繳！',
-  '本次優惠活動最終解釋權和裁決權歸《富融》所有，富融保留修改、暫停、終止該優惠活動等所有權利，歡迎光臨富融！',
+  '本次優惠活動最終解釋權和裁決權歸《永豐銀行》所有，永豐銀行保留修改、暫停、終止該優惠活動等所有權利，歡迎光臨永豐銀行！',
 ]
 
 async function fetchGetNews() {
@@ -73,7 +73,7 @@ onMounted(() => {
         </div>
 
         <p class="hero-brand">
-          富融專屬福利
+          永豐銀行專屬福利
         </p>
         <div class="hero-title-wrap">
           <span class="hero-badge">限時開放</span>
@@ -93,7 +93,7 @@ onMounted(() => {
       <!-- 介绍条 -->
       <section class="intro-strip">
         <p>
-          富融為回饋新老用戶長期信任與支持，現推出「好運金」優惠。會員用戶達標首次入金，即可領取對應回饋禮金：
+          永豐銀行為回饋新老用戶長期信任與支持，現推出「好運金」優惠。會員用戶達標首次入金，即可領取對應回饋禮金：
         </p>
       </section>
 
@@ -141,7 +141,7 @@ onMounted(() => {
       </section>
 
       <footer class="rebate-foot">
-        最終解釋權歸富融所有
+        最終解釋權歸永豐銀行所有
       </footer>
     </div>
 
@@ -253,7 +253,7 @@ onMounted(() => {
   top: -6px;
   right: -18px;
   padding: 3px 8px;
-  border-radius: 999px;
+  border-radius: 4px;
   background: #fff;
   color: #ea580c;
   font-size: 11px;

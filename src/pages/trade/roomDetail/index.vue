@@ -63,10 +63,6 @@ function changeTab(tab) {
   showList.value = activeTab.value === 1 ? dynaicWays.value.play_ways : edgeWays.value.play_ways
 }
 
-const goBack = function () {
-  router.go(-1)
-}
-
 function reset() {
   showList.value.forEach(x => x.value = null)
 }
@@ -189,10 +185,8 @@ onBeforeMount(() => {
       />
     </div>
 
-    <div class="trade-detail-body">
-      <div class="m-auto w-[92%]">
-        <Issues :id="id" @change-status="changeStatus" />
-      </div>
+    <div class="trade-detail__sheet">
+      <Issues :id="id" @change-status="changeStatus" />
 
       <div
         class="trade-panel"
@@ -289,12 +283,12 @@ onBeforeMount(() => {
 <style lang="scss" scoped>
 .trade-detail-page {
   min-height: 100%;
-  background: #FFF7F0;
+  background: #F3F4F6;
 }
 
 .trade-detail-header {
   padding: 8px 0 0;
-  background: #FFF7F0;
+  background: #F3F4F6;
 }
 
 .trade-detail-body {
@@ -306,14 +300,14 @@ onBeforeMount(() => {
   padding: 16px 14px 18px;
   background: #fff;
   border-radius: 14px;
-  box-shadow: 0 2px 12px rgba(255, 102, 0, 0.06);
-}
+  box-shadow: 0 2px 12px rgba(208, 18, 26, 0.06);
+  padding: 12px 0;
 
 .trade-tabs {
   margin-bottom: 12px;
   padding: 4px;
   border-radius: 10px;
-  background: #FFF7F0;
+  background: #F3F4F6;
 }
 
 .trade-tab {
@@ -325,10 +319,10 @@ onBeforeMount(() => {
   transition: all 0.2s ease;
 
   &--active {
-    background: linear-gradient(135deg, #FFB380 0%, #FF6600 100%);
+    background: #D0121A;
     color: #fff;
     font-weight: 600;
-    box-shadow: 0 2px 8px rgba(255, 102, 0, 0.2);
+    box-shadow: 0 2px 8px rgba(208, 18, 26, 0.2);
   }
 }
 
@@ -361,7 +355,7 @@ onBeforeMount(() => {
     height: 40px;
     padding: 0 6px;
     border-radius: 8px;
-    background: linear-gradient(135deg, #FFB380 0%, #FF8844 100%);
+    background: linear-gradient(135deg, #C9CDD4 0%, #A50E14 100%);
     color: #fff;
     font-size: 13px;
     font-weight: 500;
@@ -371,12 +365,12 @@ onBeforeMount(() => {
   &__input {
     flex: 1;
     min-width: 0;
-    background: #FFF7F0;
-    border: 1px solid rgba(255, 102, 0, 0.08);
+    background: #F3F4F6;
+    border: 1px solid rgba(208, 18, 26, 0.08);
 
     &--active {
-      background: #FFFAF5;
-      border-color: rgba(255, 102, 0, 0.28);
+      background: #FFFFFF;
+      border-color: rgba(208, 18, 26, 0.28);
     }
   }
 }
@@ -399,15 +393,15 @@ onBeforeMount(() => {
 
     &--primary {
       border: none;
-      background: linear-gradient(135deg, #FF8844 0%, #FF6600 100%);
+      background: linear-gradient(135deg, #A50E14 0%, #D0121A 100%);
       color: #fff;
       font-weight: 600;
-      box-shadow: 0 4px 12px rgba(255, 102, 0, 0.35);
+      box-shadow: 0 4px 12px rgba(208, 18, 26, 0.35);
     }
 
     &:not(&--primary) {
-      border-color: rgba(255, 102, 0, 0.18);
-      background: #FFF7F0;
+      border-color: rgba(208, 18, 26, 0.18);
+      background: #F3F4F6;
       color: #BBB;
     }
   }
@@ -433,7 +427,7 @@ onBeforeMount(() => {
   span {
     &.active,
     &.bg-primary {
-      background: #FF6600 !important;
+      background: #D0121A !important;
     }
   }
 }

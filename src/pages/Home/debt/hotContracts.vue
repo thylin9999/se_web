@@ -1,37 +1,27 @@
 <script setup lang="ts">
-import goldImg from '~/assets/images/home/contracts/gold.jpg'
-import oilImg from '~/assets/images/home/contracts/oil.jpg'
-import forexImg from '~/assets/images/home/contracts/forex.jpg'
-
 const router = useRouter()
 
 const contracts = [
   {
     name: '國際黃金',
     pair: 'XAU/USD',
-    duration: '3分鐘期權',
-    tags: ['高流動性', 'T+0交易'],
-    image: goldImg,
-    chartColor: '#FF6600',
-    chartPath: 'M2 18 L8 14 L14 16 L20 10 L26 12 L32 6 L38 8',
+    duration: '3 分鐘期權',
+    meta: '高流動性 · T+0',
+    icon: 'i-carbon:chart-candlestick',
   },
   {
     name: '原油期貨',
     pair: 'USOIL',
-    duration: '3分鐘交割',
-    tags: ['高流動性', 'T+0交易'],
-    image: oilImg,
-    chartColor: '#22c55e',
-    chartPath: 'M2 16 L8 12 L14 14 L20 8 L26 10 L32 14 L38 6',
+    duration: '3 分鐘交割',
+    meta: '高流動性 · T+0',
+    icon: 'i-carbon:oil-field',
   },
   {
-    name: '歐元/美元',
+    name: '歐元／美元',
     pair: 'EUR/USD',
     duration: '極速指數',
-    tags: ['高流動性', 'T+0交易'],
-    image: forexImg,
-    chartColor: '#FF6600',
-    chartPath: 'M2 14 L8 16 L14 10 L20 12 L26 8 L32 10 L38 4',
+    meta: '高流動性 · T+0',
+    icon: 'i-carbon:currency',
   },
 ]
 
@@ -40,197 +30,195 @@ function toTrade() {
 }
 </script>
 
+<script lang="ts">
+/** 避免 UnoCSS 掃描不到動態 icon class */
+export default {}
+</script>
+
 <template>
-  <div class="hot-contracts">
-    <div class="hot-contracts__header">
-      <div class="hot-contracts__title-wrap">
-        <div i-carbon:fire class="hot-contracts__fire"></div>
-        <span class="hot-contracts__title">熱門極速合約</span>
+  <section class="sp-hot">
+    <div class="sp-hot__head">
+      <div>
+        <p class="sp-hot__kicker">
+          熱門
+        </p>
+        <h2 class="sp-hot__title">
+          極速合約
+        </h2>
       </div>
+      <button type="button" class="sp-hot__link" @click="toTrade">
+        全部
+      </button>
     </div>
 
-    <div
+    <button
       v-for="(item, index) in contracts"
-      :key="index"
-      class="contract-card"
+      :key="item.pair"
+      type="button"
+      class="sp-hot__row"
       @click="toTrade"
     >
-      <div class="contract-card__thumb">
-        <img :src="item.image" alt="" />
-      </div>
+      <span class="sp-hot__index">{{ String(index + 1).padStart(2, '0') }}</span>
+      <span class="sp-hot__icon" :class="item.icon"></span>
+      <span class="sp-hot__main">
+        <span class="sp-hot__name-row">
+          <strong>{{ item.name }}</strong>
+          <em>{{ item.pair }}</em>
+        </span>
+        <span class="sp-hot__sub">{{ item.duration }} · {{ item.meta }}</span>
+      </span>
+      <i class="sp-hot__chev">›</i>
+    </button>
 
-      <div class="contract-card__body">
-        <div class="contract-card__top">
-          <div class="contract-card__info">
-            <div class="contract-card__name-row">
-              <span class="contract-card__name">{{ item.name }}</span>
-              <span class="contract-card__pair">{{ item.pair }}</span>
-            </div>
-            <p class="contract-card__duration">
-              {{ item.duration }}
-            </p>
-            <div class="contract-card__tags">
-              <span v-for="tag in item.tags" :key="tag" class="contract-card__tag">
-                <div i-carbon:checkmark-filled class="text-[10px]"></div>
-                {{ tag }}
-              </span>
-            </div>
-          </div>
-
-          <svg class="contract-card__chart" viewBox="0 0 40 20" preserveAspectRatio="none">
-            <path
-              :d="item.chartPath"
-              fill="none"
-              :stroke="item.chartColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-          </svg>
-        </div>
-
-        <button class="contract-card__btn" type="button" @click.stop="toTrade">
-          進入資金倉 / 立即做多空
-        </button>
-      </div>
+    <div class="sp-hot__foot">
+      <button type="button" class="sp-hot__cta" @click="toTrade">
+        進入交易大廳
+      </button>
     </div>
-  </div>
+  </section>
 </template>
 
 <style scoped lang="scss">
-.hot-contracts {
-  margin: 12px 15px 14px;
+.sp-hot {
+  width: 100%;
+  max-width: 100%;
+  padding: 0 0 20px;
+  overflow: hidden;
+  background: #fff;
+  border-top: 1px solid #E6E8EB;
 
-  &__header {
+  &__head {
     display: flex;
-    align-items: center;
+    align-items: flex-end;
     justify-content: space-between;
-    margin-bottom: 12px;
+    padding: 16px 16px 10px;
   }
 
-  &__title-wrap {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-
-  &__fire {
-    font-size: 18px;
-    color: #ff6600;
+  &__kicker {
+    margin: 0;
+    color: #8A8F98;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
   }
 
   &__title {
-    font-size: 18px;
+    margin: 4px 0 0;
+    color: #1C1C1C;
+    font-size: 17px;
     font-weight: 700;
-    color: #222;
-  }
-}
-
-.contract-card {
-  display: flex;
-  gap: 12px;
-  margin-bottom: 12px;
-  padding: 14px;
-  background: #fff;
-  border-radius: 14px;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
-  cursor: pointer;
-
-  &:active {
-    opacity: 0.92;
   }
 
-  &__thumb {
-    flex-shrink: 0;
-    width: 80px;
-    height: 80px;
-    overflow: hidden;
-    border-radius: 12px;
-    background: #faf7f2;
+  &__link {
+    padding: 4px 0;
+    color: #D0121A;
+    font-size: 13px;
+    font-weight: 600;
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
 
-    img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      image-rendering: -webkit-optimize-contrast;
+  &__row {
+    display: grid;
+    grid-template-columns: auto auto 1fr auto;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 14px 16px;
+    text-align: left;
+    background: #fff;
+    border: none;
+    border-top: 1px solid #EEEFF1;
+    cursor: pointer;
+
+    &:active {
+      background: #F3F4F6;
     }
   }
 
-  &__body {
-    flex: 1;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
+  &__index {
+    min-width: 22px;
+    color: #D0121A;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
   }
 
-  &__top {
+  &__icon {
     display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 8px;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+    color: #D0121A;
+    background: #FCE8E9;
+    border-radius: 4px;
+  }
+
+  &__main {
+    min-width: 0;
   }
 
   &__name-row {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 6px;
-    flex-wrap: wrap;
+
+    strong {
+      color: #1C1C1C;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    em {
+      padding: 1px 6px;
+      color: #A50E14;
+      font-size: 10px;
+      font-weight: 600;
+      font-style: normal;
+      background: #FCE8E9;
+      border-radius: 4px;
+    }
   }
 
-  &__name {
-    font-size: 16px;
-    font-weight: 700;
-    color: #222;
-  }
-
-  &__pair {
-    padding: 1px 6px;
-    font-size: 10px;
-    color: #999;
-    background: #f5f5f5;
-    border-radius: 4px;
-  }
-
-  &__duration {
+  &__sub {
+    display: block;
     margin-top: 4px;
+    color: #8A8F98;
     font-size: 12px;
-    color: #666;
+    line-height: 1.35;
   }
 
-  &__tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 6px;
+  &__chev {
+    color: #D0121A;
+    font-size: 22px;
+    font-style: normal;
+    line-height: 1;
   }
 
-  &__tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 2px;
-    font-size: 10px;
-    color: #999;
+  &__foot {
+    padding: 14px 16px 0;
   }
 
-  &__chart {
-    flex-shrink: 0;
-    width: 56px;
-    height: 28px;
-    margin-top: 4px;
-  }
-
-  &__btn {
+  &__cta {
     width: 100%;
-    margin-top: 10px;
-    padding: 9px 10px;
-    font-size: 12px;
-    font-weight: 600;
+    padding: 12px;
     color: #fff;
-    background: linear-gradient(90deg, #ff9955 0%, #ff6600 100%);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    background: #D0121A;
     border: none;
-    border-radius: 999px;
-    box-shadow: 0 4px 12px rgba(255, 102, 0, 0.25);
+    border-radius: 4px;
+    cursor: pointer;
+
+    &:active {
+      opacity: 0.9;
+    }
   }
 }
 </style>

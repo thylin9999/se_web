@@ -91,6 +91,13 @@ video {
     border: 0;
 }
 
+/* button / form / main 等不在 reset 列表里，需统一盒模型，避免 width:100% + padding 撑出横向滚动 */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 /* HTML5 display-role reset for older browsers */
 article,
 aside,

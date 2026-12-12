@@ -211,7 +211,7 @@ onUnmounted(() => {
               <p class="mb-[6px] text-[12px] text-[#999]">
                 收益
               </p>
-              <p class="text-[18px] font-600 text-[#FF6600]">
+              <p class="text-[18px] font-600 text-[#D0121A]">
                 {{ onedayIncome }}
               </p>
             </div>
@@ -246,7 +246,7 @@ onUnmounted(() => {
               <p class="mb-[6px] text-[12px] text-[#999]">
                 收益
               </p>
-              <p class="text-[18px] font-600 text-[#FF6600]">
+              <p class="text-[18px] font-600 text-[#D0121A]">
                 {{ fifteenIncome }}
               </p>
             </div>
@@ -272,14 +272,14 @@ onUnmounted(() => {
 .deposit-page {
   min-height: 100%;
   padding-top: 46px;
-  background: #FFF7F0;
+  background: #F3F4F6;
 }
 
 .asset-card {
   padding: 18px 16px 16px;
   border-radius: 16px;
-  background: linear-gradient(135deg, #FF9A4D 0%, #FF6600 55%, #E85A00 100%);
-  box-shadow: 0 10px 24px rgba(255, 102, 0, 0.25);
+  background: #D0121A;
+  box-shadow: 0 10px 24px rgba(208, 18, 26, 0.25);
 }
 
 .profit-box {
@@ -291,7 +291,7 @@ onUnmounted(() => {
 
 .section-title {
   margin-bottom: 12px;
-  color: #FF6600;
+  color: #D0121A;
   font-size: 16px;
   font-weight: 600;
 }
@@ -300,21 +300,21 @@ onUnmounted(() => {
   margin-bottom: 12px;
   padding: 16px;
   background: #fff;
-  border: 1px solid rgba(255, 102, 0, 0.12);
+  border: 1px solid rgba(208, 18, 26, 0.12);
   border-radius: 14px;
-  box-shadow: 0 4px 14px rgba(255, 102, 0, 0.06);
+  box-shadow: 0 4px 14px rgba(208, 18, 26, 0.06);
   opacity: 0.72;
   transition: all 0.15s ease;
 
   &.active {
     opacity: 1;
-    border-color: rgba(255, 102, 0, 0.45);
-    box-shadow: 0 6px 16px rgba(255, 102, 0, 0.12);
+    border-color: rgba(208, 18, 26, 0.45);
+    box-shadow: 0 6px 16px rgba(208, 18, 26, 0.12);
   }
 }
 
 .plan-name {
-  color: #FF6600;
+  color: #D0121A;
   font-size: 16px;
   font-weight: 700;
 }
@@ -323,7 +323,7 @@ onUnmounted(() => {
   display: inline-flex;
   align-items: center;
   margin-left: 12px;
-  color: #FF6600;
+  color: #D0121A;
   font-size: 13px;
 }
 
@@ -337,45 +337,34 @@ onUnmounted(() => {
 }
 
 .btn-out {
-  color: #FF6600;
+  color: #D0121A;
   background: #fff;
-  border: 1px solid #FF6600;
+  border: 1px solid #D0121A;
 }
 
 .btn-in {
   color: #fff;
-  background: #FF6600;
-  border: 1px solid #FF6600;
+  background: #D0121A;
+  border: 1px solid #D0121A;
 }
 
-:deep() {
-  .van-nav-bar .van-icon {
-    color: #FF6600 !important;
-  }
+:deep(.amount-field) {
+  padding: 8px 12px;
+  background: #fff;
+  border: 1px solid rgba(208, 18, 26, 0.35);
+  border-radius: 10px;
+}
 
-  .van-nav-bar__title {
-    color: #222;
-    font-weight: 600;
-  }
+:deep(.amount-field .van-field__control) {
+  color: #333;
+}
 
-  .amount-field {
-    padding: 8px 12px;
-    background: #fff;
-    border: 1px solid rgba(255, 102, 0, 0.35);
-    border-radius: 10px;
-  }
+:deep(.amount-field .van-cell) {
+  padding: 0;
+  background: transparent;
+}
 
-  .amount-field .van-field__control {
-    color: #333;
-  }
-
-  .amount-field .van-cell {
-    padding: 0;
-    background: transparent;
-  }
-
-  .amount-field::after {
-    display: none;
-  }
+:deep(.amount-field::after) {
+  display: none;
 }
 </style>

@@ -4,18 +4,12 @@ import { showFailToast } from 'vant'
 import TotalBalance from './TotalBalance2.vue'
 import randomTradeCount from './randomTradeCount.vue'
 import { setStorage } from '~/utils/storage'
-import goldImg from '~/assets/images/home/contracts/gold.jpg'
-import oilImg from '~/assets/images/home/contracts/oil.jpg'
-import forexImg from '~/assets/images/home/contracts/forex.jpg'
-import futuresImg from '~/assets/images/home/contracts/futures.jpg'
 
 interface RoomMeta {
   contractName: string
   pair: string
   duration: string
-  thumb?: string
   icon: string
-  accent: string
 }
 
 interface RoomItem {
@@ -28,9 +22,7 @@ interface RoomItem {
   contractName: string
   pair: string
   duration: string
-  thumb?: string
   icon: string
-  accent: string
 }
 
 const roomMetaMap: Record<number, RoomMeta> = {
@@ -38,33 +30,25 @@ const roomMetaMap: Record<number, RoomMeta> = {
     contractName: '普通期貨',
     pair: '極速合約',
     duration: '3分鐘期權',
-    thumb: futuresImg,
     icon: 'i-carbon:chart-line-data',
-    accent: '#FF6600',
   },
   4: {
     contractName: '國際黃金',
     pair: 'XAU/USD',
     duration: '3分鐘期權',
-    thumb: goldImg,
     icon: 'i-carbon:chart-candlestick',
-    accent: '#FF6600',
   },
   3: {
     contractName: '原油期貨',
     pair: 'USOIL',
     duration: '3分鐘交割',
-    thumb: oilImg,
     icon: 'i-carbon:oil-field',
-    accent: '#FF6600',
   },
   2: {
     contractName: '歐元/美元',
     pair: 'EUR/USD',
     duration: '極速指數',
-    thumb: forexImg,
     icon: 'i-carbon:currency',
-    accent: '#FF6600',
   },
 }
 
@@ -111,213 +95,197 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="trade-page">
-    <div class="trade-page__header">
-      <TotalBalance
-        :if-flag="true"
-        title="交易"
-        :noimg="false"
-        balance-label="資產總額"
-      />
-    </div>
+  <div class="sp-trade">
+    <TotalBalance
+      tab-mode
+      title="交易"
+      balance-label="資產總額"
+      sub-label="今日獲利"
+      mode-label="極速期貨"
+    />
 
-    <div class="trade-page__body">
-      <h2 class="trade-page__section-title">
-        倉位選擇
-      </h2>
-
-      <div class="room-list">
-        <div
-          v-for="room in rooms"
-          :key="room.id"
-          class="room-card"
-          @click="toPage(room)"
-        >
-          <div class="room-card__head">
-            <div class="room-card__brand">
-              <div class="room-card__icon">
-                <img :src="room.thumb" alt="" />
-              </div>
-              <div class="room-card__titles">
-                <p class="room-card__name">
-                  {{ room.title }}
-                </p>
-                <div class="room-card__tags">
-                  <span class="room-card__contract">{{ room.contractName }}</span>
-                  <span class="room-card__pair">{{ room.pair }}</span>
-                  <span class="room-card__duration">{{ room.duration }}</span>
-                </div>
-              </div>
-            </div>
-            <div class="room-card__meta">
-              <randomTradeCount :room="room" />
-              <div i-carbon:chevron-right class="room-card__arrow"></div>
-            </div>
-          </div>
-
-          <div class="room-card__stats">
-            <div class="room-card__stat">
-              <span class="room-card__stat-label">單筆認購</span>
-              <span class="room-card__stat-value">¥ {{ room.min_bet.toFixed(2) }}</span>
-            </div>
-            <div class="room-card__stat">
-              <span class="room-card__stat-label">入倉貨幣</span>
-              <span class="room-card__stat-value room-card__stat-value--primary">¥ {{ formatAmount(room.min_enter, 2) }}</span>
-            </div>
-          </div>
-        </div>
+    <div class="sp-trade__sheet">
+      <div class="sp-trade__section-head">
+        <p class="sp-trade__kicker">
+          倉位
+        </p>
+        <h2 class="sp-trade__title">
+          選擇交易廳
+        </h2>
       </div>
+
+      <button
+        v-for="(room, index) in rooms"
+        :key="room.id"
+        type="button"
+        class="sp-trade__row"
+        @click="toPage(room)"
+      >
+        <span class="sp-trade__no">{{ String(index + 1).padStart(2, '0') }}</span>
+        <span class="sp-trade__icon" :class="room.icon"></span>
+        <span class="sp-trade__main">
+          <span class="sp-trade__name-line">
+            <strong>{{ room.title }}</strong>
+            <em>{{ room.pair }}</em>
+          </span>
+          <span class="sp-trade__tags">
+            <i>{{ room.contractName }}</i>
+            <i>{{ room.duration }}</i>
+          </span>
+          <span class="sp-trade__nums">
+            單筆 ¥{{ room.min_bet.toFixed(2) }}
+            <span>·</span>
+            入倉 ¥{{ formatAmount(room.min_enter, 2) }}
+          </span>
+        </span>
+        <span class="sp-trade__aside">
+          <randomTradeCount :room="room" />
+          <i class="sp-trade__chev">›</i>
+        </span>
+      </button>
     </div>
   </div>
 </template>
 
 <style lang="scss" scoped>
-.trade-page {
+.sp-trade {
+  width: 100%;
+  max-width: 100%;
   min-height: 100%;
-  padding-bottom: 20px;
-  background: #f5f6f8;
+  overflow-x: hidden;
+  padding-bottom: 16px;
+  background: #F3F4F6;
 
-  &__header {
-    padding-bottom: 4px;
-    background: linear-gradient(180deg, #fff7f0 0%, #f5f6f8 100%);
-  }
-
-  &__body {
-    padding: 0 15px;
-  }
-
-  &__section-title {
-    margin: 4px 0 12px 4px;
-    font-size: 16px;
-    font-weight: 700;
-    color: #222;
-  }
-}
-
-.room-list {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.room-card {
-  padding: 14px;
-  background: linear-gradient(180deg, #fffdfb 0%, #fff8f2 100%);
-  border: 1px solid rgba(255, 102, 0, 0.08);
-  border-radius: 14px;
-  box-shadow: 0 4px 14px rgba(255, 102, 0, 0.06);
-  cursor: pointer;
-
-  &:active {
-    opacity: 0.92;
-  }
-
-  &__head {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 10px;
-  }
-
-  &__brand {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    min-width: 0;
-  }
-
-  &__icon {
-    flex-shrink: 0;
-    width: 52px;
-    height: 52px;
+  &__sheet {
+    position: relative;
+    width: 100%;
+    margin-top: -6px;
     overflow: hidden;
-    border-radius: 12px;
-    background: #faf7f2;
-    border: 1px solid rgba(255, 102, 0, 0.1);
-    box-shadow: 0 2px 8px rgba(255, 102, 0, 0.08);
+    background: #fff;
+    border-top: 4px solid #1C1C1C;
+  }
 
-    img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+  &__section-head {
+    padding: 16px 16px 8px;
+  }
+
+  &__kicker {
+    margin: 0;
+    color: #8A8F98;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+  }
+
+  &__title {
+    margin: 4px 0 0;
+    color: #1C1C1C;
+    font-size: 17px;
+    font-weight: 700;
+  }
+
+  &__row {
+    display: grid;
+    grid-template-columns: auto auto 1fr auto;
+    gap: 10px;
+    align-items: center;
+    width: 100%;
+    padding: 14px 16px;
+    text-align: left;
+    background: #fff;
+    border: none;
+    border-top: 1px solid #EEEFF1;
+    cursor: pointer;
+
+    &:active {
+      background: #F3F4F6;
     }
   }
 
-  &__titles {
+  &__no {
+    min-width: 22px;
+    color: #D0121A;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  &__icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+    color: #D0121A;
+    background: #FCE8E9;
+    border-radius: 4px;
+  }
+
+  &__main {
     min-width: 0;
   }
 
-  &__name {
-    font-size: 16px;
-    font-weight: 700;
-    line-height: 1.2;
-    color: #222;
+  &__name-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+
+    strong {
+      color: #1C1C1C;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    em {
+      padding: 1px 6px;
+      color: #A50E14;
+      font-size: 10px;
+      font-weight: 600;
+      font-style: normal;
+      background: #FCE8E9;
+      border-radius: 4px;
+    }
   }
 
   &__tags {
     display: flex;
     flex-wrap: wrap;
-    gap: 4px;
-    margin-top: 6px;
-  }
+    gap: 6px;
+    margin-top: 4px;
 
-  &__contract {
-    padding: 1px 6px;
-    font-size: 10px;
-    font-weight: 600;
-    color: #ff6600;
-    background: #fff3e8;
-    border-radius: 4px;
-  }
-
-  &__pair,
-  &__duration {
-    padding: 1px 6px;
-    font-size: 10px;
-    color: #999;
-    background: #f5f5f5;
-    border-radius: 4px;
-  }
-
-  &__meta {
-    display: flex;
-    flex-shrink: 0;
-    align-items: center;
-    gap: 2px;
-    padding-top: 2px;
-  }
-
-  &__arrow {
-    font-size: 16px;
-    color: #ccc;
-  }
-
-  &__stats {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    margin-top: 12px;
-    padding: 12px 14px;
-    background: #fff;
-    border-radius: 10px;
-  }
-
-  &__stat-label {
-    display: block;
-    font-size: 12px;
-    color: #999;
-  }
-
-  &__stat-value {
-    display: block;
-    margin-top: 6px;
-    font-size: 16px;
-    font-weight: 600;
-    color: #333;
-
-    &--primary {
-      color: #ff6600;
+    i {
+      font-size: 11px;
+      font-style: normal;
+      color: #8A8F98;
     }
+  }
+
+  &__nums {
+    display: block;
+    margin-top: 4px;
+    font-size: 12px;
+    color: #666;
+
+    span {
+      margin: 0 4px;
+      color: #ccc;
+    }
+  }
+
+  &__aside {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+  }
+
+  &__chev {
+    color: #D0121A;
+    font-size: 22px;
+    font-style: normal;
+    line-height: 1;
   }
 }
 </style>

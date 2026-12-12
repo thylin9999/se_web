@@ -1,0 +1,63 @@
+// 永豐銀行 Bank SinoPac — H5 設計令牌（yongfeng 分支）
+$sp-red: #D0121A;
+$sp-red-dark: #A50E14;
+$sp-red-soft: #FCE8E9;
+$sp-ink: #1C1C1C;
+$sp-gray-bg: #F3F4F6;
+$sp-gray-line: #E6E8EB;
+$sp-gray-text: #8A8F98;
+$sp-radius: 4px;
+$sp-card-radius: 8px;
+
+.sp-page {
+  min-height: 100%;
+  background: $sp-gray-bg;
+}
+
+.sp-card {
+  background: #fff;
+  border: 1px solid $sp-gray-line;
+  border-radius: $sp-card-radius;
+}
+
+.sp-section-kicker {
+  margin: 0 0 6px;
+  color: $sp-gray-text;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+
+.sp-section-title {
+  margin: 0;
+  color: $sp-ink;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+// 內頁頂欄（layout: user）
+.sp-user-shell {
+  min-height: 100vh;
+  background: $sp-gray-bg;
+
+  .van-nav-bar {
+    background: $sp-red !important;
+
+    .van-nav-bar__title,
+    .van-icon,
+    .van-nav-bar__text {
+      color: #fff !important;
+    }
+  }
+
+  .van-nav-bar__content {
+    background: $sp-red !important;
+  }
+}
+
+// 主按鈕（與 Vant primary 對齊）
+.sp-btn,
+.van-button--primary {
+  border-radius: $sp-radius !important;
+}

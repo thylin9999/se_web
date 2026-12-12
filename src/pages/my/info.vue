@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { showSuccessToast } from 'vant'
-import walletNav from './walletNav.vue'
 import setting from '~/assets/images/icons/icon_setting.png'
 
 const { fetchGlobalUserInfo } = useGlobalData()
@@ -23,84 +22,215 @@ async function afterRead(file: any) {
 </script>
 
 <template>
-  <div class="profile-header w-full px-[16px] pt-[12px]">
-    <div class="flex items-start justify-between">
-      <div class="min-w-0 flex items-center">
-        <van-uploader :after-read="afterRead" disabled>
-          <UserAvatar size="md" :src="user.userInfo.url_img" />
-        </van-uploader>
-        <div class="ml-[12px] min-w-0" @click="toPage('/my/userCenter')">
-          <div class="flex items-center">
-            <span class="max-w-[160px] text-nowrap-ellipsis text-[18px] font-600 text-[#222]">{{ user.userInfo.username }}</span>
-            <div i-carbon:chevron-right class="ml-[2px] text-[16px] text-[#999]"></div>
-          </div>
-          <span class="mt-[6px] block text-[13px] text-[#999]">ID:{{ user.userInfo.id }}</span>
-        </div>
+  <header class="sp-profile">
+    <div class="sp-profile__brand">
+      <span class="sp-profile__mark" aria-hidden="true">永</span>
+      <div>
+        <p class="sp-profile__bank">
+          我的帳戶
+        </p>
+        <p class="sp-profile__en">
+          Bank SinoPac
+        </p>
       </div>
-      <div class="flex items-center gap-[10px] pt-[6px]">
+      <div class="sp-profile__tools">
         <ApiLineSwitch />
-        <img :src="setting" class="w-[22px]" alt="" @click="toPage('/my/setting')" />
+        <button type="button" class="sp-profile__setting" @click="toPage('/my/setting')">
+          <img :src="setting" alt="設定" />
+        </button>
       </div>
     </div>
-  </div>
 
-  <div class="asset-panel mx-[16px] mt-[14px]">
-    <div class="asset-card">
-      <div class="asset-card__content">
-        <p class="text-[13px] text-white/90">
-          帳戶餘額
+    <button type="button" class="sp-profile__user" @click="toPage('/my/userCenter')">
+      <van-uploader :after-read="afterRead" disabled>
+        <UserAvatar size="md" :src="user.userInfo.url_img" />
+      </van-uploader>
+      <span class="sp-profile__user-text">
+        <strong>{{ user.userInfo.username }}</strong>
+        <em>ID {{ user.userInfo.id }}</em>
+      </span>
+      <i class="sp-profile__chev">›</i>
+    </button>
+
+    <div class="sp-profile__balance">
+      <div>
+        <p class="sp-profile__label">
+          帳戶餘額（¥）
         </p>
-        <p class="mt-[8px] text-[30px] font-700 leading-none text-white">
+        <p class="sp-profile__amount">
           {{ formatAmount(user.balance, 2) }}
         </p>
-        <p class="mt-[16px] text-[13px] text-white/90">
-          今日獲利
+      </div>
+      <div class="sp-profile__profit">
+        <p class="sp-profile__label">
+          今日獲利（¥）
         </p>
-        <p class="mt-[6px] text-[22px] font-600 leading-none text-white">
+        <p class="sp-profile__amount sp-profile__amount--sm">
           {{ formatAmount(user.userInfo.profit, 2) }}
         </p>
       </div>
     </div>
-    <walletNav no-bg />
-  </div>
+  </header>
 </template>
 
 <style scoped lang="scss">
-.profile-header {
-  background: #fff;
-  border-radius: 0 0 18px 18px;
-  padding-bottom: 14px;
-}
+.sp-profile {
+  width: 100%;
+  padding: 14px 16px 18px;
+  color: #fff;
+  background: #D0121A;
 
-.asset-panel {
-  overflow: hidden;
-  background: #fff;
-  border-radius: 16px;
-  box-shadow: 0 6px 20px rgba(255, 102, 0, 0.1);
-}
-
-.asset-card {
-  position: relative;
-  padding: 18px 16px 20px;
-  overflow: hidden;
-  background: linear-gradient(135deg, #FF8A3D 0%, #FF6600 48%, #F55A00 100%);
-
-  &::before {
-    content: '';
-    position: absolute;
-    top: -30%;
-    right: -15%;
-    width: 70%;
-    height: 90%;
-    background:
-      radial-gradient(ellipse at 30% 40%, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0) 65%),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 80' fill='none'%3E%3Cpath d='M0 40 Q50 10 100 40 T200 40' stroke='rgba(255,255,255,0.15)' stroke-width='2'/%3E%3Cpath d='M0 55 Q50 25 100 55 T200 55' stroke='rgba(255,255,255,0.1)' stroke-width='2'/%3E%3Cpath d='M0 25 Q50 55 100 25 T200 25' stroke='rgba(255,255,255,0.08)' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat center / cover;
-    pointer-events: none;
+  &__brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
   }
 
-  &__content {
-    position: relative;
-    z-index: 1;
+  &__mark {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    color: #D0121A;
+    font-size: 18px;
+    font-weight: 700;
+    background: #fff;
+    border-radius: 50%;
+  }
+
+  &__bank {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    line-height: 1.1;
+  }
+
+  &__en {
+    margin: 3px 0 0;
+    font-size: 11px;
+    opacity: 0.85;
+  }
+
+  &__tools {
+    display: flex;
+    flex-shrink: 1;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    min-width: 0;
+    margin-left: auto;
+  }
+
+  &__setting {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    background: rgba(255, 255, 255, 0.15);
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+
+    img {
+      display: block;
+      width: 20px;
+      height: 20px;
+      filter: brightness(0) invert(1);
+    }
+  }
+
+  &__user {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 12px;
+    align-items: center;
+    width: 100%;
+    margin-top: 16px;
+    padding: 12px 0 0;
+    text-align: left;
+    background: transparent;
+    border: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    cursor: pointer;
+    color: inherit;
+  }
+
+  &__user-text {
+    min-width: 0;
+
+    strong {
+      display: block;
+      overflow: hidden;
+      font-size: 17px;
+      font-weight: 700;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    em {
+      display: block;
+      margin-top: 4px;
+      font-size: 12px;
+      font-style: normal;
+      opacity: 0.85;
+    }
+  }
+
+  &__chev {
+    font-size: 22px;
+    font-style: normal;
+    opacity: 0.9;
+  }
+
+  &__balance {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  &__label {
+    margin: 0;
+    font-size: 12px;
+    opacity: 0.9;
+  }
+
+  &__amount {
+    margin: 6px 0 0;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.1;
+
+    &--sm {
+      font-size: 20px;
+    }
+  }
+
+  &__profit {
+    text-align: right;
+  }
+
+  :deep(.switch-btn) {
+    max-width: 88px;
+    padding: 0 8px;
+    overflow: hidden;
+    color: #fff;
+    font-size: 11px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.35);
+    box-shadow: none;
+  }
+
+  :deep(.switch-icon) {
+    color: #fff !important;
   }
 }
 </style>

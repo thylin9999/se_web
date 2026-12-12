@@ -30,7 +30,7 @@ import dynaticTable from './dynaticTable.vue'
 <style scoped lang="scss">
 .market-page {
   min-height: 100%;
-  background: #FFF7F0;
+  background: #F3F4F6;
 }
 
 .market-body {
@@ -42,7 +42,7 @@ import dynaticTable from './dynaticTable.vue'
   padding: 16px 14px;
   background: #fff;
   border-radius: 14px;
-  box-shadow: 0 2px 12px rgba(255, 102, 0, 0.06);
+  box-shadow: 0 2px 12px rgba(208, 18, 26, 0.06);
 
   &--table {
     padding-bottom: 10px;
@@ -60,23 +60,12 @@ import dynaticTable from './dynaticTable.vue'
   height: 14px;
   margin-right: 8px;
   border-radius: 2px;
-  background: linear-gradient(180deg, #FFB380 0%, #FF6600 100%);
+  background: linear-gradient(180deg, #C9CDD4 0%, #D0121A 100%);
 }
 
 .section-title {
   font-size: 16px;
   font-weight: 600;
   color: #333;
-}
-
-:deep() {
-  .van-nav-bar .van-icon {
-    color: #FF6600 !important;
-  }
-
-  .van-nav-bar__title {
-    color: #222;
-    font-weight: 600;
-  }
 }
 </style>

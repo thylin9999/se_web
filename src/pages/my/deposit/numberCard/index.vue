@@ -125,7 +125,7 @@ function handleCopy(val: string) {
               </div>
               <div class="protocol-item__text">
                 <p class="protocol-item__brand">
-                  富融
+                  永豐銀行
                 </p>
                 <p class="protocol-item__name">
                   {{ index === 2 ? item.name : item.name.replace('20', '-20') }}
@@ -289,7 +289,7 @@ function handleCopy(val: string) {
 <style scoped lang="scss">
 .deposit-sub-page {
   min-height: 100%;
-  background: #FFF7F0;
+  background: #F3F4F6;
 }
 
 .page-body {
@@ -301,7 +301,7 @@ function handleCopy(val: string) {
   padding: 16px;
   background: #fff;
   border-radius: 14px;
-  box-shadow: 0 2px 12px rgba(255, 102, 0, 0.05);
+  box-shadow: 0 2px 12px rgba(208, 18, 26, 0.05);
 }
 
 .section-title {
@@ -330,7 +330,7 @@ function handleCopy(val: string) {
   transition: all 0.2s ease;
 
   &--active {
-    background: #FFFAF5;
+    background: #FFFFFF;
     border-color: rgba(255, 136, 68, 0.45);
     box-shadow: 0 2px 8px rgba(255, 136, 68, 0.08);
   }
@@ -343,8 +343,8 @@ function handleCopy(val: string) {
     width: 44px;
     height: 44px;
     border-radius: 12px;
-    background: linear-gradient(145deg, #ff8533 0%, #ff6600 100%);
-    box-shadow: 0 4px 10px rgba(255, 102, 0, 0.2);
+    background: #D0121A;
+    box-shadow: 0 4px 10px rgba(208, 18, 26, 0.2);
   }
 
   &__glyph {
@@ -383,7 +383,7 @@ function handleCopy(val: string) {
     justify-content: center;
     width: 22px;
     height: 22px;
-    background: #FF8844;
+    background: #A50E14;
     border-radius: 10px 0 12px 0;
   }
 }
@@ -409,7 +409,7 @@ function handleCopy(val: string) {
 
   &--active {
     color: #E07A3A;
-    background: #FFFAF5;
+    background: #FFFFFF;
     border-color: rgba(255, 136, 68, 0.45);
     font-weight: 600;
   }
@@ -423,7 +423,7 @@ function handleCopy(val: string) {
     justify-content: center;
     width: 18px;
     height: 18px;
-    background: #FF8844;
+    background: #A50E14;
     border-radius: 8px 0 10px 0;
   }
 }
@@ -447,7 +447,7 @@ function handleCopy(val: string) {
 .submit-btn {
   height: 46px;
   border: none;
-  background: linear-gradient(135deg, #FFB380 0%, #FF9955 100%);
+  background: #D0121A;
   color: #fff;
   font-size: 16px;
   font-weight: 600;
@@ -517,7 +517,7 @@ function handleCopy(val: string) {
   padding: 6px 14px;
   border: none;
   border-radius: 6px;
-  background: #FF9955;
+  background: #D0121A;
   color: #fff;
   font-size: 13px;
 }
@@ -541,39 +541,28 @@ function handleCopy(val: string) {
   color: #E07A3A;
 }
 
-:deep() {
-  .van-nav-bar .van-icon {
-    color: #FF9955 !important;
-  }
+:deep(.amount-input) {
+  padding: 0;
+  background: #FAFAFA;
+  border: 1px solid #EEE;
+  border-radius: 10px;
+}
 
-  .van-nav-bar__title {
-    color: #333;
-    font-weight: 600;
-  }
+:deep(.amount-input .van-field__body) {
+  padding: 12px 14px;
+}
 
-  .amount-input {
-    padding: 0;
-    background: #FAFAFA;
-    border: 1px solid #EEE;
-    border-radius: 10px;
+:deep(.amount-input .van-cell::after) {
+  display: none;
+}
 
-    .van-field__body {
-      padding: 12px 14px;
-    }
+:deep(.amount-input input) {
+  font-size: 15px;
+  color: #333;
+}
 
-    .van-cell:after {
-      display: none;
-    }
-
-    input {
-      font-size: 15px;
-      color: #333;
-    }
-
-    input::placeholder {
-      color: #BBB;
-    }
-  }
+:deep(.amount-input input::placeholder) {
+  color: #BBB;
 }
 </style>
 

@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import brandLogo from '~/assets/images/app/logo_notext.png'
-
 const router = useRouter()
 const user = useUserStore()
 
@@ -13,113 +11,128 @@ function toMy() {
 </script>
 
 <template>
-  <div class="home-header">
-    <div class="home-header__brand">
-      <img :src="brandLogo" class="home-header__logo" alt="富融" />
-      <div class="home-header__text">
-        <p class="home-header__title">
-          富融財富
+  <header class="sp-bar">
+    <div class="sp-bar__brand">
+      <span class="sp-mark" aria-hidden="true">永</span>
+      <div>
+        <p class="sp-bar__name">
+          永豐銀行
         </p>
-        <p class="home-header__subtitle">
-          富融銀行 | 富融銀行全球集團門戶
+        <p class="sp-bar__en">
+          Bank SinoPac
         </p>
       </div>
     </div>
-
-    <div class="home-header__actions">
+    <div class="sp-bar__actions">
       <ApiLineSwitch />
       <template v-if="!userToken.getToken()">
-        <div class="home-header__auth">
-          <router-link to="/auth/login" class="home-header__auth-link">
-            登錄
-          </router-link>
-          <span>/</span>
-          <router-link to="/auth/register" class="home-header__auth-link">
-            註冊
-          </router-link>
-        </div>
+        <router-link to="/auth/login" class="sp-bar__link">
+          登錄
+        </router-link>
+        <router-link to="/auth/register" class="sp-bar__link sp-bar__link--ghost">
+          開戶
+        </router-link>
       </template>
-      <div v-else class="home-header__avatar" @click="toMy">
+      <div v-else class="sp-bar__avatar" @click="toMy">
         <UserAvatar size="sm" :src="user.userInfo.url_img" />
       </div>
     </div>
-  </div>
+  </header>
 </template>
 
 <style scoped lang="scss">
-.home-header {
-  z-index: 10;
+.sp-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 14px 15px 6px;
+  gap: 8px;
+  width: 100%;
+  max-width: 100%;
+  padding: 14px 12px 18px;
+  overflow: hidden;
+  background: #D0121A;
+  color: #fff;
 
   &__brand {
     display: flex;
     align-items: center;
+    gap: 10px;
     min-width: 0;
   }
 
-  &__logo {
-    flex-shrink: 0;
-    width: 36px;
-    height: 36px;
-    object-fit: contain;
-  }
-
-  &__text {
-    min-width: 0;
-    margin-left: 8px;
-  }
-
-  &__title {
+  &__name {
+    margin: 0;
     font-size: 18px;
     font-weight: 700;
-    line-height: 1.2;
-    color: #222;
+    letter-spacing: 1px;
+    line-height: 1.1;
   }
 
-  &__subtitle {
-    margin-top: 4px;
-    font-size: 10px;
-    line-height: 1.2;
-    color: #999;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+  &__en {
+    margin: 3px 0 0;
+    font-size: 11px;
+    letter-spacing: 0.4px;
+    opacity: 0.85;
   }
 
   &__actions {
     display: flex;
-    flex-shrink: 0;
+    flex-shrink: 1;
     align-items: center;
-    gap: 8px;
+    justify-content: flex-end;
+    gap: 6px;
+    min-width: 0;
   }
 
-  &__auth {
-    display: flex;
-    align-items: center;
-    height: 30px;
-    padding: 0 10px;
+  &__link {
+    padding: 6px 8px;
+    color: #D0121A;
     font-size: 12px;
-    line-height: 30px;
-    color: #fff;
-    background: #ff6600;
-    border-radius: 999px;
-  }
-
-  &__auth-link {
-    margin: 0 4px;
-    color: #fff;
+    font-weight: 700;
     text-decoration: none;
+    background: #fff;
+    border-radius: 4px;
+
+    &--ghost {
+      color: #fff;
+      background: transparent;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7);
+    }
   }
 
   &__avatar {
     cursor: pointer;
-
-    &:active {
-      opacity: 0.82;
-    }
   }
+}
+
+.sp-mark {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  color: #D0121A;
+  font-size: 18px;
+  font-weight: 700;
+  background: #fff;
+  border-radius: 50%;
+}
+
+:deep(.switch-btn) {
+  max-width: 88px;
+  padding: 0 8px;
+  overflow: hidden;
+  color: #fff;
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.35);
+  box-shadow: none;
+}
+
+:deep(.switch-icon) {
+  color: #fff !important;
 }
 </style>

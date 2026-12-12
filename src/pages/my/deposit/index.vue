@@ -1,41 +1,46 @@
 <script setup lang="ts">
 import { showConfirmDialog } from 'vant'
-import bankCard from '~/assets/images/icons/deposit/unionpay.png'
-import hkCard from '~/assets/images/icons/deposit/hk.png'
-import metalCard from '~/assets/images/icons/deposit/metal.png'
-import numberCard from '~/assets/images/icons/deposit/crypto.png'
-import iconCr from '~/assets/images/icons/icon_Cr.png'
 
 const router = useRouter()
 const common = useCommonStore()
+
+const limitText = computed(
+  () => `單筆 ${common.config.depost_min} – ${common.config.depost_max}`,
+)
+
 const cardNavList = [
   {
-    icon: bankCard,
     cardName: '中國銀聯存入',
-    des: `單筆 ${common.config.depost_min}  -  ${common.config.depost_max}`,
+    hint: '銀行卡轉帳',
     path: '/my/deposit/bankCard',
+    icon: 'i-carbon:finance',
+    no: '01',
   },
   {
-    icon: hkCard,
     cardName: '香港帳戶存入',
-    des: `單筆 ${common.config.depost_min}  -  ${common.config.depost_max}`,
+    hint: '港幣帳戶',
     path: '/my/deposit/hkBankCard',
+    icon: 'i-carbon:currency',
+    no: '02',
   },
   {
-    icon: metalCard,
     cardName: '貴金屬存入',
-    des: `單筆 ${common.config.depost_min}  -  ${common.config.depost_max}`,
+    hint: '黃金 / 白銀',
     path: '/my/deposit/metalCard',
+    icon: 'i-carbon:chart-candlestick',
+    no: '03',
   },
   {
-    icon: numberCard,
     cardName: '數字貨幣存入',
-    des: `單筆 ${common.config.depost_min}  -  ${common.config.depost_max}`,
+    hint: '鏈上轉帳',
     path: '/my/deposit/numberCard',
+    icon: 'i-carbon:data-connected',
+    no: '04',
   },
 ]
 
 const user = useUserStore()
+
 function toPage(path: string) {
   if (!user.userInfo.real_name) {
     showConfirmDialog({
@@ -43,7 +48,7 @@ function toPage(path: string) {
       message: '您還未完善個人資料',
       className: 'app-dialog',
       confirmButtonText: '確定',
-    }).then((result) => {
+    }).then(() => {
       router.push('/my/userCenter/baseInfo')
     })
   }
@@ -51,86 +56,166 @@ function toPage(path: string) {
     router.push(path)
   }
 }
+
 function toCr() {
   router.push('/my/rechargeRecord')
 }
 </script>
 
 <template>
-  <div class="deposit-page w-full">
-    <NavBar title="入金方式">
-      <img class="w-[24px]" :src="iconCr" alt="" @click="toCr" />
+  <div class="sp-deposit">
+    <NavBar title="入金">
+      <button type="button" class="sp-deposit__record" aria-label="入金記錄" @click="toCr">
+        <span class="i-carbon:receipt"></span>
+      </button>
     </NavBar>
-    <div class="deposit-list w-full flex-col-center p-[20px]">
-      <div
-        v-for="(item, index) in cardNavList"
-        :key="index"
-        class="deposit-card mb-[16px] h-[84px] w-full flex-between-center rounded-[12px] bg-white p-[12px]"
+
+    <section class="sp-deposit__sheet">
+      <div class="sp-deposit__head">
+        <p class="sp-deposit__kicker">
+          資金
+        </p>
+        <h2 class="sp-deposit__title">
+          選擇入金方式
+        </h2>
+        <p class="sp-deposit__limit">
+          {{ limitText }}
+        </p>
+      </div>
+
+      <button
+        v-for="item in cardNavList"
+        :key="item.path"
+        type="button"
+        class="sp-deposit__row"
         @click="toPage(item.path)"
       >
-        <div class="icon-wrap">
-          <img :src="item.icon" alt="" class="icon-img" />
-        </div>
-        <div class="mx-[12px] h-full flex-col-center-start flex-1">
-          <span class="mb-[8px] text-[15px] font-600 text-[#222]">{{ item.cardName }}</span>
-          <span class="text-[13px] text-[#999]">{{ item.des }}</span>
-        </div>
-        <div i-carbon:chevron-right class="text-[18px] text-[#FF6600]"></div>
-      </div>
-    </div>
+        <span class="sp-deposit__no">{{ item.no }}</span>
+        <span class="sp-deposit__icon" :class="item.icon"></span>
+        <span class="sp-deposit__main">
+          <strong>{{ item.cardName }}</strong>
+          <em>{{ item.hint }} · {{ limitText }}</em>
+        </span>
+        <i>›</i>
+      </button>
+    </section>
   </div>
 </template>
 
 <style scoped lang="scss">
-.deposit-page {
+.sp-deposit {
+  width: 100%;
+  max-width: 100%;
   min-height: 100%;
-  background: #FFF7F0;
-}
+  overflow-x: hidden;
+  background: #F3F4F6;
 
-.deposit-list {
-  padding-top: 16px;
-}
-
-.deposit-card {
-  box-shadow: 0 4px 14px rgba(255, 102, 0, 0.08);
-  border: 1px solid rgba(255, 102, 0, 0.08);
-  transition: transform 0.15s ease;
-
-  &:active {
-    transform: scale(0.99);
-    background: #FFF9F4;
+  &__record {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    font-size: 20px;
+    color: #fff;
+    background: transparent;
+    border: none;
+    cursor: pointer;
   }
-}
 
-.icon-wrap {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 50px;
-  height: 50px;
-  overflow: hidden;
-  border-radius: 12px;
-  flex-shrink: 0;
-}
+  &__sheet {
+    width: 100%;
+    background: #fff;
+    border-top: 1px solid #E6E8EB;
+  }
 
-.icon-img {
-  width: 50px;
-  height: 50px;
-  object-fit: cover;
-  border-radius: 12px;
-}
+  &__head {
+    padding: 16px 16px 10px;
+  }
 
-:deep(.van-nav-bar) {
-  background: #fff;
-}
+  &__kicker {
+    margin: 0;
+    color: #8A8F98;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+  }
 
-:deep(.van-nav-bar .van-icon) {
-  color: #FF6600 !important;
-}
+  &__title {
+    margin: 4px 0 0;
+    color: #1C1C1C;
+    font-size: 17px;
+    font-weight: 700;
+  }
 
-:deep(.van-nav-bar__title) {
-  color: #222;
-  font-weight: 600;
+  &__limit {
+    margin: 8px 0 0;
+    color: #8A8F98;
+    font-size: 12px;
+  }
+
+  &__row {
+    display: grid;
+    grid-template-columns: auto auto 1fr auto;
+    gap: 10px;
+    align-items: center;
+    width: 100%;
+    padding: 14px 16px;
+    text-align: left;
+    background: #fff;
+    border: none;
+    border-top: 1px solid #EEEFF1;
+    cursor: pointer;
+
+    &:active {
+      background: #F3F4F6;
+    }
+  }
+
+  &__no {
+    min-width: 22px;
+    color: #D0121A;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  &__icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+    color: #D0121A;
+    background: #FCE8E9;
+    border-radius: 4px;
+  }
+
+  &__main {
+    min-width: 0;
+
+    strong {
+      display: block;
+      color: #1C1C1C;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    em {
+      display: block;
+      margin-top: 4px;
+      color: #8A8F98;
+      font-size: 12px;
+      font-style: normal;
+      line-height: 1.35;
+    }
+  }
+
+  &__row i {
+    color: #D0121A;
+    font-size: 22px;
+    font-style: normal;
+  }
 }
 </style>
 

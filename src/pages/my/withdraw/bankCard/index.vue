@@ -54,7 +54,7 @@ async function onSubmit(values: any) {
             v-model="state.formatMoney"
             :formatter="formatter"
             format-trigger="onChange"
-            class="field-box app-money"
+            class="app-money field-box"
             name="amount"
             label="￥"
             placeholder="請填寫贖回金額"
@@ -140,7 +140,7 @@ async function onSubmit(values: any) {
   padding: 16px;
   background: #fff;
   border-radius: 14px;
-  box-shadow: 0 2px 12px rgba(255, 102, 0, 0.05);
+  box-shadow: 0 2px 12px rgba(208, 18, 26, 0.05);
 }
 
 .form-title {
@@ -170,7 +170,7 @@ async function onSubmit(values: any) {
 .submit-btn {
   height: 46px;
   border: none;
-  background: linear-gradient(135deg, #FFB380 0%, #FF9955 100%);
+  background: #D0121A;
   color: #fff;
   font-size: 16px;
   font-weight: 600;

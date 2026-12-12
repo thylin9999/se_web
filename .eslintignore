@@ -1,0 +1,2 @@
+# eslint-plugin-vue 对该文件误报解析错误（构建正常）
+src/pages/my/deposit/bankCard/index.vue

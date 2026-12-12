@@ -1,10 +1,13 @@
 <script lang="ts" setup>
-import walletIcon from '~/assets/images/icons/wallet/outline-white.svg'
-
 const props = defineProps({
   noimg: String,
   title: String,
   ifFlag: Boolean,
+  /** 底栏「交易」Tab：无返回、通栏红顶 */
+  tabMode: {
+    type: Boolean,
+    default: false,
+  },
   balanceLabel: {
     type: String,
     default: '帳戶餘額',
@@ -28,6 +31,8 @@ const user = useUserStore()
 const timer = ref()
 const router = useRouter()
 
+const showNav = computed(() => props.ifFlag && !props.tabMode)
+
 async function getBalance() {
   fetchGlobalUserInfo()
   timer.value = setInterval(() => {
@@ -48,44 +53,69 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div class="trade-balance">
+  <div class="sp-balance" :class="{ 'sp-balance--tab': tabMode }">
     <van-nav-bar
-      v-if="ifFlag"
-      class="trade-balance__nav"
+      v-if="showNav"
+      class="sp-balance__nav"
       left-arrow
+      fixed
       :title="title"
       @click-left="goBack"
     />
-    <div class="trade-balance__card">
-      <div class="trade-balance__main">
-        <div class="trade-balance__info">
-          <p class="trade-balance__label">
+
+    <div v-if="tabMode" class="sp-balance__tab-head">
+      <span class="sp-balance__mark" aria-hidden="true">永</span>
+      <div>
+        <p class="sp-balance__tab-title">
+          {{ title || '交易' }}
+        </p>
+        <p class="sp-balance__tab-en">
+          Bank SinoPac
+        </p>
+      </div>
+    </div>
+
+    <div
+      class="sp-balance__hero"
+      :class="{ 'sp-balance__hero--nav': showNav }"
+    >
+      <div class="sp-balance__main">
+        <div class="sp-balance__info">
+          <p class="sp-balance__label">
             {{ balanceLabel }}
           </p>
-          <p class="trade-balance__amount">
-            <span class="trade-balance__currency">¥</span>
+          <p class="sp-balance__amount">
+            <span class="sp-balance__currency">¥</span>
             {{ formatAmount(user.balance, 2) }}
           </p>
-          <div v-if="showStats" class="trade-balance__badge">
-            <div i-carbon:chart-line-smooth class="text-[12px]"></div>
+          <div v-if="showStats && tabMode" class="sp-balance__meta">
+            <span>{{ modeLabel }}</span>
+            <span class="sp-balance__dot"></span>
+            <span>7×24 T+0</span>
+          </div>
+          <div v-else-if="showStats" class="sp-balance__badge">
             <span>{{ modeLabel }}</span>
           </div>
         </div>
-        <div v-if="!noimg" class="trade-balance__wallet">
-          <img :src="walletIcon" alt="" />
-        </div>
       </div>
 
-      <div v-if="showStats" class="trade-balance__stats">
-        <div class="trade-balance__stat">
-          <span class="trade-balance__stat-label">{{ subLabel }}</span>
-          <span class="trade-balance__stat-value">
+      <div v-if="showStats && !tabMode" class="sp-balance__stats">
+        <div class="sp-balance__stat">
+          <span class="sp-balance__stat-label">{{ subLabel }}</span>
+          <span class="sp-balance__stat-value">
             ¥ {{ formatAmount(user.userInfo?.profit ?? 0, 2) }}
           </span>
         </div>
-        <div class="trade-balance__stat">
-          <span class="trade-balance__stat-label">交易時間</span>
-          <span class="trade-balance__stat-value">7×24 T+0</span>
+        <div class="sp-balance__stat">
+          <span class="sp-balance__stat-label">交易時間</span>
+          <span class="sp-balance__stat-value">7×24 T+0</span>
+        </div>
+      </div>
+
+      <div v-if="showStats && tabMode" class="sp-balance__tab-stats">
+        <div class="sp-balance__tab-stat">
+          <span>{{ subLabel }}</span>
+          <strong>¥ {{ formatAmount(user.userInfo?.profit ?? 0, 2) }}</strong>
         </div>
       </div>
     </div>
@@ -93,47 +123,79 @@ onUnmounted(() => {
 </template>
 
 <style lang="scss" scoped>
-.trade-balance {
-  width: 94%;
-  margin: 0 auto;
+.sp-balance {
+  width: 100%;
+  max-width: 100%;
+
+  &--tab {
+    background: #D0121A;
+  }
 
   &__nav {
-    background: transparent;
+    background: #D0121A !important;
 
-    :deep(.van-nav-bar__title) {
-      color: #222 !important;
+    :deep(.van-nav-bar__content) {
+      background: #D0121A !important;
     }
 
-    :deep(.van-nav-bar .van-icon) {
-      color: #222 !important;
+    :deep(.van-nav-bar__title),
+    :deep(.van-icon) {
+      color: #fff !important;
     }
   }
 
-  &__card {
-    position: relative;
-    overflow: hidden;
-    padding: 16px 16px 14px;
-    border-radius: 16px;
-    background: linear-gradient(135deg, #ff8a3d 0%, #ff6600 48%, #f55a00 100%);
-    box-shadow: 0 10px 24px rgba(255, 102, 0, 0.22);
+  &__tab-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 16px 0;
+    color: #fff;
+  }
 
-    &::before {
-      content: '';
-      position: absolute;
-      top: -28%;
-      right: -12%;
-      width: 72%;
-      height: 88%;
-      pointer-events: none;
-      background:
-        radial-gradient(ellipse at 30% 40%, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 65%),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 80' fill='none'%3E%3Cpath d='M0 40 Q50 10 100 40 T200 40' stroke='rgba(255,255,255,0.14)' stroke-width='2'/%3E%3Cpath d='M0 55 Q50 25 100 55 T200 55' stroke='rgba(255,255,255,0.1)' stroke-width='2'/%3E%3Cpath d='M0 25 Q50 55 100 25 T200 25' stroke='rgba(255,255,255,0.08)' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat center / cover;
+  &__mark {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    color: #D0121A;
+    font-size: 18px;
+    font-weight: 700;
+    background: #fff;
+    border-radius: 50%;
+  }
+
+  &__tab-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    line-height: 1.1;
+  }
+
+  &__tab-en {
+    margin: 3px 0 0;
+    font-size: 11px;
+    opacity: 0.85;
+  }
+
+  &__hero {
+    padding: 16px 16px 18px;
+    color: #fff;
+    background: #D0121A;
+
+    &--nav {
+      margin-top: 46px;
+      padding-top: 12px;
     }
+  }
+
+  &--tab &__hero {
+    padding-top: 12px;
   }
 
   &__main {
-    position: relative;
-    z-index: 1;
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
@@ -146,14 +208,15 @@ onUnmounted(() => {
   }
 
   &__label {
+    margin: 0;
     font-size: 13px;
     line-height: 1.2;
-    color: rgba(255, 255, 255, 0.92);
+    color: rgba(255, 255, 255, 0.9);
   }
 
   &__amount {
-    margin-top: 8px;
-    font-size: 32px;
+    margin: 8px 0 0;
+    font-size: 30px;
     font-weight: 700;
     line-height: 1.1;
     color: #fff;
@@ -161,44 +224,36 @@ onUnmounted(() => {
 
   &__currency {
     margin-right: 4px;
-    font-size: 18px;
+    font-size: 17px;
     font-weight: 600;
-    letter-spacing: 0.02em;
   }
 
   &__badge {
     display: inline-flex;
-    align-items: center;
-    gap: 4px;
     margin-top: 10px;
     padding: 3px 8px;
     font-size: 11px;
-    color: #fff;
     background: rgba(255, 255, 255, 0.18);
-    border-radius: 999px;
+    border-radius: 4px;
   }
 
-  &__wallet {
-    flex-shrink: 0;
+  &__meta {
     display: flex;
     align-items: center;
-    justify-content: center;
-    width: 48px;
-    height: 48px;
-    margin-top: 2px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.16);
+    gap: 8px;
+    margin-top: 10px;
+    font-size: 12px;
+    opacity: 0.9;
+  }
 
-    img {
-      width: 28px;
-      height: 28px;
-      object-fit: contain;
-    }
+  &__dot {
+    width: 3px;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 50%;
   }
 
   &__stats {
-    position: relative;
-    z-index: 1;
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 10px;
@@ -207,8 +262,8 @@ onUnmounted(() => {
 
   &__stat {
     padding: 10px 12px;
-    border-radius: 10px;
-    background: rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.14);
+    border-radius: 4px;
   }
 
   &__stat-label {
@@ -223,6 +278,28 @@ onUnmounted(() => {
     font-size: 15px;
     font-weight: 600;
     color: #fff;
+  }
+
+  &__tab-stats {
+    display: flex;
+    gap: 12px;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  &__tab-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 12px;
+    opacity: 0.9;
+
+    strong {
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+    }
   }
 }
 </style>

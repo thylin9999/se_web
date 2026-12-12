@@ -1,0 +1,116 @@
+.auth-form {
+  width: 100%;
+  max-width: 100%;
+}
+
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  margin-bottom: 20px;
+  padding: 3px;
+  background: #F3F4F6;
+  border-radius: 4px;
+}
+
+.auth-tab {
+  height: 40px;
+  color: #8A8F98;
+  font-size: 15px;
+  line-height: 40px;
+  text-align: center;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+
+  &--active {
+    color: #fff;
+    font-weight: 600;
+    background: #D0121A;
+  }
+}
+
+.auth-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 14px 0 6px;
+  color: #8A8F98;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+
+  &__icon {
+    font-size: 14px;
+    color: #D0121A;
+  }
+}
+
+.auth-submit {
+  margin-top: 24px;
+}
+
+.auth-form {
+  :deep(.van-cell) {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+  }
+
+  :deep(.van-cell::after) {
+    display: none;
+  }
+
+  :deep(.van-field__label) {
+    width: auto;
+  }
+
+  :deep(.van-hairline--top-bottom::after) {
+    border: none;
+  }
+
+  :deep(.van-field__right-icon) {
+    color: #8A8F98;
+  }
+
+  :deep(.van-field__right-icon i) {
+    font-size: 20px;
+    color: #8A8F98;
+  }
+
+  :deep(.custom-field-border) {
+    min-height: 44px;
+    padding: 0 12px;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid #E6E8EB;
+    border-radius: 4px;
+  }
+
+  :deep(.custom-field-border .van-field__body) {
+    min-height: 44px;
+  }
+
+  :deep(.custom-field-border:focus-within) {
+    border-color: #D0121A;
+  }
+
+  :deep(.remember-field) {
+    margin-top: 14px;
+    padding: 0;
+    border: none;
+  }
+
+  :deep(.van-checkbox__label) {
+    color: #666;
+    font-size: 13px;
+  }
+
+  :deep(.van-button--primary) {
+    height: 44px;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+}

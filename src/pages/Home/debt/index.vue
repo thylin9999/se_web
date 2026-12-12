@@ -9,38 +9,35 @@ import trustFooter from './trustFooter.vue'
 </script>
 
 <template>
-  <div class="home-page">
+  <div class="sp-home">
     <headerTitle />
-    <swiper />
-    <div class="home-nav-panel">
-      <categoryNav />
-      <div class="home-nav-panel__divider"></div>
+    <div class="sp-home__sheet">
       <quickWalletNav />
+      <categoryNav />
+      <swiper />
+      <newsTicker />
+      <trustFooter />
+      <hotContracts />
     </div>
-    <newsTicker />
-    <trustFooter />
-    <hotContracts />
   </div>
 </template>
 
 <style lang="scss" scoped>
-.home-page {
+.sp-home {
+  width: 100%;
+  max-width: 100%;
   min-height: 100%;
-  padding-bottom: 10px;
-  background: #f5f6f8;
-}
+  overflow-x: hidden;
+  background: #F3F4F6;
 
-.home-nav-panel {
-  margin: 6px 15px 0;
-  background: #fff;
-  border-radius: 14px;
-  box-shadow: 0 4px 14px rgba(255, 102, 0, 0.06);
-  overflow: hidden;
-
-  &__divider {
-    height: 1px;
-    margin: 0 16px;
-    background: #f2f2f2;
+  &__sheet {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    margin-top: -8px;
+    overflow-x: hidden;
+    background: #fff;
+    border-top: 4px solid #1C1C1C;
   }
 }
 </style>

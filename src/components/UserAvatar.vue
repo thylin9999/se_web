@@ -51,7 +51,7 @@ watch(imageUrl, () => {
 .user-avatar {
   flex-shrink: 0;
   overflow: hidden;
-  background: linear-gradient(145deg, #fff7f0 0%, #ffe8d6 100%);
+  background: linear-gradient(145deg, #F7F7F8 0%, #F3F4F6 100%);
   box-shadow:
     inset 0 0 0 1px rgb(255 102 0 / 12%),
     0 2px 8px rgb(255 102 0 / 10%);
@@ -92,7 +92,7 @@ watch(imageUrl, () => {
 
   &__icon {
     font-size: 52%;
-    color: #ff6600;
+    color: #D0121A;
   }
 
   &--sm .user-avatar__icon {

@@ -212,9 +212,9 @@ watch(() => [state.start_date, state.statusValue, state.orderValue], (newValue, 
           </div>
           <div class="mr-[10px] flex-col-center-end">
             <span class="text-sm text-assist8">{{ item.order_number }}</span>
-            <span class="mt-[10px] text-[#FF6600]" :class="item.balance > 0 ? 'text-[#00c608]' : 'main-color'">¥ {{ handleMoneySymbol(item.balance) }}</span>
+            <span class="mt-[10px] text-[#D0121A]" :class="item.balance > 0 ? 'text-[#00c608]' : 'main-color'">¥ {{ handleMoneySymbol(item.balance) }}</span>
           </div>
-          <div i-carbon:chevron-right class="text-lg text-[#FF6600]"></div>
+          <div i-carbon:chevron-right class="text-lg text-[#D0121A]"></div>
         </div>
       </div>
     </van-list>
@@ -225,28 +225,17 @@ watch(() => [state.start_date, state.statusValue, state.orderValue], (newValue, 
 <style scoped lang="scss">
 .record-page {
   min-height: 100%;
-  background: #FFF7F0;
+  background: #F3F4F6;
 }
 
 .chip-active {
   background: #fff !important;
-  border: 1px solid #FF6600;
-  color: #FF6600;
+  border: 1px solid #D0121A;
+  color: #D0121A;
 }
 
 .record-card {
-  border-bottom: 1px solid rgba(255, 102, 0, 0.08);
-}
-
-:deep() {
-  .van-nav-bar .van-icon {
-    color: #FF6600 !important;
-  }
-
-  .van-nav-bar__title {
-    color: #222;
-    font-weight: 600;
-  }
+  border-bottom: 1px solid rgba(208, 18, 26, 0.08);
 }
 </style>
 

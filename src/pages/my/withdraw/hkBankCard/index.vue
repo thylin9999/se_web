@@ -156,7 +156,7 @@ async function onSubmit(values: any) {
   padding: 16px;
   background: #fff;
   border-radius: 14px;
-  box-shadow: 0 2px 12px rgba(255, 102, 0, 0.05);
+  box-shadow: 0 2px 12px rgba(208, 18, 26, 0.05);
 }
 
 .form-title {
@@ -197,7 +197,7 @@ async function onSubmit(values: any) {
 .submit-btn {
   height: 46px;
   border: none;
-  background: linear-gradient(135deg, #FFB380 0%, #FF9955 100%);
+  background: #D0121A;
   color: #fff;
   font-size: 16px;
   font-weight: 600;

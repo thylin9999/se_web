@@ -7,16 +7,25 @@ const router = useRouter()
 function toPage(path: string) {
   router.push(path)
 }
+
 function clearCache() {
   showConfirmDialog({
     title: '溫馨提示',
     message: '您確定要清除緩存嗎？',
     className: 'app-dialog',
     confirmButtonText: '確定',
-  }).then((result) => {
+    cancelButtonText: '取消',
+    confirmButtonColor: '#D0121A',
+  }).then(() => {
     common.setInitLoad(true)
-  })
+  }).catch(() => {})
 }
+
+const rows = [
+  { id: 'lang', title: '語言設置', value: '繁體中文', action: null as (() => void) | null },
+  { id: 'cache', title: '清除緩存', value: '', action: clearCache },
+  { id: 'ver', title: '當前版本', value: 'v12.06', action: null },
+]
 
 async function fetchUserLoginOut() {
   const res = await userLoginOut()
@@ -29,63 +38,119 @@ async function fetchUserLoginOut() {
 </script>
 
 <template>
-  <div class="setting-page w-full">
+  <div class="sp-setting">
     <NavBar title="設置" />
-    <div class="w-full px-[16px] pt-[12px]">
-      <van-cell-group class="setting-group">
-        <van-cell title="語言設置" value="繁體中文" />
-        <van-cell
-          title="清除緩存"
-          is-link
-          value="清除緩存"
-          @click="clearCache()"
-        />
-        <van-cell title="當前版本" value="v12.06" />
-      </van-cell-group>
-    </div>
-    <div class="mt-[60px] w-full flex-center">
-      <div class="w-[300px]">
-        <van-button class="withdraw-btn" round block type="primary" native-type="submit" @click="fetchUserLoginOut">
-          退出登錄
-        </van-button>
-      </div>
+
+    <section class="sp-setting__sheet">
+      <p class="sp-setting__kicker">
+        一般
+      </p>
+      <button
+        v-for="item in rows"
+        :key="item.id"
+        type="button"
+        class="sp-setting__row"
+        :class="{ 'sp-setting__row--static': !item.action }"
+        @click="item.action?.()"
+      >
+        <span class="sp-setting__title">{{ item.title }}</span>
+        <span v-if="item.value" class="sp-setting__value">{{ item.value }}</span>
+        <i v-if="item.action" class="sp-setting__chev">›</i>
+      </button>
+    </section>
+
+    <div class="sp-setting__foot">
+      <van-button
+        class="sp-setting__logout"
+        block
+        type="primary"
+        @click="fetchUserLoginOut"
+      >
+        退出登錄
+      </van-button>
     </div>
   </div>
 </template>
 
 <style scoped lang="scss">
-.setting-page {
+.sp-setting {
+  width: 100%;
+  max-width: 100%;
   min-height: 100%;
-  background: #FFF7F0;
-}
+  overflow-x: hidden;
+  padding-bottom: 32px;
+  background: #F3F4F6;
 
-.setting-group {
-  overflow: hidden;
-  border-radius: 12px;
-}
-
-.withdraw-btn {
-  background-color: #FF6600 !important;
-  color: #fff !important;
-  border: none;
-}
-
-:deep() {
-  .van-nav-bar .van-icon {
-    color: #FF6600 !important;
+  &__sheet {
+    width: 100%;
+    background: #fff;
+    border-top: 1px solid #E6E8EB;
   }
 
-  .van-nav-bar__title {
-    color: #222;
+  &__kicker {
+    margin: 0;
+    padding: 16px 16px 8px;
+    color: #8A8F98;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+  }
+
+  &__row {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 8px;
+    align-items: center;
+    width: 100%;
+    padding: 14px 16px;
+    text-align: left;
+    background: #fff;
+    border: none;
+    border-top: 1px solid #EEEFF1;
+    cursor: pointer;
+
+    &--static {
+      cursor: default;
+    }
+
+    &:not(&--static):active {
+      background: #F3F4F6;
+    }
+  }
+
+  &__title {
+    color: #1C1C1C;
+    font-size: 15px;
     font-weight: 600;
   }
 
-  .van-cell__value {
-    color: #FF6600;
+  &__value {
+    color: #D0121A;
+    font-size: 14px;
   }
 
-  .van-cell__right-icon {
-    color: #FF6600;
+  &__chev {
+    color: #D0121A;
+    font-size: 22px;
+    font-style: normal;
+    line-height: 1;
+  }
+
+  &__foot {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 40px 16px 0;
+  }
+
+  &__logout {
+    height: 44px !important;
+    color: #fff !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    background: #D0121A !important;
+    background-image: none !important;
+    border: none !important;
+    border-radius: 4px !important;
   }
 }
 </style>

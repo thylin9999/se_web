@@ -77,7 +77,7 @@ function toNext() {
   state.isNext = true
 }
 
-function toPage(path: string) {
+function toPage(_path: string) {
   // router.push(path)  内嵌客服页面暂停使用
   toNewWindow(common.config.kefu_link) // 改为外链
 }
@@ -162,7 +162,7 @@ function formatter(value: string) {
 
           <div class="mt-[30px] w-full flex-center">
             <div class="w-[300px]">
-              <van-button color="#FF6600" native-type="submit" round block @click="toNext">
+              <van-button color="#D0121A" native-type="submit" round block @click="toNext">
                 提交
               </van-button>
             </div>
@@ -213,17 +213,17 @@ function formatter(value: string) {
         <p class="mb-[4px]">
           存入克数：
           <span>{{ formatToNumber(state.money) }}g ≈ </span>
-          <span class="text-[#FF6600]">{{ cnyAmount.toFixed(4) }}CNY</span>
+          <span class="text-[#D0121A]">{{ cnyAmount.toFixed(4) }}CNY</span>
         </p>
         <p>参考汇率为1g ≈ {{ goldPrice }}CNY</p>
       </div>
-      <div v-else-if="state.money && !goldPrice" class="my-[14px] w-full text-[#FF6600] text-assist5">
+      <div v-else-if="state.money && !goldPrice" class="my-[14px] w-full text-[#D0121A] text-assist5">
         金價未配置，請聯繫客服
       </div>
       <div class="light-[16px] mt-[40px] w-full lh-[18px] text-assist8">
         <p>溫馨提醒</p>
         <p class="mt-[8px]">
-          <span class="text-[#FF6600]">為確保您的款項及時到賬，</span>
+          <span class="text-[#D0121A]">為確保您的款項及時到賬，</span>
           <span>請您留意以下內容</span>
         </p>
         <!--        <p class="mt-[8px]"> -->
@@ -249,55 +249,38 @@ function formatter(value: string) {
 <style scoped lang="scss">
 .deposit-sub-page {
   min-height: 100%;
-  background: #FFF7F0;
+  background: #F3F4F6;
 }
 
 .amount-active {
   background: #fff !important;
-  border: 1px solid #FF6600;
-  color: #FF6600;
+  border: 1px solid #D0121A;
+  color: #D0121A;
 }
 
-:deep() {
-  .van-nav-bar .van-icon {
-    color: #FF6600 !important;
-  }
+:deep(.van-cell) {
+  padding: 16px 0;
+  background: transparent;
+}
 
-  .van-nav-bar__title {
-    color: #222;
-    font-weight: 600;
-  }
+:deep(.van-field__label) {
+  width: auto;
+}
 
-  .van-cell {
-    padding: 16px 0px;
-    background: transparent;
-  }
+:deep(.app-money .van-field__label label) {
+  font-weight: 500;
+  font-size: 18px;
+  color: #222;
+}
 
-  .van-field__label {
-    width: auto;
-  }
+:deep(.app-money .van-field__value input) {
+  font-size: 18px;
+  font-weight: 500;
+  color: #222;
+}
 
-  .app-money {
-    .van-field__label {
-      label {
-        font-weight: 500;
-        font-size: 18px;
-        color: #222;
-      }
-    }
-
-    .van-field__value {
-      input {
-        font-size: 18px;
-        font-weight: 500;
-        color: #222;
-      }
-
-      input::placeholder {
-        font-size: 14px;
-      }
-    }
-  }
+:deep(.app-money .van-field__value input::placeholder) {
+  font-size: 14px;
 }
 </style>
 

@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import initPage from '~/assets/images/app/init_page_bg.jpg'
 import Verify from '~/components/Verify.vue'
 
 const common = useCommonStore()
@@ -8,23 +7,13 @@ const { fetchGlobalUserInfo, fetchGlobalConfigs } = useGlobalData()
 const state = reactive({
   progress: '0%',
 })
-// let verify = localStorage.getItem('verify') || common.verify
 let verify = true
 useHead({
   title: ADMIN_NAME,
-  meta: [
-    {
-      name: 'description',
-      content: '',
-      // '是一个提供全面、专业理财服务的在线平台。我们的目标是帮助用户做出明智的投资决策，实现财务目标。提供股票、基金、债券、保险、退休金等各类投资产品的最新资讯、市场分析、投资策略。',
-    },
-  ],
+  meta: [{ name: 'description', content: '' }],
   link: [
-    {
-      rel: 'icon',
-      type: 'image/png',
-      href: '/logo.png',
-    },
+    { rel: 'icon', type: 'image/png', href: '/favicon.png?v=yongfeng' },
+    { rel: 'shortcut icon', href: '/favicon.ico?v=yongfeng' },
   ],
 })
 
@@ -35,7 +24,7 @@ function setInitTime() {
   if (isIOS() && initLoad) {
     const time = setInterval(() => {
       countTime += 1
-      state.progress = `${(Math.random() * 10 + countTime * 20).toFixed(2)}%`
+      state.progress = `${(Math.random() * 10 + countTime * 20).toFixed(0)}%`
       if (countTime > 4) {
         common.setInitLoad(false)
         clearInterval(time)
@@ -48,21 +37,15 @@ function setInitTime() {
   }
 }
 
-// 打印时间
 function logTime() {
-  // 1. 将css样式内容放入数
   const styles = [
     'color: white',
-    'background: green',
+    'background: #D0121A',
     'font-size: 19px',
     'border: 1px solid #fff',
-    'text-shadow: 2px 2px black',
     'padding: 5px',
   ].join(';')
-  console.log(
-      `%c打包时间: ${__APP_INFO__.buildTime}`,
-      styles,
-  )
+  console.log(`%c打包时间: ${__APP_INFO__.buildTime}`, styles)
 }
 logTime()
 onMounted(() => {
@@ -75,25 +58,102 @@ watch(initLoad, (newValue) => {
     setInitTime()
 })
 watch(common, (newValue) => {
-  if (newValue) {
-    console.log(newValue.verify)
-    if (newValue.verify) {
-      verify = true
-      setInitTime()
-    }
+  if (newValue?.verify) {
+    verify = true
+    setInitTime()
   }
 })
 </script>
 
 <template>
-  <div v-if="initLoad" class="relative h-full w-full overflow-hidden">
-    <div v-if="!verify" class="absolute h-full w-full bg-[#F7F7F7]">
+  <div v-if="initLoad" class="splash">
+    <div v-if="!verify" class="splash__overlay">
       <Verify />
     </div>
-    <img :src="initPage" class="w-full" alt="" />
-    <span class="bottom-[20px] text-white absolute-row-center">{{
-      state.progress
-    }}</span>
+    <div class="splash__brand">
+      <span class="splash__mark">永</span>
+      <p class="splash__name">
+        永豐銀行
+      </p>
+      <p class="splash__en">
+        Bank SinoPac
+      </p>
+      <div class="splash__track">
+        <div class="splash__fill" :style="{ width: state.progress }"></div>
+      </div>
+    </div>
   </div>
   <RouterView v-else />
 </template>
+
+<style scoped lang="scss">
+.splash {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  background: #D0121A;
+
+  &__overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: #F3F4F6;
+  }
+
+  &__brand {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 72%;
+    text-align: center;
+    color: #fff;
+  }
+
+  &__mark {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 72px;
+    height: 72px;
+    margin-bottom: 16px;
+    color: #D0121A;
+    font-size: 36px;
+    font-weight: 700;
+    background: #fff;
+    border-radius: 50%;
+  }
+
+  &__name {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 3px;
+  }
+
+  &__en {
+    margin: 8px 0 0;
+    font-size: 12px;
+    letter-spacing: 1px;
+    opacity: 0.85;
+  }
+
+  &__track {
+    width: 100%;
+    height: 3px;
+    margin-top: 28px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.25);
+    border-radius: 2px;
+  }
+
+  &__fill {
+    height: 100%;
+    background: #fff;
+    transition: width 0.35s ease;
+  }
+}
+</style>

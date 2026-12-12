@@ -11,7 +11,7 @@ const { id } = route.query as any
   <div class="wallet-page h-full w-full">
     <NavBar title="個人錢包" />
     <div class="w-full">
-      <van-tabs v-model:active="id" color="#FF6600" title-active-color="#FF6600" line-width="28px">
+      <van-tabs v-model:active="id" color="#D0121A" title-active-color="#D0121A" line-width="28px">
         <van-tab title="中國銀聯">
           <bankCard />
         </van-tab>
@@ -29,31 +29,20 @@ const { id } = route.query as any
 <style scoped lang="scss">
 .wallet-page {
   min-height: 100%;
-  background: #FFF7F0;
+  background: #F3F4F6;
 }
 
-:deep() {
-  .van-nav-bar .van-icon {
-    color: #FF6600 !important;
-  }
+:deep(.van-tabs__nav) {
+  background: #fff;
+}
 
-  .van-nav-bar__title {
-    color: #222;
-    font-weight: 600;
-  }
+:deep(.van-tab) {
+  color: #999;
+  font-size: 15px;
+}
 
-  .van-tabs__nav {
-    background: #fff;
-  }
-
-  .van-tab {
-    color: #999;
-    font-size: 15px;
-  }
-
-  .van-tabs__line {
-    background: #FF6600 !important;
-  }
+:deep(.van-tabs__line) {
+  background: #D0121A !important;
 }
 </style>
 

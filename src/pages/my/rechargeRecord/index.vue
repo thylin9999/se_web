@@ -18,37 +18,16 @@ const state = reactive({
 })
 const router = useRouter()
 const depositTypeList = [
-  {
-    label: '訂單狀態',
-    value: 1,
-  },
-  {
-    label: '訂單日期',
-    value: 2,
-  },
-  {
-    label: '訂單號',
-    value: 3,
-  },
+  { label: '訂單狀態', value: 1 },
+  { label: '訂單日期', value: 2 },
+  { label: '訂單號', value: 3 },
 ]
 
 const statusList = [
-  {
-    label: '全部',
-    value: 0,
-  },
-  {
-    label: '入金成功',
-    value: 1,
-  },
-  {
-    label: '入金失敗',
-    value: 2,
-  },
-  {
-    label: '等待付款',
-    value: 3,
-  },
+  { label: '全部', value: 0 },
+  { label: '入金成功', value: 1 },
+  { label: '入金失敗', value: 2 },
+  { label: '等待付款', value: 3 },
 ]
 
 function toPage(path: string) {
@@ -121,103 +100,269 @@ watch(() => [state.start_date, state.statusValue, state.depositValue], (newValue
 </script>
 
 <template>
-  <div class="record-page w-full">
+  <div class="sp-record">
     <NavBar title="入金記錄" />
-    <div class="w-full bg-white p-[20px]">
-      <div class="flex-start-center border-b-solid border-light pb-[20px]">
-        <div
-          v-for="(item, index) in depositTypeList" :key="index"
-          class="chip mr-[15px] h-[30px] flex-center rounded-[15px] bg-assist9 px-[18px]"
-          :class="state.depositValue === item.value ? 'chip-active' : ''" @click="changeDepositType(item.value)"
+
+    <section class="sp-record__panel">
+      <div class="sp-record__tabs">
+        <button
+          v-for="item in depositTypeList"
+          :key="item.value"
+          type="button"
+          class="sp-record__tab"
+          :class="{ 'sp-record__tab--on': state.depositValue === item.value }"
+          @click="changeDepositType(item.value)"
         >
           {{ item.label }}
-        </div>
+        </button>
       </div>
-      <p class="my-[14px] text-sm">
-        當前系統支持查詢最近7天的交易詳情
+
+      <p class="sp-record__hint">
+        當前系統支持查詢最近 7 天的交易詳情
       </p>
 
-      <div v-if="state.depositValue === 1" class="w-full flex-start-center-warp">
-        <div
-          v-for="(item, index) in statusList" :key="index"
-          class="chip mb-[10px] mr-[10px] h-[28px] flex-center rounded-[14px] bg-assist9 px-[18px]"
-          :class="state.statusValue === item.value ? 'chip-active' : ''" @click="changeStatusType(item.value)"
-        >
-          {{ item.label }}
+      <div v-if="state.depositValue === 1" class="sp-record__chips-wrap">
+        <div class="sp-record__chips">
+          <button
+            v-for="item in statusList"
+            :key="item.value"
+            type="button"
+            class="sp-record__chip"
+            :class="{ 'sp-record__chip--on': state.statusValue === item.value }"
+            @click="changeStatusType(item.value)"
+          >
+            {{ item.label }}
+          </button>
         </div>
       </div>
-      <div v-else-if="state.depositValue === 2" class="w-full">
+
+      <div v-else-if="state.depositValue === 2" class="sp-record__extra">
         <van-field
-          v-model="state.choose_date" readonly label="時間選擇" placeholder="點擊選擇時間"
+          v-model="state.choose_date"
+          readonly
+          class="sp-record__field"
+          label="時間"
+          placeholder="點擊選擇日期"
           @click="state.showPicker = true"
         />
         <van-popup v-model:show="state.showPicker" position="bottom">
           <van-date-picker
-            v-model="state.picker_date" title="選擇日期" :max-date="new Date()"
-            @cancel="state.showPicker = false" @confirm="handleDateConfirm"
+            v-model="state.picker_date"
+            title="選擇日期"
+            :max-date="new Date()"
+            @cancel="state.showPicker = false"
+            @confirm="handleDateConfirm"
           />
         </van-popup>
       </div>
-      <div v-else-if="state.depositValue === 3" class="border-b-solid border-light">
-        <van-cell-group inset>
-          <van-field v-model="state.order_id" center clearable placeholder="请输入订单号">
-            <template #button>
-              <van-button size="small" type="primary" @click="handleSearch">
-                搜索
-              </van-button>
-            </template>
-          </van-field>
-        </van-cell-group>
-      </div>
-    </div>
 
-    <van-list v-model:loading="state.loading" :finished="state.finished" @load="handleLoadPage">
-      <div
-        v-for="(item, index) in state.recordList" :key="index"
-        class="record-card mt-[8px] w-full bg-white p-[20px]"
+      <div v-else-if="state.depositValue === 3" class="sp-record__extra">
+        <van-field
+          v-model="state.order_id"
+          class="sp-record__field sp-record__field--search"
+          center
+          clearable
+          placeholder="請輸入訂單號"
+        >
+          <template #button>
+            <van-button size="small" type="primary" @click="handleSearch">
+              搜索
+            </van-button>
+          </template>
+        </van-field>
+      </div>
+    </section>
+
+    <van-list
+      v-model:loading="state.loading"
+      class="sp-record__list"
+      :finished="state.finished"
+      @load="handleLoadPage"
+    >
+      <button
+        v-for="(item, index) in state.recordList"
+        :key="index"
+        type="button"
+        class="sp-record__row"
         @click="toPage(`/my/rechargeRecord/detail?order_id=${item.order_number}`)"
       >
-        <div class="flex-between-center">
-          <div class="flex-col-center-start flex-auto">
-            <span class="text-sm text-assist8">{{ item.created_at }}</span>
-            <span class="mt-[6px]">入金</span>
-          </div>
-          <div class="mr-[10px] flex-col-center-end">
-            <span class="mb-[6px] text-[#FF6600]">{{ handleMoneySymbol(item.money) }}</span>
-            <span class="text-sm text-assist8">{{ rechargeStatusType[item.status] }}</span>
-          </div>
-          <div i-carbon:chevron-right class="text-lg text-[#FF6600]"></div>
-        </div>
-      </div>
+        <span class="sp-record__main">
+          <em class="sp-record__time">{{ item.created_at }}</em>
+          <strong>入金</strong>
+          <span class="sp-record__status">{{ rechargeStatusType[item.status] }}</span>
+        </span>
+        <span class="sp-record__amount">{{ handleMoneySymbol(item.money) }}</span>
+        <i class="sp-record__chev">›</i>
+      </button>
     </van-list>
+
     <NotData v-if="!state.recordList.length && !state.loading && state.finished" />
   </div>
 </template>
 
 <style scoped lang="scss">
-.record-page {
+.sp-record {
+  width: 100%;
+  max-width: 100%;
   min-height: 100%;
-  background: #FFF7F0;
-}
+  overflow-x: hidden;
+  padding-bottom: 24px;
+  background: #F3F4F6;
 
-.chip-active {
-  background: #fff !important;
-  border: 1px solid #FF6600;
-  color: #FF6600;
-}
-
-.record-card {
-  border-bottom: 1px solid rgba(255, 102, 0, 0.08);
-}
-
-:deep() {
-  .van-nav-bar .van-icon {
-    color: #FF6600 !important;
+  &__panel {
+    padding: 16px;
+    background: #fff;
+    border-bottom: 1px solid #E6E8EB;
   }
 
-  .van-nav-bar__title {
-    color: #222;
-    font-weight: 600;
+  &__tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+    padding: 3px;
+    background: #F3F4F6;
+    border-radius: 4px;
+  }
+
+  &__tab {
+    height: 36px;
+    color: #8A8F98;
+    font-size: 13px;
+    line-height: 36px;
+    text-align: center;
+    background: transparent;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+
+    &--on {
+      color: #fff;
+      font-weight: 600;
+      background: #D0121A;
+    }
+  }
+
+  &__hint {
+    margin: 12px 0 0;
+    color: #8A8F98;
+    font-size: 12px;
+    line-height: 1.45;
+  }
+
+  &__chips-wrap {
+    margin-top: 12px;
+  }
+
+  &__chips {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  &__chip {
+    height: 36px;
+    color: #666;
+    font-size: 13px;
+    background: #F3F4F6;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    cursor: pointer;
+
+    &--on {
+      color: #D0121A;
+      font-weight: 600;
+      background: #fff;
+      border-color: #D0121A;
+    }
+  }
+
+  &__extra {
+    margin-top: 12px;
+  }
+
+  &__field {
+    padding: 10px 12px;
+    background: #F3F4F6;
+    border: 1px solid #E6E8EB;
+    border-radius: 4px;
+
+    &--search {
+      padding: 4px 8px 4px 12px;
+    }
+  }
+
+  &__list {
+    background: #fff;
+  }
+
+  &__row {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 10px;
+    align-items: center;
+    width: 100%;
+    padding: 14px 16px;
+    text-align: left;
+    background: #fff;
+    border: none;
+    border-top: 1px solid #EEEFF1;
+    cursor: pointer;
+
+    &:active {
+      background: #F3F4F6;
+    }
+  }
+
+  &__main {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+
+    em {
+      font-size: 12px;
+      font-style: normal;
+      color: #8A8F98;
+    }
+
+    strong {
+      font-size: 15px;
+      font-weight: 700;
+      color: #1C1C1C;
+    }
+  }
+
+  &__status {
+    font-size: 12px;
+    color: #8A8F98;
+  }
+
+  &__amount {
+    flex-shrink: 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: #D0121A;
+  }
+
+  &__chev {
+    color: #D0121A;
+    font-size: 22px;
+    font-style: normal;
+    line-height: 1;
+  }
+
+  :deep(.sp-record__field.van-cell::after) {
+    display: none;
+  }
+
+  :deep(.sp-record__field .van-field__label) {
+    width: 3em;
+    color: #666;
+  }
+
+  :deep(.van-button--small) {
+    height: 32px;
+    border-radius: 4px;
   }
 }
 </style>

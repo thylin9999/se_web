@@ -1,10 +1,6 @@
 <script setup lang="ts">
 import { showSuccessToast } from 'vant'
 import { getStorage, setStorage } from '~/utils/storage'
-import authLock from '~/assets/images/icons/icon_auth_lock.png'
-import authUser from '~/assets/images/icons/icon_auth_user.png'
-import authMobile from '~/assets/images/icons/icon_auth_mobile.png'
-import authEmail from '~/assets/images/icons/icon_auth_email.png'
 
 const commonStore = useCommonStore()
 const imageModules = import.meta.globEager('~/assets/images/country/*.png')
@@ -12,14 +8,8 @@ const route = useRoute()
 const { fetchGlobalUserInfo } = useGlobalData()
 const router = useRouter()
 const navList = [
-  {
-    name: '登錄',
-    path: '/auth/login',
-  },
-  {
-    name: '註冊',
-    path: '/auth/register',
-  },
+  { name: '登錄', path: '/auth/login' },
+  { name: '註冊', path: '/auth/register' },
 ]
 
 const images = Object.values(imageModules).map((module: any) => module.default)
@@ -73,24 +63,30 @@ async function onSubmit(values: any) {
 <template>
   <div class="auth-form">
     <div class="auth-tabs">
-      <div
-        v-for="(item, index) in navList" :key="index"
+      <button
+        v-for="(item, index) in navList"
+        :key="index"
+        type="button"
         class="auth-tab"
-        :class="route.path === item.path && 'nav-active'"
+        :class="{ 'auth-tab--active': route.path === item.path }"
         @click="toPage(item.path)"
       >
         {{ item.name }}
-      </div>
+      </button>
     </div>
+
     <van-form @submit="onSubmit">
       <van-cell-group style="background: transparent">
-        <p class="field-title">
-          <img :src="authUser" alt="" />
+        <p class="auth-label">
+          <span class="auth-label__icon i-carbon:user"></span>
           用戶名
         </p>
         <van-field
           v-model="state.params.username"
-          class="custom-field-border" name="username" placeholder="請填寫用戶名" :rules="[
+          class="custom-field-border"
+          name="username"
+          placeholder="6–12 位字母或數字"
+          :rules="[
             {
               pattern: /^[A-Za-z0-9]{6,12}$/,
               message: '請填寫6到12位字母或者數字',
@@ -98,229 +94,163 @@ async function onSubmit(values: any) {
             { required: true, message: '請填寫用戶名' },
           ]"
         />
-        <p class="field-title">
-          <img :src="authMobile" alt="" />
+
+        <p class="auth-label">
+          <span class="auth-label__icon i-carbon:phone"></span>
           手機號
         </p>
         <van-field
           v-model="state.params.mobile"
-          class="custom-field-border" name="mobile" placeholder="請填寫手機號" :rules="[
+          class="custom-field-border"
+          name="mobile"
+          placeholder="請填寫手機號"
+          :rules="[
             { pattern: /^\d*$/, message: '請填寫數字' },
             { required: true, message: '請填寫手機號' },
           ]"
         >
           <template #right-icon>
             <van-popover v-model:show="state.showPopover" placement="bottom-end">
-              <div class="h-[200px] w-[250px] overflow-y-auto rounded-[8px] bg-white p-[20px] shadow-base">
+              <div class="country-pop">
                 <div
-                  v-for="(item, index) in countryCode" :key="index" class="mb-[14px] flex-start-center text-sm"
-                  :class="item.tel === state.currentCountryCode
-                    && 'text-[#FF6600]'
-                  " @click="handleCountryCode(item)"
+                  v-for="(item, index) in countryCode"
+                  :key="index"
+                  class="country-pop__row"
+                  :class="{ 'country-pop__row--on': item.tel === state.currentCountryCode }"
+                  @click="handleCountryCode(item)"
                 >
-                  <img :src="images[index]" alt="" class="w-[24px]" />
-                  <span class="mx-[6px]">{{ item.name }}</span>
+                  <img :src="images[index]" alt="" />
+                  <span>{{ item.name }}</span>
                   <span>+{{ item.tel }}</span>
                 </div>
               </div>
               <template #reference>
-                <div class="flex-center">
+                <div class="country-ref">
                   <span>{{ state.currentCountryName }}</span>
-                  <span class="mx-[2px]">{{
-                    `(+${state.currentCountryCode})`
-                  }}</span>
-                  <div i-carbon:chevron-down></div>
+                  <span>(+{{ state.currentCountryCode }})</span>
+                  <span i-carbon:chevron-down class="text-[14px]"></span>
                 </div>
               </template>
             </van-popover>
           </template>
         </van-field>
-        <p class="field-title">
-          <img :src="authEmail" alt="" />
+
+        <p class="auth-label">
+          <span class="auth-label__icon i-carbon:email"></span>
           郵箱
         </p>
-        <van-field v-model="state.params.email" class="custom-field-border" :required="false" name="email" placeholder="請填寫郵箱(非必填)" />
-        <p class="field-title">
-          <img :src="authLock" alt="" />
+        <van-field
+          v-model="state.params.email"
+          class="custom-field-border"
+          :required="false"
+          name="email"
+          placeholder="選填"
+        />
+
+        <p class="auth-label">
+          <span class="auth-label__icon i-carbon:password"></span>
           密碼
         </p>
         <van-field
           v-model="state.params.password"
-          class="custom-field-border" :right-icon="!state.passwordStatus ? 'closed-eye' : 'eye-o'"
-          :type="!state.passwordStatus ? 'password' : 'text'" name="password" placeholder="請填寫密碼" maxlength="12"
+          class="custom-field-border"
+          :right-icon="!state.passwordStatus ? 'closed-eye' : 'eye-o'"
+          :type="!state.passwordStatus ? 'password' : 'text'"
+          name="password"
+          placeholder="6–12 位字母或數字"
+          maxlength="12"
           :rules="[
             {
               pattern: /^[A-Za-z0-9]{6,12}$/,
               message: '請填寫6到12位字母或者數字',
             },
             { required: true, message: '請填寫密碼' },
-          ]" @click-right-icon="state.passwordStatus = !state.passwordStatus"
+          ]"
+          @click-right-icon="state.passwordStatus = !state.passwordStatus"
         />
-        <p class="field-title">
-          <img :src="authLock" alt="" />
+
+        <p class="auth-label">
+          <span class="auth-label__icon i-carbon:locked"></span>
           確認密碼
         </p>
         <van-field
           v-model="state.params.confirm_password"
           class="custom-field-border"
           :right-icon="!state.confirmPasswordStatus ? 'closed-eye' : 'eye-o'"
-          :type="!state.confirmPasswordStatus ? 'password' : 'text'" name="confirm_password" placeholder="請填寫確認密碼"
-          maxlength="12" :rules="[
+          :type="!state.confirmPasswordStatus ? 'password' : 'text'"
+          name="confirm_password"
+          placeholder="再次輸入密碼"
+          maxlength="12"
+          :rules="[
             {
               pattern: /^[A-Za-z0-9]{6,12}$/,
               message: '請填寫6到12位字母或者數字',
             },
             { required: true, message: '請填寫確認密碼' },
             {
-              validator: (val) => {
-                return val === state.params.password;
-              },
+              validator: (val) => val === state.params.password,
               message: '兩次密碼輸入不一致',
             },
-          ]" @click-right-icon="state.confirmPasswordStatus = !state.confirmPasswordStatus"
+          ]"
+          @click-right-icon="state.confirmPasswordStatus = !state.confirmPasswordStatus"
         />
+
         <van-field name="rememberAccount" class="remember-field" style="background: transparent">
           <template #input>
-            <van-checkbox v-model="state.rememberAccount" shape="round" checked-color="#FF6600">
+            <van-checkbox v-model="state.rememberAccount" shape="square" checked-color="#D0121A">
               記住賬號
             </van-checkbox>
           </template>
         </van-field>
       </van-cell-group>
-      <div class="submit-wrap">
-        <van-button
-          block type="primary"
-          native-type="submit"
-        >
+
+      <div class="auth-submit">
+        <van-button block type="primary" native-type="submit">
           立即註冊
         </van-button>
-        <!-- TEMP: 旧客服入口暂停
-        <a
-          class="kefu-link"
-          :href="commonStore.config.kefu_link"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          聯繫客服
-        </a>
-        -->
       </div>
     </van-form>
   </div>
 </template>
 
 <style scoped lang="scss">
-.auth-tabs {
-  display: flex;
-  gap: 28px;
-  padding: 8px 0 12px;
+@import '~/assets/styles/auth-form.scss';
+
+.country-pop {
+  width: 250px;
+  max-height: 200px;
+  padding: 12px 16px;
+  overflow-y: auto;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+
+  &__row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    font-size: 14px;
+    color: #444;
+    cursor: pointer;
+
+    img {
+      width: 24px;
+    }
+
+    &--on {
+      color: #D0121A;
+      font-weight: 600;
+    }
+  }
 }
 
-.auth-tab {
-  position: relative;
-  color: #9CA3AF;
-  font-size: 18px;
-  line-height: 28px;
-  cursor: pointer;
-}
-
-.nav-active {
-  color: #FF6600;
-  font-weight: 600;
-}
-
-.nav-active::after {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -8px;
-  height: 3px;
-  background-color: #FF6600;
-  border-radius: 2px;
-  content: '';
-}
-
-.field-title {
-  display: flex;
+.country-ref {
+  display: inline-flex;
   align-items: center;
-  gap: 6px;
-  margin: 16px 0 8px;
-  color: #333;
+  gap: 2px;
   font-size: 13px;
-
-  img {
-    width: 16px;
-    height: 16px;
-  }
-}
-
-.submit-wrap {
-  margin-top: 28px;
-  padding-bottom: 40px;
-}
-
-.kefu-link {
-  display: block;
-  margin-top: 16px;
-  color: #FF6600;
-  font-size: 14px;
-  text-align: center;
-  text-decoration: none;
-}
-
-:deep() {
-  .van-cell {
-    margin: 0;
-    padding: 0;
-    background: transparent;
-  }
-
-  .van-cell::after {
-    display: none;
-  }
-
-  .van-field__label {
-    width: auto;
-  }
-
-  .van-hairline--top-bottom::after {
-    border: none;
-  }
-
-  .van-field__right-icon i {
-    font-size: 20px;
-    color: #bbb;
-  }
-
-  .custom-field-border {
-    min-height: 44px;
-    padding: 0 12px;
-    overflow: hidden;
-    background: #fff;
-    border: 1px solid #E6E6E6;
-    border-radius: 10px;
-  }
-
-  .custom-field-border .van-field__body {
-    min-height: 44px;
-  }
-
-  .remember-field {
-    margin-top: 16px;
-    padding: 0;
-    border: none;
-  }
-
-  .van-checkbox__label {
-    color: #666;
-    font-size: 13px;
-  }
-
-  .van-button--primary {
-    height: 46px;
-    border-radius: 10px;
-    font-size: 16px;
-  }
+  color: #666;
 }
 </style>
 

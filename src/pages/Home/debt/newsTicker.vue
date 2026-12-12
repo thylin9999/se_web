@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const noticeText = ref('歡迎使用富融財富，全球金屬/外匯合約 7x24 小時 T+0 交易')
+const noticeText = ref('歡迎使用永豐銀行，全球金屬/外匯合約 7x24 小時 T+0 交易')
 
 async function fetchGetNotice() {
   try {
@@ -27,7 +27,7 @@ onMounted(() => {
       最新快訊
     </div>
     <div class="news-ticker__icon">
-      <div i-carbon:bullhorn class="text-[14px] text-[#FF6600]"></div>
+      <div i-carbon:bullhorn class="text-[14px] text-[#D0121A]"></div>
     </div>
     <van-notice-bar
       class="news-ticker__bar"
@@ -44,19 +44,21 @@ onMounted(() => {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin: 8px 15px 0;
-  padding: 7px 10px;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 10px 16px;
+  overflow: hidden;
   background: #fff;
-  border-radius: 10px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+  border-bottom: 1px solid #EEEFF1;
 
   &__tag {
     flex-shrink: 0;
     padding: 2px 8px;
     font-size: 11px;
     font-weight: 600;
-    color: #ff6600;
-    background: #fff7f0;
+    color: #D0121A;
+    background: #F3F4F6;
     border-radius: 4px;
   }
 
@@ -67,7 +69,7 @@ onMounted(() => {
     justify-content: center;
     width: 22px;
     height: 22px;
-    background: #fff7f0;
+    background: #F3F4F6;
     border-radius: 50%;
   }
 
@@ -76,9 +78,11 @@ onMounted(() => {
     min-width: 0;
     height: 22px;
     padding: 0;
+    overflow: hidden;
 
     :deep(.van-notice-bar__wrap) {
       height: 22px;
+      overflow: hidden;
     }
 
     :deep(.van-notice-bar__content) {

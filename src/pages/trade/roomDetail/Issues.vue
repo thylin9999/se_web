@@ -174,9 +174,10 @@ onMounted(() => {
 <style lang="scss" scoped>
 .issue-panel {
   overflow: hidden;
+  margin: 0 16px;
   background: #fff;
-  border-radius: 14px;
-  box-shadow: 0 2px 12px rgba(255, 102, 0, 0.06);
+  border: 1px solid #E6E8EB;
+  border-radius: 8px;
 }
 
 .issue-info {
@@ -185,7 +186,7 @@ onMounted(() => {
   justify-content: space-between;
   gap: 12px;
   padding: 16px 16px 14px;
-  border-bottom: 1px solid rgba(255, 102, 0, 0.08);
+  border-bottom: 1px solid rgba(208, 18, 26, 0.08);
 
   &__left {
     flex: 1;
@@ -218,7 +219,7 @@ onMounted(() => {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  color: #FF6600;
+  color: #D0121A;
 
   &__icon {
     font-size: 16px;
@@ -234,13 +235,13 @@ onMounted(() => {
     margin: 6px 0 0;
     font-size: 12px;
     line-height: 1.3;
-    color: #FF9955;
+    color: #D0121A;
   }
 }
 
 .quote-panel {
   padding: 14px 16px 16px;
-  border-bottom: 1px solid rgba(255, 102, 0, 0.06);
+  border-bottom: 1px solid rgba(208, 18, 26, 0.06);
 
   &__title {
     margin: 0 0 14px;
@@ -296,7 +297,7 @@ onMounted(() => {
     height: 32px;
     padding: 0 8px;
     border-radius: 50%;
-    background: #FF6600;
+    background: #D0121A;
     color: #fff;
     font-size: 15px;
     font-weight: 700;
@@ -356,7 +357,7 @@ onMounted(() => {
 
   &__tag {
     margin-left: 10px;
-    color: #FF6600;
+    color: #D0121A;
     font-weight: 600;
   }
 }
@@ -378,8 +379,8 @@ onMounted(() => {
     width: 20px;
     height: 20px;
     border-radius: 50%;
-    background: #FFF3E8;
-    color: #FF6600;
+    background: #FCE8E9;
+    color: #D0121A;
     font-size: 12px;
     line-height: 20px;
     text-align: center;
@@ -399,7 +400,7 @@ onMounted(() => {
     height: 20px;
     margin-left: 5px;
     border-radius: 10px;
-    background: #FF6600;
+    background: #D0121A;
     color: #fff;
     font-size: 14px;
     font-weight: 600;
@@ -411,7 +412,7 @@ onMounted(() => {
   position: absolute;
   top: 12px;
   right: 8px;
-  color: #FF9955;
+  color: #D0121A;
   cursor: pointer;
 }
 </style>

@@ -3,26 +3,20 @@ const router = useRouter()
 
 const navList = [
   {
-    name: '交易',
+    name: '即時交易',
     path: '/trade',
-    icon: 'i-carbon:currency',
+    no: '01',
   },
   {
     name: '定期',
     path: '/deposit',
-    icon: 'i-carbon:time',
+    no: '02',
   },
   {
-    name: '走勢',
+    name: '市場走勢',
     path: '/market',
-    icon: 'i-carbon:chart-line-data',
+    no: '03',
   },
-  // TEMP: 旧客服入口暂停
-  // {
-  //   name: '客服',
-  //   path: '/customer',
-  //   icon: 'i-carbon:headset',
-  // },
 ]
 
 function toPage(path: string) {
@@ -31,64 +25,81 @@ function toPage(path: string) {
 </script>
 
 <template>
-  <div class="category-nav">
-    <div
-      v-for="(item, index) in navList"
-      :key="index"
-      class="category-nav__item"
-      @click="toPage(item.path)"
-    >
-      <div class="category-nav__icon">
-        <div :class="item.icon" class="category-nav__glyph"></div>
-      </div>
-      <p class="category-nav__name">
-        {{ item.name }}
-      </p>
+  <section class="sp-services">
+    <p class="sp-services__kicker">
+      業務
+    </p>
+    <div class="sp-services__row">
+      <button
+        v-for="item in navList"
+        :key="item.path"
+        type="button"
+        class="sp-services__cell"
+        @click="toPage(item.path)"
+      >
+        <span>{{ item.no }}</span>
+        <strong>{{ item.name }}</strong>
+      </button>
     </div>
-  </div>
+  </section>
 </template>
 
 <style scoped lang="scss">
-.category-nav {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0 6px;
-  padding: 8px 8px 4px;
+.sp-services {
+  width: 100%;
+  max-width: 100%;
+  padding: 16px 16px 4px;
+  overflow: hidden;
 
-  &__item {
+  &__kicker {
+    margin: 0 0 8px;
+    color: #8A8F98;
+    font-size: 11px;
+    letter-spacing: 1.6px;
+  }
+
+  &__row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+    border-top: 1px solid #E6E8EB;
+    border-bottom: 1px solid #E6E8EB;
+  }
+
+  &__cell {
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 12px 8px;
+    text-align: left;
+    background: #fff;
+    border: none;
+    border-right: 1px solid #E6E8EB;
     cursor: pointer;
 
-    &:active {
-      opacity: 0.82;
+    &:last-child {
+      border-right: none;
     }
-  }
 
-  &__icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 46px;
-    height: 46px;
-    border-radius: 14px;
-    background: linear-gradient(145deg, #fff7f0 0%, #ffe8d6 100%);
-    box-shadow: inset 0 0 0 1px rgba(255, 102, 0, 0.08);
-  }
+    &:active {
+      background: #F3F4F6;
+    }
 
-  &__glyph {
-    font-size: 22px;
-    color: #ff6600;
-  }
+    span {
+      color: #D0121A;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
 
-  &__name {
-    margin-top: 4px;
-    font-size: 12px;
-    font-weight: 600;
-    line-height: 1.2;
-    color: #222;
-    text-align: center;
+    strong {
+      color: #1C1C1C;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.25;
+      word-break: keep-all;
+    }
   }
 }
 </style>

@@ -12,6 +12,7 @@ function goBack() {
 <template>
   <div class="w-full">
     <van-nav-bar
+      class="sp-nav-bar"
       :title="props.title"
       left-arrow
       fixed
@@ -26,5 +27,17 @@ function goBack() {
 </template>
 
 <style scoped>
+:deep(.van-nav-bar.sp-nav-bar) {
+  background: #D0121A !important;
 
-</style>
+  .van-nav-bar__content {
+    background: #D0121A !important;
+  }
+
+  .van-nav-bar__title,
+  .van-nav-bar__text,
+  .van-icon {
+    color: #fff !important;
+  }
+
+  &::after {

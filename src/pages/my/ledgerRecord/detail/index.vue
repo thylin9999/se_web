@@ -34,7 +34,7 @@ const timeTitle = computed(() => {
       <div class="w-full bg-white p-[20px]">
         <div class="w-full flex-col-center">
           <img :src="trade_success" class="m-auto w-[20%]" alt="" />
-          <span class="my-[14px] text-xxl font-500 text-[#FF6600]">{{ handleMoneySymbol(state.detail?.balance) }}</span>
+          <span class="my-[14px] text-xxl font-500 text-[#D0121A]">{{ handleMoneySymbol(state.detail?.balance) }}</span>
         </div>
       </div>
 
@@ -55,18 +55,7 @@ const timeTitle = computed(() => {
 <style scoped lang="scss">
 .record-page {
   min-height: 100%;
-  background: #FFF7F0;
-}
-
-:deep() {
-  .van-nav-bar .van-icon {
-    color: #FF6600 !important;
-  }
-
-  .van-nav-bar__title {
-    color: #222;
-    font-weight: 600;
-  }
+  background: #F3F4F6;
 }
 </style>
 

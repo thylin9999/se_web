@@ -115,8 +115,8 @@ function formatter(value: string) {
                 },
                 message: `單筆入金範圍：${formatMoney1(common.config.depost_min)} - ${formatMoney1(common.config.depost_max)}`,
               }]"
-            @update:model-value="(value:any) => {
-              state.currentAmount = value.replace(/\D/g, '')
+            @update:model-value="(value) => {
+              state.currentAmount = String(value).replace(/\D/g, '')
             }"
           />
           <div class="mt-[10px] w-full flex-start-center py-[10px] text-sm">
@@ -248,7 +248,7 @@ function formatter(value: string) {
             4.轉賬完成後請保留單據為核對證明
           </p>
         </template>
-        <template>
+        <template v-else>
           <p class="mt-[8px]">
             4.請勿存入非整數金額（如存1000.32），以便財務查收；
           </p>

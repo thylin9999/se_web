@@ -48,10 +48,8 @@ function onSelect(item: ApiLineItem) {
       </div>
       <template #reference>
         <button type="button" class="switch-btn">
-          <span class="switch-icon">
-            <div i-carbon:network-3 class="text-[14px]"></div>
-          </span>
-          切換線路
+          <span class="switch-icon i-carbon:globe" aria-hidden="true"></span>
+          <span class="switch-label">切換線路</span>
         </button>
       </template>
     </van-popover>
@@ -84,13 +82,13 @@ function onSelect(item: ApiLineItem) {
 
   &:active {
     transform: scale(0.98);
-    background: #FFFAF5;
+    background: #FFFFFF;
   }
 }
 
 .switch-icon {
   display: inline-flex;
-  color: #FF9955;
+  color: #D0121A;
 }
 
 .line-menu {
@@ -108,11 +106,11 @@ function onSelect(item: ApiLineItem) {
   transition: background 0.15s ease;
 
   &:active {
-    background: #FFF7F0;
+    background: #F3F4F6;
   }
 
   &.active {
-    background: #FFFAF5;
+    background: #FFFFFF;
 
     .line-name,
     .line-icon {
@@ -120,7 +118,7 @@ function onSelect(item: ApiLineItem) {
     }
 
     .line-arrow {
-      color: #FF9955;
+      color: #D0121A;
     }
   }
 }

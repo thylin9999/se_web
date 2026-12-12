@@ -1,11 +1,15 @@
+@import './sinopac.scss';
+
 html,
 body,
 #app {
   width: 100%;
+  max-width: 100%;
   height: 100%;
   margin: 0;
   padding: 0;
-  background: #fafafa;
+  overflow-x: hidden;
+  background: #F3F4F6;
   font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica,
     Segoe UI, Arial, Roboto, "PingFang SC", "miui", "Hiragino Sans GB",
     "Microsoft Yahei", sans-serif;
@@ -26,33 +30,80 @@ body,
   height: 2px;
 }
 
-.van-nav-bar .van-icon {
-  color: #333 !important;
-  font-size: 20px !important;
+/* 内页统一用 NavBar 组件 class="sp-nav-bar"；其余顶栏保持深色字 */
+.van-nav-bar:not(.sp-nav-bar) {
+  .van-icon {
+    color: #333 !important;
+    font-size: 20px !important;
+  }
+
+  .van-nav-bar__title {
+    color: #222 !important;
+    font-weight: 600;
+  }
 }
 
-.van-nav-bar__title {
-  color: #222 !important;
-  font-weight: 600;
+.sp-nav-bar.van-nav-bar,
+.sp-user-shell .van-nav-bar {
+  background: #D0121A !important;
+
+  .van-nav-bar__content {
+    background: #D0121A !important;
+  }
+
+  .van-nav-bar__title,
+  .van-nav-bar__text,
+  .van-icon {
+    color: #fff !important;
+  }
 }
 
 :root {
-  --van-primary-color: #FF6600 !important;
+  --van-primary-color: #D0121A !important;
 }
 
 .app-dialog {
-  width: 260px !important;
-  border-radius: 12px !important;
+  width: min(320px, 86vw) !important;
+  border-radius: 8px !important;
   overflow: hidden;
-  .van-button {
-    height: 40px;
-    &.van-dialog__confirm {
-      background-image: $main-bg;
-      color: #fff!important;
-      border: none;
+
+  .van-dialog__header {
+    padding-top: 22px;
+    font-weight: 700;
+  }
+
+  .van-dialog__message {
+    padding: 16px 20px 20px;
+    font-size: 15px;
+    line-height: 1.5;
+    color: #666;
+  }
+
+  .van-dialog__footer {
+    display: flex;
+
+    .van-button {
+      flex: 1;
+      height: 48px;
+      margin: 0;
+      border-radius: 0;
+      font-size: 16px;
     }
-    &.van-dialog__cancel {
+
+    .van-dialog__cancel {
+      color: #666 !important;
+      background: #fff !important;
       border: none;
+      border-top: 1px solid #eee;
+    }
+
+    .van-dialog__confirm {
+      color: #fff !important;
+      background: #D0121A !important;
+      background-image: none !important;
+      border: none;
+      border-top: 1px solid #eee;
+      font-weight: 600;
     }
   }
 }
@@ -80,22 +131,24 @@ body,
   background-color:  var(--van-toast-background) !important;
 }
 .van-button--primary{
-  border-radius: 10px;
-  background-image: linear-gradient(-77deg, #FF6600 0%, #FF6600 96%)!important;
+  height: 44px;
+  border-radius: 4px;
+  background: #D0121A !important;
+  background-image: none !important;
   color: #fff!important;
   border: none;
+  font-weight: 600;
+  letter-spacing: 0.5px;
 }
 .van-button--default{
-  //border-radius: 30px;
-  //background-image: linear-gradient(-77deg, #fff 0%, #fff 96%)!important;
-  //color: #fff!important;
+  border-radius: 4px;
   border: none;
 }
 
 //记住账户
 .van-checkbox__icon--checked{
   .van-icon {
-    background-color: #FF6600!important;
+    background-color: #D0121A!important;
     border: none!important;
   }
 }

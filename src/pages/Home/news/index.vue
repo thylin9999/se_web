@@ -14,11 +14,11 @@ const newsList = ref<any[]>([])
 const options = [
   {
     id: 12,
-    title: '富融 回饋金活動',
+    title: '永豐銀行 回饋金活動',
     desc: '限時優惠，最高回饋',
     highlight: '1.2%',
     icon: icon1,
-    bgClass: 'bg-orange-50', // 图标背景色
+    bgClass: 'bg-[#FCE8E9]', // 图标背景色
   },
   {
     id: 13,

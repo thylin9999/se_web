@@ -22,7 +22,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="mb-[50px]">
+  <div class="mb-[50px] max-w-full overflow-x-hidden">
     <dabt />
 
     <!--    <news /> -->
