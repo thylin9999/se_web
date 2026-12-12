@@ -4,7 +4,7 @@ const props = withDefaults(
     src?: string
     round?: boolean
     size?: 'sm' | 'md' | 'lg'
-    class?: string
+    extraClass?: string
   }>(),
   {
     src: '',
@@ -30,7 +30,7 @@ watch(imageUrl, () => {
     :class="[
       `user-avatar--${props.size}`,
       { 'user-avatar--round': props.round },
-      props.class,
+      props.extraClass,
     ]"
   >
     <van-image

@@ -26,7 +26,7 @@ function goBack() {
   </div>
 </template>
 
-<style scoped>
+<style scoped lang="scss">
 :deep(.van-nav-bar.sp-nav-bar) {
   background: #D0121A !important;
 
@@ -41,3 +41,7 @@ function goBack() {
   }
 
   &::after {
+    border: none;
+  }
+}
+</style>

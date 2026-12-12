@@ -291,22 +291,25 @@ onBeforeMount(() => {
   background: #F3F4F6;
 }
 
-.trade-detail-body {
-  padding-top: 12px;
+.trade-detail__sheet {
+  margin-top: -6px;
+  padding: 12px 0;
+  background: #fff;
+  border-top: 4px solid #1C1C1C;
 }
 
 .trade-panel {
-  margin: 16px 16px 0;
+  margin: 12px 16px 0;
   padding: 16px 14px 18px;
   background: #fff;
-  border-radius: 14px;
-  box-shadow: 0 2px 12px rgba(208, 18, 26, 0.06);
-  padding: 12px 0;
+  border: 1px solid #E6E8EB;
+  border-radius: 8px;
+}
 
 .trade-tabs {
   margin-bottom: 12px;
-  padding: 4px;
-  border-radius: 10px;
+  padding: 3px;
+  border-radius: 4px;
   background: #F3F4F6;
 }
 
@@ -314,15 +317,14 @@ onBeforeMount(() => {
   height: 40px;
   line-height: 40px;
   font-size: 15px;
-  color: #888;
-  border-radius: 8px;
-  transition: all 0.2s ease;
+  color: #8A8F98;
+  border-radius: 4px;
+  transition: background 0.2s ease;
 
   &--active {
     background: #D0121A;
     color: #fff;
     font-weight: 600;
-    box-shadow: 0 2px 8px rgba(208, 18, 26, 0.2);
   }
 }
 
@@ -354,11 +356,11 @@ onBeforeMount(() => {
     width: 80px;
     height: 40px;
     padding: 0 6px;
-    border-radius: 8px;
-    background: linear-gradient(135deg, #C9CDD4 0%, #A50E14 100%);
+    border-radius: 4px;
+    background: #D0121A;
     color: #fff;
-    font-size: 13px;
-    font-weight: 500;
+    font-size: 12px;
+    font-weight: 600;
     line-height: 40px;
   }
 
@@ -366,45 +368,48 @@ onBeforeMount(() => {
     flex: 1;
     min-width: 0;
     background: #F3F4F6;
-    border: 1px solid rgba(208, 18, 26, 0.08);
+    border: 1px solid #E6E8EB;
+    border-radius: 0 4px 4px 0;
 
     &--active {
-      background: #FFFFFF;
-      border-color: rgba(208, 18, 26, 0.28);
+      background: #fff;
+      border-color: #D0121A;
     }
   }
 }
 
 .trade-actions {
   display: flex;
-  gap: 12px;
+  gap: 10px;
   margin-top: 18px;
 
   &__btn {
     flex: 1;
-    height: 42px;
-    border: 1px solid #DDD;
-    border-radius: 21px;
-    background: #fff;
-    color: #666;
+    height: 44px;
+    border: 1px solid #E6E8EB;
+    border-radius: 4px;
+    background: #F3F4F6;
+    color: #8A8F98;
     font-size: 15px;
-    line-height: 42px;
+    line-height: 44px;
     text-align: center;
 
     &--primary {
       border: none;
-      background: linear-gradient(135deg, #A50E14 0%, #D0121A 100%);
+      background: #D0121A;
       color: #fff;
       font-weight: 600;
-      box-shadow: 0 4px 12px rgba(208, 18, 26, 0.35);
-    }
-
-    &:not(&--primary) {
-      border-color: rgba(208, 18, 26, 0.18);
-      background: #F3F4F6;
-      color: #BBB;
     }
   }
+}
+
+.trade-chart-block {
+  margin: 12px 16px 0;
+  padding: 14px 0 0;
+  background: #fff;
+  border: 1px solid #E6E8EB;
+  border-radius: 8px;
+  overflow: hidden;
 }
 
 .header {
